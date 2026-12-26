@@ -1,0 +1,2218 @@
+{
+  "bucket": "gs://phd-morphometrics-pmtiles-public",
+  "cities": {
+    "Aberdeen": {
+      "bounds": [
+        -3.4454,
+        56.4961,
+        -1.7685,
+        57.7053
+      ],
+      "buildings": 296119,
+      "builtAt": "2026-12-23T13:17:49Z",
+      "city": "Aberdeen",
+      "hasMorphAttrs": true,
+      "layers": [
+        "building_dots",
+        "buildings",
+        "tessellation",
+        "streets"
+      ],
+      "localUrl": "pmtiles_local/cities/Aberdeen.pmtiles",
+      "maxZoom": 15,
+      "minZoom": 6,
+      "sizeMB": 139.98,
+      "source": "gs://phd_3_5_2_2026-11-30/new_phd_workfile/output/process_files_expansion/3_morph/Aberdeen",
+      "streets": 11673,
+      "tessCells": 296119,
+      "url": null
+    },
+    "Abidjan": {
+      "bounds": [
+        -5.379,
+        5.0146,
+        -2.6872,
+        6.6555
+      ],
+      "buildings": 2684750,
+      "builtAt": "2026-12-23T13:59:50Z",
+      "city": "Abidjan",
+      "hasMorphAttrs": true,
+      "layers": [
+        "building_dots",
+        "buildings",
+        "tessellation",
+        "streets"
+      ],
+      "localUrl": "pmtiles_local/cities/Abidjan.pmtiles",
+      "maxZoom": 15,
+      "minZoom": 6,
+      "sizeMB": 914.87,
+      "source": "gs://phd_3_5_2_2026-11-30/new_phd_workfile/output/process_files_expansion/3_morph/Abidjan",
+      "streets": 10303,
+      "tessCells": 2684750,
+      "url": null
+    },
+    "Abu_Dhabi": {
+      "bounds": [
+        53.0852,
+        23.2843,
+        55.7114,
+        25.3605
+      ],
+      "buildings": 558814,
+      "builtAt": "2026-12-23T13:46:49Z",
+      "city": "Abu_Dhabi",
+      "hasMorphAttrs": true,
+      "layers": [
+        "building_dots",
+        "buildings",
+        "tessellation",
+        "streets"
+      ],
+      "localUrl": "pmtiles_local/cities/Abu_Dhabi.pmtiles",
+      "maxZoom": 15,
+      "minZoom": 6,
+      "sizeMB": 233.03,
+      "source": "gs://phd_3_5_2_2026-11-30/new_phd_workfile/output/process_files_expansion/3_morph/Abu_Dhabi",
+      "streets": 44832,
+      "tessCells": 558814,
+      "url": null
+    },
+    "Abuja": {
+      "bounds": [
+        6.1369,
+        7.7377,
+        8.8282,
+        10.3923
+      ],
+      "buildings": 4483206,
+      "builtAt": "2026-12-23T14:54:12Z",
+      "city": "Abuja",
+      "hasMorphAttrs": true,
+      "layers": [
+        "building_dots",
+        "buildings",
+        "tessellation",
+        "streets"
+      ],
+      "localUrl": "pmtiles_local/cities/Abuja.pmtiles",
+      "maxZoom": 15,
+      "minZoom": 6,
+      "sizeMB": 1517.39,
+      "source": "gs://phd_3_5_2_2026-11-30/new_phd_workfile/output/process_files_expansion/3_morph/Abuja",
+      "streets": 894,
+      "tessCells": 4483206,
+      "url": null
+    },
+    "Accra": {
+      "bounds": [
+        -1.547,
+        5.0585,
+        1.0594,
+        6.8848
+      ],
+      "buildings": 5754593,
+      "builtAt": "2026-12-23T16:11:57Z",
+      "city": "Accra",
+      "hasMorphAttrs": true,
+      "layers": [
+        "building_dots",
+        "buildings",
+        "tessellation",
+        "streets"
+      ],
+      "localUrl": "pmtiles_local/cities/Accra.pmtiles",
+      "maxZoom": 15,
+      "minZoom": 6,
+      "sizeMB": 1801.92,
+      "source": "gs://phd_3_5_2_2026-11-30/new_phd_workfile/output/process_files_expansion/3_morph/Accra",
+      "streets": 28542,
+      "tessCells": 5754593,
+      "url": null
+    },
+    "Adelaide": {
+      "bounds": [
+        137.2562,
+        -35.9018,
+        139.9363,
+        -33.8165
+      ],
+      "buildings": 716818,
+      "builtAt": "2026-12-23T14:53:13Z",
+      "city": "Adelaide",
+      "hasMorphAttrs": true,
+      "layers": [
+        "building_dots",
+        "buildings",
+        "tessellation",
+        "streets"
+      ],
+      "localUrl": "pmtiles_local/cities/Adelaide.pmtiles",
+      "maxZoom": 15,
+      "minZoom": 6,
+      "sizeMB": 312.11,
+      "source": "gs://phd_3_5_2_2026-11-30/new_phd_workfile/output/process_files_expansion/3_morph/Adelaide",
+      "streets": 78081,
+      "tessCells": 716818,
+      "url": null
+    },
+    "Ahmedabad": {
+      "bounds": [
+        71.2247,
+        21.7779,
+        73.918,
+        24.2569
+      ],
+      "buildings": 9635275,
+      "builtAt": "2026-12-23T17:28:50Z",
+      "city": "Ahmedabad",
+      "hasMorphAttrs": true,
+      "layers": [
+        "building_dots",
+        "buildings",
+        "tessellation",
+        "streets"
+      ],
+      "localUrl": "pmtiles_local/cities/Ahmedabad.pmtiles",
+      "maxZoom": 15,
+      "minZoom": 6,
+      "sizeMB": 3050.65,
+      "source": "gs://phd_3_5_2_2026-11-30/new_phd_workfile/output/process_files_expansion/3_morph/Ahmedabad",
+      "streets": 29246,
+      "tessCells": 9635275,
+      "url": null
+    },
+    "Alexandria": {
+      "bounds": [
+        28.5628,
+        30.0429,
+        31.2393,
+        31.6012
+      ],
+      "buildings": 5550028,
+      "builtAt": "2026-12-23T16:22:26Z",
+      "city": "Alexandria",
+      "hasMorphAttrs": true,
+      "layers": [
+        "building_dots",
+        "buildings",
+        "tessellation",
+        "streets"
+      ],
+      "localUrl": "pmtiles_local/cities/Alexandria.pmtiles",
+      "maxZoom": 15,
+      "minZoom": 6,
+      "sizeMB": 1905.85,
+      "source": "gs://phd_3_5_2_2026-11-30/new_phd_workfile/output/process_files_expansion/3_morph/Alexandria",
+      "streets": 8760,
+      "tessCells": 5550028,
+      "url": null
+    },
+    "Algiers": {
+      "bounds": [
+        1.7614,
+        35.6491,
+        4.4343,
+        36.9229
+      ],
+      "buildings": 3238488,
+      "builtAt": "2026-12-23T17:00:24Z",
+      "city": "Algiers",
+      "hasMorphAttrs": true,
+      "layers": [
+        "building_dots",
+        "buildings",
+        "tessellation",
+        "streets"
+      ],
+      "localUrl": "pmtiles_local/cities/Algiers.pmtiles",
+      "maxZoom": 15,
+      "minZoom": 6,
+      "sizeMB": 1200.21,
+      "source": "gs://phd_3_5_2_2026-11-30/new_phd_workfile/output/process_files_expansion/3_morph/Algiers",
+      "streets": 65713,
+      "tessCells": 3238488,
+      "url": null
+    },
+    "Almaty": {
+      "bounds": [
+        75.6045,
+        42.338,
+        78.2937,
+        44.19
+      ],
+      "buildings": 1145120,
+      "builtAt": "2026-12-23T16:37:52Z",
+      "city": "Almaty",
+      "hasMorphAttrs": true,
+      "layers": [
+        "building_dots",
+        "buildings",
+        "tessellation",
+        "streets"
+      ],
+      "localUrl": "pmtiles_local/cities/Almaty.pmtiles",
+      "maxZoom": 15,
+      "minZoom": 6,
+      "sizeMB": 430.89,
+      "source": "gs://phd_3_5_2_2026-11-30/new_phd_workfile/output/process_files_expansion/3_morph/Almaty",
+      "streets": 80892,
+      "tessCells": 1145120,
+      "url": null
+    },
+    "Amman": {
+      "bounds": [
+        34.6114,
+        30.8031,
+        37.24,
+        33.086
+      ],
+      "buildings": 3166727,
+      "builtAt": "2026-12-23T17:27:24Z",
+      "city": "Amman",
+      "hasMorphAttrs": true,
+      "layers": [
+        "building_dots",
+        "buildings",
+        "tessellation",
+        "streets"
+      ],
+      "localUrl": "pmtiles_local/cities/Amman.pmtiles",
+      "maxZoom": 15,
+      "minZoom": 6,
+      "sizeMB": 1256.14,
+      "source": "gs://phd_3_5_2_2026-11-30/new_phd_workfile/output/process_files_expansion/3_morph/Amman",
+      "streets": 220162,
+      "tessCells": 3166727,
+      "url": null
+    },
+    "Amsterdam": {
+      "bounds": [
+        3.8972,
+        51.5434,
+        6.24,
+        53.1822
+      ],
+      "buildings": 6962091,
+      "builtAt": "2026-12-23T13:36:43Z",
+      "city": "Amsterdam",
+      "hasMorphAttrs": true,
+      "layers": [
+        "building_dots",
+        "buildings",
+        "tessellation",
+        "streets"
+      ],
+      "localUrl": "pmtiles_local/cities/Amsterdam.pmtiles",
+      "maxZoom": 15,
+      "minZoom": 6,
+      "sizeMB": 2556.26,
+      "source": "gs://phd_3_5_2_2026-11-30/new_phd_workfile/output/process_files/3_morph/Amsterdam",
+      "streets": 422009,
+      "tessCells": 6962091,
+      "url": null
+    },
+    "Ankara": {
+      "bounds": [
+        31.5152,
+        38.8912,
+        34.1997,
+        40.9526
+      ],
+      "buildings": 1029703,
+      "builtAt": "2026-12-23T17:20:09Z",
+      "city": "Ankara",
+      "hasMorphAttrs": true,
+      "layers": [
+        "building_dots",
+        "buildings",
+        "tessellation",
+        "streets"
+      ],
+      "localUrl": "pmtiles_local/cities/Ankara.pmtiles",
+      "maxZoom": 15,
+      "minZoom": 6,
+      "sizeMB": 460.96,
+      "source": "gs://phd_3_5_2_2026-11-30/new_phd_workfile/output/process_files_expansion/3_morph/Ankara",
+      "streets": 53126,
+      "tessCells": 1029703,
+      "url": null
+    },
+    "Antwerp": {
+      "bounds": [
+        3.0529,
+        50.3666,
+        5.7464,
+        52.0539
+      ],
+      "buildings": 9053293,
+      "builtAt": "2026-12-24T14:51:18Z",
+      "city": "Antwerp",
+      "hasMorphAttrs": true,
+      "layers": [
+        "building_dots",
+        "buildings",
+        "tessellation",
+        "streets"
+      ],
+      "localUrl": "pmtiles_local/cities/Antwerp.pmtiles",
+      "maxZoom": 15,
+      "minZoom": 6,
+      "sizeMB": 3380.5,
+      "source": "gs://phd_3_5_2_2026-11-30/new_phd_workfile/output/process_files_expansion/3_morph/Antwerp",
+      "streets": 447746,
+      "tessCells": 9053293,
+      "url": null
+    },
+    "Arhus": {
+      "bounds": [
+        8.865,
+        55.3997,
+        11.5066,
+        56.8993
+      ],
+      "buildings": 1175722,
+      "builtAt": "2026-12-24T12:52:41Z",
+      "city": "Arhus",
+      "hasMorphAttrs": true,
+      "layers": [
+        "building_dots",
+        "buildings",
+        "tessellation",
+        "streets"
+      ],
+      "localUrl": "pmtiles_local/cities/Arhus.pmtiles",
+      "maxZoom": 15,
+      "minZoom": 6,
+      "sizeMB": 528.8,
+      "source": "gs://phd_3_5_2_2026-11-30/new_phd_workfile/output/process_files_expansion/3_morph/Arhus",
+      "streets": 51377,
+      "tessCells": 1175722,
+      "url": null
+    },
+    "Astana": {
+      "bounds": [
+        70.1183,
+        50.2822,
+        72.7469,
+        51.9692
+      ],
+      "buildings": 250280,
+      "builtAt": "2026-12-24T12:32:08Z",
+      "city": "Astana",
+      "hasMorphAttrs": true,
+      "layers": [
+        "building_dots",
+        "buildings",
+        "tessellation",
+        "streets"
+      ],
+      "localUrl": "pmtiles_local/cities/Astana.pmtiles",
+      "maxZoom": 15,
+      "minZoom": 6,
+      "sizeMB": 107.71,
+      "source": "gs://phd_3_5_2_2026-11-30/new_phd_workfile/output/process_files_expansion/3_morph/Astana",
+      "streets": 8850,
+      "tessCells": 250280,
+      "url": null
+    },
+    "Asuncion": {
+      "bounds": [
+        -58.9742,
+        -26.4843,
+        -56.2881,
+        -24.0587
+      ],
+      "buildings": 2553476,
+      "builtAt": "2026-12-24T13:15:31Z",
+      "city": "Asuncion",
+      "hasMorphAttrs": true,
+      "layers": [
+        "building_dots",
+        "buildings",
+        "tessellation",
+        "streets"
+      ],
+      "localUrl": "pmtiles_local/cities/Asuncion.pmtiles",
+      "maxZoom": 15,
+      "minZoom": 6,
+      "sizeMB": 863.9,
+      "source": "gs://phd_3_5_2_2026-11-30/new_phd_workfile/output/process_files_expansion/3_morph/Asuncion",
+      "streets": 9441,
+      "tessCells": 2553476,
+      "url": null
+    },
+    "Athens": {
+      "bounds": [
+        22.3883,
+        37.1142,
+        25.0092,
+        38.9931
+      ],
+      "buildings": 1440188,
+      "builtAt": "2026-12-24T13:19:13Z",
+      "city": "Athens",
+      "hasMorphAttrs": true,
+      "layers": [
+        "building_dots",
+        "buildings",
+        "tessellation",
+        "streets"
+      ],
+      "localUrl": "pmtiles_local/cities/Athens.pmtiles",
+      "maxZoom": 15,
+      "minZoom": 6,
+      "sizeMB": 573.56,
+      "source": "gs://phd_3_5_2_2026-11-30/new_phd_workfile/output/process_files_expansion/3_morph/Athens",
+      "streets": 148317,
+      "tessCells": 1440188,
+      "url": null
+    },
+    "Atlanta_(GA)": {
+      "bounds": [
+        -85.735,
+        32.6239,
+        -83.0472,
+        34.8614
+      ],
+      "buildings": 2816424,
+      "builtAt": "2026-12-24T14:09:18Z",
+      "city": "Atlanta_(GA)",
+      "hasMorphAttrs": true,
+      "layers": [
+        "building_dots",
+        "buildings",
+        "tessellation",
+        "streets"
+      ],
+      "localUrl": "pmtiles_local/cities/Atlanta_(GA).pmtiles",
+      "maxZoom": 15,
+      "minZoom": 6,
+      "sizeMB": 1249.37,
+      "source": "gs://phd_3_5_2_2026-11-30/new_phd_workfile/output/process_files_expansion/3_morph/Atlanta_(GA)",
+      "streets": 332949,
+      "tessCells": 2816424,
+      "url": null
+    },
+    "Auckland": {
+      "bounds": [
+        173.8553,
+        -37.9159,
+        175.9412,
+        -35.7833
+      ],
+      "buildings": 886878,
+      "builtAt": "2026-12-24T13:35:58Z",
+      "city": "Auckland",
+      "hasMorphAttrs": true,
+      "layers": [
+        "building_dots",
+        "buildings",
+        "tessellation",
+        "streets"
+      ],
+      "localUrl": "pmtiles_local/cities/Auckland.pmtiles",
+      "maxZoom": 15,
+      "minZoom": 6,
+      "sizeMB": 349.09,
+      "source": "gs://phd_3_5_2_2026-11-30/new_phd_workfile/output/process_files_expansion/3_morph/Auckland",
+      "streets": 57412,
+      "tessCells": 886878,
+      "url": null
+    },
+    "Austin": {
+      "bounds": [
+        -99.089,
+        29.0999,
+        -96.3971,
+        31.423
+      ],
+      "buildings": 2365869,
+      "builtAt": "2026-12-24T14:17:05Z",
+      "city": "Austin",
+      "hasMorphAttrs": true,
+      "layers": [
+        "building_dots",
+        "buildings",
+        "tessellation",
+        "streets"
+      ],
+      "localUrl": "pmtiles_local/cities/Austin.pmtiles",
+      "maxZoom": 15,
+      "minZoom": 6,
+      "sizeMB": 996.33,
+      "source": "gs://phd_3_5_2_2026-11-30/new_phd_workfile/output/process_files_expansion/3_morph/Austin",
+      "streets": 192643,
+      "tessCells": 2365869,
+      "url": null
+    },
+    "Baku": {
+      "bounds": [
+        48.4897,
+        39.4462,
+        50.9234,
+        41.2196
+      ],
+      "buildings": 803591,
+      "builtAt": "2026-12-24T14:26:46Z",
+      "city": "Baku",
+      "hasMorphAttrs": true,
+      "layers": [
+        "building_dots",
+        "buildings",
+        "tessellation",
+        "streets"
+      ],
+      "localUrl": "pmtiles_local/cities/Baku.pmtiles",
+      "maxZoom": 15,
+      "minZoom": 6,
+      "sizeMB": 308.96,
+      "source": "gs://phd_3_5_2_2026-11-30/new_phd_workfile/output/process_files_expansion/3_morph/Baku",
+      "streets": 45681,
+      "tessCells": 803591,
+      "url": null
+    },
+    "Baltimore": {
+      "bounds": [
+        -77.9618,
+        38.2393,
+        -75.2744,
+        40.3229
+      ],
+      "buildings": 4230756,
+      "builtAt": "2026-12-24T15:28:34Z",
+      "city": "Baltimore",
+      "hasMorphAttrs": true,
+      "layers": [
+        "building_dots",
+        "buildings",
+        "tessellation",
+        "streets"
+      ],
+      "localUrl": "pmtiles_local/cities/Baltimore.pmtiles",
+      "maxZoom": 15,
+      "minZoom": 6,
+      "sizeMB": 1772.24,
+      "source": "gs://phd_3_5_2_2026-11-30/new_phd_workfile/output/process_files_expansion/3_morph/Baltimore",
+      "streets": 494435,
+      "tessCells": 4230756,
+      "url": null
+    },
+    "Bangalore": {
+      "bounds": [
+        76.2447,
+        11.6627,
+        78.9391,
+        14.2871
+      ],
+      "buildings": 11569715,
+      "builtAt": "2026-12-25T01:41:04Z",
+      "city": "Bangalore",
+      "hasMorphAttrs": true,
+      "layers": [
+        "building_dots",
+        "buildings",
+        "tessellation",
+        "streets"
+      ],
+      "localUrl": "pmtiles_local/cities/Bangalore.pmtiles",
+      "maxZoom": 15,
+      "minZoom": 6,
+      "sizeMB": 3575.76,
+      "source": "gs://phd_3_5_2_2026-11-30/new_phd_workfile/output/process_files_expansion/3_morph/Bangalore",
+      "streets": 104764,
+      "tessCells": 11569715,
+      "url": null
+    },
+    "Bangkok": {
+      "bounds": [
+        99.1496,
+        12.523,
+        101.8404,
+        15.0559
+      ],
+      "buildings": 12374009,
+      "builtAt": "2026-12-25T03:36:18Z",
+      "city": "Bangkok",
+      "hasMorphAttrs": true,
+      "layers": [
+        "building_dots",
+        "buildings",
+        "tessellation",
+        "streets"
+      ],
+      "localUrl": "pmtiles_local/cities/Bangkok.pmtiles",
+      "maxZoom": 15,
+      "minZoom": 6,
+      "sizeMB": 4378.15,
+      "source": "gs://phd_3_5_2_2026-11-30/new_phd_workfile/output/process_files/3_morph/Bangkok",
+      "streets": 273255,
+      "tessCells": 12374009,
+      "url": null
+    },
+    "Baoding": {
+      "bounds": [
+        114.1177,
+        37.8184,
+        116.8091,
+        39.9061
+      ],
+      "buildings": 4622096,
+      "builtAt": "2026-12-25T04:22:54Z",
+      "city": "Baoding",
+      "hasMorphAttrs": true,
+      "layers": [
+        "building_dots",
+        "buildings",
+        "tessellation",
+        "streets"
+      ],
+      "localUrl": "pmtiles_local/cities/Baoding.pmtiles",
+      "maxZoom": 15,
+      "minZoom": 6,
+      "sizeMB": 1791.75,
+      "source": "gs://phd_3_5_2_2026-11-30/new_phd_workfile/output/process_files_expansion/3_morph/Baoding",
+      "streets": 10467,
+      "tessCells": 4622096,
+      "url": null
+    },
+    "Barcelona": {
+      "bounds": [
+        0.8381,
+        41.0009,
+        3.232,
+        42.3828
+      ],
+      "buildings": 967319,
+      "builtAt": "2026-12-25T04:39:30Z",
+      "city": "Barcelona",
+      "hasMorphAttrs": true,
+      "layers": [
+        "building_dots",
+        "buildings",
+        "tessellation",
+        "streets"
+      ],
+      "localUrl": "pmtiles_local/cities/Barcelona.pmtiles",
+      "maxZoom": 15,
+      "minZoom": 6,
+      "sizeMB": 423.54,
+      "source": "gs://phd_3_5_2_2026-11-30/new_phd_workfile/output/process_files_expansion/3_morph/Barcelona",
+      "streets": 77457,
+      "tessCells": 967319,
+      "url": null
+    },
+    "Barranquilla": {
+      "bounds": [
+        -75.7042,
+        9.6603,
+        -73.4556,
+        11.3417
+      ],
+      "buildings": 1730756,
+      "builtAt": "2026-12-25T04:56:30Z",
+      "city": "Barranquilla",
+      "hasMorphAttrs": true,
+      "layers": [
+        "building_dots",
+        "buildings",
+        "tessellation",
+        "streets"
+      ],
+      "localUrl": "pmtiles_local/cities/Barranquilla.pmtiles",
+      "maxZoom": 15,
+      "minZoom": 6,
+      "sizeMB": 598.99,
+      "source": "gs://phd_3_5_2_2026-11-30/new_phd_workfile/output/process_files_expansion/3_morph/Barranquilla",
+      "streets": 9459,
+      "tessCells": 1730756,
+      "url": null
+    },
+    "Basel": {
+      "bounds": [
+        6.2464,
+        46.639,
+        8.9379,
+        48.4549
+      ],
+      "buildings": 3692683,
+      "builtAt": "2026-12-25T05:28:37Z",
+      "city": "Basel",
+      "hasMorphAttrs": true,
+      "layers": [
+        "building_dots",
+        "buildings",
+        "tessellation",
+        "streets"
+      ],
+      "localUrl": "pmtiles_local/cities/Basel.pmtiles",
+      "maxZoom": 15,
+      "minZoom": 6,
+      "sizeMB": 1499.07,
+      "source": "gs://phd_3_5_2_2026-11-30/new_phd_workfile/output/process_files_expansion/3_morph/Basel",
+      "streets": 143346,
+      "tessCells": 3692683,
+      "url": null
+    },
+    "Beijing": {
+      "bounds": [
+        115.0702,
+        38.8657,
+        117.74,
+        40.9259
+      ],
+      "buildings": 1457045,
+      "builtAt": "2026-12-22T03:00:42Z",
+      "city": "Beijing",
+      "hasMorphAttrs": true,
+      "layers": [
+        "building_dots",
+        "buildings",
+        "tessellation",
+        "streets"
+      ],
+      "localUrl": "pmtiles_local/cities/Beijing.pmtiles",
+      "maxZoom": 15,
+      "minZoom": 6,
+      "sizeMB": 696.37,
+      "source": "local:/mnt/edhar/new_phd_workfile/output/process_files/3_morph/Beijing",
+      "streets": 136701,
+      "tessCells": 1457045,
+      "url": null
+    },
+    "Beirut": {
+      "bounds": [
+        35.0568,
+        32.7726,
+        36.8482,
+        34.9656
+      ],
+      "buildings": 2219166,
+      "builtAt": "2026-12-25T05:49:53Z",
+      "city": "Beirut",
+      "hasMorphAttrs": true,
+      "layers": [
+        "building_dots",
+        "buildings",
+        "tessellation",
+        "streets"
+      ],
+      "localUrl": "pmtiles_local/cities/Beirut.pmtiles",
+      "maxZoom": 15,
+      "minZoom": 6,
+      "sizeMB": 887.61,
+      "source": "gs://phd_3_5_2_2026-11-30/new_phd_workfile/output/process_files_expansion/3_morph/Beirut",
+      "streets": 78752,
+      "tessCells": 2219166,
+      "url": null
+    },
+    "Belfast": {
+      "bounds": [
+        -7.2772,
+        53.8358,
+        -4.632,
+        55.3564
+      ],
+      "buildings": 863248,
+      "builtAt": "2026-12-25T05:58:20Z",
+      "city": "Belfast",
+      "hasMorphAttrs": true,
+      "layers": [
+        "building_dots",
+        "buildings",
+        "tessellation",
+        "streets"
+      ],
+      "localUrl": "pmtiles_local/cities/Belfast.pmtiles",
+      "maxZoom": 15,
+      "minZoom": 6,
+      "sizeMB": 383.74,
+      "source": "gs://phd_3_5_2_2026-11-30/new_phd_workfile/output/process_files_expansion/3_morph/Belfast",
+      "streets": 31945,
+      "tessCells": 863248,
+      "url": null
+    },
+    "Belgrade": {
+      "bounds": [
+        19.1099,
+        43.8549,
+        21.8007,
+        45.7639
+      ],
+      "buildings": 2937981,
+      "builtAt": "2026-12-25T06:24:26Z",
+      "city": "Belgrade",
+      "hasMorphAttrs": true,
+      "layers": [
+        "building_dots",
+        "buildings",
+        "tessellation",
+        "streets"
+      ],
+      "localUrl": "pmtiles_local/cities/Belgrade.pmtiles",
+      "maxZoom": 15,
+      "minZoom": 6,
+      "sizeMB": 1154.81,
+      "source": "gs://phd_3_5_2_2026-11-30/new_phd_workfile/output/process_files_expansion/3_morph/Belgrade",
+      "streets": 20146,
+      "tessCells": 2937981,
+      "url": null
+    },
+    "Belo_Horizonte": {
+      "bounds": [
+        -45.2773,
+        -21.1779,
+        -42.5865,
+        -18.6484
+      ],
+      "buildings": 5452302,
+      "builtAt": "2026-12-25T07:20:56Z",
+      "city": "Belo_Horizonte",
+      "hasMorphAttrs": true,
+      "layers": [
+        "building_dots",
+        "buildings",
+        "tessellation",
+        "streets"
+      ],
+      "localUrl": "pmtiles_local/cities/Belo_Horizonte.pmtiles",
+      "maxZoom": 15,
+      "minZoom": 6,
+      "sizeMB": 1807.72,
+      "source": "gs://phd_3_5_2_2026-11-30/new_phd_workfile/output/process_files_expansion/3_morph/Belo_Horizonte",
+      "streets": 14687,
+      "tessCells": 5452302,
+      "url": null
+    },
+    "Bergen": {
+      "bounds": [
+        4.6949,
+        59.7168,
+        6.6742,
+        61.0463
+      ],
+      "buildings": 384429,
+      "builtAt": "2026-12-25T07:25:02Z",
+      "city": "Bergen",
+      "hasMorphAttrs": true,
+      "layers": [
+        "building_dots",
+        "buildings",
+        "tessellation",
+        "streets"
+      ],
+      "localUrl": "pmtiles_local/cities/Bergen.pmtiles",
+      "maxZoom": 15,
+      "minZoom": 6,
+      "sizeMB": 186.93,
+      "source": "gs://phd_3_5_2_2026-11-30/new_phd_workfile/output/process_files_expansion/3_morph/Bergen",
+      "streets": 9047,
+      "tessCells": 384429,
+      "url": null
+    },
+    "Berlin": {
+      "bounds": [
+        12.0621,
+        51.6948,
+        14.7513,
+        53.3314
+      ],
+      "buildings": 2352755,
+      "builtAt": "2026-12-25T07:45:54Z",
+      "city": "Berlin",
+      "hasMorphAttrs": true,
+      "layers": [
+        "building_dots",
+        "buildings",
+        "tessellation",
+        "streets"
+      ],
+      "localUrl": "pmtiles_local/cities/Berlin.pmtiles",
+      "maxZoom": 15,
+      "minZoom": 6,
+      "sizeMB": 959.55,
+      "source": "gs://phd_3_5_2_2026-11-30/new_phd_workfile/output/process_files_expansion/3_morph/Berlin",
+      "streets": 121463,
+      "tessCells": 2352755,
+      "url": null
+    },
+    "Bern": {
+      "bounds": [
+        6.1024,
+        46.0246,
+        8.7897,
+        47.8588
+      ],
+      "buildings": 2785659,
+      "builtAt": "2026-12-25T08:09:22Z",
+      "city": "Bern",
+      "hasMorphAttrs": true,
+      "layers": [
+        "building_dots",
+        "buildings",
+        "tessellation",
+        "streets"
+      ],
+      "localUrl": "pmtiles_local/cities/Bern.pmtiles",
+      "maxZoom": 15,
+      "minZoom": 6,
+      "sizeMB": 1153.1,
+      "source": "gs://phd_3_5_2_2026-11-30/new_phd_workfile/output/process_files_expansion/3_morph/Bern",
+      "streets": 109446,
+      "tessCells": 2785659,
+      "url": null
+    },
+    "Bilbao": {
+      "bounds": [
+        -4.2689,
+        42.2745,
+        -1.5784,
+        43.511
+      ],
+      "buildings": 557641,
+      "builtAt": "2026-12-25T08:15:05Z",
+      "city": "Bilbao",
+      "hasMorphAttrs": true,
+      "layers": [
+        "building_dots",
+        "buildings",
+        "tessellation",
+        "streets"
+      ],
+      "localUrl": "pmtiles_local/cities/Bilbao.pmtiles",
+      "maxZoom": 15,
+      "minZoom": 6,
+      "sizeMB": 269.5,
+      "source": "gs://phd_3_5_2_2026-11-30/new_phd_workfile/output/process_files_expansion/3_morph/Bilbao",
+      "streets": 82398,
+      "tessCells": 557641,
+      "url": null
+    },
+    "Birmingham_(AL)": {
+      "bounds": [
+        -88.1531,
+        32.3874,
+        -85.4647,
+        34.6303
+      ],
+      "buildings": 1294317,
+      "builtAt": "2026-12-25T08:26:58Z",
+      "city": "Birmingham_(AL)",
+      "hasMorphAttrs": true,
+      "layers": [
+        "building_dots",
+        "buildings",
+        "tessellation",
+        "streets"
+      ],
+      "localUrl": "pmtiles_local/cities/Birmingham_(AL).pmtiles",
+      "maxZoom": 15,
+      "minZoom": 6,
+      "sizeMB": 613.1,
+      "source": "gs://phd_3_5_2_2026-11-30/new_phd_workfile/output/process_files_expansion/3_morph/Birmingham_(AL)",
+      "streets": 46743,
+      "tessCells": 1294317,
+      "url": null
+    },
+    "Birmingham_(UK)": {
+      "bounds": [
+        -3.2493,
+        51.6531,
+        -0.5567,
+        53.2914
+      ],
+      "buildings": 3919019,
+      "builtAt": "2026-12-25T08:59:27Z",
+      "city": "Birmingham_(UK)",
+      "hasMorphAttrs": true,
+      "layers": [
+        "building_dots",
+        "buildings",
+        "tessellation",
+        "streets"
+      ],
+      "localUrl": "pmtiles_local/cities/Birmingham_(UK).pmtiles",
+      "maxZoom": 15,
+      "minZoom": 6,
+      "sizeMB": 1574.25,
+      "source": "gs://phd_3_5_2_2026-11-30/new_phd_workfile/output/process_files_expansion/3_morph/Birmingham_(UK)",
+      "streets": 294246,
+      "tessCells": 3919019,
+      "url": null
+    },
+    "Blantyre": {
+      "bounds": [
+        33.6627,
+        -17.0761,
+        36.3517,
+        -14.4855
+      ],
+      "buildings": 5517534,
+      "builtAt": "2026-12-25T09:38:44Z",
+      "city": "Blantyre",
+      "hasMorphAttrs": true,
+      "layers": [
+        "building_dots",
+        "buildings",
+        "tessellation",
+        "streets"
+      ],
+      "localUrl": "pmtiles_local/cities/Blantyre.pmtiles",
+      "maxZoom": 15,
+      "minZoom": 6,
+      "sizeMB": 1870.38,
+      "source": "gs://phd_3_5_2_2026-11-30/new_phd_workfile/output/process_files_expansion/3_morph/Blantyre",
+      "streets": 776,
+      "tessCells": 5517534,
+      "url": null
+    },
+    "Bogota": {
+      "bounds": [
+        -75.4072,
+        3.3685,
+        -72.7285,
+        6.0502
+      ],
+      "buildings": 3899579,
+      "builtAt": "2026-12-25T10:10:32Z",
+      "city": "Bogota",
+      "hasMorphAttrs": true,
+      "layers": [
+        "building_dots",
+        "buildings",
+        "tessellation",
+        "streets"
+      ],
+      "localUrl": "pmtiles_local/cities/Bogota.pmtiles",
+      "maxZoom": 15,
+      "minZoom": 6,
+      "sizeMB": 1352.6,
+      "source": "gs://phd_3_5_2_2026-11-30/new_phd_workfile/output/process_files_expansion/3_morph/Bogota",
+      "streets": 126524,
+      "tessCells": 3899579,
+      "url": null
+    },
+    "Bologna": {
+      "bounds": [
+        9.9971,
+        43.5263,
+        12.5559,
+        45.4466
+      ],
+      "buildings": 2813539,
+      "builtAt": "2026-12-25T10:36:38Z",
+      "city": "Bologna",
+      "hasMorphAttrs": true,
+      "layers": [
+        "building_dots",
+        "buildings",
+        "tessellation",
+        "streets"
+      ],
+      "localUrl": "pmtiles_local/cities/Bologna.pmtiles",
+      "maxZoom": 15,
+      "minZoom": 6,
+      "sizeMB": 1234.9,
+      "source": "gs://phd_3_5_2_2026-11-30/new_phd_workfile/output/process_files_expansion/3_morph/Bologna",
+      "streets": 157241,
+      "tessCells": 2813539,
+      "url": null
+    },
+    "Bordeaux": {
+      "bounds": [
+        -1.3272,
+        43.8769,
+        0.7674,
+        45.787
+      ],
+      "buildings": 2708988,
+      "builtAt": "2026-12-25T11:05:00Z",
+      "city": "Bordeaux",
+      "hasMorphAttrs": true,
+      "layers": [
+        "building_dots",
+        "buildings",
+        "tessellation",
+        "streets"
+      ],
+      "localUrl": "pmtiles_local/cities/Bordeaux.pmtiles",
+      "maxZoom": 15,
+      "minZoom": 6,
+      "sizeMB": 1083.06,
+      "source": "gs://phd_3_5_2_2026-11-30/new_phd_workfile/output/process_files_expansion/3_morph/Bordeaux",
+      "streets": 40373,
+      "tessCells": 2708988,
+      "url": null
+    },
+    "Boston": {
+      "bounds": [
+        -72.4033,
+        41.3884,
+        -69.9426,
+        43.3473
+      ],
+      "buildings": 3151369,
+      "builtAt": "2026-12-25T11:30:37Z",
+      "city": "Boston",
+      "hasMorphAttrs": true,
+      "layers": [
+        "building_dots",
+        "buildings",
+        "tessellation",
+        "streets"
+      ],
+      "localUrl": "pmtiles_local/cities/Boston.pmtiles",
+      "maxZoom": 15,
+      "minZoom": 6,
+      "sizeMB": 1344.5,
+      "source": "gs://phd_3_5_2_2026-11-30/new_phd_workfile/output/process_files_expansion/3_morph/Boston",
+      "streets": 447220,
+      "tessCells": 3151369,
+      "url": null
+    },
+    "Brasilia": {
+      "bounds": [
+        -49.23,
+        -17.084,
+        -46.5378,
+        -14.5017
+      ],
+      "buildings": 3003150,
+      "builtAt": "2026-12-25T11:56:26Z",
+      "city": "Brasilia",
+      "hasMorphAttrs": true,
+      "layers": [
+        "building_dots",
+        "buildings",
+        "tessellation",
+        "streets"
+      ],
+      "localUrl": "pmtiles_local/cities/Brasilia.pmtiles",
+      "maxZoom": 15,
+      "minZoom": 6,
+      "sizeMB": 1008.83,
+      "source": "gs://phd_3_5_2_2026-11-30/new_phd_workfile/output/process_files_expansion/3_morph/Brasilia",
+      "streets": 8915,
+      "tessCells": 3003150,
+      "url": null
+    },
+    "Bratislava": {
+      "bounds": [
+        15.7642,
+        47.2377,
+        18.4563,
+        49.0341
+      ],
+      "buildings": 2910780,
+      "builtAt": "2026-12-25T12:23:39Z",
+      "city": "Bratislava",
+      "hasMorphAttrs": true,
+      "layers": [
+        "building_dots",
+        "buildings",
+        "tessellation",
+        "streets"
+      ],
+      "localUrl": "pmtiles_local/cities/Bratislava.pmtiles",
+      "maxZoom": 15,
+      "minZoom": 6,
+      "sizeMB": 1180.99,
+      "source": "gs://phd_3_5_2_2026-11-30/new_phd_workfile/output/process_files_expansion/3_morph/Bratislava",
+      "streets": 165921,
+      "tessCells": 2910780,
+      "url": null
+    },
+    "Brisbane": {
+      "bounds": [
+        151.6818,
+        -28.6545,
+        153.5821,
+        -26.271
+      ],
+      "buildings": 1591726,
+      "builtAt": "2026-12-25T12:39:56Z",
+      "city": "Brisbane",
+      "hasMorphAttrs": true,
+      "layers": [
+        "building_dots",
+        "buildings",
+        "tessellation",
+        "streets"
+      ],
+      "localUrl": "pmtiles_local/cities/Brisbane.pmtiles",
+      "maxZoom": 15,
+      "minZoom": 6,
+      "sizeMB": 649.6,
+      "source": "gs://phd_3_5_2_2026-11-30/new_phd_workfile/output/process_files_expansion/3_morph/Brisbane",
+      "streets": 103175,
+      "tessCells": 1591726,
+      "url": null
+    },
+    "Bristol": {
+      "bounds": [
+        -3.9205,
+        50.61,
+        -1.2514,
+        52.2856
+      ],
+      "buildings": 2760634,
+      "builtAt": "2026-12-25T13:02:52Z",
+      "city": "Bristol",
+      "hasMorphAttrs": true,
+      "layers": [
+        "building_dots",
+        "buildings",
+        "tessellation",
+        "streets"
+      ],
+      "localUrl": "pmtiles_local/cities/Bristol.pmtiles",
+      "maxZoom": 15,
+      "minZoom": 6,
+      "sizeMB": 1128.58,
+      "source": "gs://phd_3_5_2_2026-11-30/new_phd_workfile/output/process_files_expansion/3_morph/Bristol",
+      "streets": 181738,
+      "tessCells": 2760634,
+      "url": null
+    },
+    "Brussels": {
+      "bounds": [
+        3.0057,
+        49.9895,
+        5.7004,
+        51.6885
+      ],
+      "buildings": 8339571,
+      "builtAt": "2026-12-25T14:15:48Z",
+      "city": "Brussels",
+      "hasMorphAttrs": true,
+      "layers": [
+        "building_dots",
+        "buildings",
+        "tessellation",
+        "streets"
+      ],
+      "localUrl": "pmtiles_local/cities/Brussels.pmtiles",
+      "maxZoom": 15,
+      "minZoom": 6,
+      "sizeMB": 3196.2,
+      "source": "gs://phd_3_5_2_2026-11-30/new_phd_workfile/output/process_files_expansion/3_morph/Brussels",
+      "streets": 378750,
+      "tessCells": 8339571,
+      "url": null
+    },
+    "Bucharest": {
+      "bounds": [
+        24.7589,
+        43.4663,
+        27.446,
+        45.3832
+      ],
+      "buildings": 2678855,
+      "builtAt": "2026-12-25T14:37:04Z",
+      "city": "Bucharest",
+      "hasMorphAttrs": true,
+      "layers": [
+        "building_dots",
+        "buildings",
+        "tessellation",
+        "streets"
+      ],
+      "localUrl": "pmtiles_local/cities/Bucharest.pmtiles",
+      "maxZoom": 15,
+      "minZoom": 6,
+      "sizeMB": 1042.19,
+      "source": "gs://phd_3_5_2_2026-11-30/new_phd_workfile/output/process_files_expansion/3_morph/Bucharest",
+      "streets": 49856,
+      "tessCells": 2678855,
+      "url": null
+    },
+    "Budapest": {
+      "bounds": [
+        17.7048,
+        46.5743,
+        20.392,
+        48.3922
+      ],
+      "buildings": 2803773,
+      "builtAt": "2026-12-25T14:59:04Z",
+      "city": "Budapest",
+      "hasMorphAttrs": true,
+      "layers": [
+        "building_dots",
+        "buildings",
+        "tessellation",
+        "streets"
+      ],
+      "localUrl": "pmtiles_local/cities/Budapest.pmtiles",
+      "maxZoom": 15,
+      "minZoom": 6,
+      "sizeMB": 1112.4,
+      "source": "gs://phd_3_5_2_2026-11-30/new_phd_workfile/output/process_files_expansion/3_morph/Budapest",
+      "streets": 111898,
+      "tessCells": 2803773,
+      "url": null
+    },
+    "Buenos_Aires": {
+      "bounds": [
+        -59.7244,
+        -35.7034,
+        -57.0421,
+        -33.4911
+      ],
+      "buildings": 9436005,
+      "builtAt": "2026-12-25T16:15:07Z",
+      "city": "Buenos_Aires",
+      "hasMorphAttrs": true,
+      "layers": [
+        "building_dots",
+        "buildings",
+        "tessellation",
+        "streets"
+      ],
+      "localUrl": "pmtiles_local/cities/Buenos_Aires.pmtiles",
+      "maxZoom": 15,
+      "minZoom": 6,
+      "sizeMB": 2847.37,
+      "source": "gs://phd_3_5_2_2026-11-30/new_phd_workfile/output/process_files_expansion/3_morph/Buenos_Aires",
+      "streets": 368828,
+      "tessCells": 9436005,
+      "url": null
+    },
+    "Cairo": {
+      "bounds": [
+        29.8908,
+        28.8818,
+        32.5824,
+        31.2031
+      ],
+      "buildings": 12772141,
+      "builtAt": "2026-12-25T18:00:22Z",
+      "city": "Cairo",
+      "hasMorphAttrs": true,
+      "layers": [
+        "building_dots",
+        "buildings",
+        "tessellation",
+        "streets"
+      ],
+      "localUrl": "pmtiles_local/cities/Cairo.pmtiles",
+      "maxZoom": 15,
+      "minZoom": 6,
+      "sizeMB": 4139.93,
+      "source": "gs://phd_3_5_2_2026-11-30/new_phd_workfile/output/process_files_expansion/3_morph/Cairo",
+      "streets": 60958,
+      "tessCells": 12772141,
+      "url": null
+    },
+    "Calcutta": {
+      "bounds": [
+        87.0228,
+        21.5601,
+        89.7172,
+        23.8042
+      ],
+      "buildings": 17618607,
+      "builtAt": "2026-12-25T20:48:23Z",
+      "city": "Calcutta",
+      "hasMorphAttrs": true,
+      "layers": [
+        "building_dots",
+        "buildings",
+        "tessellation",
+        "streets"
+      ],
+      "localUrl": "pmtiles_local/cities/Calcutta.pmtiles",
+      "maxZoom": 15,
+      "minZoom": 6,
+      "sizeMB": 5271.5,
+      "source": "gs://phd_3_5_2_2026-11-30/new_phd_workfile/output/process_files_expansion/3_morph/Calcutta",
+      "streets": 41323,
+      "tessCells": 17618607,
+      "url": null
+    },
+    "Calgary": {
+      "bounds": [
+        -115.4076,
+        50.1983,
+        -112.7262,
+        51.8875
+      ],
+      "buildings": 592301,
+      "builtAt": "2026-12-25T20:54:19Z",
+      "city": "Calgary",
+      "hasMorphAttrs": true,
+      "layers": [
+        "building_dots",
+        "buildings",
+        "tessellation",
+        "streets"
+      ],
+      "localUrl": "pmtiles_local/cities/Calgary.pmtiles",
+      "maxZoom": 15,
+      "minZoom": 6,
+      "sizeMB": 255.89,
+      "source": "gs://phd_3_5_2_2026-11-30/new_phd_workfile/output/process_files_expansion/3_morph/Calgary",
+      "streets": 379,
+      "tessCells": 592301,
+      "url": null
+    },
+    "Cali": {
+      "bounds": [
+        -77.7164,
+        2.082,
+        -75.1754,
+        4.7475
+      ],
+      "buildings": 2164781,
+      "builtAt": "2026-12-25T21:11:25Z",
+      "city": "Cali",
+      "hasMorphAttrs": true,
+      "layers": [
+        "building_dots",
+        "buildings",
+        "tessellation",
+        "streets"
+      ],
+      "localUrl": "pmtiles_local/cities/Cali.pmtiles",
+      "maxZoom": 15,
+      "minZoom": 6,
+      "sizeMB": 774.91,
+      "source": "gs://phd_3_5_2_2026-11-30/new_phd_workfile/output/process_files_expansion/3_morph/Cali",
+      "streets": 55405,
+      "tessCells": 2164781,
+      "url": null
+    },
+    "Campinas": {
+      "bounds": [
+        -48.4079,
+        -24.1331,
+        -45.715,
+        -21.6613
+      ],
+      "buildings": 16515132,
+      "builtAt": "2026-12-25T23:58:31Z",
+      "city": "Campinas",
+      "hasMorphAttrs": true,
+      "layers": [
+        "building_dots",
+        "buildings",
+        "tessellation",
+        "streets"
+      ],
+      "localUrl": "pmtiles_local/cities/Campinas.pmtiles",
+      "maxZoom": 15,
+      "minZoom": 6,
+      "sizeMB": 5095.03,
+      "source": "gs://phd_3_5_2_2026-11-30/new_phd_workfile/output/process_files_expansion/3_morph/Campinas",
+      "streets": 61442,
+      "tessCells": 16515132,
+      "url": null
+    },
+    "Canberra": {
+      "bounds": [
+        147.7832,
+        -36.3783,
+        150.4728,
+        -34.1926
+      ],
+      "buildings": 359155,
+      "builtAt": "2026-12-26T00:03:18Z",
+      "city": "Canberra",
+      "hasMorphAttrs": true,
+      "layers": [
+        "building_dots",
+        "buildings",
+        "tessellation",
+        "streets"
+      ],
+      "localUrl": "pmtiles_local/cities/Canberra.pmtiles",
+      "maxZoom": 15,
+      "minZoom": 6,
+      "sizeMB": 182.11,
+      "source": "gs://phd_3_5_2_2026-11-30/new_phd_workfile/output/process_files_expansion/3_morph/Canberra",
+      "streets": 463,
+      "tessCells": 359155,
+      "url": null
+    },
+    "Cape_Town": {
+      "bounds": [
+        17.8783,
+        -34.6399,
+        19.7659,
+        -32.8081
+      ],
+      "buildings": 2784752,
+      "builtAt": "2026-12-26T00:25:47Z",
+      "city": "Cape_Town",
+      "hasMorphAttrs": true,
+      "layers": [
+        "building_dots",
+        "buildings",
+        "tessellation",
+        "streets"
+      ],
+      "localUrl": "pmtiles_local/cities/Cape_Town.pmtiles",
+      "maxZoom": 15,
+      "minZoom": 6,
+      "sizeMB": 890.64,
+      "source": "gs://phd_3_5_2_2026-11-30/new_phd_workfile/output/process_files_expansion/3_morph/Cape_Town",
+      "streets": 55403,
+      "tessCells": 2784752,
+      "url": null
+    },
+    "Caracas": {
+      "bounds": [
+        -68.2593,
+        9.1817,
+        -65.6133,
+        11.797
+      ],
+      "buildings": 3488246,
+      "builtAt": "2026-12-26T00:59:46Z",
+      "city": "Caracas",
+      "hasMorphAttrs": true,
+      "layers": [
+        "building_dots",
+        "buildings",
+        "tessellation",
+        "streets"
+      ],
+      "localUrl": "pmtiles_local/cities/Caracas.pmtiles",
+      "maxZoom": 15,
+      "minZoom": 6,
+      "sizeMB": 1164.37,
+      "source": "gs://phd_3_5_2_2026-11-30/new_phd_workfile/output/process_files_expansion/3_morph/Caracas",
+      "streets": 66571,
+      "tessCells": 3488246,
+      "url": null
+    },
+    "Casablanca": {
+      "bounds": [
+        -8.7473,
+        32.4239,
+        -6.2544,
+        34.3128
+      ],
+      "buildings": 586923,
+      "builtAt": "2026-12-26T01:08:18Z",
+      "city": "Casablanca",
+      "hasMorphAttrs": true,
+      "layers": [
+        "building_dots",
+        "buildings",
+        "tessellation",
+        "streets"
+      ],
+      "localUrl": "pmtiles_local/cities/Casablanca.pmtiles",
+      "maxZoom": 15,
+      "minZoom": 6,
+      "sizeMB": 262.92,
+      "source": "gs://phd_3_5_2_2026-11-30/new_phd_workfile/output/process_files_expansion/3_morph/Casablanca",
+      "streets": 57013,
+      "tessCells": 586923,
+      "url": null
+    },
+    "Cebu": {
+      "bounds": [
+        122.452,
+        9.0791,
+        125.0956,
+        11.5714
+      ],
+      "buildings": 4493171,
+      "builtAt": "2026-12-26T01:50:19Z",
+      "city": "Cebu",
+      "hasMorphAttrs": true,
+      "layers": [
+        "building_dots",
+        "buildings",
+        "tessellation",
+        "streets"
+      ],
+      "localUrl": "pmtiles_local/cities/Cebu.pmtiles",
+      "maxZoom": 15,
+      "minZoom": 6,
+      "sizeMB": 1544.98,
+      "source": "gs://phd_3_5_2_2026-11-30/new_phd_workfile/output/process_files_expansion/3_morph/Cebu",
+      "streets": 20512,
+      "tessCells": 4493171,
+      "url": null
+    },
+    "Changchun": {
+      "bounds": [
+        123.9858,
+        42.9203,
+        126.6725,
+        44.8583
+      ],
+      "buildings": 1832796,
+      "builtAt": "2026-12-26T02:07:55Z",
+      "city": "Changchun",
+      "hasMorphAttrs": true,
+      "layers": [
+        "building_dots",
+        "buildings",
+        "tessellation",
+        "streets"
+      ],
+      "localUrl": "pmtiles_local/cities/Changchun.pmtiles",
+      "maxZoom": 15,
+      "minZoom": 6,
+      "sizeMB": 785.27,
+      "source": "gs://phd_3_5_2_2026-11-30/new_phd_workfile/output/process_files_expansion/3_morph/Changchun",
+      "streets": 26812,
+      "tessCells": 1832796,
+      "url": null
+    },
+    "Changsha": {
+      "bounds": [
+        111.5925,
+        27.0347,
+        114.2843,
+        29.4045
+      ],
+      "buildings": 2948433,
+      "builtAt": "2026-12-26T02:44:30Z",
+      "city": "Changsha",
+      "hasMorphAttrs": true,
+      "layers": [
+        "building_dots",
+        "buildings",
+        "tessellation",
+        "streets"
+      ],
+      "localUrl": "pmtiles_local/cities/Changsha.pmtiles",
+      "maxZoom": 15,
+      "minZoom": 6,
+      "sizeMB": 1315.51,
+      "source": "gs://phd_3_5_2_2026-11-30/new_phd_workfile/output/process_files_expansion/3_morph/Changsha",
+      "streets": 38897,
+      "tessCells": 2948433,
+      "url": null
+    },
+    "Charlotte": {
+      "bounds": [
+        -82.1897,
+        34.1193,
+        -79.4964,
+        36.3193
+      ],
+      "buildings": 2538389,
+      "builtAt": "2026-12-26T03:11:34Z",
+      "city": "Charlotte",
+      "hasMorphAttrs": true,
+      "layers": [
+        "building_dots",
+        "buildings",
+        "tessellation",
+        "streets"
+      ],
+      "localUrl": "pmtiles_local/cities/Charlotte.pmtiles",
+      "maxZoom": 15,
+      "minZoom": 6,
+      "sizeMB": 1134.12,
+      "source": "gs://phd_3_5_2_2026-11-30/new_phd_workfile/output/process_files_expansion/3_morph/Charlotte",
+      "streets": 259864,
+      "tessCells": 2538389,
+      "url": null
+    },
+    "Chengdu": {
+      "bounds": [
+        102.7263,
+        29.4954,
+        105.4101,
+        31.8082
+      ],
+      "buildings": 3588444,
+      "builtAt": "2026-12-26T03:47:57Z",
+      "city": "Chengdu",
+      "hasMorphAttrs": true,
+      "layers": [
+        "building_dots",
+        "buildings",
+        "tessellation",
+        "streets"
+      ],
+      "localUrl": "pmtiles_local/cities/Chengdu.pmtiles",
+      "maxZoom": 15,
+      "minZoom": 6,
+      "sizeMB": 1462.14,
+      "source": "gs://phd_3_5_2_2026-11-30/new_phd_workfile/output/process_files_expansion/3_morph/Chengdu",
+      "streets": 46613,
+      "tessCells": 3588444,
+      "url": null
+    },
+    "Chennai": {
+      "bounds": [
+        78.9286,
+        11.851,
+        80.3467,
+        14.3855
+      ],
+      "buildings": 6888439,
+      "builtAt": "2026-12-26T04:44:58Z",
+      "city": "Chennai",
+      "hasMorphAttrs": true,
+      "layers": [
+        "building_dots",
+        "buildings",
+        "tessellation",
+        "streets"
+      ],
+      "localUrl": "pmtiles_local/cities/Chennai.pmtiles",
+      "maxZoom": 15,
+      "minZoom": 6,
+      "sizeMB": 2088.44,
+      "source": "gs://phd_3_5_2_2026-11-30/new_phd_workfile/output/process_files_expansion/3_morph/Chennai",
+      "streets": 45086,
+      "tessCells": 6888439,
+      "url": null
+    },
+    "Chicago": {
+      "bounds": [
+        -88.9725,
+        40.8726,
+        -86.2822,
+        42.8619
+      ],
+      "buildings": 3850820,
+      "builtAt": "2026-12-23T14:38:42Z",
+      "city": "Chicago",
+      "hasMorphAttrs": true,
+      "layers": [
+        "building_dots",
+        "buildings",
+        "tessellation",
+        "streets"
+      ],
+      "localUrl": "pmtiles_local/cities/Chicago.pmtiles",
+      "maxZoom": 15,
+      "minZoom": 6,
+      "sizeMB": 1473.43,
+      "source": "local:/mnt/edhar/new_phd_workfile/output/process_files/3_morph/Chicago",
+      "streets": 137802,
+      "tessCells": 3850820,
+      "url": null
+    },
+    "Chongqing": {
+      "bounds": [
+        105.2029,
+        28.3881,
+        107.897,
+        30.7284
+      ],
+      "buildings": 3050262,
+      "builtAt": "2026-12-26T05:16:10Z",
+      "city": "Chongqing",
+      "hasMorphAttrs": true,
+      "layers": [
+        "building_dots",
+        "buildings",
+        "tessellation",
+        "streets"
+      ],
+      "localUrl": "pmtiles_local/cities/Chongqing.pmtiles",
+      "maxZoom": 15,
+      "minZoom": 6,
+      "sizeMB": 1252.03,
+      "source": "gs://phd_3_5_2_2026-11-30/new_phd_workfile/output/process_files_expansion/3_morph/Chongqing",
+      "streets": 34644,
+      "tessCells": 3050262,
+      "url": null
+    },
+    "Christchurch": {
+      "bounds": [
+        171.3257,
+        -44.1386,
+        173.4021,
+        -42.5534
+      ],
+      "buildings": 346924,
+      "builtAt": "2026-12-26T05:20:00Z",
+      "city": "Christchurch",
+      "hasMorphAttrs": true,
+      "layers": [
+        "building_dots",
+        "buildings",
+        "tessellation",
+        "streets"
+      ],
+      "localUrl": "pmtiles_local/cities/Christchurch.pmtiles",
+      "maxZoom": 15,
+      "minZoom": 6,
+      "sizeMB": 148.13,
+      "source": "gs://phd_3_5_2_2026-11-30/new_phd_workfile/output/process_files_expansion/3_morph/Christchurch",
+      "streets": 12997,
+      "tessCells": 346924,
+      "url": null
+    },
+    "Cincinnati": {
+      "bounds": [
+        -85.8582,
+        38.0468,
+        -83.166,
+        40.1369
+      ],
+      "buildings": 2042021,
+      "builtAt": "2026-12-26T05:42:05Z",
+      "city": "Cincinnati",
+      "hasMorphAttrs": true,
+      "layers": [
+        "building_dots",
+        "buildings",
+        "tessellation",
+        "streets"
+      ],
+      "localUrl": "pmtiles_local/cities/Cincinnati.pmtiles",
+      "maxZoom": 15,
+      "minZoom": 6,
+      "sizeMB": 902.47,
+      "source": "gs://phd_3_5_2_2026-11-30/new_phd_workfile/output/process_files_expansion/3_morph/Cincinnati",
+      "streets": 189663,
+      "tessCells": 2042021,
+      "url": null
+    },
+    "Ciudad_Juarez": {
+      "bounds": [
+        -107.8256,
+        30.5933,
+        -105.1481,
+        32.8807
+      ],
+      "buildings": 1335079,
+      "builtAt": "2026-12-26T05:56:20Z",
+      "city": "Ciudad_Juarez",
+      "hasMorphAttrs": true,
+      "layers": [
+        "building_dots",
+        "buildings",
+        "tessellation",
+        "streets"
+      ],
+      "localUrl": "pmtiles_local/cities/Ciudad_Juarez.pmtiles",
+      "maxZoom": 15,
+      "minZoom": 6,
+      "sizeMB": 446.72,
+      "source": "gs://phd_3_5_2_2026-11-30/new_phd_workfile/output/process_files_expansion/3_morph/Ciudad_Juarez",
+      "streets": 34691,
+      "tessCells": 1335079,
+      "url": null
+    },
+    "Dublin": {
+      "bounds": [
+        -7.6073,
+        52.539,
+        -5.8934,
+        54.1465
+      ],
+      "buildings": 1252910,
+      "builtAt": "2026-12-23T12:51:38Z",
+      "city": "Dublin",
+      "hasMorphAttrs": true,
+      "layers": [
+        "building_dots",
+        "buildings",
+        "tessellation",
+        "streets"
+      ],
+      "localUrl": "pmtiles_local/cities/Dublin.pmtiles",
+      "maxZoom": 15,
+      "minZoom": 6,
+      "sizeMB": 511.56,
+      "source": "gs://phd_3_5_2_2026-11-30/new_phd_workfile/output/process_files_expansion/3_morph/Dublin",
+      "streets": 56798,
+      "tessCells": 1252910,
+      "url": null
+    },
+    "Glasgow": {
+      "bounds": [
+        -5.5871,
+        55.0997,
+        -2.9045,
+        56.6069
+      ],
+      "buildings": 1387369,
+      "builtAt": "2026-12-21T02:09:57Z",
+      "city": "Glasgow",
+      "hasMorphAttrs": true,
+      "layers": [
+        "building_dots",
+        "buildings",
+        "tessellation",
+        "streets"
+      ],
+      "localUrl": "pmtiles_local/cities/Glasgow.pmtiles",
+      "maxZoom": 15,
+      "minZoom": 6,
+      "sizeMB": 600.78,
+      "source": "gs://phd_3_5_2_2026-11-30/new_phd_workfile/output/process_files/3_morph/Glasgow",
+      "streets": 123613,
+      "tessCells": 1387369,
+      "url": "https://storage.googleapis.com/phd-morphometrics-pmtiles-public/cities/Glasgow.pmtiles"
+    },
+    "Hong_Kong": {
+      "bounds": [
+        112.8863,
+        21.8211,
+        115.4812,
+        23.5388
+      ],
+      "buildings": 998053,
+      "builtAt": "2026-12-22T01:41:45Z",
+      "city": "Hong_Kong",
+      "hasMorphAttrs": true,
+      "layers": [
+        "building_dots",
+        "buildings",
+        "tessellation",
+        "streets"
+      ],
+      "localUrl": "pmtiles_local/cities/Hong_Kong.pmtiles",
+      "maxZoom": 15,
+      "minZoom": 6,
+      "sizeMB": 457.29,
+      "source": "local:/mnt/edhar/new_phd_workfile/output/process_files/3_morph/Hong_Kong",
+      "streets": 221794,
+      "tessCells": 998053,
+      "url": null
+    },
+    "London": {
+      "bounds": [
+        -1.4738,
+        50.7337,
+        1.2005,
+        52.3379
+      ],
+      "buildings": 5451820,
+      "builtAt": "2026-12-23T02:31:15Z",
+      "city": "London",
+      "hasMorphAttrs": true,
+      "layers": [
+        "building_dots",
+        "buildings",
+        "tessellation",
+        "streets"
+      ],
+      "localUrl": "pmtiles_local/cities/London.pmtiles",
+      "maxZoom": 15,
+      "minZoom": 6,
+      "sizeMB": 2263.78,
+      "source": "gs://phd_3_5_2_2026-11-30/new_phd_workfile/output/process_files/3_morph/London",
+      "streets": 426137,
+      "tessCells": 5451820,
+      "url": null
+    },
+    "Melbourne": {
+      "bounds": [
+        143.6181,
+        -38.676,
+        146.2748,
+        -36.7497
+      ],
+      "buildings": 1709653,
+      "builtAt": "2026-12-23T00:21:48Z",
+      "city": "Melbourne",
+      "hasMorphAttrs": true,
+      "layers": [
+        "building_dots",
+        "buildings",
+        "tessellation",
+        "streets"
+      ],
+      "localUrl": "pmtiles_local/cities/Melbourne.pmtiles",
+      "maxZoom": 15,
+      "minZoom": 6,
+      "sizeMB": 755.52,
+      "source": "gs://phd_3_5_2_2026-11-30/new_phd_workfile/output/process_files/3_morph/Melbourne",
+      "streets": 193490,
+      "tessCells": 1709653,
+      "url": null
+    },
+    "New_York": {
+      "bounds": [
+        -75.3527,
+        39.6895,
+        -72.6643,
+        41.7261
+      ],
+      "buildings": 5824090,
+      "builtAt": "2026-12-23T13:08:07Z",
+      "city": "New_York",
+      "hasMorphAttrs": true,
+      "layers": [
+        "building_dots",
+        "buildings",
+        "tessellation",
+        "streets"
+      ],
+      "localUrl": "pmtiles_local/cities/New_York.pmtiles",
+      "maxZoom": 15,
+      "minZoom": 6,
+      "sizeMB": 2423.37,
+      "source": "gs://phd_3_5_2_2026-11-30/new_phd_workfile/output/process_files/3_morph/New_York",
+      "streets": 847353,
+      "tessCells": 5824090,
+      "url": null
+    },
+    "Paris": {
+      "bounds": [
+        1.0056,
+        47.9632,
+        3.6982,
+        49.7348
+      ],
+      "buildings": 5263380,
+      "builtAt": "2026-12-23T12:30:21Z",
+      "city": "Paris",
+      "hasMorphAttrs": true,
+      "layers": [
+        "building_dots",
+        "buildings",
+        "tessellation",
+        "streets"
+      ],
+      "localUrl": "pmtiles_local/cities/Paris.pmtiles",
+      "maxZoom": 15,
+      "minZoom": 6,
+      "sizeMB": 2120.18,
+      "source": "gs://phd_3_5_2_2026-11-30/new_phd_workfile/output/process_files/3_morph/Paris",
+      "streets": 249537,
+      "tessCells": 5263380,
+      "url": null
+    },
+    "Shanghai": {
+      "bounds": [
+        120.1743,
+        30.0853,
+        122.6736,
+        32.3724
+      ],
+      "buildings": 390570,
+      "builtAt": "2026-12-21T04:03:15Z",
+      "city": "Shanghai",
+      "hasMorphAttrs": true,
+      "layers": [
+        "building_dots",
+        "buildings",
+        "tessellation",
+        "streets"
+      ],
+      "localUrl": "pmtiles_local/cities/Shanghai.pmtiles",
+      "maxZoom": 15,
+      "minZoom": 6,
+      "sizeMB": 201.34,
+      "source": "local:/mnt/edhar/new_phd_workfile/output/process_files/3_morph/Shanghai",
+      "streets": 224209,
+      "tessCells": 390570,
+      "url": "https://storage.googleapis.com/phd-morphometrics-pmtiles-public/cities/Shanghai.pmtiles"
+    },
+    "Singapore": {
+      "bounds": [
+        102.6495,
+        0.0897,
+        104.9229,
+        2.6255
+      ],
+      "buildings": 3535596,
+      "builtAt": "2026-12-23T01:53:18Z",
+      "city": "Singapore",
+      "hasMorphAttrs": true,
+      "layers": [
+        "building_dots",
+        "buildings",
+        "tessellation"
+      ],
+      "localUrl": "pmtiles_local/cities/Singapore.pmtiles",
+      "maxZoom": 15,
+      "minZoom": 6,
+      "sizeMB": 446.89,
+      "source": "local:/mnt/edhar/new_phd_workfile/output/process_files/3_morph/Singapore",
+      "streets": 0,
+      "tessCells": 3535596,
+      "url": "https://storage.googleapis.com/phd-morphometrics-pmtiles-public/cities/Singapore.pmtiles"
+    },
+    "Sydney": {
+      "bounds": [
+        149.8731,
+        -34.9156,
+        151.8124,
+        -32.7461
+      ],
+      "buildings": 930650,
+      "builtAt": "2026-12-23T13:11:43Z",
+      "city": "Sydney",
+      "hasMorphAttrs": true,
+      "layers": [
+        "building_dots",
+        "buildings",
+        "tessellation",
+        "streets"
+      ],
+      "localUrl": "pmtiles_local/cities/Sydney.pmtiles",
+      "maxZoom": 15,
+      "minZoom": 6,
+      "sizeMB": 398.47,
+      "source": "local:/mnt/edhar/new_phd_workfile/output/process_files/3_morph/Sydney",
+      "streets": 118161,
+      "tessCells": 930650,
+      "url": null
+    },
+    "Tokyo": {
+      "bounds": [
+        138.5317,
+        34.9712,
+        140.7683,
+        36.6111
+      ],
+      "buildings": 43903,
+      "builtAt": "2026-12-22T00:41:41Z",
+      "city": "Tokyo",
+      "hasMorphAttrs": true,
+      "layers": [
+        "building_dots",
+        "buildings",
+        "tessellation",
+        "streets"
+      ],
+      "localUrl": "pmtiles_local/cities/Tokyo.pmtiles",
+      "maxZoom": 15,
+      "minZoom": 6,
+      "sizeMB": 77.37,
+      "source": "local:/mnt/edhar/new_phd_workfile/output/process_files/3_morph/Tokyo",
+      "streets": 847204,
+      "tessCells": 43903,
+      "url": null
+    },
+    "Toronto": {
+      "bounds": [
+        -80.7276,
+        42.7199,
+        -78.0915,
+        44.6186
+      ],
+      "buildings": 2600489,
+      "builtAt": "2026-12-23T11:41:33Z",
+      "city": "Toronto",
+      "hasMorphAttrs": true,
+      "layers": [
+        "building_dots",
+        "buildings",
+        "tessellation",
+        "streets"
+      ],
+      "localUrl": "pmtiles_local/cities/Toronto.pmtiles",
+      "maxZoom": 15,
+      "minZoom": 6,
+      "sizeMB": 1060.37,
+      "source": "local:/mnt/edhar/new_phd_workfile/output/process_files/3_morph/Toronto",
+      "streets": 180943,
+      "tessCells": 2600489,
+      "url": null
+    }
+  },
+  "localBase": "pmtiles_local",
+  "publicBase": "https://storage.googleapis.com/phd-morphometrics-pmtiles-public",
+  "totalLocalCities": 85,
+  "updatedAt": "2026-12-26T05:56:20Z"
+}

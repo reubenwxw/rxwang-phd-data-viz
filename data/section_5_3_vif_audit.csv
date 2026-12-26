@@ -1,0 +1,16 @@
+feature,r2_other,vif,control_set,n_factors,n_cells
+slope_median,0.0064,1.01,minimal2,2,8057383
+permanent_water_frac,0.0064,1.01,minimal2,2,8057383
+slope_median,0.0387,1.04,parsimonious4,4,8057383
+tpi_median,0.0247,1.03,parsimonious4,4,8057383
+permanent_water_frac,0.0645,1.07,parsimonious4,4,8057383
+coastal_proximity,0.0705,1.08,parsimonious4,4,8057383
+elev_median,0.2203,1.28,full9,9,8057383
+elev_iqr,0.813,5.35,full9,9,8057383
+slope_median,0.9919,122.79,full9,9,8057383
+slope_p90,0.8571,7.0,full9,9,8057383
+steep_share_15deg,0.9036,10.37,full9,9,8057383
+tri_median,0.9904,104.22,full9,9,8057383
+tpi_median,0.0565,1.06,full9,9,8057383
+permanent_water_frac,0.0481,1.05,full9,9,8057383
+log_dist_coast_km,0.1042,1.12,full9,9,8057383

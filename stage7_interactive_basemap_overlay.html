@@ -1,0 +1,1043 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Global Urban Typology Interactive Basemap Overlay (PhD Stage 7)</title>
+  
+  <!-- Tailwind CSS -->
+  <script src="vendor/tailwindcss.min.js"></script>
+
+  <!-- Leaflet CSS -->
+  <link rel="stylesheet" href="web_map_data/vendor/leaflet.css" onerror="this.onerror=null;this.href='https://unpkg.com/leaflet@1.9.4/dist/leaflet.css';" />
+  
+  <style>
+    :root {
+      color-scheme: dark;
+      --background: #090d16;
+      --foreground: #f1f5f9;
+      --card: #111827;
+      --card-hover: #1f293d;
+      --border: #1f2937;
+      --border-subtle: #2d3748;
+      --muted-foreground: #94a3b8;
+      --muted-bg: #0d1322;
+      --primary: #3b82f6;
+      --primary-hover: #2563eb;
+    }
+    html.light {
+      color-scheme: light;
+      --background: #f8fafc;
+      --foreground: #0f172a;
+      --card: #ffffff;
+      --card-hover: #f1f5f9;
+      --border: #e2e8f0;
+      --border-subtle: #cbd5e1;
+      --muted-foreground: #64748b;
+      --muted-bg: #f8fafc;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+    }
+    body {
+      background-color: var(--background);
+      color: var(--foreground);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      overflow: hidden;
+      height: 100vh;
+      width: 100vw;
+    }
+    #map {
+      height: 100%;
+      width: 100%;
+      background-color: #0b0f19;
+      z-index: 1;
+    }
+    /* Custom Leaflet Controls Styling */
+    .leaflet-control-zoom {
+      border: 1px solid var(--border) !important;
+      border-radius: 12px !important;
+      overflow: hidden;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.3) !important;
+    }
+    .leaflet-control-zoom a {
+      background-color: var(--card) !important;
+      color: var(--foreground) !important;
+      border-bottom: 1px solid var(--border) !important;
+    }
+    .leaflet-control-zoom a:hover {
+      background-color: var(--card-hover) !important;
+      color: var(--primary) !important;
+    }
+    .leaflet-control-scale-line {
+      background: rgba(15, 23, 42, 0.8) !important;
+      border: 1px solid var(--border) !important;
+      color: var(--foreground) !important;
+      font-size: 10px !important;
+      padding: 2px 5px !important;
+      border-radius: 4px;
+    }
+    /* Scrollbars */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: rgba(0,0,0,0.1); }
+    ::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.3); border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(148, 163, 184, 0.5); }
+  </style>
+
+  <!-- Vendor JS -->
+  <script src="web_map_data/vendor/leaflet.js" onerror="this.onerror=null;this.src='https://unpkg.com/leaflet@1.9.4/dist/leaflet.js';"></script>
+  <script src="web_map_data/vendor/h3-js.umd.js" onerror="this.onerror=null;this.src='https://unpkg.com/h3-js@4.1.0/dist/h3-js.umd.js';"></script>
+  
+  <!-- Cities Master Index -->
+  <script src="web_map_data/cities_index.js"></script>
+</head>
+<body class="flex flex-col h-screen w-screen bg-[var(--background)] text-[var(--foreground)] antialiased select-none">
+
+  <!-- ========================================================================= -->
+  <!-- Slim Topbar (Decluttered — Apps & Map Controls Moved to Left Sidebar)      -->
+  <!-- ========================================================================= -->
+  <header class="h-14 shrink-0 bg-[var(--card)]/95 backdrop-blur-md border-b border-[var(--border)] px-4 flex items-center justify-between gap-3 z-30 shadow-sm">
+    <div class="flex items-center gap-3 min-w-0">
+      <button id="toggleOverlaySidebarBtn" onclick="toggleOverlaySidebar()" title="Toggle Navigation &amp; Layer Sidebar" class="p-2 rounded-lg bg-[var(--muted-bg)] border border-[var(--border)] text-[var(--foreground)] hover:bg-[var(--card-hover)] cursor-pointer transition">
+        ☰
+      </button>
+      <div class="flex items-center gap-2 min-w-0">
+        <span class="w-8 h-8 rounded-lg bg-gradient-to-tr from-emerald-500 to-cyan-500 flex items-center justify-center text-base shrink-0">🛰️</span>
+        <div class="min-w-0">
+          <div class="flex items-center gap-2">
+            <h1 class="text-sm sm:text-base font-black tracking-tight text-[var(--foreground)] truncate">
+              Live H3 Basemap Overlay
+            </h1>
+            <span class="hidden md:inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">
+              29 Cities • Res 8 DGGS
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="flex items-center gap-2 shrink-0">
+      <!-- City Dropdown (kept in topbar for instant city switching) -->
+      <select id="citySelect" class="bg-[var(--muted-bg)] text-[var(--foreground)] border border-[var(--border)] rounded-lg px-3 py-1.5 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-blue-500 cursor-pointer shadow-sm max-w-[190px] sm:max-w-xs">
+        <option value="" disabled selected>Select City...</option>
+      </select>
+
+      <!-- Theme Switch Button -->
+      <button id="themeToggleBtn" title="Toggle Theme" class="p-2 rounded-lg bg-[var(--muted-bg)] border border-[var(--border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition cursor-pointer">
+        <span id="themeIcon">☀️</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Mobile Sidebar Backdrop -->
+  <div id="overlaySidebarBackdrop" class="fixed inset-0 z-30 bg-black/55 hidden lg:hidden" onclick="toggleOverlaySidebar(false)"></div>
+
+  <!-- ========================================================================= -->
+  <!-- App Shell: Collapsible Left Sidebar + Full-Height Map Canvas              -->
+  <!-- ========================================================================= -->
+  <div class="flex flex-1 w-full h-[calc(100vh-3.5rem)] overflow-hidden relative">
+
+    <!-- Left Navigation & Map Controls Sidebar -->
+    <aside id="overlaySidebar" class="fixed lg:relative top-14 lg:top-0 left-0 z-40 lg:z-20 h-[calc(100vh-3.5rem)] lg:h-full w-64 max-w-[82vw] shrink-0 bg-[var(--card)] border-r border-[var(--border)] flex flex-col justify-between overflow-y-auto transform -translate-x-full lg:translate-x-0 transition-all duration-200">
+      <div class="p-3.5 space-y-5">
+
+        <!-- Cross-App Navigation -->
+        <div class="space-y-1.5">
+          <div class="px-1.5 text-[10px] font-bold uppercase tracking-wider text-[var(--muted-foreground)]">
+            Interactive Explorers &amp; Atlas
+          </div>
+          <a href="index.html" class="flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-blue-500/12 hover:bg-blue-500/22 border border-blue-500/35 text-blue-300 transition">
+            <div class="flex items-center gap-2 min-w-0">
+              <span>🏠</span>
+              <div class="min-w-0">
+                <div class="text-xs font-bold leading-tight truncate">Home &amp; All Tools</div>
+                <div class="text-[10px] text-blue-400/80 truncate">Chapter 4 Companion</div>
+              </div>
+            </div>
+            <span class="text-[11px] opacity-70">←</span>
+          </a>
+          <div class="flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-emerald-500/20 border-2 border-emerald-500/60 text-emerald-200">
+            <div class="flex items-center gap-2 min-w-0">
+              <span>🛰️</span>
+              <div class="min-w-0">
+                <div class="text-xs font-bold leading-tight truncate">Basemap Overlay</div>
+                <div class="text-[10px] text-emerald-300 truncate">Active View</div>
+              </div>
+            </div>
+            <span class="text-[10px] font-bold">●</span>
+          </div>
+          <a href="typo_morphological_ahc_explorer.html" class="flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-amber-500/12 hover:bg-amber-500/22 border border-amber-500/35 text-amber-300 transition">
+            <div class="flex items-center gap-2 min-w-0">
+              <span>🏛️</span>
+              <div class="min-w-0">
+                <div class="text-xs font-bold leading-tight truncate">Dual-Channel AHC</div>
+                <div class="text-[10px] text-amber-400/80 truncate">30 Cities • α = 0.50</div>
+              </div>
+            </div>
+            <span class="text-[11px] opacity-70">↗</span>
+          </a>
+          <a href="images/traditional_vs_hexagonal_dendrograms_and_morphometrics.png" target="_blank" rel="noopener" class="flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-rose-500/12 hover:bg-rose-500/22 border border-rose-500/35 text-rose-300 transition">
+            <div class="flex items-center gap-2 min-w-0">
+              <span>📊</span>
+              <div class="min-w-0">
+                <div class="text-xs font-bold leading-tight truncate">8-Panel Comparison Atlas</div>
+                <div class="text-[10px] text-rose-400/80 truncate">Glasgow &amp; Toronto PNG</div>
+              </div>
+            </div>
+            <span class="text-[11px] opacity-70">↗</span>
+          </a>
+        </div>
+
+        <!-- Map Layer Controls -->
+        <div class="space-y-3 pt-3 border-t border-[var(--border)]">
+          <div class="px-1.5 text-[10px] font-bold uppercase tracking-wider text-[var(--muted-foreground)]">
+            H3 Overlay Controls
+          </div>
+
+          <div class="space-y-1">
+            <label for="layerModeSelect" class="text-[11px] font-semibold text-[var(--muted-foreground)] block px-1">Data Channel:</label>
+            <select id="layerModeSelect" class="w-full bg-[var(--muted-bg)] text-[var(--foreground)] border border-[var(--border)] rounded-xl px-2.5 py-2 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-blue-500 cursor-pointer">
+              <option value="cluster">🎨 Morphotypes (Discrete Archetypes)</option>
+              <option value="rural_vacancy_index">🌾 Rural Vacancy Index (Open vs Built)</option>
+              <option value="vacant_land_ratio">🌿 Vacant Open Land Share (1 - BCR)</option>
+              <option value="vacant_land_area_m2">🗺️ Vacant Unbuilt Grid Area (m²)</option>
+              <option value="far">📊 Floor Area Ratio (FAR)</option>
+              <option value="bcr">🏢 Building Coverage (BCR)</option>
+              <option value="height_mean">📏 Building Height (Mean m)</option>
+              <option value="betweenness_edge_mean">🛣️ Street Betweenness Centrality</option>
+              <option value="shared_walls_ratio_mean">🧱 Shared Walls (Party Walls %)</option>
+              <option value="tess_area_mean">📐 Tessellation Plot Area (m²)</option>
+              <option value="building_count">🏘️ Building Multiplicity</option>
+            </select>
+          </div>
+
+          <div class="bg-[var(--muted-bg)] px-3 py-2.5 rounded-xl border border-[var(--border)] space-y-1.5">
+            <div class="flex items-center justify-between text-[11px]">
+              <span class="text-[var(--muted-foreground)] font-semibold">Hex Opacity</span>
+              <span id="opacityLabel" class="font-mono font-bold text-blue-400">65%</span>
+            </div>
+            <input type="range" id="opacitySlider" min="0" max="100" value="65" class="w-full accent-blue-500 cursor-pointer" />
+          </div>
+
+          <div class="space-y-1.5">
+            <div class="text-[11px] font-semibold text-[var(--muted-foreground)] px-1">Basemap Style:</div>
+            <div class="grid grid-cols-2 gap-1.5 bg-[var(--muted-bg)] p-1.5 rounded-xl border border-[var(--border)] text-[11px]">
+              <button class="basemap-btn px-2 py-1.5 rounded-lg font-semibold transition-all bg-blue-600 text-white shadow-xs cursor-pointer" data-basemap="satellite">🛰️ Satellite</button>
+              <button class="basemap-btn px-2 py-1.5 rounded-lg font-medium text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition-all cursor-pointer" data-basemap="dark">🌑 Dark</button>
+              <button class="basemap-btn px-2 py-1.5 rounded-lg font-medium text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition-all cursor-pointer" data-basemap="light">☀️ Light</button>
+              <button class="basemap-btn px-2 py-1.5 rounded-lg font-medium text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition-all cursor-pointer" data-basemap="voyager">🧭 Voyager</button>
+              <button class="basemap-btn px-2 py-1.5 rounded-lg font-medium text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition-all cursor-pointer" data-basemap="osm">🗺️ Streets</button>
+              <button class="basemap-btn px-2 py-1.5 rounded-lg font-medium text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition-all cursor-pointer" data-basemap="topo">🏔️ Terrain</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="p-3 border-t border-[var(--border)] text-[10px] text-[var(--muted-foreground)]">
+        <div class="font-bold text-[var(--foreground)]">MultiScaleUrbanGNN • Stage 7</div>
+        <div>Click any hex on map to inspect</div>
+      </div>
+    </aside>
+
+    <!-- Map Canvas & Floating Inspector Panels -->
+    <div class="relative flex-1 min-w-0 h-full overflow-hidden">
+    
+    <!-- Leaflet Map Container -->
+    <div id="map"></div>
+
+    <!-- Floating Loading Spinner -->
+    <div id="loadingOverlay" class="absolute inset-0 bg-black/60 backdrop-blur-sm z-30 flex flex-col items-center justify-center gap-3 transition-opacity duration-300">
+      <div class="w-12 h-12 border-4 border-blue-500 border-t-transparent rounded-full animate-spin"></div>
+      <p id="loadingText" class="text-sm font-bold text-white tracking-wide">Loading metropolitan spatial grid...</p>
+    </div>
+
+    <!-- Floating Top-Right: Interactive Legend & Cluster Filter -->
+    <div id="legendPanel" class="absolute top-4 right-4 z-10 w-72 sm:w-80 bg-[var(--card)]/90 backdrop-blur-md border border-[var(--border)] rounded-2xl p-4 shadow-xl text-xs max-h-[calc(100vh-160px)] flex flex-col transition-all">
+      <div class="flex items-center justify-between pb-2.5 mb-2.5 border-b border-[var(--border)]">
+        <div>
+          <h3 id="legendTitle" class="font-extrabold text-[var(--foreground)] tracking-tight">Active Layer Legend</h3>
+          <p id="legendSubtitle" class="text-[10px] text-[var(--muted-foreground)]">Click clusters to toggle visibility</p>
+        </div>
+        <div class="flex items-center gap-1.5">
+          <button id="selectAllClustersBtn" title="Select All Clusters" class="px-2 py-0.5 rounded text-[10px] font-semibold bg-[var(--muted-bg)] hover:bg-[var(--card-hover)] border border-[var(--border)] text-[var(--foreground)]">All</button>
+          <button id="deselectAllClustersBtn" title="Deselect All Clusters" class="px-2 py-0.5 rounded text-[10px] font-semibold bg-[var(--muted-bg)] hover:bg-[var(--card-hover)] border border-[var(--border)] text-[var(--foreground)]">None</button>
+          <button id="toggleLegendMinimizeBtn" class="p-1 rounded text-[var(--muted-foreground)] hover:text-[var(--foreground)]">➖</button>
+        </div>
+      </div>
+
+      <!-- Cluster Filter List -->
+      <div id="stage7DendroBox" class="mb-2.5 p-2 rounded-lg bg-[var(--card)]/70 border border-[var(--border)]"><div class="flex items-center justify-between text-[10px] font-semibold text-[var(--muted-foreground)] mb-1"><span class="whitespace-nowrap">Ward Dendrogram</span><span class="font-mono text-[9px] text-emerald-400 whitespace-nowrap">Low → Dense Hue</span></div><svg id="stage7DendroSvg" viewBox="0 0 220 74" class="w-full h-[64px] overflow-visible"></svg></div>
+      <div id="clusterFilterContainer" class="space-y-2 overflow-y-auto pr-1 flex-1">
+        <!-- Rendered dynamically -->
+      </div>
+
+      <!-- Variable Choropleth Gradient Ramp (Hidden in cluster mode) -->
+      <div id="choroplethRampContainer" class="hidden space-y-2 pt-1">
+        <div class="h-3 w-full rounded-md shadow-xs" id="rampGradientBar"></div>
+        <div class="flex justify-between text-[10px] font-mono text-[var(--muted-foreground)]">
+          <span id="rampMin">0.0</span>
+          <span id="rampMedian">Median</span>
+          <span id="rampMax">Peak</span>
+        </div>
+        <p id="rampDescription" class="text-[10px] text-[var(--muted-foreground)] leading-tight italic pt-1"></p>
+      </div>
+
+      <!-- Visible Cells Counter -->
+      <div class="pt-2.5 mt-2.5 border-t border-[var(--border)] flex items-center justify-between text-[10px] text-[var(--muted-foreground)]">
+        <span>Visible Hexagons:</span>
+        <span id="visibleHexCount" class="font-mono font-bold text-[var(--foreground)]">0</span>
+      </div>
+    </div>
+
+    <!-- Floating Bottom-Left: Live Cell Morphometric Inspector Card -->
+    <div id="cellInspectorCard" class="absolute bottom-5 left-5 z-10 w-80 sm:w-96 bg-[var(--card)]/90 backdrop-blur-md border border-[var(--border)] rounded-2xl p-4 shadow-xl text-xs transition-all">
+      <div class="flex items-start justify-between gap-2 pb-2.5 mb-2.5 border-b border-[var(--border)]">
+        <div>
+          <div class="flex items-center gap-2">
+            <span id="inspectorColorBadge" class="w-3.5 h-3.5 rounded-full inline-block bg-blue-500 shadow-xs"></span>
+            <h4 id="inspectorClusterName" class="font-bold text-sm text-[var(--foreground)]">Hover Any Hexagon</h4>
+          </div>
+          <p id="inspectorHexId" class="text-[10px] font-mono text-[var(--muted-foreground)] mt-0.5">H3 Res 8 Index: —</p>
+        </div>
+        <button id="pinCellBtn" title="Pin / Unpin Cell Inspector" class="px-2 py-1 rounded-lg text-[10px] font-bold bg-[var(--muted-bg)] border border-[var(--border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition">
+          📌 Pin
+        </button>
+      </div>
+
+      <!-- 4-Metric Grid -->
+      <div class="grid grid-cols-2 gap-2 text-[11px]" id="inspectorMetricsGrid">
+        <div class="bg-[var(--muted-bg)] border border-[var(--border)] rounded-xl p-2">
+          <div class="text-[var(--muted-foreground)] text-[10px]">Floor Area Ratio (FAR)</div>
+          <div id="cellFar" class="font-extrabold text-[var(--foreground)] mt-0.5">—</div>
+        </div>
+        <div class="bg-[var(--muted-bg)] border border-[var(--border)] rounded-xl p-2">
+          <div class="text-[var(--muted-foreground)] text-[10px]">Coverage (BCR)</div>
+          <div id="cellBcr" class="font-extrabold text-[var(--foreground)] mt-0.5">—</div>
+        </div>
+        <div class="bg-[var(--muted-bg)] border border-[var(--border)] rounded-xl p-2">
+          <div class="text-[var(--muted-foreground)] text-[10px]">Mean Building Height</div>
+          <div id="cellHeight" class="font-extrabold text-[var(--foreground)] mt-0.5">—</div>
+        </div>
+        <div class="bg-[var(--muted-bg)] border border-[var(--border)] rounded-xl p-2">
+          <div class="text-[var(--muted-foreground)] text-[10px]">Party Walls Ratio</div>
+          <div id="cellSharedWalls" class="font-extrabold text-[var(--foreground)] mt-0.5">—</div>
+        </div>
+        <div class="bg-[var(--muted-bg)] border border-[var(--border)] rounded-xl p-2">
+          <div class="text-[var(--muted-foreground)] text-[10px]">Betweenness Centrality</div>
+          <div id="cellBetweenness" class="font-extrabold text-[var(--foreground)] mt-0.5">—</div>
+        </div>
+        <div class="bg-[var(--muted-bg)] border border-[var(--border)] rounded-xl p-2">
+          <div class="text-[var(--muted-foreground)] text-[10px]">Building Count</div>
+          <div id="cellBuildings" class="font-extrabold text-[var(--foreground)] mt-0.5">—</div>
+        </div>
+        <div class="bg-[var(--muted-bg)] border border-[var(--border)] rounded-xl p-2">
+          <div class="text-[var(--muted-foreground)] text-[10px]">Vacant Land Share</div>
+          <div id="cellVacantShare" class="font-extrabold text-lime-400 mt-0.5">—</div>
+        </div>
+        <div class="bg-[var(--muted-bg)] border border-[var(--border)] rounded-xl p-2">
+          <div class="text-[var(--muted-foreground)] text-[10px]">Rural Vacancy Index</div>
+          <div id="cellRuralIdx" class="font-extrabold text-lime-400 mt-0.5">—</div>
+        </div>
+      </div>
+      <div class="mt-2 text-[10px] text-[var(--muted-foreground)] flex items-center justify-between">
+        <span>Vacant: <strong id="cellVacantArea" class="text-[var(--foreground)]">—</strong> • Plot: <strong id="cellTess" class="text-[var(--foreground)]">—</strong></span>
+        <span class="italic text-[9px]">Click hexagon to lock</span>
+      </div>
+    </div>
+
+    <!-- Floating Bottom-Right: City Diagnostic Pill -->
+    <div id="cityDiagPill" class="absolute bottom-5 right-5 z-10 hidden sm:flex items-center gap-3 bg-[var(--card)]/90 backdrop-blur-md border border-[var(--border)] px-4 py-2.5 rounded-2xl shadow-xl text-xs">
+      <div>
+        <div class="text-[10px] text-[var(--muted-foreground)] font-medium">Optimal Scale Verdict</div>
+        <div id="diagScaleVerdict" class="font-bold text-emerald-400">Non-Linear Multi-Scale GNN</div>
+      </div>
+      <div class="h-7 w-px bg-[var(--border)]"></div>
+      <div>
+        <div class="text-[10px] text-[var(--muted-foreground)] font-medium">Spatial Moran's I</div>
+        <div id="diagMoran" class="font-bold text-purple-400">0.442</div>
+      </div>
+      <div class="h-7 w-px bg-[var(--border)]"></div>
+      <div>
+        <div class="text-[10px] text-[var(--muted-foreground)] font-medium">XAI Fidelity</div>
+        <div id="diagXAI" class="font-bold text-blue-400">82.4%</div>
+      </div>
+    </div>
+
+    </div>
+  </div>
+
+  <!-- ========================================================================= -->
+  <!-- Application Script & GIS Rendering Engine                                 -->
+  <!-- ========================================================================= -->
+  <script>
+    function toggleOverlaySidebar(forceOpen) {
+      const sb = document.getElementById("overlaySidebar");
+      const bd = document.getElementById("overlaySidebarBackdrop");
+      if (!sb) return;
+      const isDesktop = window.innerWidth >= 1024;
+      if (isDesktop) {
+        const shouldHide = (typeof forceOpen === "boolean") ? !forceOpen : !sb.classList.contains("lg:hidden");
+        sb.classList.toggle("lg:hidden", shouldHide);
+        setTimeout(() => { if (typeof map !== "undefined" && map) map.invalidateSize(true); }, 220);
+      } else {
+        const shouldOpen = (typeof forceOpen === "boolean") ? forceOpen : sb.classList.contains("-translate-x-full");
+        sb.classList.toggle("-translate-x-full", !shouldOpen);
+        if (bd) bd.classList.toggle("hidden", !shouldOpen);
+      }
+    }
+
+    // State Store
+    window.CITY_DATA = {};
+    let activeCity = "Amsterdam";
+    let activeBasemap = "satellite";
+    let activeMode = "cluster";
+    let currentOpacity = 0.65;
+    let pinnedCell = null;
+    let hiddenClusters = new Set();
+    let currentPolygons = [];
+    let hexLayerGroup = null;
+
+    // Basemap Providers
+    const MAPTILER_KEY_ST7 = "gakpBOIbtTRdhM7K5rbd";
+    const BASEMAPS = {
+      satellite: {
+        name: "Satellite",
+        url: "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",
+        attribution: "Tiles &copy; Esri — World Imagery",
+        maxZoom: 19,
+        subdomains: "abc"
+      },
+      dark: {
+        name: "Dark Matter",
+        url: `https://api.maptiler.com/maps/dataviz-dark/256/{z}/{x}/{y}@2x.png?key=${MAPTILER_KEY_ST7}`,
+        attribution: "&copy; MapTiler &copy; OpenStreetMap",
+        maxZoom: 20,
+        subdomains: "abc"
+      },
+      light: {
+        name: "Light Gray",
+        url: "https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}",
+        attribution: "Tiles &copy; Esri — Light Gray Canvas",
+        maxZoom: 19,
+        subdomains: "abc"
+      },
+      voyager: {
+        name: "World Streets",
+        url: "https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}",
+        attribution: "Tiles &copy; Esri — World Street Map",
+        maxZoom: 19,
+        subdomains: "abc"
+      },
+      osm: {
+        name: "OpenStreetMap",
+        url: "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",
+        attribution: "&copy; OpenStreetMap contributors",
+        maxZoom: 19,
+        subdomains: "abc"
+      },
+      topo: {
+        name: "Topo Terrain",
+        url: "https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}",
+        attribution: "Tiles &copy; Esri — World Topo Map",
+        maxZoom: 19,
+        subdomains: "abc"
+      }
+    };
+    
+    
+    
+    
+    
+
+    // DOM Elements
+    const mapEl = document.getElementById("map");
+    const citySelect = document.getElementById("citySelect");
+    const layerModeSelect = document.getElementById("layerModeSelect");
+    const opacitySlider = document.getElementById("opacitySlider");
+    const opacityLabel = document.getElementById("opacityLabel");
+    const mobileBasemapSelect = document.getElementById("mobileBasemapSelect");
+    const loadingOverlay = document.getElementById("loadingOverlay");
+    const loadingText = document.getElementById("loadingText");
+    const clusterFilterContainer = document.getElementById("clusterFilterContainer");
+    const choroplethRampContainer = document.getElementById("choroplethRampContainer");
+    const rampGradientBar = document.getElementById("rampGradientBar");
+    const rampMin = document.getElementById("rampMin");
+    const rampMedian = document.getElementById("rampMedian");
+    const rampMax = document.getElementById("rampMax");
+    const rampDescription = document.getElementById("rampDescription");
+    const visibleHexCount = document.getElementById("visibleHexCount");
+    const selectAllClustersBtn = document.getElementById("selectAllClustersBtn");
+    const deselectAllClustersBtn = document.getElementById("deselectAllClustersBtn");
+    const pinCellBtn = document.getElementById("pinCellBtn");
+    const themeToggleBtn = document.getElementById("themeToggleBtn");
+    const themeIcon = document.getElementById("themeIcon");
+
+    // Initialize Leaflet Map
+    const map = L.map("map", {
+      center: [52.3676, 4.9041],
+      zoom: 11,
+      preferCanvas: true,
+      zoomControl: true,
+      attributionControl: true
+    });
+    L.control.scale({ imperial: false, metric: true, position: "bottomleft" }).addTo(map);
+
+    let currentBaseTileLayer = null;
+    setBasemap(activeBasemap);
+
+    const canvasRenderer = L.canvas({ padding: 0.5 });
+    hexLayerGroup = L.layerGroup().addTo(map);
+
+    // Global Receiver Callback
+    window.loadCityData = function(city, data) {
+      if (!window.CITY_DATA) window.CITY_DATA = {};
+      window.CITY_DATA[city] = data;
+    };
+
+    // Populate City Select Dropdown
+    function initCityDropdown() {
+      if (!window.CITIES_INDEX) return;
+      
+      const regions = {};
+      window.CITIES_INDEX.forEach(c => {
+        if (!regions[c.region]) regions[c.region] = [];
+        regions[c.region].push(c);
+      });
+
+      citySelect.innerHTML = "";
+      Object.keys(regions).sort().forEach(r => {
+        const optgroup = document.createElement("optgroup");
+        optgroup.label = `${r} (${regions[r].length} cities)`;
+        regions[r].sort((a,b) => a.displayName.localeCompare(b.displayName)).forEach(c => {
+          const opt = document.createElement("option");
+          opt.value = c.city;
+          opt.textContent = `${c.displayName} (${c.total_cells.toLocaleString()} cells)`;
+          if (c.city === activeCity) opt.selected = true;
+          optgroup.appendChild(opt);
+        });
+        citySelect.appendChild(optgroup);
+      });
+    }
+
+    // Basemap Switcher
+    function setBasemap(key) {
+      if (!BASEMAPS[key]) return;
+      activeBasemap = key;
+      if (currentBaseTileLayer) {
+        try { map.removeLayer(currentBaseTileLayer); } catch (e) {}
+      }
+      let errCount = 0;
+      let loadCount = 0;
+      const fallbackSeq = ["satellite", "dark", "osm", "voyager"];
+      currentBaseTileLayer = L.tileLayer(BASEMAPS[key].url, {
+        attribution: BASEMAPS[key].attribution,
+        maxZoom: BASEMAPS[key].maxZoom,
+        subdomains: BASEMAPS[key].subdomains || "abc",
+        pane: "tilePane"
+      });
+      currentBaseTileLayer.on("tileload", () => { loadCount++; });
+      currentBaseTileLayer.on("tileerror", () => {
+        errCount++;
+        if (errCount >= 4 && loadCount === 0) {
+          const nextKey = fallbackSeq.find(k => k !== key && BASEMAPS[k]);
+          if (nextKey) {
+            setBasemap(nextKey);
+            return;
+          }
+        }
+      });
+      currentBaseTileLayer.addTo(map);
+      currentBaseTileLayer.bringToBack();
+      setTimeout(() => { if (map) map.invalidateSize(true); }, 60);
+
+      document.querySelectorAll(".basemap-btn").forEach(btn => {
+        if (btn.dataset.basemap === key) {
+          btn.className = "basemap-btn px-2 py-1.5 rounded-lg font-semibold transition-all bg-blue-600 text-white shadow-xs cursor-pointer";
+        } else {
+          btn.className = "basemap-btn px-2 py-1.5 rounded-lg font-medium text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition-all cursor-pointer";
+        }
+      });
+      if (mobileBasemapSelect && mobileBasemapSelect.value !== key) mobileBasemapSelect.value = key;
+    }
+
+    document.querySelectorAll(".basemap-btn").forEach(btn => {
+      btn.addEventListener("click", () => setBasemap(btn.dataset.basemap));
+    });
+    if (mobileBasemapSelect) {
+      mobileBasemapSelect.addEventListener("change", (e) => setBasemap(e.target.value));
+    }
+
+    // Colormap Generators (Viridis & Turbo & Gradients)
+    function interpolateColor(color1, color2, factor) {
+      const result = color1.slice();
+      for (let i = 0; i < 3; i++) {
+        result[i] = Math.round(result[i] + factor * (color2[i] - color1[i]));
+      }
+      return result;
+    }
+
+    function rgbToHex(rgb) {
+      return "#" + ((1 << 24) + (rgb[0] << 16) + (rgb[1] << 8) + rgb[2]).toString(16).slice(1);
+    }
+
+    function getGradientColor(val, min, max, colormap) {
+      if (max <= min) return colormap[0].hex;
+      const t = Math.max(0, Math.min(1, (val - min) / (max - min)));
+      for (let i = 0; i < colormap.length - 1; i++) {
+        const stop1 = colormap[i];
+        const stop2 = colormap[i+1];
+        if (t >= stop1.pos && t <= stop2.pos) {
+          const factor = (t - stop1.pos) / (stop2.pos - stop1.pos);
+          const rgb = interpolateColor(stop1.rgb, stop2.rgb, factor);
+          return rgbToHex(rgb);
+        }
+      }
+      return colormap[colormap.length - 1].hex;
+    }
+
+    // Colormaps Definitions
+    const VIRIDIS = [
+      { pos: 0.0, rgb: [68, 1, 84], hex: "#440154" },
+      { pos: 0.25, rgb: [59, 82, 139], hex: "#3b528b" },
+      { pos: 0.5, rgb: [33, 145, 140], hex: "#21918c" },
+      { pos: 0.75, rgb: [94, 201, 98], hex: "#5ec962" },
+      { pos: 1.0, rgb: [253, 231, 37], hex: "#fde725" }
+    ];
+
+    const PLASMA = [
+      { pos: 0.0, rgb: [13, 8, 135], hex: "#0d0887" },
+      { pos: 0.25, rgb: [126, 3, 168], hex: "#7e03a8" },
+      { pos: 0.5, rgb: [204, 71, 120], hex: "#cc4778" },
+      { pos: 0.75, rgb: [248, 149, 64], hex: "#f89540" },
+      { pos: 1.0, rgb: [240, 249, 33], hex: "#f0f921" }
+    ];
+
+    const YL_OR_RD = [
+      { pos: 0.0, rgb: [255, 255, 178], hex: "#ffffb2" },
+      { pos: 0.33, rgb: [254, 178, 76], hex: "#feb24c" },
+      { pos: 0.66, rgb: [240, 59, 32], hex: "#f03b20" },
+      { pos: 1.0, rgb: [189, 0, 38], hex: "#bd0026" }
+    ];
+
+    const COOL_WARM = [
+      { pos: 0.0, rgb: [59, 76, 192], hex: "#3b4cc0" },
+      { pos: 0.5, rgb: [221, 221, 221], hex: "#dddddd" },
+      { pos: 1.0, rgb: [180, 4, 38], hex: "#b40426" }
+    ];
+
+    // Variable Index mapping in raw hex array:
+    // [0: hex_id, 1: cluster_id, 2: far, 3: bcr, 4: height, 5: betweenness, 6: shared_walls, 7: buildings, 8: tess_area, 9: vacant_land_ratio, 10: vacant_land_area_m2, 11: rural_vacancy_index]
+    const VAR_PROP_MAP = {
+      rural_vacancy_index: { idx: 11, label: "Composite Rural Vacancy Index", colormap: VIRIDIS, unit: "RVI", desc: "Composite rurality predictor (0=urban core, 1=open agricultural/natural land)." },
+      vacant_land_ratio: { idx: 9, label: "Vacant Open Land Share (1 - BCR)", colormap: VIRIDIS, unit: "Share", desc: "Fraction of hexagonal grid cell area that is unbuilt / vacant open space." },
+      vacant_land_area_m2: { idx: 10, label: "Vacant Unbuilt Grid Area", colormap: VIRIDIS, unit: "m²", desc: "Absolute unbuilt land area within the H3 Res 8 hexagonal cell (m²)." },
+      far: { idx: 2, label: "Floor Area Ratio (FAR)", colormap: PLASMA, unit: "FAR", desc: "Volumetric building density. High FAR (>2.5) indicates commercial towers & citadels." },
+      bcr: { idx: 3, label: "Building Coverage Ratio (BCR)", colormap: YL_OR_RD, unit: "BCR", desc: "Ground footprint coverage. High BCR (>0.45) indicates perimeter blocks." },
+      height_mean: { idx: 4, label: "Mean Building Height", colormap: VIRIDIS, unit: "m", desc: "Vertical building massing in meters across constituent footprints." },
+      betweenness_edge_mean: { idx: 5, label: "Street Edge Betweenness", colormap: PLASMA, unit: "Centrality", desc: "Pedestrian & vehicular flow betweenness along primary arterial networks." },
+      shared_walls_ratio_mean: { idx: 6, label: "Shared Walls (Party Walls %)", colormap: COOL_WARM, unit: "Ratio", desc: "Streetwall party-wall sharing. 0 = detached villas; >0.5 = continuous rowhouses." },
+      tess_area_mean: { idx: 8, label: "Voronoi Tessellation Area", colormap: VIRIDIS, unit: "m²", desc: "Parcel subdivision grain. Smaller areas indicate walkable historic urban fabric." },
+      building_count: { idx: 7, label: "Building Multiplicity", colormap: YL_OR_RD, unit: "bldgs", desc: "Count of distinct building footprints within the H3 Res 8 hexagonal cell." }
+    };
+
+    // Render City Data onto Canvas Map
+    function renderCityOnMap(data) {
+      if (!data) return;
+      hexLayerGroup.clearLayers();
+      currentPolygons = [];
+      hiddenClusters.clear();
+
+      // Fit map to city bounds
+      map.fitBounds(data.bounds, { padding: [25, 25], maxZoom: 13, animate: true });
+
+      // Update City Diagnostic Pill
+      document.getElementById("cityDiagPill").classList.remove("hidden");
+      document.getElementById("diagScaleVerdict").textContent = data.best_scale;
+      document.getElementById("diagMoran").textContent = data.scorecard?.gnn_moran?.toFixed(3) || "—";
+      document.getElementById("diagXAI").textContent = (data.surrogate_acc || 82.4).toFixed(1) + "%";
+
+      // Render Legend Filter
+      updateLegend(data);
+
+      // Loop through hexes and generate Leaflet Polygons via h3.cellToBoundary
+      const isClusterMode = (activeMode === "cluster");
+      let varMeta = null;
+      let varRange = null;
+
+      if (!isClusterMode) {
+        varMeta = VAR_PROP_MAP[activeMode];
+        varRange = data.var_ranges[activeMode] || { min: 0, p95: 1 };
+      }
+
+      data.hexes.forEach(h => {
+        const hexId = h[0];
+        const clusterId = h[1];
+        
+        let fillColor = "#6c757d";
+        if (isClusterMode) {
+          fillColor = data.clusters[clusterId]?.color || "#6c757d";
+        } else if (varMeta && varRange) {
+          const rawVal = h[varMeta.idx];
+          fillColor = getGradientColor(rawVal, varRange.min, varRange.p95, varMeta.colormap);
+        }
+
+        // H3 Boundary (lat/lon array)
+        const latlngs = h3.cellToBoundary(hexId);
+
+        const poly = L.polygon(latlngs, {
+          renderer: canvasRenderer,
+          fillColor: fillColor,
+          fillOpacity: currentOpacity,
+          color: "#0e1117",
+          weight: 0.4,
+          interactive: true
+        });
+
+        poly.hexData = h;
+        poly.clusterId = clusterId;
+
+        // Hover & Click Listeners
+        poly.on("mouseover", (e) => {
+          if (!pinnedCell) updateCellInspector(h, data);
+          poly.setStyle({ weight: 2.0, color: "#ffffff" });
+        });
+
+        poly.on("mouseout", (e) => {
+          if (!pinnedCell) {
+            poly.setStyle({ weight: 0.4, color: "#0e1117" });
+          } else if (pinnedCell !== hexId) {
+            poly.setStyle({ weight: 0.4, color: "#0e1117" });
+          }
+        });
+
+        poly.on("click", (e) => {
+          L.DomEvent.stopPropagation(e);
+          if (pinnedCell === hexId) {
+            pinnedCell = null;
+            pinCellBtn.classList.remove("bg-blue-600", "text-white");
+            pinCellBtn.textContent = "📌 Pin";
+          } else {
+            pinnedCell = hexId;
+            pinCellBtn.classList.add("bg-blue-600", "text-white");
+            pinCellBtn.textContent = "🔒 Pinned";
+            updateCellInspector(h, data);
+          }
+        });
+
+        currentPolygons.push(poly);
+        hexLayerGroup.addLayer(poly);
+      });
+
+      updateVisibleCount();
+    }
+
+    // Update Floating Legend
+    function renderStage7Dendrogram(data) {
+      const svg = document.getElementById("stage7DendroSvg");
+      const box = document.getElementById("stage7DendroBox");
+      if (!svg || !box) return;
+      const dg = data && data.dendrogram;
+      if (!dg || !dg.leaves || dg.leaves.length === 0) {
+        box.classList.add("hidden");
+        return;
+      }
+      box.classList.remove("hidden");
+      const leaves = dg.leaves;
+      const branches = dg.branches || [];
+      const n = leaves.length;
+      const maxX = Math.max(10, n * 10);
+      const padX = 12, wSVG = 220 - 2 * padX;
+      const topY = 8, botY = 58, hSVG = botY - topY;
+      const sx = vx => (padX + (vx / maxX) * wSVG).toFixed(1);
+      const sy = vy => (botY - (vy / 100) * hSVG).toFixed(1);
+
+      let parts = [];
+      branches.forEach(br => {
+        const x0 = sx(br.x[0]), x1 = sx(br.x[2]);
+        const y0 = sy(br.y[0]), ym = sy(br.y[1]), y1 = sy(br.y[3]);
+        parts.push(`<polyline points="${x0},${y0} ${x0},${ym} ${x1},${ym} ${x1},${y1}" fill="none" stroke="${br.color}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.92" />`);
+      });
+
+      leaves.forEach((lf, idx) => {
+        const cid = String(lf.id);
+        const hidden = hiddenClusters.has(cid);
+        const cx = sx(5 + idx * 10);
+        parts.push(`<g class="cursor-pointer dendro-leaf-node" data-cid="${cid}" opacity="${hidden ? '0.32' : '1'}">
+          <title>C${lf.id}: ${lf.name} (${lf.pct}% | H=${lf.mean_height}m | FAR=${lf.mean_far})</title>
+          <circle cx="${cx}" cy="${botY}" r="4.5" fill="${lf.color}" stroke="#0f172a" stroke-width="1.2" />
+          <text x="${cx}" y="${botY + 12}" text-anchor="middle" fill="currentColor" font-size="8.5" font-weight="700" font-family="monospace">C${lf.id}</text>
+        </g>`);
+      });
+      svg.innerHTML = parts.join("");
+      svg.querySelectorAll(".dendro-leaf-node").forEach(g => {
+        g.addEventListener("click", () => {
+          const cid = g.dataset.cid;
+          if (hiddenClusters.has(cid)) hiddenClusters.delete(cid);
+          else hiddenClusters.add(cid);
+          updateLegend(data);
+          applyVisibility();
+        });
+      });
+    }
+
+    function updateLegend(data) {
+      const counts = {};
+      data.hexes.forEach(h => {
+        const c = String(h[1]);
+        counts[c] = (counts[c] || 0) + 1;
+      });
+
+      const isChoropleth = (activeMode !== "cluster");
+      if (isChoropleth) {
+        clusterFilterContainer.classList.add("hidden");
+        const box = document.getElementById("stage7DendroBox");
+        if (box) box.classList.add("hidden");
+        selectAllClustersBtn.parentElement.classList.add("hidden");
+        choroplethRampContainer.classList.remove("hidden");
+        document.getElementById("legendSubtitle").textContent = "Continuous Feature Gradient (H3 Res 8)";
+
+        const meta = MODE_META[activeMode];
+        const vals = data.hexes.map(h => h[meta.idx]).filter(v => v !== null && !isNaN(v)).sort((a,b) => a - b);
+        const p2 = vals[Math.floor(vals.length * 0.02)] || 0;
+        const p50 = vals[Math.floor(vals.length * 0.50)] || 0;
+        const p98 = vals[Math.floor(vals.length * 0.98)] || 1;
+        const fmt = v => v >= 1000 ? v.toFixed(0) : (v >= 10 ? v.toFixed(1) : v.toFixed(2));
+        rampMin.textContent = fmt(p2) + meta.unit;
+        rampMedian.textContent = fmt(p50) + meta.unit;
+        rampMax.textContent = fmt(p98) + meta.unit;
+        rampDescription.textContent = meta.desc;
+
+        const stops = meta.cmap.map(s => `rgb(${s.rgb.join(",")}) ${s.pos * 100}%`).join(", ");
+        rampGradientBar.style.background = `linear-gradient(to right, ${stops})`;
+        return;
+      }
+
+      clusterFilterContainer.classList.remove("hidden");
+      selectAllClustersBtn.parentElement.classList.remove("hidden");
+      choroplethRampContainer.classList.add("hidden");
+      document.getElementById("legendSubtitle").textContent = "Ordered by Ward similarity; click to toggle";
+
+      renderStage7Dendrogram(data);
+
+      clusterFilterContainer.innerHTML = "";
+      const cids = Object.keys(data.clusters).sort((a, b) => {
+        const oa = data.clusters[a].dendro_order;
+        const ob = data.clusters[b].dendro_order;
+        if (oa !== undefined && ob !== undefined) return oa - ob;
+        return Number(a) - Number(b);
+      });
+
+      cids.forEach(cid => {
+        const cinfo = data.clusters[cid];
+        const isHidden = hiddenClusters.has(cid);
+        const row = document.createElement("div");
+        row.className = `flex items-center justify-between p-1.5 rounded-lg cursor-pointer transition-colors border ${isHidden ? "opacity-40 bg-transparent border-transparent" : "bg-[var(--card)]/70 border-[var(--border)] hover:bg-[var(--card-hover)]"}`;
+        row.innerHTML = `
+          <div class="flex items-center gap-2 min-w-0">
+            <span class="w-3 h-3 rounded-sm shrink-0 shadow-xs" style="background-color: ${cinfo.color};"></span>
+            <span class="text-xs font-medium truncate" title="${cinfo.name}">C${cid}: ${cinfo.name}</span>
+          </div>
+          <span class="text-[11px] text-[var(--muted-foreground)] font-mono shrink-0 ml-1">${cinfo.pct}%</span>
+        `;
+        row.addEventListener("click", () => {
+          if (hiddenClusters.has(cid)) hiddenClusters.delete(cid);
+          else hiddenClusters.add(cid);
+          updateLegend(data);
+          applyVisibility();
+        });
+        clusterFilterContainer.appendChild(row);
+      });
+    }
+
+    function refreshPolygonVisibility() {
+      let visible = 0;
+      currentPolygons.forEach(p => {
+        const isHidden = hiddenClusters.has(p.clusterId);
+        if (isHidden) {
+          p.setStyle({ fillOpacity: 0, opacity: 0 });
+        } else {
+          p.setStyle({ fillOpacity: currentOpacity, opacity: 1 });
+          visible++;
+        }
+      });
+      visibleHexCount.textContent = visible.toLocaleString();
+    }
+
+    function updateVisibleCount() {
+      const active = currentPolygons.filter(p => !hiddenClusters.has(p.clusterId)).length;
+      visibleHexCount.textContent = active.toLocaleString();
+    }
+
+    // Update Bottom-Left Cell Inspector
+    function updateCellInspector(h, data) {
+      const hexId = h[0];
+      const clusterId = h[1];
+      const far = h[2];
+      const bcr = h[3];
+      const height = h[4];
+      const betweenness = h[5];
+      const sharedWalls = h[6];
+      const buildings = h[7];
+      const tessArea = h[8];
+      const vacantRatio = h.length > 9 ? h[9] : Math.max(0, 1.0 - bcr);
+      const vacantArea = h.length > 10 ? h[10] : Math.round((1.0 - bcr) * 737328);
+      const ruralIdx = h.length > 11 ? h[11] : 0.0;
+
+      const cInfo = data.clusters[clusterId] || { name: `Cluster ${clusterId}`, color: "#3b82f6" };
+
+      document.getElementById("inspectorColorBadge").style.backgroundColor = cInfo.color;
+      document.getElementById("inspectorClusterName").textContent = cInfo.name;
+      document.getElementById("inspectorHexId").textContent = `H3 Res 8: ${hexId}`;
+
+      document.getElementById("cellFar").textContent = far.toFixed(2);
+      document.getElementById("cellBcr").textContent = (bcr * 100).toFixed(1) + "%";
+      document.getElementById("cellHeight").textContent = height.toFixed(1) + " m";
+      document.getElementById("cellSharedWalls").textContent = (sharedWalls * 100).toFixed(1) + "%";
+      document.getElementById("cellBetweenness").textContent = betweenness.toFixed(4);
+      document.getElementById("cellBuildings").textContent = buildings.toLocaleString();
+      document.getElementById("cellVacantShare").textContent = (vacantRatio * 100).toFixed(2) + "%";
+      document.getElementById("cellRuralIdx").textContent = ruralIdx.toFixed(3);
+      document.getElementById("cellVacantArea").textContent = (vacantArea / 1e4).toFixed(1) + " ha";
+      document.getElementById("cellTess").textContent = tessArea.toLocaleString() + " m²";
+    }
+
+    // Load City Data Script dynamically (immune to CORS)
+    function switchCity(cityKey) {
+      if (activeCity === cityKey && window.CITY_DATA[cityKey]) return;
+      activeCity = cityKey;
+      pinnedCell = null;
+      pinCellBtn.classList.remove("bg-blue-600", "text-white");
+      pinCellBtn.textContent = "📌 Pin";
+
+      if (window.CITY_DATA[cityKey]) {
+        renderCityOnMap(window.CITY_DATA[cityKey]);
+        return;
+      }
+
+      // Show loader
+      loadingOverlay.classList.remove("opacity-0", "pointer-events-none");
+      loadingText.textContent = `Streaming spatial grid for ${cityKey.replace('_', ' ')}...`;
+
+      const script = document.createElement("script");
+      script.src = `web_map_data/${cityKey}.js`;
+      script.onload = () => {
+        if (window.CITY_DATA[cityKey]) {
+          renderCityOnMap(window.CITY_DATA[cityKey]);
+        }
+        loadingOverlay.classList.add("opacity-0", "pointer-events-none");
+      };
+      script.onerror = () => {
+        loadingText.textContent = `Error loading ${cityKey}.js. Check web_map_data/ directory.`;
+        setTimeout(() => loadingOverlay.classList.add("opacity-0", "pointer-events-none"), 2000);
+      };
+      document.head.appendChild(script);
+    }
+
+    // Opacity Slider Listener
+    opacitySlider.addEventListener("input", (e) => {
+      currentOpacity = e.target.value / 100;
+      opacityLabel.textContent = e.target.value + "%";
+      currentPolygons.forEach(p => {
+        if (!hiddenClusters.has(p.clusterId)) {
+          p.setStyle({ fillOpacity: currentOpacity });
+        }
+      });
+    });
+
+    // Layer Mode Change Listener
+    layerModeSelect.addEventListener("change", (e) => {
+      activeMode = e.target.value;
+      if (window.CITY_DATA[activeCity]) {
+        renderCityOnMap(window.CITY_DATA[activeCity]);
+      }
+    });
+
+    // City Dropdown Listener
+    citySelect.addEventListener("change", (e) => {
+      switchCity(e.target.value);
+    });
+
+    // Legend Buttons
+    selectAllClustersBtn.addEventListener("click", () => {
+      hiddenClusters.clear();
+      clusterFilterContainer.querySelectorAll(".cluster-checkbox").forEach(cb => cb.checked = true);
+      refreshPolygonVisibility();
+    });
+
+    deselectAllClustersBtn.addEventListener("click", () => {
+      if (!window.CITY_DATA[activeCity]) return;
+      Object.keys(window.CITY_DATA[activeCity].clusters).forEach(cid => hiddenClusters.add(parseInt(cid)));
+      clusterFilterContainer.querySelectorAll(".cluster-checkbox").forEach(cb => cb.checked = false);
+      refreshPolygonVisibility();
+    });
+
+    // Legend Minimize
+    let isLegendMinimized = false;
+    document.getElementById("toggleLegendMinimizeBtn").addEventListener("click", () => {
+      isLegendMinimized = !isLegendMinimized;
+      clusterFilterContainer.classList.toggle("hidden", isLegendMinimized);
+      choroplethRampContainer.classList.toggle("hidden", isLegendMinimized);
+      document.getElementById("toggleLegendMinimizeBtn").textContent = isLegendMinimized ? "➕" : "➖";
+    });
+
+    // Unpin map click
+    map.on("click", () => {
+      pinnedCell = null;
+      pinCellBtn.classList.remove("bg-blue-600", "text-white");
+      pinCellBtn.textContent = "📌 Pin";
+      currentPolygons.forEach(p => p.setStyle({ weight: 0.4, color: "#0e1117" }));
+    });
+
+    pinCellBtn.addEventListener("click", () => {
+      if (pinnedCell) {
+        pinnedCell = null;
+        pinCellBtn.classList.remove("bg-blue-600", "text-white");
+        pinCellBtn.textContent = "📌 Pin";
+      }
+    });
+
+    // Theme Toggle
+    themeToggleBtn.addEventListener("click", () => {
+      const isDark = document.documentElement.classList.toggle("dark");
+      document.documentElement.classList.toggle("light", !isDark);
+      themeIcon.textContent = isDark ? "☀️" : "🌙";
+    });
+
+    // Keyboard Shortcuts
+    window.addEventListener("keydown", (e) => {
+      if (e.key === "b" || e.key === "B") {
+        const keys = Object.keys(BASEMAPS);
+        const nextIdx = (keys.indexOf(activeBasemap) + 1) % keys.length;
+        setBasemap(keys[nextIdx]);
+      } else if (e.key === "[") {
+        opacitySlider.value = Math.max(0, parseInt(opacitySlider.value) - 10);
+        opacitySlider.dispatchEvent(new Event("input"));
+      } else if (e.key === "]") {
+        opacitySlider.value = Math.min(100, parseInt(opacitySlider.value) + 10);
+        opacitySlider.dispatchEvent(new Event("input"));
+      } else if (e.key === "Escape") {
+        pinnedCell = null;
+        pinCellBtn.classList.remove("bg-blue-600", "text-white");
+        pinCellBtn.textContent = "📌 Pin";
+      }
+    });
+
+    // Boot: Load cities index & initial city (supports ?city=CityName in URL)
+    window.addEventListener("DOMContentLoaded", () => {
+      initCityDropdown();
+      const urlParams = new URLSearchParams(window.location.search);
+      const reqCity = urlParams.get("city");
+      if (reqCity && window.CITIES_INDEX) {
+        const match = window.CITIES_INDEX.find(c => c.city.toLowerCase() === reqCity.toLowerCase());
+        if (match) {
+          switchCity(match.city);
+          return;
+        }
+      }
+      switchCity("Amsterdam");
+    });
+  </script>
+</body>
+</html>
+
