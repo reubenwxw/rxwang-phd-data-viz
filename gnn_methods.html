@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" class="dark">
+<html lang="en" class="light">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -27,8 +27,9 @@
     body { background: var(--background); color: var(--foreground); font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; margin: 0; }
     .tab-btn.active { background: rgba(59,130,246,0.2); border-color: #3b82f6; color: #60a5fa; }
     .hex-poly { transition: fill 0.2s, stroke 0.2s, opacity 0.2s; cursor: pointer; }
-    .hex-poly:hover { stroke: #f8fafc !important; stroke-width: 0.045 !important; }
+    .hex-poly:hover { stroke: #111827 !important; stroke-width: 0.045 !important; }
   </style>
+  <link rel="stylesheet" href="classic_2010s.css">
 </head>
 <body class="min-h-screen flex flex-col">
   <header class="sticky top-0 z-30 border-b border-[var(--border)] bg-[var(--card)]/95 backdrop-blur px-4 py-3 flex flex-wrap items-center justify-between gap-3">
@@ -40,9 +41,9 @@
       </div>
     </div>
     <div class="flex items-center gap-2 text-xs">
-      <a href="global_atlas.html" class="px-2.5 py-1.5 rounded-lg bg-[var(--muted-bg)] border border-[var(--border)] hover:border-blue-500/40 transition">🌍 H3 Atlas</a>
-      <a href="appendix_data.html" class="px-2.5 py-1.5 rounded-lg bg-[var(--muted-bg)] border border-[var(--border)] hover:border-blue-500/40 transition">📊 Appendices C–E</a>
-      <button id="themeBtn" class="px-2.5 py-1.5 rounded-lg bg-[var(--muted-bg)] border border-[var(--border)] cursor-pointer">☀️</button>
+      <a href="global_atlas.html" class="px-2.5 py-1.5 rounded-lg bg-[var(--muted-bg)] border border-[var(--border)] hover:border-blue-500/40 transition">H3 Atlas</a>
+      <a href="appendix_data.html" class="px-2.5 py-1.5 rounded-lg bg-[var(--muted-bg)] border border-[var(--border)] hover:border-blue-500/40 transition">Appendices C–E</a>
+      <button id="themeBtn" class="px-2.5 py-1.5 rounded-lg bg-[var(--muted-bg)] border border-[var(--border)] cursor-pointer font-semibold">Dark</button>
     </div>
   </header>
 
@@ -88,8 +89,11 @@
 
     const themeBtn = document.getElementById('themeBtn');
     themeBtn.addEventListener('click', () => {
-      document.documentElement.classList.toggle('light');
-      themeBtn.textContent = document.documentElement.classList.contains('light') ? '🌙' : '☀️';
+      const html = document.documentElement;
+      const toDark = !html.classList.contains('dark');
+      html.classList.toggle('dark', toDark);
+      html.classList.toggle('light', !toDark);
+      themeBtn.textContent = toDark ? 'Light' : 'Dark';
     });
 
     function farColor(far) {
@@ -324,7 +328,7 @@
         const mae = errSum / kMask;
         controls.innerHTML = `<label class="block text-xs font-bold mb-1">Random Masking Rate: <span class="font-mono text-rose-400">${maskPct}%</span></label>
           <input id="maskSlider" type="range" min="10" max="60" step="5" value="${maskPct}" class="w-full accent-rose-400">
-          <div class="flex gap-2 mt-2"><button id="reshuffleBtn" class="px-3 py-1.5 rounded-lg bg-[var(--muted-bg)] border border-[var(--border)] text-xs font-bold cursor-pointer hover:border-rose-400">🎲 Reshuffle Mask</button></div>
+          <div class="flex gap-2 mt-2"><button id="reshuffleBtn" class="px-3 py-1.5 rounded-lg bg-[var(--muted-bg)] border border-[var(--border)] text-xs font-bold cursor-pointer hover:border-rose-400">Reshuffle Mask</button></div>
           <p class="text-xs text-[var(--muted-foreground)] mt-2">GraphMAE hides a random fraction of node vectors and trains the encoder to reconstruct them from unmasked neighbours using scaled cosine loss <span class="font-mono">(1 − cos(x, x̂))^γ</span>.</p>`;
         document.getElementById('maskSlider').oninput = (e) => { maskPct = parseInt(e.target.value, 10); render(); };
         document.getElementById('reshuffleBtn').onclick = () => { maskSeed += 1; render(); };

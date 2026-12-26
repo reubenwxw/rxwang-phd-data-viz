@@ -283,7 +283,7 @@
           <h2 class="text-xs sm:text-sm font-black text-[var(--foreground)]">Secondary Centres — ${esc(cityLabel(slug))}</h2>
         </div>
         <button type="button" onclick="window.toggleSecondaryCentresOverlay()" class="px-2 py-1 rounded-md border text-[10px] font-bold cursor-pointer ${STATE.overlayOn ? "bg-cyan-600/30 border-cyan-400 text-cyan-200" : "bg-[var(--card)] border-[var(--border)] text-[var(--muted-foreground)]"}">
-          ${STATE.overlayOn ? "★ Markers On" : "☆ Markers Off"}
+          ${STATE.overlayOn ? "Markers On" : "Markers Off"}
         </button>
       </div>
       <div class="grid grid-cols-3 gap-1.5 text-[10px]">
@@ -362,7 +362,7 @@
             <p class="text-[11px] text-[var(--muted-foreground)]">Exact Chapter 7 §7.3.1 rule (τ = max(0.40, P90 FAR), &gt;4.0 km separation) lifted across the full <strong>5–75 km</strong> outer window with <strong>no cap of 30</strong>. Cyan = original Table 7.2 Cap-30 (5–55 km); Amber = extended peaks beyond cap or 55–75 km.</p>
           </div>
           <div class="flex flex-wrap gap-1.5 text-[11px]">
-            <button type="button" onclick="window.openCityWithSecondaryCentres('${esc(slug)}')" class="px-3 py-1.5 rounded-lg bg-cyan-600 hover:bg-cyan-500 text-white font-bold cursor-pointer transition">🗺️ Plot All ${totUnc} Peaks on H3 Map →</button>
+            <button type="button" onclick="window.openCityWithSecondaryCentres('${esc(slug)}')" class="px-3 py-1.5 rounded-lg bg-cyan-600 hover:bg-cyan-500 text-white font-bold cursor-pointer transition">Plot All ${totUnc} Peaks on H3 Map →</button>
             <a href="data/secondary_centres_335.csv" download class="px-2.5 py-1.5 rounded-lg bg-emerald-600/20 border border-emerald-500/40 text-emerald-300 font-bold hover:bg-emerald-600/30">⬇ All 335 CSV</a>
             <a href="data/secondary_centres_335.json" download class="px-2.5 py-1.5 rounded-lg bg-[var(--muted-bg)] border border-[var(--border)] text-[var(--foreground)] font-semibold hover:border-cyan-400">⬇ JSON</a>
           </div>

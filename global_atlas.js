@@ -47,7 +47,7 @@
 
   const STATE = {
     tier: "guided",
-    basemap: "satellite",
+    basemap: "light",
     viewMode: "world", // "world" | "city"
     activeCity: null,  // decoded city object for Map A
     compareMode: false,
@@ -943,7 +943,7 @@
     const el = document.getElementById("pipelineCityNote");
     if (!el || !STATE.activeCity) return;
     const m = STATE.activeCity.meta;
-    el.innerHTML = `Active: <strong>${esc(m.label)}</strong> | ${m.n_hex.toLocaleString()} hexes | GHSL/SMOD: ${m.has_ghsl ? "Included (Rule B)" : "Geometry-only (Merged/Excluded)"} | ${m.is_salvador_collision ? "⚠️ Excluded upstream for 2.0 km San Salvador geocoding collision" : "Verified"}`;
+    el.innerHTML = `Active: <strong>${esc(m.label)}</strong> | ${m.n_hex.toLocaleString()} hexes | GHSL/SMOD: ${m.has_ghsl ? "Included (Rule B)" : "Geometry-only (Merged/Excluded)"} | ${m.is_salvador_collision ? "Note: Excluded upstream for 2.0 km San Salvador geocoding collision" : "Verified"}`;
   }
 
   // ---------------------------------------------------------------------------
@@ -2020,13 +2020,13 @@
         <circle cx="${labelX + 5}" cy="${y.toFixed(1)}" r="3.8" fill="${clCol}"/>
         <text x="${labelX + 13}" y="${(y + 3.5).toFixed(1)}" fill="${isSelf ? "#22d3ee" : "currentColor"}" font-size="9.8" font-weight="${isSelf ? "900" : "600"}" class="cursor-pointer" onclick="window.selectCity('${esc(sc.raw)}')">${esc(sc.label.slice(0, 26))} (${esc(sc.iso)})</text>
         <text x="${W - 28}" y="${(y + 3.5).toFixed(1)}" text-anchor="end" fill="#94a3b8" font-size="9" font-family="monospace">${simTxt}</text>
-        ${!isSelf ? `<text x="${W - 4}" y="${(y + 3.5).toFixed(1)}" text-anchor="end" fill="#f59e0b" font-size="10" class="cursor-pointer" onclick="window.compareWithCity('${esc(sc.raw)}')"><title>Side-by-side compare with ${esc(sc.label)}</title>⚖️</text>` : ""}
+        ${!isSelf ? `<text x="${W - 4}" y="${(y + 3.5).toFixed(1)}" text-anchor="end" fill="#f59e0b" font-size="10" class="cursor-pointer" onclick="window.compareWithCity('${esc(sc.raw)}')"><title>Side-by-side compare with ${esc(sc.label)}</title>vs</text>` : ""}
       </g>`;
     });
 
     box.innerHTML = `<div class="space-y-1.5">
       <div class="text-[10px] text-[var(--muted-foreground)]">
-        Local Ward tree linking <strong>${esc(cMeta.label)}</strong> to its 11 closest 32-D cosine neighbours. Click city to jump, or ⚖️ to compare side-by-side.
+        Local Ward tree linking <strong>${esc(cMeta.label)}</strong> to its 11 closest 32-D cosine neighbours. Click city to jump, or Compare icon to compare side-by-side.
       </div>
       <svg viewBox="0 0 ${W} ${H}" class="w-full h-auto select-none">
         ${lines}${leavesSvg}
@@ -2058,7 +2058,7 @@
           <div class="text-[10px] font-mono uppercase tracking-wider text-purple-400">Whole-City Urban Typology</div>
           <div class="text-sm font-black text-[var(--foreground)]">${esc(m.label)} <span class="text-xs font-mono text-[var(--muted-foreground)]">(${esc(m.tier)})</span></div>
         </div>
-        ${top1Sib ? `<button onclick="window.compareWithCity('${esc(top1Sib.raw)}')" class="px-2 py-1 rounded-lg bg-amber-500/20 hover:bg-amber-500/35 border border-amber-500/40 text-amber-300 text-[10px] font-bold cursor-pointer shrink-0">⚖️ vs ${esc(top1Sib.label.split("–")[0])}</button>` : ""}
+        ${top1Sib ? `<button onclick="window.compareWithCity('${esc(top1Sib.raw)}')" class="px-2 py-1 rounded-lg bg-amber-500/20 hover:bg-amber-500/35 border border-amber-500/40 text-amber-300 text-[10px] font-bold cursor-pointer shrink-0">vs ${esc(top1Sib.label.split("–")[0])}</button>` : ""}
       </div>
       <div class="p-2 rounded-xl bg-[var(--card)] border border-[var(--border)] flex items-center gap-2 text-[11px]">
         <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background:${clObj?.color || "#64748b"}"></span>

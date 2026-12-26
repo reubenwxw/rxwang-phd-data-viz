@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="light">
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -20,6 +20,7 @@
   .custom-scroll::-webkit-scrollbar-thumb:hover { background: rgba(148, 163, 184, 0.6); }
   canvas { display: block; }
 </style>
+<link rel="stylesheet" href="classic_2010s.css">
 </head>
 <body class="bg-[var(--background,#0f172a)] text-[var(--foreground,#f8fafc)] min-h-screen flex flex-col">
 
@@ -27,10 +28,9 @@
 <header class="h-14 border-b border-[var(--border,#334155)] bg-[var(--card,#1e293b)]/95 backdrop-blur-md px-4 flex items-center justify-between gap-3 sticky top-0 z-40 shadow-sm">
   <div class="flex items-center gap-3 min-w-0">
     <button onclick="toggleAhcSidebar()" aria-label="Toggle navigation sidebar" class="lg:hidden p-2 rounded-lg bg-[var(--muted,#0f172a)] border border-[var(--border,#334155)] text-slate-200 hover:bg-slate-800 cursor-pointer transition">
-      ☰
+      Menu
     </button>
     <div class="flex items-center gap-2.5 min-w-0">
-      <span class="w-8 h-8 rounded-lg bg-gradient-to-tr from-amber-500 to-orange-500 flex items-center justify-center text-base shrink-0">🏛️</span>
       <div class="flex items-center gap-2 min-w-0">
         <h1 class="text-sm sm:text-base font-black tracking-tight truncate">Dual-Channel AHC Explorer</h1>
         <span class="hidden md:inline-flex px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-500/20 text-amber-300 border border-amber-500/35">Stage 6 • α* = 0.50</span>
@@ -62,7 +62,6 @@
         </div>
         <a href="index.html" class="flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-blue-500/12 hover:bg-blue-500/22 border border-blue-500/35 text-blue-300 transition">
           <div class="flex items-center gap-2 min-w-0">
-            <span>🏠</span>
             <div class="min-w-0">
               <div class="text-xs font-bold leading-tight truncate">Home &amp; All Tools</div>
               <div class="text-[10px] text-blue-400/80 truncate">Chapter 4 Companion</div>
@@ -72,7 +71,6 @@
         </a>
         <a href="stage7_interactive_basemap_overlay.html" class="flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-emerald-500/12 hover:bg-emerald-500/22 border border-emerald-500/35 text-emerald-300 transition">
           <div class="flex items-center gap-2 min-w-0">
-            <span>🛰️</span>
             <div class="min-w-0">
               <div class="text-xs font-bold leading-tight truncate">Basemap Overlay</div>
               <div class="text-[10px] text-emerald-400/80 truncate">29 Cities • 11 H3 Layers</div>
@@ -82,7 +80,6 @@
         </a>
         <div class="flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-amber-500/20 border-2 border-amber-500/60 text-amber-200">
           <div class="flex items-center gap-2 min-w-0">
-            <span>🏛️</span>
             <div class="min-w-0">
               <div class="text-xs font-bold leading-tight truncate">Dual-Channel AHC</div>
               <div class="text-[10px] text-amber-300 truncate">Active View</div>
@@ -92,7 +89,6 @@
         </div>
         <a href="images/traditional_vs_hexagonal_dendrograms_and_morphometrics.png" target="_blank" rel="noopener" class="flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-rose-500/12 hover:bg-rose-500/22 border border-rose-500/35 text-rose-300 transition">
           <div class="flex items-center gap-2 min-w-0">
-            <span>📊</span>
             <div class="min-w-0">
               <div class="text-xs font-bold leading-tight truncate">8-Panel Comparison Atlas</div>
               <div class="text-[10px] text-rose-400/80 truncate">Glasgow &amp; Toronto PNG</div>
@@ -324,7 +320,7 @@
           <div>
             <h2 class="text-sm font-bold">Typo-Morphological <em>Building Type × Urban Tissue Matrix</em> (6×6 Cross-Tabulation, % of Buildings)</h2>
             <p class="text-xs text-[var(--muted-foreground,#94a3b8)]">
-              Coupling <strong>Channel A Building Types (rows B1–B6)</strong> with <strong>Channel B Contextual Urban Tissues (columns T1–T6)</strong>. Cells marked <code>★</code> denote theoretically congruent synchronic pairings.
+              Coupling <strong>Channel A Building Types (rows B1–B6)</strong> with <strong>Channel B Contextual Urban Tissues (columns T1–T6)</strong>. Cells marked <code></code> denote theoretically congruent synchronic pairings.
             </p>
           </div>
           <div class="flex items-center gap-2">
@@ -340,7 +336,7 @@
         <!-- Matrix Legend -->
         <div class="mt-3 flex flex-wrap items-center justify-between gap-2 text-xs text-[var(--muted-foreground,#94a3b8)] pt-2 border-t border-[var(--border,#334155)]">
           <div class="flex flex-wrap items-center gap-3">
-            <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-amber-400 inline-block"></span> <code>★</code> Synchronic Congruent Base Pairing</span>
+            <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-amber-400 inline-block"></span> <code></code> Synchronic Congruent Base Pairing</span>
             <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-rose-400 inline-block"></span> Special Insertion (B5/B6 in T1–T3)</span>
             <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-purple-400 inline-block"></span> Historical Permanence (B1/B2 in T4)</span>
           </div>
@@ -398,11 +394,11 @@
         <div>
           <label class="text-xs uppercase text-[var(--muted-foreground,#94a3b8)] font-bold block">Basemap</label>
           <select id="map-basemap-select" onchange="onSelectBasemap(this.value)" class="mt-0.5 px-3 py-1.5 rounded-md text-xs font-bold bg-[var(--muted,#0f172a)] border border-[var(--border,#334155)] text-[var(--foreground,#f8fafc)]">
-            <option value="maptiler-dark" selected>MapTiler Dataviz Dark (Default)</option>
+            <option value="maptiler-dark">MapTiler Dataviz Dark</option>
             <option value="esri-dark">Esri World Dark Gray</option>
             <option value="esri-sat">Esri World Imagery (Satellite)</option>
             <option value="esri-street">Esri World Street Map</option>
-            <option value="esri-light">Esri Light Gray Canvas</option>
+            <option value="esri-light" selected>Esri Light Gray Canvas (Default)</option>
             <option value="maptiler-light">MapTiler Dataviz Light</option>
             <option value="osm">OpenStreetMap Standard</option>
           </select>
@@ -595,7 +591,7 @@ const TRAD_BASEMAPS = {
     isDark: false
   }
 };
-let currentBasemapKey = 'maptiler-dark';
+let currentBasemapKey = 'esri-light';
 let leafletTileLayer = null;
 const _tradTileCache = {};
 const DENDRO_RAMP = ['#10b981', '#06b6d4', '#3b82f6', '#a855f7', '#f43f5e', '#f97316', '#facc15'];
@@ -705,7 +701,7 @@ function renderRegimeTable() {
     tr.onclick = () => { selectedRegimeIdx = idx; renderRegimeTable(); renderRegimeChart(); };
 
     let badge = '';
-    if (isOptimal) badge = '<span class="ml-1.5 px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300 font-bold">★ Best Dual</span>';
+    if (isOptimal) badge = '<span class="ml-1.5 px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300 font-bold">Best Dual</span>';
     else if (isLegacy) badge = '<span class="ml-1.5 px-1.5 py-0.5 rounded bg-rose-500/20 text-rose-300">Legacy Baseline</span>';
     else if (r.regime_id === 'R1_Intrinsic_Only') badge = '<span class="ml-1.5 px-1.5 py-0.5 rounded bg-sky-500/20 text-sky-300">Tipi Edilizi</span>';
     else if (r.regime_id === 'R4_Q3_Full_Context') badge = '<span class="ml-1.5 px-1.5 py-0.5 rounded bg-orange-500/20 text-orange-300">Tessuti Urbani</span>';
@@ -848,7 +844,7 @@ function updateAlphaInspector(stepIdx) {
   } else if (alpha === 0.0) {
     recBox.innerHTML = `<strong class="text-orange-400">Pure Channel B (α = 0.00 — Tessuti Urbani):</strong> Best regime for delineating neighborhood urban fabrics from 3rd-order Queen contiguity graphs (<code>R²_Q3 = 0.445</code>, highest tree cophenetic correlation).`;
   } else if (alpha >= 0.45 && alpha <= 0.65) {
-    recBox.innerHTML = `<strong class="text-emerald-400">★ Pareto-Optimal Coupled Regime (α = ${alpha.toFixed(2)}):</strong> Block-normalized dual-channel fusion maximizes simultaneous explanatory power across both scales (<code>Harmonic R²_F1 = ${pt.r2_dual_harmonic.toFixed(3)}</code>, <code>Composite = ${pt.composite_quality_score.toFixed(4)}</code>), outperforming legacy unweighted concatenation (α≈0.165) by <strong>+26%</strong>.`;
+    recBox.innerHTML = `<strong class="text-emerald-400">Pareto-Optimal Coupled Regime (α = ${alpha.toFixed(2)}):</strong> Block-normalized dual-channel fusion maximizes simultaneous explanatory power across both scales (<code>Harmonic R²_F1 = ${pt.r2_dual_harmonic.toFixed(3)}</code>, <code>Composite = ${pt.composite_quality_score.toFixed(4)}</code>), outperforming legacy unweighted concatenation (α≈0.165) by <strong>+26%</strong>.`;
   } else {
     recBox.innerHTML = `<strong class="text-amber-300">Intermediate Coupled Regime (α = ${alpha.toFixed(2)}):</strong> Allocates ${(alpha*100).toFixed(0)}% variance weight to intrinsic building form and ${((1-alpha)*100).toFixed(0)}% to Queen-3 neighborhood context.`;
   }
@@ -1210,7 +1206,7 @@ function renderTipoTessutoMatrix() {
         class="p-2 text-center font-mono border border-slate-800/80 cursor-pointer transition-all hover:brightness-125 ${ring}"
         style="background:${bg}; color:${intensity > 0.45 ? '#ffffff' : '#cbd5e1'}">
         <div class="font-bold">${val.toFixed(1)}%</div>
-        ${isCong ? '<div class="text-[10px] text-emerald-300 leading-none">★</div>' : ''}
+        ${isCong ? '<div class="text-[10px] text-emerald-300 leading-none"></div>' : ''}
       </td>`;
     });
     html += `<td class="p-2 text-right font-mono font-bold text-slate-300 border-b border-[var(--border,#334155)]">${rowSum.toFixed(1)}%</td></tr>`;
@@ -1238,7 +1234,7 @@ function renderMatrixCellInspector(scope, mat) {
   let roleDesc = 'Represents a diachronic transition or hybrid urban interface where building typology and surrounding 3rd-order Queen neighborhood fabric belong to adjacent morphological regimes.';
 
   if (CONGRUENT_PAIRS.has(pairKey)) {
-    roleTitle = '★ Synchronic Congruent Base Fabric (Equilibrium)';
+    roleTitle = 'Synchronic Congruent Base Fabric (Equilibrium)';
     roleColor = '#10b981';
     roleDesc = 'In typo-morphological theory, this pairing represents a synchronic structural equilibrium: the base residential building type serves as the generative module of its surrounding urban tissue.';
   } else if ((b.code === 'B5' || b.code === 'B6') && (t.code === 'T1' || t.code === 'T2' || t.code === 'T3')) {
@@ -1295,7 +1291,7 @@ function renderMatrixCellInspector(scope, mat) {
     <div class="text-xs font-bold uppercase tracking-wider text-sky-400">Synchronic Morphological Equilibrium (${scope})</div>
     <div class="grid grid-cols-2 gap-2 text-xs">
       <div class="p-2 rounded bg-[var(--card,#1e293b)] border border-emerald-500/30">
-        <div class="text-[var(--muted-foreground,#94a3b8)]">★ Congruent Base Fabric</div>
+        <div class="text-[var(--muted-foreground,#94a3b8)]">Congruent Base Fabric</div>
         <div class="text-sm font-bold font-mono text-emerald-400">${congSum.toFixed(1)}%</div>
       </div>
       <div class="p-2 rounded bg-[var(--card,#1e293b)] border border-amber-500/30">
@@ -1525,7 +1521,7 @@ function onSelectBasemap(key) {
 }
 
 function applyLeafletBasemap(key) {
-  const cfg = TRAD_BASEMAPS[key] || TRAD_BASEMAPS['maptiler-dark'];
+  const cfg = TRAD_BASEMAPS[key] || TRAD_BASEMAPS['esri-light'];
   if (!leafletMap) return;
   if (leafletTileLayer) {
     try { leafletMap.removeLayer(leafletTileLayer); } catch (e) {}
@@ -1641,7 +1637,7 @@ function _tradDrawSlippyTiles(ctx, W, H, centerLon, centerLat, cosLat, scalePxPe
   const tileScreenSz = 256 * scaleRatio;
   if (!Number.isFinite(tileScreenSz) || tileScreenSz < 24) return false;
 
-  const cfg = TRAD_BASEMAPS[currentBasemapKey] || TRAD_BASEMAPS['maptiler-dark'];
+  const cfg = TRAD_BASEMAPS[currentBasemapKey] || TRAD_BASEMAPS['esri-light'];
   const subs = (cfg.subdomains || 'abc').split('');
   const halfCols = Math.ceil((W / 2) / tileScreenSz) + 1;
   const halfRows = Math.ceil((H / 2) / tileScreenSz) + 1;
@@ -1674,7 +1670,7 @@ function _tradDrawSlippyTiles(ctx, W, H, centerLon, centerLat, cosLat, scalePxPe
         img.onerror = () => {
           if (entry.fb === 0) {
             entry.fb = 1;
-            img.src = `https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/${zoom}/${ty}/${tx}`;
+            img.src = `https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/${zoom}/${ty}/${tx}`;
           } else {
             entry.err = true;
           }
@@ -1702,7 +1698,7 @@ function renderCanvasSpatialMap() {
   const W = canvas.width / dpr;
   const H = canvas.height / dpr;
 
-  const cfg = TRAD_BASEMAPS[currentBasemapKey] || TRAD_BASEMAPS['esri-dark'];
+  const cfg = TRAD_BASEMAPS[currentBasemapKey] || TRAD_BASEMAPS['esri-light'];
   ctx.fillStyle = cfg.isDark ? '#090d16' : '#e2e8f0';
   ctx.fillRect(0, 0, W, H);
 

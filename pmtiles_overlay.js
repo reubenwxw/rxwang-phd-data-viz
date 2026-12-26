@@ -139,7 +139,7 @@
     }
     const rows = [];
     if (bldg) {
-      rows.push(`<div class="font-bold text-amber-300 mb-0.5">🏢 Building ${bldg.id ? "#" + bldg.id : ""} ${bldg.h3 ? `<span class="font-mono text-[9px] text-sky-300">(${bldg.h3})</span>` : ""}</div>`);
+      rows.push(`<div class="font-bold text-amber-300 mb-0.5">Building ${bldg.id ? "#" + bldg.id : ""} ${bldg.h3 ? `<span class="font-mono text-[9px] text-sky-300">(${bldg.h3})</span>` : ""}</div>`);
       rows.push(`<div class="grid grid-cols-2 gap-x-2 gap-y-0.5 font-mono text-[10px]">
         <span>Height: <b>${fmtNum(bldg.h, 1, " m")}</b></span>
         <span>Area: <b>${fmtNum(bldg.a, 0, " m²")}</b></span>
@@ -232,14 +232,14 @@
 
     const panel = document.createElement("div");
     panel.id = "pmOverlayPanel";
-    panel.className = "fixed bottom-4 right-4 z-[900] w-80 max-w-[92vw] bg-slate-900/95 border border-slate-700 rounded-2xl shadow-2xl text-xs text-slate-100 backdrop-blur p-3 space-y-2";
+    panel.className = "fixed bottom-4 right-4 z-[900] w-80 max-w-[92vw] bg-[var(--card)] border border-[var(--border)] rounded-lg shadow-sm text-xs text-[var(--foreground)] p-3 space-y-2";
     panel.innerHTML = `
       <div class="flex items-center justify-between gap-2">
-        <div class="font-bold text-xs flex items-center gap-1.5"><span>🧱</span><span>Micro-Form Vector &amp; Cell Inspector</span></div>
-        <button id="pmToggleOpen" class="text-[11px] px-1.5 py-0.5 rounded bg-slate-800 border border-slate-700 cursor-pointer">−</button>
+        <div class="font-bold text-xs flex items-center gap-1.5"><span>Micro-Form Vector &amp; Cell Inspector</span></div>
+        <button id="pmToggleOpen" class="text-[11px] px-1.5 py-0.5 rounded bg-[var(--muted-bg)] border border-[var(--border)] cursor-pointer">−</button>
       </div>
       <div id="pmBody" class="space-y-2">
-        <div id="pmStatusBadge" class="text-[10px] text-slate-400">Loading PMTiles manifest…</div>
+        <div id="pmStatusBadge" class="text-[10px] text-[var(--muted-foreground)]">Loading PMTiles manifest…</div>
         <div id="pmQuickCities" class="flex flex-wrap gap-1 max-h-16 overflow-y-auto"></div>
         <div class="grid grid-cols-2 gap-1.5 text-[11px]">
           <label class="flex items-center gap-1.5 cursor-pointer"><input id="pmChkDots" type="checkbox" checked> Dots (z6–11)</label>
@@ -247,10 +247,10 @@
           <label class="flex items-center gap-1.5 cursor-pointer"><input id="pmChkTess" type="checkbox"> Voronoi Plots (z13+)</label>
           <label class="flex items-center gap-1.5 cursor-pointer"><input id="pmChkStr" type="checkbox" checked> Streets (z9+)</label>
         </div>
-        <label class="block text-[10px] text-slate-300">H3 Hexagon Opacity: <span id="pmOpVal" class="font-mono">72%</span>
+        <label class="block text-[10px] text-[var(--muted-foreground)]">H3 Hexagon Opacity: <span id="pmOpVal" class="font-mono">72%</span>
           <input id="pmHexOp" type="range" min="0" max="1" step="0.05" value="0.72" class="w-full mt-0.5">
         </label>
-        <div id="pmFeatureInspector" class="text-[10px] leading-snug bg-slate-950/80 border border-slate-800 rounded-lg p-2 text-slate-200">
+        <div id="pmFeatureInspector" class="text-[10px] leading-snug bg-[var(--muted-bg)] border border-[var(--border)] rounded p-2 text-[var(--foreground)]">
           Zoom to <strong>z12+</strong> and click any building or Voronoi cell to inspect its embedded <code>3_morph</code> attributes &amp; parent H3 ID.
         </div>
       </div>

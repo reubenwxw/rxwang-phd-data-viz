@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" class="dark">
+<html lang="en" class="light">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -30,8 +30,9 @@
     .ds-tab.active { background: rgba(59,130,246,0.2); border-color: #3b82f6; color: #60a5fa; }
     th.sortable { cursor: pointer; user-select: none; white-space: nowrap; }
     th.sortable:hover { color: #60a5fa; }
-    #map { height: 390px; width: 100%; border-radius: 12px; background: #0d1322; }
+    #map { height: 390px; width: 100%; border-radius: 3px; background: #e9eef3; }
   </style>
+  <link rel="stylesheet" href="classic_2010s.css">
 </head>
 <body class="min-h-screen flex flex-col">
   <header class="sticky top-0 z-30 border-b border-[var(--border)] bg-[var(--card)]/95 backdrop-blur px-4 py-3 flex flex-wrap items-center justify-between gap-3">
@@ -43,9 +44,9 @@
       </div>
     </div>
     <div class="flex items-center gap-2 text-xs">
-      <a href="gnn_methods.html" class="px-2.5 py-1.5 rounded-lg bg-[var(--muted-bg)] border border-[var(--border)] hover:border-blue-500/40 transition">🧠 5 GNN Methods</a>
-      <a href="global_atlas.html" class="px-2.5 py-1.5 rounded-lg bg-[var(--muted-bg)] border border-[var(--border)] hover:border-blue-500/40 transition">🌍 H3 Atlas</a>
-      <button id="themeBtn" class="px-2.5 py-1.5 rounded-lg bg-[var(--muted-bg)] border border-[var(--border)] cursor-pointer">☀️</button>
+      <a href="gnn_methods.html" class="px-2.5 py-1.5 rounded-lg bg-[var(--muted-bg)] border border-[var(--border)] hover:border-blue-500/40 transition">5 GNN Methods</a>
+      <a href="global_atlas.html" class="px-2.5 py-1.5 rounded-lg bg-[var(--muted-bg)] border border-[var(--border)] hover:border-blue-500/40 transition">H3 Atlas</a>
+      <button id="themeBtn" class="px-2.5 py-1.5 rounded-lg bg-[var(--muted-bg)] border border-[var(--border)] cursor-pointer font-semibold">Dark</button>
     </div>
   </header>
 
@@ -91,11 +92,45 @@
     let searchTerm = '';
     let colorColIdx = -1;
     let map = null;
+    let baseLayerRef = null;
+    let labelLayerRef = null;
     let markersLayer = null;
 
+    function applyAppendixBasemap(isDark) {
+      if (!map) return;
+      if (baseLayerRef) { try { map.removeLayer(baseLayerRef); } catch (e) {} }
+      if (labelLayerRef) { try { map.removeLayer(labelLayerRef); } catch (e) {} }
+      const variant = isDark ? 'Dark' : 'Light';
+      baseLayerRef = L.tileLayer(`https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_${variant}_Gray_Base/MapServer/tile/{z}/{y}/{x}`, {
+        attribution: 'Tiles &copy; Esri &mdash; Esri, DeLorme, NAVTEQ',
+        maxNativeZoom: 16,
+        maxZoom: 18
+      }).addTo(map);
+      labelLayerRef = L.tileLayer(`https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_${variant}_Gray_Reference/MapServer/tile/{z}/{y}/{x}`, {
+        attribution: '',
+        maxNativeZoom: 16,
+        maxZoom: 18,
+        opacity: 0.85
+      }).addTo(map);
+      let tileLoads = 0, tileErrors = 0, fellBack = false;
+      baseLayerRef.on('tileload', () => { tileLoads++; });
+      baseLayerRef.on('tileerror', () => {
+        tileErrors++;
+        if (!fellBack && tileErrors >= 4 && tileLoads === 0) {
+          fellBack = true;
+          baseLayerRef.setUrl('https://tile.openstreetmap.org/{z}/{x}/{y}.png');
+          try { map.removeLayer(labelLayerRef); } catch (e) {}
+        }
+      });
+    }
+
     document.getElementById('themeBtn').onclick = () => {
-      document.documentElement.classList.toggle('light');
-      document.getElementById('themeBtn').textContent = document.documentElement.classList.contains('light') ? '🌙' : '☀️';
+      const html = document.documentElement;
+      const toDark = !html.classList.contains('dark');
+      html.classList.toggle('dark', toDark);
+      html.classList.toggle('light', !toDark);
+      document.getElementById('themeBtn').textContent = toDark ? 'Light' : 'Dark';
+      applyAppendixBasemap(toDark);
     };
 
     function parseNum(s) {
@@ -116,27 +151,7 @@
 
     function initMap() {
       map = L.map('map', { worldCopyJump: true, zoomControl: true }).setView([20, 12], 2);
-      const baseLayer = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}', {
-        attribution: 'Tiles &copy; Esri &mdash; Esri, DeLorme, NAVTEQ',
-        maxNativeZoom: 16,
-        maxZoom: 18
-      }).addTo(map);
-      const labelLayer = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Reference/MapServer/tile/{z}/{y}/{x}', {
-        attribution: '',
-        maxNativeZoom: 16,
-        maxZoom: 18,
-        opacity: 0.85
-      }).addTo(map);
-      let tileLoads = 0, tileErrors = 0, fellBack = false;
-      baseLayer.on('tileload', () => { tileLoads++; });
-      baseLayer.on('tileerror', () => {
-        tileErrors++;
-        if (!fellBack && tileErrors >= 4 && tileLoads === 0) {
-          fellBack = true;
-          baseLayer.setUrl('https://tile.openstreetmap.org/{z}/{x}/{y}.png');
-          try { map.removeLayer(labelLayer); } catch (e) {}
-        }
-      });
+      applyAppendixBasemap(document.documentElement.classList.contains('dark'));
       markersLayer = L.layerGroup().addTo(map);
     }
 

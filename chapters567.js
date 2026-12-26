@@ -220,7 +220,7 @@
       if (initialHash && typeof window.onPlanetaryTabActivated === "function") {
         window.onPlanetaryTabActivated(initialHash);
       }
-      console.log(`[✔] Planetary Atlas v${ATLAS.version} loaded (${ATLAS.cities.length} cities)`);
+      console.log(`[OK] Planetary Atlas v${ATLAS.version} loaded (${ATLAS.cities.length} cities)`);
     } catch (err) {
       console.error("[!] Failed to load atlas_v4_data.json:", err);
       document.querySelectorAll(".va-async-slot").forEach(el => {
@@ -525,7 +525,7 @@
       : "";
 
     const crossLinks = `<div class="pt-2 border-t border-[var(--border)] flex flex-wrap gap-1.5">
-        <button type="button" onclick="window.openGlobalAtlas({ city: '${esc(c.raw)}', layer: 'ease' })" class="w-full text-center px-2.5 py-1.5 rounded-lg bg-cyan-600/25 hover:bg-cyan-600/40 border border-cyan-500/45 text-cyan-300 text-[11px] font-bold cursor-pointer transition">🛰️ Explore ${esc(c.c)} H3 Hexagons (4-Zone Layer) →</button>
+        <button type="button" onclick="window.openGlobalAtlas({ city: '${esc(c.raw)}', layer: 'ease' })" class="w-full text-center px-2.5 py-1.5 rounded-lg bg-cyan-600/25 hover:bg-cyan-600/40 border border-cyan-500/45 text-cyan-300 text-[11px] font-bold cursor-pointer transition">Explore ${esc(c.c)} H3 Hexagons (4-Zone Layer) →</button>
         ${c.kept ? `<button onclick="window.inspectCityInTab('${esc(c.raw)}','ch6-clades')" class="px-2.5 py-1 rounded-lg bg-blue-600/20 hover:bg-blue-600/35 border border-blue-500/40 text-blue-300 text-[10px] font-bold cursor-pointer transition">Locate in Ch. 6 Morphospace →</button>
         <button onclick="window.inspectCityInTab('${esc(c.raw)}','ch7-era')" class="px-2.5 py-1 rounded-lg bg-purple-600/20 hover:bg-purple-600/35 border border-purple-500/40 text-purple-300 text-[10px] font-bold cursor-pointer transition">Locate in Ch. 7 Era Plot →</button>` : ""}
       </div>`;
