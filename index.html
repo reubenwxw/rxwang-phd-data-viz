@@ -266,7 +266,7 @@
               Chapter 4 • Methods Engine (29 Cities)
             </div>
             <button onclick="switchTab('data-maup')" data-tab="data-maup" class="nav-tab w-full text-left px-3 py-1.5 rounded-lg text-xs text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:bg-[var(--card-hover)] transition cursor-pointer flex items-center gap-2">
-              <span>§4.2.2 MAUP &amp; Hex Grids</span>
+              <span>§4.1–4.2.3 MAUP, Data &amp; OTUs</span>
             </button>
             <button onclick="switchTab('traditional-ahc')" data-tab="traditional-ahc" class="nav-tab w-full text-left px-3 py-1.5 rounded-lg text-xs text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:bg-[var(--card-hover)] transition cursor-pointer flex items-center gap-2">
               <span>§4.2.6 Building vs. Tissue</span>
@@ -278,13 +278,16 @@
               <span>§4.3.1–2 Speed &amp; Parsimony</span>
             </button>
             <button onclick="switchTab('tuned-k20')" data-tab="tuned-k20" class="nav-tab w-full text-left px-3 py-1.5 rounded-lg text-xs text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:bg-[var(--card-hover)] transition cursor-pointer flex items-center gap-2">
-              <span>§4.3.3 K=20 Detail</span>
+              <span>§4.3.3 K=20 &amp; Benchmark</span>
             </button>
             <button onclick="switchTab('xai-rural')" data-tab="xai-rural" class="nav-tab w-full text-left px-3 py-1.5 rounded-lg text-xs text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:bg-[var(--card-hover)] transition cursor-pointer flex items-center gap-2">
-              <span>§4.4.1–2 Rural &amp; Boyne</span>
+              <span>§4.4.1–2 XAI &amp; Boyne Valley</span>
             </button>
             <button onclick="switchTab('macro-ca')" data-tab="macro-ca" class="nav-tab w-full text-left px-3 py-1.5 rounded-lg text-xs text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:bg-[var(--card-hover)] transition cursor-pointer flex items-center gap-2">
-              <span>§4.4.3 CA Inpainting Sim</span>
+              <span>§4.4.3–5 Clades &amp; CA Sim</span>
+            </button>
+            <button onclick="switchTab('ch4-terrain')" data-tab="ch4-terrain" class="nav-tab w-full text-left px-3 py-1.5 rounded-lg text-xs text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:bg-[var(--card-hover)] transition cursor-pointer flex items-center gap-2">
+              <span>§4.5 Bare-Earth Controls</span>
             </button>
             <button onclick="switchTab('replacement-boundary')" data-tab="replacement-boundary" class="nav-tab w-full text-left px-3 py-1.5 rounded-lg text-xs text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:bg-[var(--card-hover)] transition cursor-pointer flex items-center gap-2">
               <span>§4.6 10-City Verdict</span>
@@ -341,7 +344,7 @@
 
       <!-- Compact Sidebar Footer -->
       <div class="p-3.5 border-t border-[var(--border)] text-[10px] text-[var(--muted-foreground)] space-y-0.5">
-        <div class="font-bold text-[var(--foreground)]">PhD Dissertation • v4.3 • <time datetime="2026-12-26">26 Dec 2026</time></div>
+        <div class="font-bold text-[var(--foreground)]">PhD Dissertation • v4.3 • <time datetime="2026-12-29">29 Dec 2026</time></div>
         <div>335 GaWC Cities • 1.17B Bldgs</div>
       </div>
     </aside>
@@ -412,12 +415,20 @@
       <div class="rounded-2xl border border-cyan-500/35 bg-gradient-to-r from-cyan-950/35 via-[var(--card)] to-rose-950/25 p-4 space-y-2.5 shadow-sm">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div class="flex items-center gap-2">
-            <span class="px-2 py-0.5 rounded-full text-[10px] font-mono font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/40">DRAFT v4.3 • UPDATED 26 DEC 2026</span>
-            <h2 class="text-sm font-black text-[var(--foreground)]">New in Dissertation v4.3 &amp; This Webapp</h2>
+            <span class="px-2 py-0.5 rounded-full text-[10px] font-mono font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/40">DRAFT v4.3 + PAPER 1 • UPDATED 29 DEC 2026</span>
+            <h2 class="text-sm font-black text-[var(--foreground)]">New in Dissertation v4.3, Chapter 4 &amp; Paper 1 Companion</h2>
           </div>
           <span class="text-[10px] font-mono text-[var(--muted-foreground)]">Click any card to jump straight in</span>
         </div>
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2 text-xs">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-2 text-xs">
+          <button type="button" onclick="switchTab('data-maup')" class="p-2.5 rounded-xl bg-[var(--muted-bg)] hover:bg-blue-500/15 border border-blue-500/30 text-left cursor-pointer transition">
+            <div class="font-bold text-blue-300">Ch. 4 &amp; Paper 1 Sync</div>
+            <div class="text-[10px] text-[var(--muted-foreground)] mt-0.5">3 hypotheses, tri-tier data (Fig. 4.4) &amp; 78× Voronoi dilation (Fig. 4.3)</div>
+          </button>
+          <button type="button" onclick="switchTab('ch4-terrain')" class="p-2.5 rounded-xl bg-[var(--muted-bg)] hover:bg-teal-500/15 border border-teal-500/30 text-left cursor-pointer transition">
+            <div class="font-bold text-teal-300">Ch. 4 §4.5 Bare-Earth</div>
+            <div class="text-[10px] text-[var(--muted-foreground)] mt-0.5">4-factor FiLM + barriers cut leakage −75% (Figs. 4.41–4.42)</div>
+          </button>
           <button type="button" onclick="switchTab('ch7-internal')" class="p-2.5 rounded-xl bg-[var(--muted-bg)] hover:bg-cyan-500/15 border border-cyan-500/30 text-left cursor-pointer transition">
             <div class="font-bold text-cyan-300">23,959 Secondary Centres</div>
             <div class="text-[10px] text-[var(--muted-foreground)] mt-0.5">Uncapped 5–75 km catalogue &amp; map markers for all 335 cities</div>
@@ -434,10 +445,6 @@
             <div class="font-bold text-amber-300">Fig. 5.8 &amp; K*=11 Atlas</div>
             <div class="text-[10px] text-[var(--muted-foreground)] mt-0.5">Core Redevelopment Index diagram &amp; 1.2 km constant-scale atlas</div>
           </button>
-          <button type="button" onclick="switchTab('ch7-internal')" class="p-2.5 rounded-xl bg-[var(--muted-bg)] hover:bg-purple-500/15 border border-purple-500/30 text-left cursor-pointer transition">
-            <div class="font-bold text-purple-300">Fig. 7.3 Spiky Polycentricity</div>
-            <div class="text-[10px] text-[var(--muted-foreground)] mt-0.5">P98 spike envelopes &amp; Santiago vs. LA vs. London vs. Tokyo</div>
-          </button>
         </div>
       </div>
 
@@ -445,7 +452,7 @@
       <div class="relative overflow-hidden rounded-2xl border border-blue-500/35 bg-gradient-to-br from-slate-900 via-[var(--card)] to-indigo-950/60 p-6 sm:p-8 shadow-xl">
         <div class="max-w-4xl space-y-3.5">
           <div class="inline-flex flex-wrap items-center gap-2 px-3 py-1 rounded-full text-[11px] font-bold bg-blue-500/15 text-blue-300 border border-blue-500/30">
-            Interactive Dissertation Platform • Draft v4.3 • Updated 26 Dec 2026 (R. X. Wang)
+            Interactive Dissertation &amp; Paper 1 Platform • Draft v4.3 • Updated 29 Dec 2026 (R. X. Wang)
           </div>
           <h1 class="text-2xl sm:text-3xl font-black tracking-tight text-[var(--foreground)] leading-tight">
             Are Global Cities Converging in Urban Form?
@@ -541,10 +548,10 @@
               </p>
             </div>
             <div class="flex flex-wrap gap-1.5 text-[11px]">
-              <button onclick="switchTab('data-maup')" class="px-2.5 py-1.5 rounded-lg bg-[var(--muted-bg)] hover:bg-blue-600/20 border border-[var(--border)] font-semibold cursor-pointer">§4.2.2 MAUP</button>
+              <button onclick="switchTab('data-maup')" class="px-2.5 py-1.5 rounded-lg bg-[var(--muted-bg)] hover:bg-blue-600/20 border border-[var(--border)] font-semibold cursor-pointer">§4.1–4.2 MAUP</button>
               <button onclick="switchTab('traditional-ahc')" class="px-2.5 py-1.5 rounded-lg bg-[var(--muted-bg)] hover:bg-blue-600/20 border border-[var(--border)] font-semibold cursor-pointer">§4.2.6 Dual α</button>
               <button onclick="switchTab('scaling-parsimony')" class="px-2.5 py-1.5 rounded-lg bg-[var(--muted-bg)] hover:bg-blue-600/20 border border-[var(--border)] font-semibold cursor-pointer">§4.3 Speed</button>
-              <button onclick="switchTab('macro-ca')" class="px-2.5 py-1.5 rounded-lg bg-[var(--muted-bg)] hover:bg-blue-600/20 border border-[var(--border)] font-semibold cursor-pointer">§4.4 CA Sim</button>
+              <button onclick="switchTab('ch4-terrain')" class="px-2.5 py-1.5 rounded-lg bg-[var(--muted-bg)] hover:bg-teal-600/20 border border-[var(--border)] font-semibold cursor-pointer">§4.5 Terrain</button>
               <button onclick="switchTab('replacement-boundary')" class="px-2.5 py-1.5 rounded-lg bg-blue-600 text-white font-bold cursor-pointer">§4.6 10-City Verdict →</button>
             </div>
           </div>
@@ -669,24 +676,56 @@
 
     </section>
 
-    <!-- TAB 1: DATA, MAUP & OTUS (§4.1 – §4.2) -->
+    <!-- TAB 1: DATA, MAUP & OTUS (§4.1 – §4.2.3) -->
     <section id="tab-data-maup" class="tab-pane hidden space-y-6">
 
       <div class="rounded-2xl border border-blue-500/35 bg-blue-500/10 p-4 sm:p-5 space-y-2 shadow-sm">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div class="flex flex-wrap items-center gap-2">
-            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-mono font-bold border bg-blue-500/20 border-blue-500/40 text-blue-300">Chapter 4 • §4.2.2</span>
-            <h2 class="text-base sm:text-lg font-black text-[var(--foreground)]">Operational Taxonomical Units & the Modifiable Areal Unit Problem (MAUP)</h2>
+            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-mono font-bold border bg-blue-500/20 border-blue-500/40 text-blue-300">Chapter 4 • §4.1–§4.2.3 • Paper 1 §§2–3.3</span>
+            <h2 class="text-base sm:text-lg font-black text-[var(--foreground)]">Theoretical Framing, Operational Taxonomic Units, MAUP &amp; Tri-Tier Spatial Data</h2>
           </div>
           <span class="text-[10px] font-mono uppercase tracking-wider text-[var(--muted-foreground)]">Overview → Filter → Details</span>
         </div>
         <p class="text-xs sm:text-[13px] text-[var(--foreground)]/90 leading-relaxed">
-          <strong class="text-blue-300">What the data are seeing:</strong> Administrative boundaries and Voronoi building plots change shape wildly between dense city centres and open farmland, making cross-city comparisons unstable. A fixed quasi-equal-area H3 hexagonal grid (~0.74 km² per cell) holds the spatial ruler constant across every continent.
+          <strong class="text-blue-300">What the data are seeing:</strong> Administrative boundaries (e.g., 105 km² <em>Ville de Paris</em> vs. province-scale Chinese <em>Zhíxiáshì</em>) and Voronoi building plots dilate up to <strong>78.0×</strong> in rural fringes (Paris), while national cadastres split party walls that satellite footprints merge. Standardising onto 150 × 150 km city-region windows and geodesic H3 hexagons (~0.737 km² Res 8 / ~0.105 km² Res 9, normalised to exact geodesic cell area) holds the spatial ruler constant worldwide.
         </p>
         <p class="text-[11px] text-[var(--muted-foreground)] leading-relaxed">
-          <strong>How to read &amp; interact:</strong> Drag the Grid Scale and Offset sliders below to watch how measured Floor-Area Ratio (FAR) and Building Coverage Ratio (BCR) shift under shifting boundaries, illustrating why I adopt a quasi-equal-area H3 hexagonal lattice.
+          <strong>How to read &amp; interact:</strong> Expand the theoretical &amp; pragmatic bridge below, drag the MAUP scale/offset sliders to watch density variance shift, and zoom into the 10-city Voronoi dilation chart (Figure 4.3 / Paper Fig. 1) and Glasgow tri-tier infrastructure comparison (Figure 4.4).
         </p>
       </div>
+
+      <!-- Collapsible Theoretical Hypotheses & 6 Pragmatic Assumptions Bridge (§4.1) -->
+      <details class="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-4 sm:p-5 shadow-sm">
+        <summary class="flex flex-wrap items-center justify-between gap-2 cursor-pointer select-none list-none">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="px-2 py-0.5 rounded-full text-[10px] font-mono font-bold bg-indigo-500/15 text-indigo-300 border border-indigo-500/35">Ch. 4 §4.1 &amp; §4.1.1 • Paper §2</span>
+            <h3 class="text-sm font-black text-[var(--foreground)]">Three Empirical Hypotheses &amp; Six Pragmatic Assumptions Guiding the Pipeline</h3>
+          </div>
+          <span class="text-[11px] font-mono text-[var(--muted-foreground)]">Expand / Collapse ▾</span>
+        </summary>
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 mt-4 text-xs">
+          <div class="p-3.5 rounded-xl bg-[var(--muted-bg)] border border-[var(--border)] space-y-2">
+            <div class="font-black text-blue-300 uppercase text-[11px] tracking-wider">Three Overarching Empirical Hypotheses (Ch. 2 → Ch. 4–7)</div>
+            <ul class="space-y-1.5 text-[var(--muted-foreground)] list-disc pl-4">
+              <li><strong class="text-[var(--foreground)]">Convergence / Homogenisation:</strong> Global City Theory (Friedmann, Sassen), reflexive modernism, <em>non-places</em>, and <em>The Generic City</em> posit corporate steel-and-glass core convergence under transnational capital.</li>
+              <li><strong class="text-[var(--foreground)]">Spatial Inequality (Chicago vs. LA School):</strong> Tests classic concentric monocentric gradients against postmodern fragmented polycentric sprawl (<em>Keno capitalism</em>) across continents and eras.</li>
+              <li><strong class="text-[var(--foreground)]">Local Mediation, Postcoloniality &amp; Planetary Differentiation:</strong> Glocalisation, postcolonial <em>worlding</em>, planetary urbanisation, and Chinese <em>spatial genes</em> argue regional geography, colonial histories, and everyday <em>mêtis</em> continually differentiate built form.</li>
+            </ul>
+          </div>
+          <div class="p-3.5 rounded-xl bg-[var(--muted-bg)] border border-[var(--border)] space-y-2">
+            <div class="font-black text-emerald-300 uppercase text-[11px] tracking-wider">Six Pragmatic Operational Assumptions (Ch. 3 → Ch. 4)</div>
+            <ol class="space-y-1 text-[var(--muted-foreground)] list-decimal pl-4">
+              <li><strong class="text-[var(--foreground)]">Pragmatic Mediation:</strong> Built form exists independently yet is known through shared human experience (Morgan, 2014).</li>
+              <li><strong class="text-[var(--foreground)]">Beyond Pixel Rasters:</strong> Binary built-up rasters cannot separate historic European perimeter blocks from modernist tower-in-the-park estates.</li>
+              <li><strong class="text-[var(--foreground)]">Geometric Characters:</strong> Buildings, streets, and plots decompose into measurable homologous characters across six morphometric domains.</li>
+              <li><strong class="text-[var(--foreground)]">Heuristic, Not Biological Law:</strong> Urban types are engineered pattern-recognition constructs (Scheer, 2016), never literal urban "species".</li>
+              <li><strong class="text-[var(--foreground)]">Anti-"God Trick":</strong> All spatial datasets embed institutional biases and "thin simplifications" (Haraway, 1988; Scott, 1998) requiring explicit audits.</li>
+              <li><strong class="text-[var(--foreground)]">Qualitative Pairing:</strong> Quantitative morphometrics measures physical <em>locale</em> and must be paired with visual analytics, historical context, and lived <em>sense of place</em>.</li>
+            </ol>
+          </div>
+        </div>
+      </details>
 
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
         
@@ -694,14 +733,14 @@
         <div class="lg:col-span-7 bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 space-y-4">
           <div class="flex items-center justify-between">
             <h3 class="text-base font-bold text-[var(--foreground)] flex items-center gap-2">
-              Interactive MAUP Demonstrator (Scale &amp; Zoning Effects)
+              Interactive MAUP Demonstrator (Scale &amp; Zoning Effects — Fig. 4.1)
             </h3>
             <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-blue-500/15 text-blue-400 border border-blue-500/30">
               Live Synthetic Simulator
             </span>
           </div>
           <p class="text-xs text-[var(--muted-foreground)]">
-            Openshaw's Modifiable Areal Unit Problem (MAUP) demonstrates how arbitrary boundaries distort spatial statistics. Adjust the grid resolution (Scale Effect) and spatial offset (Zoning Effect) to observe live changes in computed density variance and spatial autocorrelation.
+            Openshaw's Modifiable Areal Unit Problem (MAUP) sits between the ecological fallacy of coarse zones and the atomistic fallacy of isolated buildings. Adjust the grid resolution (Scale Effect) and spatial offset (Zoning Effect) to observe live changes in computed density variance and spatial autocorrelation.
           </p>
 
           <!-- Interactive Sliders -->
@@ -737,38 +776,66 @@
             </div>
           </div>
 
-          <!-- Invariance Proof Note -->
-          <div class="p-3 bg-blue-500/10 border border-blue-500/20 rounded-xl text-xs space-y-1">
-            <div class="font-bold text-blue-300">The "Party-Wall vs. Monolithic Block" Digitisation Invariance</div>
+          <!-- Invariance & Geodesic Grid Proof Note -->
+          <div class="p-3 bg-blue-500/10 border border-blue-500/20 rounded-xl text-xs space-y-1.5">
+            <div class="font-bold text-blue-300">Geodesic H3 vs. Square/Mollweide Grids &amp; Party-Wall Invariance (§4.2.2–§4.2.3)</div>
             <p class="text-[var(--muted-foreground)]">
-              Whether a Victorian terrace is mapped as 30 joined rowhouses (UK OS MasterMap) or 1 merged building block (post-colonial cadastres or satellite footprints), aggregating onto geodesic H3 Res 8 hexagonal cells leaves cell-level Building Coverage Ratio (BCR), Floor Area Ratio (FAR), and total built mass <strong>completely invariant</strong>.
+              Unlike square grids (Rook distance <em>d</em> vs. diagonal √2<em>d</em> anisotropy) or cylindrical <code>GHSL</code> 100 m Mollweide rasters (which shear obliquely at high latitudes such as Glasgow, 55.86° N), Uber's isotropic H3 lattice pairs six equidistant neighbours with exact geodesic area normalisation (correcting H3's ~21–23% quasi-equal-area icosahedral variation). Whether a terrace is mapped as 30 party-wall rowhouses (OS MasterMap) or 1 merged roof block, cell-level BCR, FAR, built volume, and intersection density remain <strong>invariant</strong>.
+            </p>
+          </div>
+
+          <!-- NEW: Figure 4.3 / Paper 1 Fig. 1 — 10-City Voronoi Dilation Ratios -->
+          <div class="border border-[var(--border)] rounded-xl overflow-hidden bg-slate-950 p-2 space-y-2">
+            <div class="flex items-center justify-between px-1">
+              <span class="text-[11px] font-bold text-amber-300">Figure 4.3 / Paper 1 Fig. 1: 10-City Rural Voronoi Ballooning Ratios (up to 78.0×)</span>
+              <button type="button" onclick="openPlateLightbox('images/fig1_voronoi_dilation_ballooning.png', 'Figure 4.3 / Paper 1 Fig. 1: Morphological Voronoi Cell Dilation Ratios Across Ten Global Metropolises', 'Median rural versus median urban-core Voronoi tessellation area ratios across ten metropolises, ranging from 1.9× (Shanghai) and 8.6× (Hong Kong) up to 63.2× (Glasgow) and 78.0× (Paris) relative to fixed geodesic hexagonal cells (1.0× dashed line).', 'Chapter 4 §4.2.2 • Paper 1 §3.2')" class="px-2 py-0.5 rounded bg-amber-500/20 border border-amber-500/40 text-amber-300 text-[10px] font-bold cursor-pointer">Zoom</button>
+            </div>
+            <button type="button" onclick="openPlateLightbox('images/fig1_voronoi_dilation_ballooning.png', 'Figure 4.3 / Paper 1 Fig. 1: Morphological Voronoi Cell Dilation Ratios Across Ten Global Metropolises', 'Median rural versus median urban-core Voronoi tessellation area ratios across ten metropolises, ranging from 1.9× (Shanghai) and 8.6× (Hong Kong) up to 63.2× (Glasgow) and 78.0× (Paris) relative to fixed geodesic hexagonal cells (1.0× dashed line).', 'Chapter 4 §4.2.2 • Paper 1 §3.2')" class="block w-full bg-white rounded-lg overflow-hidden cursor-pointer">
+              <img src="images/fig1_voronoi_dilation_ballooning.png" alt="Morphological Voronoi cell dilation ratios across ten global metropolises" loading="lazy" class="w-full h-auto max-h-[300px] object-contain mx-auto" />
+            </button>
+            <p class="text-[10px] text-center text-[var(--muted-foreground)]">
+              Median rural vs. core Voronoi plot area inflates 19.8×–78.0× across eight of ten cities (78.0× Paris, 63.2× Glasgow, 53.8× Mumbai, 39.2× Sydney, 20.2× Toronto) versus fixed geodesic H3 cells (1.0×).
             </p>
           </div>
         </div>
 
-        <!-- Right: OTUs & Data Infrastructure -->
+        <!-- Right: OTUs & Tri-Tier Spatial Data Infrastructure -->
         <div class="lg:col-span-5 space-y-4">
           <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 space-y-3">
             <h3 class="text-base font-bold text-[var(--foreground)] flex items-center gap-2">
-              Operational Taxonomic Units (OTUs)
+              Five Regional OTU Requirements (Dibble et al., 2017/2019)
             </h3>
-            <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">
-              In biological taxonomy, an OTU is the fundamental terminal taxon. Dibble et al. (2017) specified five requirements for an urban morphometric OTU: (1) unambiguous boundaries, (2) complete spatial coverage without voids, (3) invariance to administrative borders, (4) computational tractability at scale, and (5) cross-national comparability.
-            </p>
-            <div class="border border-[var(--border)] rounded-xl overflow-hidden bg-slate-950 p-1">
-              <img src="images/ch4_glasgow_otus_and_data_sources.png" alt="Glasgow OTUs and Data Sources" class="w-full h-auto rounded-lg" />
-              <p class="text-[10px] text-center text-[var(--muted-foreground)] mt-1.5">
-                <strong>Chapter 4 OTU Comparison (§4.2.2; see Figures 4.2–4.5):</strong> Operational Taxonomic Units in Glasgow: Traditional Voronoi (Gt) vs Multi-Scale H3 DGGS (Gh).
+            <ol class="text-xs text-[var(--muted-foreground)] leading-relaxed list-decimal pl-4 space-y-1">
+              <li>Defined strictly by physical spatial geometry rather than political borders;</li>
+              <li>Exhaustive and space-filling across the entire 150 × 150 km domain;</li>
+              <li>Matched to human scale of habitation and plot control (Res 8 walkability shed &amp; Res 9 street-block grain);</li>
+              <li>Carrying an unambiguous, reproducible topological neighbourhood ($k = 6$);</li>
+              <li>Invariant across historical eras and geographical cultures.</li>
+            </ol>
+            <div class="border border-[var(--border)] rounded-xl overflow-hidden bg-slate-950 p-1.5 space-y-1.5">
+              <div class="flex items-center justify-between px-1">
+                <span class="text-[10px] font-bold text-blue-300">Figure 4.4: Tri-Tier Spatial Data Harmonisation (Glasgow)</span>
+                <button type="button" onclick="openPlateLightbox('images/fig_data_sources_glasgow.png', 'Figure 4.4: Operational Taxonomic Units (OTUs) and Tri-Tier Spatial Infrastructure Harmonisation in Central Glasgow', 'Compares authoritative cadastral party-wall footprints, OpenStreetMap crowdsourcing, and globally harmonised machine-learning footprints aggregated onto geodesic H3 cells in Central Glasgow.', 'Chapter 4 §4.2.3')" class="px-2 py-0.5 rounded bg-blue-500/20 border border-blue-500/40 text-blue-300 text-[10px] font-bold cursor-pointer">Zoom</button>
+              </div>
+              <button type="button" onclick="openPlateLightbox('images/fig_data_sources_glasgow.png', 'Figure 4.4: Operational Taxonomic Units (OTUs) and Tri-Tier Spatial Infrastructure Harmonisation in Central Glasgow', 'Compares authoritative cadastral party-wall footprints, OpenStreetMap crowdsourcing, and globally harmonised machine-learning footprints aggregated onto geodesic H3 cells in Central Glasgow.', 'Chapter 4 §4.2.3')" class="block w-full bg-white rounded-lg overflow-hidden cursor-pointer">
+                <img src="images/fig_data_sources_glasgow.png" alt="Figure 4.4 Tri-Tier Spatial Data Infrastructure Harmonisation in Central Glasgow" loading="lazy" class="w-full h-auto rounded-lg" />
+              </button>
+              <p class="text-[10px] text-center text-[var(--muted-foreground)]">
+                <strong>Figure 4.4 (§4.2.3):</strong> Tri-Tier Spatial Infrastructure Harmonisation in Central Glasgow.
               </p>
             </div>
           </div>
 
-          <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 space-y-2 text-xs">
-            <h4 class="font-bold text-sm text-[var(--foreground)]">Three-Tier Data Quality Hierarchy</h4>
+          <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 space-y-2.5 text-xs">
+            <h4 class="font-bold text-sm text-[var(--foreground)]">Tri-Tier Data Political Economy &amp; Global Synthesis (§4.2.3 / Paper §3.3)</h4>
             <div class="space-y-1.5 text-[var(--muted-foreground)]">
-              <div class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-emerald-400"></span> <strong>Tier 1 (Authoritative Cadastres):</strong> Great Britain OS MasterMap, Dutch BAG, French IGN BD TOPO (explicit party walls).</div>
-              <div class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-blue-400"></span> <strong>Tier 2 (OpenStreetMap Crowdsourcing):</strong> Heterogeneous tag density, variable completeness across global South.</div>
-              <div class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-purple-400"></span> <strong>Tier 3 (Satellite AI Outlines):</strong> Microsoft Global ML Footprints &amp; Google Open Buildings (merged roof envelopes, no party walls).</div>
+              <div class="flex items-start gap-2"><span class="w-2 h-2 rounded-full bg-emerald-400 mt-1.5 shrink-0"></span> <div><strong class="text-[var(--foreground)]">Tier 1 — National Cadastres:</strong> OS <em>MasterMap</em> (&gt;£17.59/km² historical fee), Dutch <code>3D BAG</code>, IGN <code>BD TOPO</code>. High fidelity &amp; party walls, but stacked station canopies, commercial paywalls, and China <code>GCJ-02/BD-09</code> shifts.</div></div>
+              <div class="flex items-start gap-2"><span class="w-2 h-2 rounded-full bg-blue-400 mt-1.5 shrink-0"></span> <div><strong class="text-[var(--foreground)]">Tier 2 — OpenStreetMap (VGI):</strong> Unified tags, &gt;80% arterial completeness, yet tracks HDI &amp; corporate campaigns; minor lanes &amp; subsurface tunnels require surface vehicular filtering.</div></div>
+              <div class="flex items-start gap-2"><span class="w-2 h-2 rounded-full bg-purple-400 mt-1.5 shrink-0"></span> <div><strong class="text-[var(--foreground)]">Tier 3 — Standalone AI &amp; 3D DSMs:</strong> Microsoft ML, <code>3D-GloBFP</code>, <code>WSF3D</code>, <code>CNBH-10m</code> leave cross-border seams (Hong Kong–Shenzhen, Singapore–Johor Bahru).</div></div>
+            </div>
+            <div class="p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/30 space-y-1 text-[11px]">
+              <div class="font-bold text-emerald-300">Three Harmonised Global Open-Research Inputs Used Here:</div>
+              <div class="text-[var(--muted-foreground)]"><strong>1. Buildings:</strong> <em>GlobalBuildingAtlas</em> (Zhu et al., 2025; 2.75B LoD1 polygons with PlanetScope-fused heights; cf. <em>OpenBuildingMap</em> 2.7B). <strong>2. Streets:</strong> <code>GRIP4</code> (5 harmonised surface vehicular classes, no tunnels/uneven footpaths). <strong>3. Physical Geography:</strong> <code>FABDEM v1-2</code> bare-earth DEM + JRC <code>GSW v1.4</code> (1984–2021) + OSM coastlines.</div>
             </div>
           </div>
         </div>
@@ -829,7 +896,7 @@
               <div class="flex justify-between"><span>Contextual R² (Q3):</span> <span id="r2Q3Val" class="text-purple-400 font-bold">0.4164</span></div>
               <div class="flex justify-between"><span>Dual Harmonic R²:</span> <span id="r2HarmVal" class="text-amber-400 font-bold">0.4143</span></div>
               <div class="flex justify-between"><span>Calinski-Harabasz (CH):</span> <span id="chVal" class="text-emerald-400 font-bold">757.1</span></div>
-              <div class="flex justify-between"><span>Davies-Bouldin (DB):</span> <span id="dbVal" class="text-rose-400 font-bold">2.148</span></div>
+              <div class="flex justify-between"><span>Davies-Bouldin (DB):</span> <span id="dbVal" class="text-rose-400 font-bold">2.6726</span></div>
             </div>
 
             <p class="text-[11px] text-[var(--muted-foreground)] italic">
@@ -897,17 +964,14 @@
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
         <div class="lg:col-span-7 bg-[var(--card)] border border-emerald-500/35 rounded-2xl p-4 sm:p-5 space-y-2.5 shadow-sm">
           <div class="flex flex-wrap items-center gap-2">
-            <span class="px-2 py-0.5 rounded-full text-[10px] font-mono font-bold bg-emerald-500/15 border border-emerald-500/40 text-emerald-300">UPDATED IN v4.3 • Ch. 4 §4.2.6, §4.4.4 &amp; App. B</span>
-            <h3 class="text-sm font-black text-[var(--foreground)]">Explicit Operational Definitions &amp; Singapore C5 Height Sanitisation</h3>
+            <span class="px-2 py-0.5 rounded-full text-[10px] font-mono font-bold bg-emerald-500/15 border border-emerald-500/40 text-emerald-300">UPDATED IN v4.3 • Ch. 4 §4.2.6, §4.4.4, App. B &amp; Paper §§3.3–3.4</span>
+            <h3 class="text-sm font-black text-[var(--foreground)]">Code-Executed Muratorian Set Rules &amp; Singapore Tile-Height Sanitisation</h3>
           </div>
           <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">
-            <strong>Historical Relicts (25.58%):</strong> Identified strictly in Stage 6 (<code>stage6_italian_morphology_ahc.py</code>) as building footprints assigned to a historical/low-rise building clade sitting inside a mismatched younger or taller surrounding tissue zone without crossing the vertical-outlier threshold.
+            <strong>6×6 Congruence Rules (<em>synchronic morphological proxies</em>, no archival dates):</strong> Separate <em>K</em> = 6 clustering on Channel A (<em>B</em>₁ detached, <em>B</em>₂ row/terraced, <em>B</em>₃ mid-rise linear, <em>B</em>₄ perimeter/courtyard, <em>B</em>₅ high-rise tower/slab, <em>B</em>₆ nodal/industrial) and Channel B (<em>T</em>₁ historic, <em>T</em>₂ perimeter, <em>T</em>₃ serial row, <em>T</em>₄ planned superblock, <em>T</em>₅ diffuse suburban, <em>T</em>₆ industrial/campus) classifies every building via set membership: <strong>Congruent Base Fabric (39.48%)</strong>, <strong>Speculative Vertical / Nodal Insertions (20.74%: <em>B</em> ∈ {<em>B</em>₅, <em>B</em>₆} ∧ <em>T</em> ∈ {<em>T</em>₁, <em>T</em>₂, <em>T</em>₃, <em>T</em>₅})</strong>, <strong>Historical Relicts (25.58%: <em>B</em> ∈ {<em>B</em>₁, <em>B</em>₂, <em>B</em>₄} ∧ <em>T</em> ∈ {<em>T</em>₄, <em>T</em>₆})</strong>, and <strong>Transitional / Hybrid Accretion (14.20%)</strong>.
           </p>
           <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">
-            <strong>Speculative Vertical / Special Nodal Insertions (20.74%):</strong> Flagged where a footprint's standardised height or massing breaks sharply upward above its enclosing tissue's baseline envelope, isolating contemporary tower insertions and special nodal complexes.
-          </p>
-          <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">
-            <strong>Singapore C5 Grid-Tile Sanitisation:</strong> Eliminates GlobalBuildingAtlas <code>0.2° × 0.2°</code> sentinel-height contamination in Singapore's Traditional Typology dendrogram and 2-page map plate (right).
+            <strong>Singapore Tile-Height Sanitisation (Figs. 4.8–4.9; Paper §3.3):</strong> Imputing <strong>574,221</strong> non-positive sentinel-height buildings (<strong>25.01%</strong> of Singapore's 2,295,627-building window) in <code>0.2° × 0.2°</code> <em>GlobalBuildingAtlas</em> tiles to the city median (<strong>4.38 m</strong>) removes a spurious 568,033-building (24.74%) rectangular Johor Bahru–NE Singapore cluster, cutting longitudinal seam Total Variation Distance to <strong>TVD = 0.035</strong> across macro archetypes (<strong>0.126</strong> across all 15 clusters).
           </p>
         </div>
         <div class="lg:col-span-5 bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 space-y-2.5 shadow-sm">
@@ -994,40 +1058,52 @@
             The MultiScaleUrbanGNN operates simultaneously across both hexagonal scales. Intra-scale message passing gathers local 6-neighbor topology, while cross-scale multi-head attention fuses child-level variance with parent-level massing into a 32-dimensional unit-invariant latent manifold.
           </p>
 
-          <!-- Interactive GNN Flowchart -->
+          <!-- Interactive GNN Flowchart (5 Mechanisms: Figs. 4.18–4.22 / Paper §3.5) -->
           <div class="space-y-2 text-xs">
-            <div class="p-3 rounded-xl bg-blue-500/10 border border-blue-500/30 flex items-center justify-between">
+            <div class="p-2.5 rounded-xl bg-blue-500/10 border border-blue-500/30 flex items-center justify-between gap-2">
               <div>
-                <div class="font-bold text-blue-300">1. Dual-Scale Node Extraction (45 Channels)</div>
-                <div class="text-[11px] text-[var(--muted-foreground)]">Extracts BCR, FAR, mean/max height, orientation entropy, RVI, and street network density.</div>
+                <div class="font-bold text-blue-300">1. Local Aggregation (GraphSAGE — Fig. 4.18)</div>
+                <div class="text-[11px] text-[var(--muted-foreground)]">Aggregates 45 channels (40 built/street + 5 vacancy) across 6 equidistant 1-ring neighbours at Res 8 &amp; Res 9.</div>
               </div>
-              <span class="px-2 py-1 rounded bg-blue-500/20 text-blue-400 font-mono font-bold">Dim: 45</span>
+              <span class="px-2 py-1 rounded bg-blue-500/20 text-blue-400 font-mono font-bold shrink-0">45-D</span>
             </div>
 
-            <div class="p-3 rounded-xl bg-purple-500/10 border border-purple-500/30 flex items-center justify-between">
+            <div class="p-2.5 rounded-xl bg-purple-500/10 border border-purple-500/30 flex items-center justify-between gap-2">
               <div>
-                <div class="font-bold text-purple-300">2. Hexagonal Message-Passing (Graph Attention)</div>
-                <div class="text-[11px] text-[var(--muted-foreground)]">Invariant 6-neighbor ring convolution.</div>
+                <div class="font-bold text-purple-300">2. Anisotropic Context (GATv2Conv — Fig. 4.19)</div>
+                <div class="text-[11px] text-[var(--muted-foreground)]">Two-ring attention up-weights continuous corridors and down-weights physical barriers (e.g., River Clyde).</div>
               </div>
-              <span class="px-2 py-1 rounded bg-purple-500/20 text-purple-400 font-mono font-bold">2 Layers</span>
+              <span class="px-2 py-1 rounded bg-purple-500/20 text-purple-400 font-mono font-bold shrink-0">2 Rings</span>
             </div>
 
-            <div class="p-3 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-between">
+            <div class="p-2.5 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-between gap-2">
               <div>
-                <div class="font-bold text-amber-300">3. Cross-Scale Attention Pooling</div>
-                <div class="text-[11px] text-[var(--muted-foreground)]">Multi-head attention maps 7 child Res 9 embeddings to parent Res 8 latent coordinates.</div>
+                <div class="font-bold text-amber-300">3. Cross-Scale Attention Pooling (Fig. 4.20)</div>
+                <div class="text-[11px] text-[var(--muted-foreground)]">Aggregates 7 Res-9 children into each Res-8 parent unaffected by H3's 19.1° aperture-7 rotation.</div>
               </div>
-              <span class="px-2 py-1 rounded bg-amber-500/20 text-amber-400 font-mono font-bold">4 Heads</span>
+              <span class="px-2 py-1 rounded bg-amber-500/20 text-amber-400 font-mono font-bold shrink-0">7 Children</span>
             </div>
 
-            <div class="p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-between">
+            <div class="p-2.5 rounded-xl bg-cyan-500/10 border border-cyan-500/30 flex items-center justify-between gap-2">
               <div>
-                <div class="font-bold text-emerald-300">4. Unit-Invariant Latent Manifold (z_i in R^32)</div>
-                <div class="text-[11px] text-[var(--muted-foreground)]">Clustering ready representation space for hierarchical taxonomy discovery (K=20).</div>
+                <div class="font-bold text-cyan-300">4. Gated Multi-Scale Fusion (Fig. 4.21)</div>
+                <div class="text-[11px] text-[var(--muted-foreground)]">Learnable sigmoid gate blends meso- and micro-scale representations into 32-D embeddings (z<sub>v</sub>).</div>
               </div>
-              <span class="px-2 py-1 rounded bg-emerald-500/20 text-emerald-400 font-mono font-bold">Dim: 32</span>
+              <span class="px-2 py-1 rounded bg-cyan-500/20 text-cyan-400 font-mono font-bold shrink-0">Dim: 32</span>
+            </div>
+
+            <div class="p-2.5 rounded-xl bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-between gap-2">
+              <div>
+                <div class="font-bold text-emerald-300">5. Self-Supervised GraphMAE Cosine Loss (Fig. 4.22)</div>
+                <div class="text-[11px] text-[var(--muted-foreground)]">Masks 35% of nodes per step; unscaled cosine loss (γ = 1; λ₉ = 0.50 at K=13, 0.85 at tuned K=20).</div>
+              </div>
+              <span class="px-2 py-1 rounded bg-emerald-500/20 text-emerald-400 font-mono font-bold shrink-0">35% Mask</span>
             </div>
           </div>
+
+          <a href="gnn_methods.html" class="w-full inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-bold text-xs shadow-md transition">
+            Launch Live 5-Mechanism Glasgow H3 Lab (gnn_methods.html) ↗
+          </a>
         </div>
       </div>
     </section>
@@ -1101,20 +1177,51 @@
             <div class="text-[10px] text-emerald-300/80">O(M) linear nodes (M ≈ 15,693 cells). 2,406× compression, 100% space coverage.</div>
           </div>
         </div>
+        <div class="p-3 rounded-xl bg-[var(--muted-bg)] border border-[var(--border)] text-[11px] text-[var(--muted-foreground)] leading-relaxed">
+          <strong class="text-[var(--foreground)]">29-City Cohort Benchmark Summary (Table 4.1 / Paper Table 1):</strong> Across <strong>101,205,119</strong> footprints condensed to <strong>874,937</strong> Res-8 / <strong>3,699,548</strong> Res-9 hexagons (<strong>115.7×</strong> reduction), disk storage compresses <strong>252.6×</strong> (<code>124.8 GB → 494.0 MB</code>) and contextual lag pooling accelerates <strong>97.8×</strong> (<code>36.5 h → 22.4 min</code>; <code>30.6 s</code> Glasgow). Note: the exact full-cohort float64 condensed pairwise matrix for 874,937 Res-8 cells is <code>3.06 TB</code> (13,380× below <code>41.0 PB</code>), whereas <code>1.53 GB</code> reflects compact/per-batch benchmark storage.
+        </div>
       </div>
 
-      <!-- Occam's Razor Parsimony Atlas Viewer -->
-      <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 space-y-3">
-        <h3 class="text-base font-bold text-[var(--foreground)] flex items-center gap-2">
-          Occam's Razor &amp; Queen-3 Parsimony Analysis
-        </h3>
+      <!-- Occam's Razor Parsimony Table & Atlas Viewer -->
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h3 class="text-base font-bold text-[var(--foreground)] flex items-center gap-2">
+            Occam's Razor &amp; Queen-3 Parsimony Analysis (Table 4.4 / Paper Table 3; Figs. 4.23–4.24)
+          </h3>
+          <span class="px-2.5 py-0.5 rounded-full text-[10px] font-mono font-bold bg-emerald-500/15 text-emerald-300 border border-emerald-500/35">4,082 Matched H3 Res-8 Cells</span>
+        </div>
         <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">
-          Comparing nested spatial models using Akaike Information Criterion (AIC) and Bayesian Information Criterion (BIC) proves that Voronoi Queen-3 contextual lags introduce severe statistical redundancy (ΔBIC = +2,382.5; auxiliary VIF 1.06–1.78 with native H3 absorbing up to 43.7% of Queen-3 height and coverage variance) without increasing out-of-sample morphological predictive power.
+          In Central Glasgow (George Square / Merchant City), a 55-plot Queen-3 Voronoi neighbourhood spans <strong>508 m × 669 m</strong>—fitting inside a single <strong>922.7 m</strong> H3 Resolution 8 hexagon (Figure 4.23). Across 4,082 matched cells (120,000 buildings across Glasgow, Paris, Chicago, and Singapore), adding one H3 1-ring lag (<strong>M1</strong>) outperforms Voronoi Queen-3 (<strong>M2</strong>) by <strong>ΔBIC = +2,382.5</strong> and cuts 5-fold CV RMSE by <strong>21.3%</strong>; layering Queen-3 onto M1 (<strong>M3</strong>) adds just <strong>+0.26%</strong> adjusted <em>R</em>² for 36.5 hours of extra compute.
         </p>
+
+        <div tabindex="0" role="region" aria-labelledby="occam-table-caption" class="overflow-x-auto border border-[var(--border)] rounded-xl">
+          <table class="w-full text-left text-xs font-mono">
+            <caption id="occam-table-caption" class="sr-only">Table 4.4: Occam's Razor Spatial Lag Regression Benchmark Across 4,082 Matched H3 Resolution 8 Cells</caption>
+            <thead class="bg-[var(--muted-bg)] text-[var(--muted-foreground)] border-b border-[var(--border)]">
+              <tr>
+                <th scope="col" class="p-2.5">Model</th>
+                <th scope="col" class="p-2.5">Specification</th>
+                <th scope="col" class="p-2.5 text-right">k</th>
+                <th scope="col" class="p-2.5 text-right">R²</th>
+                <th scope="col" class="p-2.5 text-right">BIC (↓)</th>
+                <th scope="col" class="p-2.5 text-right">ΔBIC vs. M1</th>
+                <th scope="col" class="p-2.5 text-right">5-Fold RMSE</th>
+                <th scope="col" class="p-2.5">Verdict (Kass &amp; Raftery, 1995)</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-[var(--border)]">
+              <tr><th scope="row" class="p-2.5 font-bold">M0</th><td class="p-2.5">Native Hex intrinsic (no lags)</td><td class="p-2.5 text-right">7</td><td class="p-2.5 text-right">0.8250</td><td class="p-2.5 text-right">−13,186.4</td><td class="p-2.5 text-right text-rose-400">+2,426.7</td><td class="p-2.5 text-right">0.2015</td><td class="p-2.5">Very strong evidence against (&gt;10)</td></tr>
+              <tr class="bg-emerald-500/10"><th scope="row" class="p-2.5 font-bold text-emerald-300">M1</th><td class="p-2.5 font-bold text-emerald-300">Native Hex + H3 1-Ring lag</td><td class="p-2.5 text-right font-bold">10</td><td class="p-2.5 text-right font-bold text-emerald-300">0.9040</td><td class="p-2.5 text-right font-bold">−15,613.1</td><td class="p-2.5 text-right font-bold text-emerald-300">0.0</td><td class="p-2.5 text-right font-bold">0.1580</td><td class="p-2.5 font-bold text-emerald-300">Optimal parsimonious model</td></tr>
+              <tr><th scope="row" class="p-2.5 font-bold">M2</th><td class="p-2.5">Native Hex + Voronoi Queen-3</td><td class="p-2.5 text-right">11</td><td class="p-2.5 text-right">0.8282</td><td class="p-2.5 text-right">−13,230.6</td><td class="p-2.5 text-right text-rose-400">+2,382.5</td><td class="p-2.5 text-right">0.2007</td><td class="p-2.5">Very strong evidence against Queen-3</td></tr>
+              <tr><th scope="row" class="p-2.5 font-bold">M3</th><td class="p-2.5">Full hybrid (Hex + 1-Ring + Q3)</td><td class="p-2.5 text-right">14</td><td class="p-2.5 text-right">0.9067</td><td class="p-2.5 text-right">−15,696.7</td><td class="p-2.5 text-right text-amber-300">−83.6</td><td class="p-2.5 text-right">0.1566</td><td class="p-2.5">Rejected (+0.26% adj. R² for 36.5 h)</td></tr>
+            </tbody>
+          </table>
+        </div>
+
         <div class="border border-[var(--border)] rounded-xl overflow-hidden bg-slate-950 p-2">
           <img src="images/queen3_vs_hexagonal_parsimony_analysis.png" alt="Queen-3 Parsimony Atlas" class="w-full h-auto rounded-lg" />
           <p class="text-[11px] text-center text-[var(--muted-foreground)] mt-2">
-            <strong>Chapter 4 Parsimony Plate (see Figures 4.19–4.20):</strong> Occam's Razor &amp; Queen-3 Parsimony Atlas Across Glasgow, Paris, Chicago, and Singapore.
+            <strong>Chapter 4 Parsimony Plate (Figures 4.23–4.24; Paper Fig. 3):</strong> Occam's Razor &amp; Queen-3 Parsimony Atlas Across Glasgow, Paris, Chicago, and Singapore.
           </p>
         </div>
       </div>
@@ -1251,13 +1358,43 @@
         </div>
       </div>
 
-      <!-- High-Res Figure 4.9 Viewer -->
+      <!-- Representation-Space & Model-Version Transparency Box (Ch. 4 §4.3.2 & Paper 1 §4.2 / Table 4) -->
+      <div class="bg-[var(--card)] border border-blue-500/35 rounded-2xl p-5 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h3 class="text-base font-bold text-[var(--foreground)]">29-City Cross-Scale Benchmark &amp; Representation-Space Transparency (Table 4.5 / Paper Table 4; Fig. 4.25)</h3>
+          <span class="px-2.5 py-0.5 rounded-full text-[10px] font-mono font-bold bg-blue-500/15 text-blue-300 border border-blue-500/35">874,937 Res-8 • 3,699,548 Res-9 Cells</span>
+        </div>
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-center">
+          <div class="lg:col-span-6 space-y-3 text-xs text-[var(--muted-foreground)] leading-relaxed">
+            <p>
+              <strong class="text-[var(--foreground)]">Archived Uniform K = 13 Baseline (Table 4.5 / Paper Table 4):</strong> Multi-Scale GNN achieves <strong>S = 0.2911</strong>, <strong>DB = 1.2298</strong>, <strong>CH = 14,007.2</strong>, <strong>Moran's I = 0.1937</strong>, and <strong>R² = 83.36%</strong> (winning <strong>27/29</strong> cities individually; 25/29 simultaneously on S &amp; R²) vs. Uniscalar Res 8 (S = 0.1895, R² = 73.73%) and Traditional raw-space clustering (S = 0.1420, R² = 28.40%).
+            </p>
+            <p>
+              <strong class="text-[var(--foreground)]">Updated Mixed Run (Fig. 4.25 / Paper Fig. 4; 22/29 cities re-trained at urban-focused K = 20):</strong> Mean scores rise to <strong>S = 0.3287</strong>, <strong>DB = 1.1020</strong>, <strong>CH = 16,016.1</strong>, <strong>Moran's I = 0.1825</strong>, and <strong>R² = 87.91%</strong>.
+            </p>
+            <div class="p-3 rounded-xl bg-amber-500/10 border border-amber-500/30 text-[11px]">
+              <strong class="text-amber-300">Representation-Space Caveat:</strong> Native-space S, DB, CH, and R² compare 32-D smoothed latent embeddings against raw 45-D inputs (scoring K=20 GNN labels directly back in unsmoothed 45-D space yields R²<sub>X8</sub> = 52.08%, S<sub>X8</sub> = −0.0675). By contrast, <strong>geographic Moran's I is strictly apples-to-apples</strong>—climbing <strong>+43.1%</strong> over uniscalar Res 8 (0.1275 → 0.1825, winning <strong>28/29</strong> cities).
+            </div>
+          </div>
+          <div class="lg:col-span-6 border border-[var(--border)] rounded-xl overflow-hidden bg-slate-950 p-2 space-y-1.5">
+            <div class="flex items-center justify-between px-1">
+              <span class="text-[10px] font-bold text-blue-300">Figure 4.25 / Paper 1 Fig. 4: 29-City Cross-Scale Benchmark</span>
+              <button type="button" onclick="openPlateLightbox('images/fig_29city_cohort_scale_benchmark.png', 'Figure 4.25 / Paper 1 Fig. 4: 29-City Cross-Scale Clustering Benchmark', 'Compares uniscalar H3 Res 8, uniscalar Res 9, and Multi-Scale GNN across Silhouette score, apples-to-apples geographic Moran I (+43.1%, 28/29 cities), and variance explained R² (updated run with 22/29 cities re-trained at K=20).', 'Chapter 4 §4.3.2 • Paper 1 §4.2')" class="px-2 py-0.5 rounded bg-blue-500/20 border border-blue-500/40 text-blue-300 text-[10px] font-bold cursor-pointer">Zoom</button>
+            </div>
+            <button type="button" onclick="openPlateLightbox('images/fig_29city_cohort_scale_benchmark.png', 'Figure 4.25 / Paper 1 Fig. 4: 29-City Cross-Scale Clustering Benchmark', 'Compares uniscalar H3 Res 8, uniscalar Res 9, and Multi-Scale GNN across Silhouette score, apples-to-apples geographic Moran I (+43.1%, 28/29 cities), and variance explained R² (updated run with 22/29 cities re-trained at K=20).', 'Chapter 4 §4.3.2 • Paper 1 §4.2')" class="block w-full bg-white rounded-lg overflow-hidden cursor-pointer">
+              <img src="images/fig_29city_cohort_scale_benchmark.png" alt="Figure 4.25 29-City Cross-Scale Clustering Benchmark" loading="lazy" class="w-full h-auto max-h-[260px] object-contain mx-auto" />
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- High-Res Figure 4.27 Viewer -->
       <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 space-y-3">
-        <h3 class="text-base font-bold text-[var(--foreground)]">Multi-Scale Diagnostic Cartography in Glasgow (Tuned K=20)</h3>
+        <h3 class="text-base font-bold text-[var(--foreground)]">Multi-Scale Diagnostic Cartography in Glasgow (Tuned K=20 — Figure 4.27)</h3>
         <div class="border border-[var(--border)] rounded-xl overflow-hidden bg-slate-950 p-2">
           <img src="images/Glasgow_scale_comparison_and_morphotypes.png" alt="Glasgow Scale Comparison" class="w-full h-auto rounded-lg" />
           <p class="text-[11px] text-center text-[var(--muted-foreground)] mt-2">
-            <strong>Figure 4.23:</strong> Multi-Scale Diagnostic Cartography in Glasgow: Uniscalar Res 8 vs. Uniscalar Res 9 vs. Tuned Multi-Scale GNN (K=20).
+            <strong>Figure 4.27 (§4.3.3):</strong> Multi-Scale Diagnostic Cartography in Glasgow: Uniscalar Res 8 vs. Uniscalar Res 9 vs. Tuned Multi-Scale GNN (K=20).
           </p>
         </div>
       </div>
@@ -1305,7 +1442,7 @@
               <span class="font-bold text-rose-400">×</span> Traditional UMM Failure Mode
             </div>
             <p class="text-slate-300">
-              Inside Boyne Valley Provincial Park (<strong>429.4 ha</strong>, <strong>0</strong> interior building centroids), <strong>25</strong> perimeter Voronoi polygons spill across the reserve at <strong>327,466 m²</strong> mean area (up to 1,064,366 m²); regionally across Toronto, <strong>97.75%</strong> of rural-hex buildings are misclassified as urban (20.2× dilation).
+              Across Boyne Valley's <strong>&gt;1,000 ha</strong> regional buffer, &gt;99.9% drops out as blank voids while <strong>6</strong> scattered trail shelters/barns stretch Voronoi cells to <strong>46,405 m²</strong> mean area (24,792 m mean neighbour distance). Inside the strict <strong>429.4 ha</strong> official park boundary (0 interior centroids), <strong>25</strong> perimeter Voronoi polygons spill across the reserve at <strong>327,466 m²</strong> mean area (up to 1,064,366 m²); regionally across Toronto, <strong>97.75%</strong> of rural-hex buildings are misclassified as urban (20.2× dilation).
             </p>
             <div class="text-rose-400 text-[11px]">False Urban Leakage: 97.75% in Toronto rural hexes</div>
           </div>
@@ -1315,24 +1452,24 @@
               <span class="font-bold text-emerald-400">✓</span> MultiScaleUrbanGNN DGGS Success
             </div>
             <p class="text-slate-300">
-              Wall-to-wall H3 Res 8 grid fills all <strong>6 unbuilt interior park hexagons</strong> alongside peripheral tiles continuously as high-vacancy rural reserve without blank voids.
+              Pairing vacancy (&gt;0.999) with distance decay <em>w</em><sub>rural</sub>(<em>i</em>) = 1 − exp(−<em>D</em><sub>CBD</sub> / 25 km) maps <strong>100%</strong> of Boyne Valley continuously: all <strong>47/47</strong> buffer hexagons—and <strong>6/6</strong> unbuilt hexagons inside the strict 429.4 ha boundary—classify cleanly as conservation wilderness.
             </p>
-            <div class="text-emerald-400 text-[11px]">False Urban Leakage: 0.00% (Strict Conservation)</div>
+            <div class="text-emerald-400 text-[11px]">False Urban Leakage: 0.00% (47/47 Buffer &amp; 6/6 Strict Boundary)</div>
           </div>
         </div>
 
-        <!-- Figures 4.37-4.38 -->
+        <!-- Figures 4.34-4.35 -->
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
           <div class="border border-[var(--border)] rounded-xl overflow-hidden bg-slate-950 p-2">
             <img src="images/fig_boyne_valley_voronoi_dilation.png" alt="Boyne Valley Voronoi Dilation" loading="lazy" class="w-full h-auto rounded-lg" />
             <p class="text-[11px] text-center text-[var(--muted-foreground)] mt-2">
-              <strong>Figure 4.37:</strong> Boyne Valley Provincial Park Voronoi Tessellation Dilation (25 perimeter polygons, 327,466 m² mean).
+              <strong>Figure 4.34 (§4.4.2):</strong> Boyne Valley Provincial Park Voronoi Tessellation Dilation (6 shelters 46,405 m² buffer / 25 perimeter polygons 327,466 m² official boundary).
             </p>
           </div>
           <div class="border border-[var(--border)] rounded-xl overflow-hidden bg-slate-950 p-2">
             <img src="images/fig_boyne_valley_hexagonal_10tier.png" alt="Boyne Valley Hexagonal 10-Tier Transect" loading="lazy" class="w-full h-auto rounded-lg" />
             <p class="text-[11px] text-center text-[var(--muted-foreground)] mt-2">
-              <strong>Figure 4.38:</strong> Boyne Valley Hexagonal Continuous Transect &amp; 10-Tier Settlement Taxonomy (6/6 interior cells filled).
+              <strong>Figure 4.35 &amp; Table 4.7 (§4.4.2):</strong> Boyne Valley Hexagonal Continuous Transect &amp; 10-Tier Settlement Taxonomy (47/47 buffer &amp; 6/6 strict interior cells filled).
             </p>
           </div>
         </div>
@@ -1344,10 +1481,10 @@
           <h3 class="text-base font-bold text-[var(--foreground)] flex items-center gap-2">
             Explainable AI (XAI) 7-Domain Attribution (Live Cohort Accuracy: 68.54% • Unified K=13: 68.25%)
           </h3>
-          <span class="text-[11px] font-mono text-[var(--muted-foreground)]">80-tree Random Forest (depth 12, 45 Momepy channels)</span>
+          <span class="text-[11px] font-mono text-[var(--muted-foreground)]">80-tree Random Forest (depth 12, 45 Momepy channels) • Paper 1 §4.3</span>
         </div>
         <p class="text-xs text-[var(--muted-foreground)]">
-          Gini importance across all 45 input morphometric channels in the live mixed cohort (22 tuned K=20 + 7 K=13 cities; unified K=13 baseline vacancy share = 19.71%):
+          Gini importance across all 45 input morphometric channels in the live mixed cohort (22 tuned K=20 + 7 K=13 cities; unified K=13 text vacancy share = <strong>21.71%</strong>; accuracy SD 5.87%, range 57.6% Taipei to 81.5% Melbourne). Crucially, the same 45-channel model adapts locally: verticality rises to <strong>27.03%</strong> in New York and <strong>18.74%</strong> in Hong Kong, street layout climbs to <strong>30.30%</strong> in height-capped Paris, plot grain leads Glasgow (<strong>24.49%</strong>), horizontal packing accounts for <strong>70.38%</strong> of Los Angeles, and Mumbai exposes a clear data boundary (<strong>5.46%</strong> street weight because dense informal alleys are absent from vehicular <code>GRIP4</code>).
         </p>
 
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
@@ -1381,11 +1518,22 @@
               <div class="w-full bg-[var(--muted-bg)] h-2.5 rounded-full overflow-hidden"><div class="bg-orange-500 h-full rounded-full" style="width: 8.68%"></div></div>
             </div>
           </div>
-          <div class="lg:col-span-6 border border-[var(--border)] rounded-xl overflow-hidden bg-slate-950 p-2">
-            <img src="images/fig_cohort_xai_feature_attribution.png" alt="Figure 4.36 Global Cohort XAI Feature Importance" loading="lazy" class="w-full h-auto rounded-lg" />
-            <p class="text-[11px] text-center text-[var(--muted-foreground)] mt-2">
-              <strong>Figure 4.36:</strong> Global Cohort Explainable Feature Importance Hierarchy across 7 physical domains.
-            </p>
+          <div class="lg:col-span-6 space-y-3">
+            <div class="border border-[var(--border)] rounded-xl overflow-hidden bg-slate-950 p-2">
+              <img src="images/fig_cohort_xai_feature_attribution.png" alt="Figure 4.32 Global Cohort XAI Feature Importance" loading="lazy" class="w-full h-auto rounded-lg" />
+              <p class="text-[11px] text-center text-[var(--muted-foreground)] mt-2">
+                <strong>Figure 4.32 / Paper 1 Fig. 5 (§4.4.1):</strong> Global Cohort Explainable Feature Importance Hierarchy across 7 physical domains.
+              </p>
+            </div>
+            <div class="border border-[var(--border)] rounded-xl overflow-hidden bg-slate-950 p-2 space-y-1">
+              <div class="flex items-center justify-between px-1">
+                <span class="text-[10px] font-bold text-pink-300">Figure 4.33: Abutting Footprint Boundaries (momepy.SharedWallsRatio, 2.82%)</span>
+                <button type="button" onclick="openPlateLightbox('images/fig_ch4_abutting_boundaries.png', 'Figure 4.33: Operationalisation of Abutting Footprint Boundaries (momepy.SharedWallsRatio)', 'Illustrates how abutting LoD-1 footprint boundaries separate attached shophouses/terraces from detached pavilions and narrow alleys across real Singapore polygons.', 'Chapter 4 §4.4.1')" class="px-2 py-0.5 rounded bg-pink-500/20 border border-pink-500/40 text-pink-300 text-[10px] font-bold cursor-pointer">Zoom</button>
+              </div>
+              <button type="button" onclick="openPlateLightbox('images/fig_ch4_abutting_boundaries.png', 'Figure 4.33: Operationalisation of Abutting Footprint Boundaries (momepy.SharedWallsRatio)', 'Illustrates how abutting LoD-1 footprint boundaries separate attached shophouses/terraces from detached pavilions and narrow alleys across real Singapore polygons.', 'Chapter 4 §4.4.1')" class="block w-full bg-white rounded-lg overflow-hidden cursor-pointer">
+                <img src="images/fig_ch4_abutting_boundaries.png" alt="Figure 4.33 Abutting Footprint Boundaries in Singapore" loading="lazy" class="w-full h-auto max-h-[190px] object-contain mx-auto" />
+              </button>
+            </div>
           </div>
         </div>
       </div>
@@ -1457,21 +1605,21 @@
         </div>
       </div>
 
-      <!-- Figure 4.39: Generative Cellular Automata Ablation Benchmark -->
+      <!-- Figure 4.38: Generative Cellular Automata Ablation Benchmark -->
       <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 space-y-3">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <h3 class="text-base font-bold text-[var(--foreground)] flex items-center gap-2">
-            Generative Cellular Automata Masked Grid Inpainting Benchmark (Figure 4.39)
+            Generative Cellular Automata Masked Grid Inpainting Benchmark (Figure 4.38 &amp; Table 4.10)
           </h3>
           <span class="text-[11px] font-mono text-[var(--muted-foreground)]">45,500 cells across 13 cities • 80/20 hold-out</span>
         </div>
         <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">
-          1-ring neighbours alone recover 64.92% discrete morphotype accuracy and R² = 0.7293 FAR (0.7440 BCR); adding 2-ring context lifts continuous reconstruction to FAR R² = 0.7345 and BCR R² = 0.7485 (Chapter 4 §4.4.3, Table 4.8).
+          1-ring neighbours alone recover 64.92% discrete morphotype accuracy and R² = 0.7293 FAR (0.7440 BCR); adding 2-ring context lifts continuous reconstruction to FAR R² = 0.7345 and BCR R² = 0.7485 (Chapter 4 §4.4.5, Table 4.10).
         </p>
         <div class="border border-[var(--border)] rounded-xl overflow-hidden bg-slate-950 p-2">
-          <img src="images/cellular_automata_grid_inpainting_eval.png" alt="Figure 4.39 Cellular Automata Masked Grid Inpainting" loading="lazy" class="w-full h-auto rounded-lg" />
+          <img src="images/cellular_automata_grid_inpainting_eval.png" alt="Figure 4.38 Cellular Automata Masked Grid Inpainting" loading="lazy" class="w-full h-auto rounded-lg" />
           <p class="text-[11px] text-center text-[var(--muted-foreground)] mt-2">
-            <strong>Figure 4.39:</strong> Generative Cellular Automata Masked Grid Inpainting Evaluation.
+            <strong>Figure 4.38 (§4.4.5):</strong> Generative Cellular Automata Masked Grid Inpainting Evaluation.
           </p>
         </div>
       </div>
@@ -1479,19 +1627,119 @@
       <!-- 29-City Pilot Archive Context (Superseded by Chapters 5-7 Global 267-City Analysis) -->
       <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 space-y-3">
         <h3 class="text-base font-bold text-[var(--foreground)] flex items-center gap-2">
-          29-City Pilot Archive Context (Superseded by Chapters 5–7)
+          29-City Pilot Archive Context (Figures 4.36–4.37, Tables 4.8–4.9; Superseded by Chapters 5–7)
         </h3>
         <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">
-          Exploratory 29-city pilot visualisations (archived from the initial V1 cohort). Because these 29 test cities skew toward wealthy Alpha hubs and omit Latin America and Sub-Saharan Africa, all substantive global convergence tests are executed across 267 independent city-regions in Chapters 5–7.
+          Exploratory 29-city pilot visualisations (r<sub>coph</sub> = 0.6601 across 5 Ward clades). Because these 29 test cities skew toward wealthy Alpha hubs and omit Latin America and Sub-Saharan Africa, all substantive global convergence tests are executed across 267 independent city-regions in Chapters 5–7.
         </p>
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2">
           <div class="border border-[var(--border)] rounded-xl overflow-hidden bg-slate-950 p-2">
-            <img src="images/global_city_classification_gnn_manifold.png" alt="29 Cities Manifold" loading="lazy" class="w-full h-auto rounded-lg" />
-            <p class="text-[10px] text-center text-[var(--muted-foreground)] mt-1.5"><strong>29-City Pilot Archive:</strong> Whole-City Graph Classification Manifold (29 Test Metropolises).</p>
+            <img src="images/global_city_classification_gnn_manifold.png" alt="Figure 4.36 29 Cities Manifold" loading="lazy" class="w-full h-auto rounded-lg" />
+            <p class="text-[10px] text-center text-[var(--muted-foreground)] mt-1.5"><strong>Figure 4.36 &amp; Table 4.8 (§4.4.3):</strong> Whole-City Graph Classification Manifold (29 Test Metropolises, 5 Clades).</p>
           </div>
           <div class="border border-[var(--border)] rounded-xl overflow-hidden bg-slate-950 p-2">
-            <img src="images/urban_tissue_by_gawc_and_region_analysis.png" alt="GaWC Transformations" loading="lazy" class="w-full h-auto rounded-lg" />
-            <p class="text-[10px] text-center text-[var(--muted-foreground)] mt-1.5"><strong>29-City Pilot Archive:</strong> Exploratory Tissue Breakdown Across GaWC Tiers.</p>
+            <img src="images/urban_tissue_by_gawc_and_region_analysis.png" alt="Figure 4.37 GaWC Transformations" loading="lazy" class="w-full h-auto rounded-lg" />
+            <p class="text-[10px] text-center text-[var(--muted-foreground)] mt-1.5"><strong>Figure 4.37 &amp; Table 4.9 (§4.4.4):</strong> Exploratory Tissue Breakdown Across GaWC Tiers &amp; Macro-Regions.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 7B: CHAPTER 4 §4.5 BARE-EARTH PHYSICAL GEOGRAPHY CONTROLS -->
+    <section id="tab-ch4-terrain" class="tab-pane hidden space-y-6">
+
+      <div class="rounded-2xl border border-teal-500/35 bg-teal-500/10 p-4 sm:p-5 space-y-2 shadow-sm">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-mono font-bold border bg-teal-500/20 border-teal-500/40 text-teal-300">Chapter 4 • §4.5 (Figures 4.39–4.42; Tables 4.11–4.12)</span>
+            <h2 class="text-base sm:text-lg font-black text-[var(--foreground)]">Controlling for Physical Geography: Bare-Earth FABDEM &amp; 4-Factor FiLM Conditioning</h2>
+          </div>
+          <span class="text-[10px] font-mono uppercase tracking-wider text-[var(--muted-foreground)]">Overview → Filter → Details</span>
+        </div>
+        <p class="text-xs sm:text-[13px] text-[var(--foreground)]/90 leading-relaxed">
+          <strong class="text-teal-300">What the data are seeing:</strong> Standard radar DEMs (<code>GLO-30</code>) misread flat-ground skyscrapers as 4°–9° slopes, inflating Hong Kong's slope–FAR relationship nearly fourfold. Substituting bare-earth <code>FABDEM v1-2</code> + <code>JRC GSW v1.4</code> and conditioning the GNN decoder via a parsimonious <strong>4-factor FiLM layer + 2 edge barriers</strong> sharpens clusters (+14% Silhouette in hilly cities) with zero variance loss, while adding the topographical orthogonality penalty cuts latent terrain leakage by <strong>−75%</strong> (10.5% → 2.6%) and unlocks terrain-adjusted density surplus (<strong>ΔFAR</strong>) mapping.
+        </p>
+        <p class="text-[11px] text-[var(--muted-foreground)] leading-relaxed">
+          <strong>How to read &amp; interact:</strong> Inspect the 8-city controlled GNN ablation (Table 4.11 &amp; Figure 4.41), review the practical on/off decision guide (Table 4.12), and zoom into the Hong Kong, Istanbul, and Amsterdam ΔFAR case studies (Figure 4.42).
+        </p>
+      </div>
+
+      <!-- Table 4.11: Eight-City Controlled GNN Benchmark -->
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h3 class="text-base font-bold text-[var(--foreground)]">Table 4.11: Eight-City Controlled Multi-Scale GNN Benchmark (K = 13)</h3>
+          <span class="px-2.5 py-0.5 rounded-full text-[10px] font-mono font-bold bg-teal-500/15 text-teal-300 border border-teal-500/35">4 Bare-Earth Factors vs. 9-Factor Over-Control</span>
+        </div>
+        <div tabindex="0" role="region" aria-labelledby="ch4-terrain-table-caption" class="overflow-x-auto border border-[var(--border)] rounded-xl">
+          <table class="w-full text-left text-xs font-mono">
+            <caption id="ch4-terrain-table-caption" class="sr-only">Table 4.11: Eight-City Controlled Multi-Scale Graph Neural Network Benchmark (K = 13)</caption>
+            <thead class="bg-[var(--muted-bg)] text-[var(--muted-foreground)] border-b border-[var(--border)]">
+              <tr>
+                <th scope="col" class="p-2.5">Network Control Configuration</th>
+                <th scope="col" class="p-2.5 text-right">Silhouette (↑)</th>
+                <th scope="col" class="p-2.5 text-right">Davies–Bouldin (↓)</th>
+                <th scope="col" class="p-2.5 text-right">Morph. R² (↑)</th>
+                <th scope="col" class="p-2.5 text-right">Terrain Leakage (↓)</th>
+                <th scope="col" class="p-2.5">Practical Verdict</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-[var(--border)]">
+              <tr><th scope="row" class="p-2.5 font-bold">Uncontrolled Baseline</th><td class="p-2.5 text-right">0.284</td><td class="p-2.5 text-right">1.204</td><td class="p-2.5 text-right">0.563</td><td class="p-2.5 text-right text-rose-400">10.5% (baseline)</td><td class="p-2.5">Leaks hills &amp; rivers into clusters in steep cities.</td></tr>
+              <tr><th scope="row" class="p-2.5 font-bold">2 Edge Barriers Only</th><td class="p-2.5 text-right">0.291</td><td class="p-2.5 text-right">1.209</td><td class="p-2.5 text-right">0.567</td><td class="p-2.5 text-right">9.9% (−6%)</td><td class="p-2.5">Mild barrier cleanup across rivers and cliffs.</td></tr>
+              <tr class="bg-teal-500/10"><th scope="row" class="p-2.5 font-bold text-teal-300">2 Barriers + 4-Factor FiLM Decoder</th><td class="p-2.5 text-right font-bold text-teal-300">0.303</td><td class="p-2.5 text-right font-bold text-teal-300">1.142</td><td class="p-2.5 text-right font-bold">0.563</td><td class="p-2.5 text-right font-bold">8.7% (−18%)</td><td class="p-2.5 font-bold text-teal-300">Best for regional mapping: sharpest clusters (+14% hilly), zero R² loss.</td></tr>
+              <tr class="bg-blue-500/10"><th scope="row" class="p-2.5 font-bold text-blue-300">+ Topographical Penalty (4 Factors)</th><td class="p-2.5 text-right font-bold">0.283</td><td class="p-2.5 text-right font-bold">1.208</td><td class="p-2.5 text-right font-bold">0.482</td><td class="p-2.5 text-right font-bold text-emerald-400">2.6% (−75%)</td><td class="p-2.5 font-bold text-blue-300">Best for terrain-free global comparison &amp; ΔFAR maps (used in Ch. 5–7).</td></tr>
+              <tr><th scope="row" class="p-2.5 font-bold text-rose-300">Over-Controlled 9-Factor Model</th><td class="p-2.5 text-right text-rose-400">0.262</td><td class="p-2.5 text-right">1.194</td><td class="p-2.5 text-right text-rose-400">0.447</td><td class="p-2.5 text-right">2.2% (−79%)</td><td class="p-2.5">Degrades clusters in 7/8 cities; halves Taipei variance (0.49 → 0.24).</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Figures 4.41 & 4.42 -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 space-y-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <h3 class="text-sm font-black text-[var(--foreground)]">Figure 4.41: 8-City Terrain Control Ablation</h3>
+            <button type="button" onclick="openPlateLightbox('images/fig_ch4_terrain_gnn_ablation.png', 'Figure 4.41: Controlled Multi-Scale GNN Benchmark Across Eight Contrasting Cities (K = 13)', 'Compares Uncontrolled, 2 Barriers, 4-Factor FiLM, 4-Factor FiLM + Topographical Penalty (−75% leakage), and 9-Factor Over-Control across 8 cities.', 'Chapter 4 §4.5.3')" class="px-2.5 py-1 rounded-lg bg-teal-600/20 border border-teal-500/40 text-teal-300 text-[10px] font-bold cursor-pointer">Zoom</button>
+          </div>
+          <button type="button" onclick="openPlateLightbox('images/fig_ch4_terrain_gnn_ablation.png', 'Figure 4.41: Controlled Multi-Scale GNN Benchmark Across Eight Contrasting Cities (K = 13)', 'Compares Uncontrolled, 2 Barriers, 4-Factor FiLM, 4-Factor FiLM + Topographical Penalty (−75% leakage), and 9-Factor Over-Control across 8 cities.', 'Chapter 4 §4.5.3')" class="block w-full rounded-xl overflow-hidden border border-[var(--border)] bg-white cursor-pointer">
+            <img src="images/fig_ch4_terrain_gnn_ablation.png" alt="Figure 4.41 Controlled GNN Benchmark Across Eight Cities" loading="lazy" class="w-full h-auto max-h-[320px] object-contain mx-auto" />
+          </button>
+        </div>
+
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 space-y-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <h3 class="text-sm font-black text-[var(--foreground)]">Figure 4.42: Barriers &amp; ΔFAR Case Studies</h3>
+            <button type="button" onclick="openPlateLightbox('images/fig_ch4_terrain_case_studies.png', 'Figure 4.42: Terrain Controls in Practice — Physical Barriers, Reclassification & Density Surplus (ΔFAR)', 'Demonstrates physical edge barriers, latent reclassification, and terrain-adjusted density surplus (ΔFAR) in Hong Kong, Istanbul, and Amsterdam.', 'Chapter 4 §4.5.3')" class="px-2.5 py-1 rounded-lg bg-teal-600/20 border border-teal-500/40 text-teal-300 text-[10px] font-bold cursor-pointer">Zoom</button>
+          </div>
+          <button type="button" onclick="openPlateLightbox('images/fig_ch4_terrain_case_studies.png', 'Figure 4.42: Terrain Controls in Practice — Physical Barriers, Reclassification & Density Surplus (ΔFAR)', 'Demonstrates physical edge barriers, latent reclassification, and terrain-adjusted density surplus (ΔFAR) in Hong Kong, Istanbul, and Amsterdam.', 'Chapter 4 §4.5.3')" class="block w-full rounded-xl overflow-hidden border border-[var(--border)] bg-white cursor-pointer">
+            <img src="images/fig_ch4_terrain_case_studies.png" alt="Figure 4.42 Terrain Controls in Practice: Hong Kong, Istanbul, Amsterdam" loading="lazy" class="w-full h-auto max-h-[320px] object-contain mx-auto" />
+          </button>
+        </div>
+      </div>
+
+      <!-- Table 4.12 Practical Decision Guide -->
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 space-y-3">
+        <h3 class="text-base font-bold text-[var(--foreground)]">Table 4.12: Practical Guide to Turning Physical-Geography Controls On or Off</h3>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
+          <div class="p-3 rounded-xl bg-[var(--muted-bg)] border border-[var(--border)]">
+            <div class="font-bold text-slate-300">Flat Plain / Low-Water Island (Warsaw, Paris, Singapore)</div>
+            <div class="text-[11px] text-amber-300 font-mono mt-0.5">Setting: Off (Uncontrolled) • &lt;2% steep, &lt;1.5% water</div>
+            <p class="text-[11px] text-[var(--muted-foreground)] mt-1">Terrain leakage is already negligible; extra conditioning adds noise.</p>
+          </div>
+          <div class="p-3 rounded-xl bg-[var(--muted-bg)] border border-[var(--border)]">
+            <div class="font-bold text-cyan-300">Flat River Delta / Canal City (Amsterdam, Bangkok, Shanghai)</div>
+            <div class="text-[11px] text-cyan-200 font-mono mt-0.5">Setting: Water Edge Barriers (or 4-Factor FiLM) • ≥1.5% water</div>
+            <p class="text-[11px] text-[var(--muted-foreground)] mt-1">Stops message smoothing across waterways without disturbing flat fabric.</p>
+          </div>
+          <div class="p-3 rounded-xl bg-[var(--muted-bg)] border border-teal-500/35">
+            <div class="font-bold text-teal-300">Hilly / Mountainous City-Region (Taipei, Zurich, Hong Kong, Istanbul, Glasgow)</div>
+            <div class="text-[11px] text-teal-200 font-mono mt-0.5">Setting: 4-Factor FiLM + 2 Barriers (Default) • ≥5% constrained</div>
+            <p class="text-[11px] text-[var(--muted-foreground)] mt-1">Sharpens clusters (+14% Silhouette), respects cliffs/harbours, zero variance loss.</p>
+          </div>
+          <div class="p-3 rounded-xl bg-[var(--muted-bg)] border border-blue-500/35">
+            <div class="font-bold text-blue-300">Cross-City Socio-Economic Comparisons (Chapters 5–7)</div>
+            <div class="text-[11px] text-blue-200 font-mono mt-0.5">Setting: 4-Factor FiLM + Topographical Penalty</div>
+            <p class="text-[11px] text-[var(--muted-foreground)] mt-1">Cuts terrain leakage −75% while beating 9-factor over-control in 7/8 cities.</p>
           </div>
         </div>
       </div>
@@ -1542,23 +1790,29 @@
         </div>
       </div>
 
-      <!-- 10-City Replacement Telemetry Table -->
+      <!-- 10-City Replacement Telemetry Table (Table 4.13 / Paper Table 5) -->
       <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 space-y-4">
-        <h3 class="text-base font-bold text-[var(--foreground)] flex items-center gap-2">
-          10-City Empirical Replacement Telemetry Table
-        </h3>
-        <div class="overflow-x-auto border border-[var(--border)] rounded-xl">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h3 class="text-base font-bold text-[var(--foreground)] flex items-center gap-2">
+            10-City Empirical Replacement Telemetry Table (Table 4.13 / Paper Table 5)
+          </h3>
+          <span class="text-[11px] font-mono text-[var(--muted-foreground)]">36,441,680 matched buildings • 291,982 H3 Res-8 cells</span>
+        </div>
+        <div tabindex="0" role="region" aria-labelledby="repl-table-caption" class="overflow-x-auto border border-[var(--border)] rounded-xl">
           <table class="w-full text-left text-xs font-mono">
+            <caption id="repl-table-caption" class="sr-only">Table 4.13 / Paper Table 5: 10-City Empirical Replacement Boundary Audit</caption>
             <thead class="sticky top-0 bg-[var(--muted-bg)] text-[var(--muted-foreground)] border-b border-[var(--border)]">
               <tr>
-                <th class="p-2.5">City</th>
-                <th class="p-2.5 text-right">Matched Bldgs</th>
-                <th class="p-2.5 text-right">H3 Res 8 Cells</th>
-                <th class="p-2.5 text-right text-emerald-400">Hex Rural (%)</th>
-                <th class="p-2.5 text-right text-rose-400">Trad Rural (%)</th>
-                <th class="p-2.5 text-right text-rose-300">Rural Misclassified (%)</th>
-                <th class="p-2.5 text-right text-amber-300">Voronoi Inflation</th>
-                <th class="p-2.5 text-right">Cell-Mode Agree (%)</th>
+                <th scope="col" class="p-2.5">City</th>
+                <th scope="col" class="p-2.5 text-right">Matched Bldgs</th>
+                <th scope="col" class="p-2.5 text-right">H3 Res 8</th>
+                <th scope="col" class="p-2.5 text-right text-emerald-400">Hex Rural</th>
+                <th scope="col" class="p-2.5 text-right text-rose-400">Trad Rural</th>
+                <th scope="col" class="p-2.5 text-right text-rose-300">Rural Miscls.</th>
+                <th scope="col" class="p-2.5 text-right text-amber-300">Voronoi Dil.</th>
+                <th scope="col" class="p-2.5 text-right text-purple-300">R8 Mixed &lt;75%</th>
+                <th scope="col" class="p-2.5 text-right text-orange-300">Core/≥30m Smooth</th>
+                <th scope="col" class="p-2.5 text-right text-blue-300">Cell ARI / NMI</th>
               </tr>
             </thead>
             <tbody id="replTableBody" class="divide-y divide-[var(--border)]">
@@ -1568,13 +1822,61 @@
         </div>
       </div>
 
-      <!-- Figures 4.41-4.44 Composite Viewer -->
+      <!-- Figures 4.45 & 4.46 (Paper Fig. 6 + Verdict Rubric) -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 space-y-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <h3 class="text-sm font-black text-[var(--foreground)]">Figure 4.45 / Paper 1 Fig. 6: Asymmetric Failure Modes</h3>
+            <button type="button" onclick="openPlateLightbox('images/fig_replacement_audit_failure_modes.png', 'Figure 4.45 / Paper 1 Fig. 6: Asymmetric Paradigm Failure Modes Across Ten Cities', 'Panel A plots rural buildings misclassified as urban by Traditional Voronoi dilation (mean 45.96%); Panel B plots tall (≥30 m) or core buildings smoothed inside mixed hexagons (mean 46.14%).', 'Chapter 4 §4.6 • Paper 1 §5')" class="px-2.5 py-1 rounded-lg bg-rose-600/20 border border-rose-500/40 text-rose-300 text-[10px] font-bold cursor-pointer">Zoom</button>
+          </div>
+          <button type="button" onclick="openPlateLightbox('images/fig_replacement_audit_failure_modes.png', 'Figure 4.45 / Paper 1 Fig. 6: Asymmetric Paradigm Failure Modes Across Ten Cities', 'Panel A plots rural buildings misclassified as urban by Traditional Voronoi dilation (mean 45.96%); Panel B plots tall (≥30 m) or core buildings smoothed inside mixed hexagons (mean 46.14%).', 'Chapter 4 §4.6 • Paper 1 §5')" class="block w-full rounded-xl overflow-hidden border border-[var(--border)] bg-white cursor-pointer">
+            <img src="images/fig_replacement_audit_failure_modes.png" alt="Figure 4.45 Asymmetric Paradigm Failure Modes" loading="lazy" class="w-full h-auto max-h-[300px] object-contain mx-auto" />
+          </button>
+        </div>
+
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 space-y-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <h3 class="text-sm font-black text-[var(--foreground)]">Figure 4.46 &amp; Table 4.14: Task-by-Task Verdict Rubric</h3>
+            <button type="button" onclick="openPlateLightbox('images/fig_replacement_audit_verdict_rubric.png', 'Figure 4.46: Task-by-Task Morphometric Paradigm Replacement Verdict Rubric', 'Six-domain operational division of labour separating macro-regional hexagonal domains from plot-level Stage 6 building models.', 'Chapter 4 §4.6 • Paper 1 §5')" class="px-2.5 py-1 rounded-lg bg-blue-600/20 border border-blue-500/40 text-blue-300 text-[10px] font-bold cursor-pointer">Zoom</button>
+          </div>
+          <button type="button" onclick="openPlateLightbox('images/fig_replacement_audit_verdict_rubric.png', 'Figure 4.46: Task-by-Task Morphometric Paradigm Replacement Verdict Rubric', 'Six-domain operational division of labour separating macro-regional hexagonal domains from plot-level Stage 6 building models.', 'Chapter 4 §4.6 • Paper 1 §5')" class="block w-full rounded-xl overflow-hidden border border-[var(--border)] bg-white cursor-pointer">
+            <img src="images/fig_replacement_audit_verdict_rubric.png" alt="Figure 4.46 Task-by-Task Replacement Verdict Rubric" loading="lazy" class="w-full h-auto max-h-[300px] object-contain mx-auto" />
+          </button>
+        </div>
+      </div>
+
+      <!-- Table 4.14 Six-Domain Operational Division of Labour -->
       <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 space-y-3">
-        <h3 class="text-base font-bold text-[var(--foreground)]">Empirical Replacement Audit Atlas (Figures 4.41–4.44 Composite Plate)</h3>
+        <h3 class="text-base font-bold text-[var(--foreground)]">Table 4.14 / Paper 1 §5: Six-Domain Operational Division of Labour</h3>
+        <div tabindex="0" role="region" aria-labelledby="verdict-rubric-caption" class="overflow-x-auto border border-[var(--border)] rounded-xl">
+          <table class="w-full text-left text-xs">
+            <caption id="verdict-rubric-caption" class="sr-only">Table 4.14: Task-by-Task Morphometric Paradigm Replacement Verdict Rubric</caption>
+            <thead class="bg-[var(--muted-bg)] text-[var(--muted-foreground)] border-b border-[var(--border)] font-mono">
+              <tr>
+                <th scope="col" class="p-2.5">Analytical Domain</th>
+                <th scope="col" class="p-2.5">Verdict</th>
+                <th scope="col" class="p-2.5">Quantitative Justification</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-[var(--border)]">
+              <tr><th scope="row" class="p-2.5 font-bold">1. Metropolitan / Regional Zoning &amp; Urban-Rural Transects</th><td class="p-2.5 font-mono font-bold text-emerald-400">Yes — Full Replacement</td><td class="p-2.5 text-[var(--muted-foreground)]">Eliminates voids and 19.8–78.0× Voronoi ballooning; prevents up to 97.75% rural misclassification (Toronto).</td></tr>
+              <tr><th scope="row" class="p-2.5 font-bold">2. Cross-City Comparative Typology &amp; World-City Regression</th><td class="p-2.5 font-mono font-bold text-emerald-400">Yes — Full Replacement</td><td class="p-2.5 text-[var(--muted-foreground)]">Standardised quasi-equal-area grid across disparate national cadastres; 4 bare-earth controls cut leakage −75%.</td></tr>
+              <tr><th scope="row" class="p-2.5 font-bold">3. Contextual Neighbourhood Modelling &amp; Speed-Critical Pipelines</th><td class="p-2.5 font-mono font-bold text-emerald-400">Yes — Full Replacement</td><td class="p-2.5 text-[var(--muted-foreground)]">H3 + 1-ring reaches R² = 0.9040; Queen-3 is redundant (ΔBIC = +2,382.5) and 97.8× slower to pool.</td></tr>
+              <tr><th scope="row" class="p-2.5 font-bold">4. Spatial Simulation &amp; Generative Masked Inpainting</th><td class="p-2.5 font-mono font-bold text-cyan-400">Yes — Exclusive to Hex</td><td class="p-2.5 text-[var(--muted-foreground)]">Uniform 6-neighbour topology supports CA inpainting (64.92% morphotype acc., FAR R² = 0.7345 / BCR R² = 0.7485).</td></tr>
+              <tr><th scope="row" class="p-2.5 font-bold">5. Micro-District Heterogeneity &amp; Transit-Oriented Mix</th><td class="p-2.5 font-mono font-bold text-amber-300">Hybrid (Res 9 + Entropy)</td><td class="p-2.5 text-[var(--muted-foreground)]">37.56% of Res 8 and 33.76% of Res 9 cells mix 2.28–2.97 building families; pair hexagons with within-cell diversity metrics.</td></tr>
+              <tr><th scope="row" class="p-2.5 font-bold">6. Vertical Insertion Detection, Heritage Relicts &amp; Cadastral Form</th><td class="p-2.5 font-mono font-bold text-rose-400">No — Retain Stage 6</td><td class="p-2.5 text-[var(--muted-foreground)]">46.14% of tall/core structures are smoothed inside mixed hexagons; Stage 6 isolates 20.74% insertions &amp; 25.58% relicts 1:1.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Figures 4.43-4.46 Composite Viewer -->
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 space-y-3">
+        <h3 class="text-base font-bold text-[var(--foreground)]">Empirical Replacement Audit Atlas (Figures 4.43–4.46 Composite Plate)</h3>
         <div class="border border-[var(--border)] rounded-xl overflow-hidden bg-slate-950 p-2">
           <img src="images/hexagonal_vs_traditional_replacement_audit.png" alt="Replacement Audit Atlas" class="w-full h-auto rounded-lg" />
           <p class="text-[11px] text-center text-[var(--muted-foreground)] mt-2">
-            <strong>Figures 4.41–4.44 (Composite 10-City Audit Plate):</strong> Multi-Scale Hexagonal DGGS vs. Traditional Object-Based UMM: Spatial Join, Rural Voronoi Ballooning, and Empirical Replacement Boundary (10 Global Metropolises).
+            <strong>Figures 4.43–4.46 (Composite 10-City Audit Plate):</strong> Multi-Scale Hexagonal DGGS vs. Traditional Object-Based UMM: Spatial Join, Rural Voronoi Ballooning, and Empirical Replacement Boundary (10 Global Metropolises).
           </p>
         </div>
       </div>
@@ -1586,7 +1888,7 @@
       <div class="rounded-2xl border border-blue-500/35 bg-blue-500/10 p-4 sm:p-5 space-y-2 shadow-sm">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div class="flex flex-wrap items-center gap-2">
-            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-mono font-bold border bg-blue-500/20 border-blue-500/40 text-blue-300">Chapter 4 • §4.3.3 & §4.6 (Figures 4.24–4.27)</span>
+            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-mono font-bold border bg-blue-500/20 border-blue-500/40 text-blue-300">Chapter 4 • §4.3.3 &amp; §4.6 (Figures 4.28–4.31)</span>
             <h2 class="text-base sm:text-lg font-black text-[var(--foreground)]">Head-to-Head Diagnostic Trees: Traditional Building Clustering vs. Hexagonal GNN</h2>
           </div>
           <span class="text-[10px] font-mono uppercase tracking-wider text-[var(--muted-foreground)]">Overview → Filter → Details</span>
@@ -1600,11 +1902,11 @@
       </div>
 
       
-      <!-- Figures 4.24-4.27 Composite 8-Panel Deep-Dive Header -->
+      <!-- Figures 4.28-4.31 Composite 8-Panel Deep-Dive Header -->
       <div class="bg-gradient-to-r from-purple-950/80 to-slate-900 border border-purple-500/40 rounded-2xl p-5 space-y-3">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <h3 class="text-lg font-black text-white flex items-center gap-2">
-            Master Cross-Paradigm Diagnostic Comparison (Figures 4.24–4.27 Composite 8-Panel Atlas)
+            Master Cross-Paradigm Diagnostic Comparison (Figures 4.28–4.31 Composite 8-Panel Atlas)
           </h3>
           <span class="px-3 py-1 rounded-full text-xs font-mono font-bold bg-purple-500/20 text-purple-300 border border-purple-500/40">
             8-Panel Master Comparative Atlas
@@ -1631,12 +1933,12 @@
 
         <!-- Master 8-Panel Image -->
         <div class="border border-[var(--border)] rounded-xl overflow-hidden bg-slate-950 p-2">
-          <img src="images/traditional_vs_hexagonal_dendrograms_and_morphometrics.png" alt="Figures 4.24–4.27 Composite 8-Panel Atlas" class="w-full h-auto rounded-lg shadow-xl" />
+          <img src="images/traditional_vs_hexagonal_dendrograms_and_morphometrics.png" alt="Figures 4.28–4.31 Composite 8-Panel Atlas" class="w-full h-auto rounded-lg shadow-xl" />
         </div>
 
         <!-- Panel Description Callout Box -->
         <div id="panelDescBox" class="p-4 rounded-xl bg-[var(--muted-bg)] border border-[var(--border)] text-xs space-y-1.5">
-          <div class="font-bold text-sm text-blue-400">Figures 4.24–4.27 Synthesis: Epistemological Division of Labor</div>
+          <div class="font-bold text-sm text-blue-400">Figures 4.28–4.31 Synthesis: Epistemological Division of Labor</div>
           <p class="text-[var(--muted-foreground)] leading-relaxed">
             The traditional object-based model condenses building footprints in R^103 without landscape context, forcing isolated rural structures into ballooned Voronoi cells that cluster with industrial leaves. In contrast, the Multi-Scale Hexagonal GNN in 32-D latent space naturally bifurcates into distinct, well-separated intra-urban clades and exurban/rural/conservation branches.
           </p>
@@ -3166,7 +3468,8 @@
       { id: "scaling-parsimony",       label: "Ch. 4 §4.3 — Speed & Parsimony" },
       { id: "tuned-k20",               label: "Ch. 4 §4.3.3 — K=20 Inner-City Detail" },
       { id: "xai-rural",               label: "Ch. 4 §4.4 — Rurality & Boyne Valley" },
-      { id: "macro-ca",                label: "Ch. 4 §4.4.3 — CA Inpainting & Pilot" },
+      { id: "macro-ca",                label: "Ch. 4 §4.4.3–5 — Clades & CA Inpainting" },
+      { id: "ch4-terrain",             label: "Ch. 4 §4.5 — Bare-Earth Physical Controls" },
       { id: "replacement-boundary",    label: "Ch. 4 §4.6 — 10-City Replacement Verdict" },
       { id: "comparative-dendrograms", label: "Ch. 4 §4.6 — Comparative Trees" },
       { id: "ch5-sample",              label: "Ch. 5 §5.2 — Global 335-City Map" },
@@ -3397,24 +3700,45 @@
     }
 
     // =========================================================================
-    // 2. Alpha Balancing Simulator
+    // 2. Alpha Balancing Simulator (Exact Table 4.3 / Paper Table 2 Regimes)
     // =========================================================================
+    const ALPHA_REGIMES = [
+      { a: 0.000, own: 0.2103, q3: 0.5244, ch: 621.4, db: 3.3572 }, // R4: Full Channel B
+      { a: 0.165, own: 0.2634, q3: 0.5151, ch: 682.1, db: 3.0200 }, // R5: Legacy unweighted
+      { a: 0.300, own: 0.3452, q3: 0.4785, ch: 749.5, db: 2.9543 }, // R6: Context-heavy
+      { a: 0.500, own: 0.4122, q3: 0.4164, ch: 757.1, db: 2.6726 }, // R7: Equal-block optimal
+      { a: 0.700, own: 0.4703, q3: 0.3453, ch: 737.0, db: 2.7708 }, // R8: Intrinsic-heavy
+      { a: 1.000, own: 0.4886, q3: 0.2003, ch: 562.5, db: 2.8634 }  // R1: Pure Channel A
+    ];
+
+    function interpAlphaMetric(alpha) {
+      let lo = ALPHA_REGIMES[0], hi = ALPHA_REGIMES[ALPHA_REGIMES.length - 1];
+      for (let i = 0; i < ALPHA_REGIMES.length - 1; i++) {
+        if (alpha >= ALPHA_REGIMES[i].a && alpha <= ALPHA_REGIMES[i + 1].a) {
+          lo = ALPHA_REGIMES[i];
+          hi = ALPHA_REGIMES[i + 1];
+          break;
+        }
+      }
+      const t = hi.a === lo.a ? 0 : (alpha - lo.a) / (hi.a - lo.a);
+      const own = lo.own + t * (hi.own - lo.own);
+      const q3 = lo.q3 + t * (hi.q3 - lo.q3);
+      const harm = (2 * own * q3) / (own + q3);
+      const ch = lo.ch + t * (hi.ch - lo.ch);
+      const db = lo.db + t * (hi.db - lo.db);
+      return { own, q3, harm, ch, db };
+    }
+
     function updateAlphaBalance() {
       const alpha = parseInt(document.getElementById("alphaSlider").value) / 100.0;
       document.getElementById("alphaValDisplay").textContent = alpha.toFixed(2);
 
-      // Modelled curves based on empirical Regime R1-R7 data
-      const r2Own = (0.2634 + alpha * (0.4886 - 0.2634)).toFixed(4);
-      const r2Q3 = (0.5151 - alpha * (0.5151 - 0.2003)).toFixed(4);
-      const harmR2 = ((2 * r2Own * r2Q3) / (parseFloat(r2Own) + parseFloat(r2Q3))).toFixed(4);
-      const ch = Math.round(562.5 + Math.sin(alpha * Math.PI) * 194.6);
-      const db = (2.86 - Math.sin(alpha * Math.PI) * 0.72).toFixed(3);
-
-      document.getElementById("r2OwnVal").textContent = r2Own;
-      document.getElementById("r2Q3Val").textContent = r2Q3;
-      document.getElementById("r2HarmVal").textContent = harmR2;
-      document.getElementById("chVal").textContent = ch;
-      document.getElementById("dbVal").textContent = db;
+      const m = interpAlphaMetric(alpha);
+      document.getElementById("r2OwnVal").textContent = m.own.toFixed(4);
+      document.getElementById("r2Q3Val").textContent = m.q3.toFixed(4);
+      document.getElementById("r2HarmVal").textContent = m.harm.toFixed(4);
+      document.getElementById("chVal").textContent = m.ch.toFixed(1);
+      document.getElementById("dbVal").textContent = m.db.toFixed(4);
 
       renderAlphaCurves(alpha);
     }
@@ -3437,38 +3761,39 @@
       ctx.lineTo(W - 20, H - 30);
       ctx.stroke();
 
-      // Plot R2_own curve (blue)
+      // Plot R2_own curve (blue) — exact Table 4.3 regimes
       ctx.strokeStyle = "#60a5fa";
       ctx.lineWidth = 2;
       ctx.beginPath();
-      for (let a = 0; a <= 1.0; a += 0.02) {
-        const x = 40 + a * (W - 60);
-        const yVal = 0.2634 + a * (0.4886 - 0.2634);
+      for (let a = 0; a <= 1.001; a += 0.01) {
+        const clamped = Math.min(1, a);
+        const x = 40 + clamped * (W - 60);
+        const yVal = interpAlphaMetric(clamped).own;
         const y = (H - 30) - (yVal / 0.6) * (H - 50);
         if (a === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
       }
       ctx.stroke();
 
-      // Plot R2_Q3 curve (purple)
+      // Plot R2_Q3 curve (purple) — exact Table 4.3 regimes
       ctx.strokeStyle = "#c084fc";
       ctx.beginPath();
-      for (let a = 0; a <= 1.0; a += 0.02) {
-        const x = 40 + a * (W - 60);
-        const yVal = 0.5151 - a * (0.5151 - 0.2003);
+      for (let a = 0; a <= 1.001; a += 0.01) {
+        const clamped = Math.min(1, a);
+        const x = 40 + clamped * (W - 60);
+        const yVal = interpAlphaMetric(clamped).q3;
         const y = (H - 30) - (yVal / 0.6) * (H - 50);
         if (a === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
       }
       ctx.stroke();
 
-      // Plot Harmonic R2 curve (amber)
+      // Plot Harmonic R2 curve (amber) — exact Table 4.3 regimes
       ctx.strokeStyle = "#fbbf24";
       ctx.lineWidth = 3;
       ctx.beginPath();
-      for (let a = 0; a <= 1.0; a += 0.02) {
-        const x = 40 + a * (W - 60);
-        const own = 0.2634 + a * (0.4886 - 0.2634);
-        const q3 = 0.5151 - a * (0.5151 - 0.2003);
-        const harm = (2 * own * q3) / (own + q3);
+      for (let a = 0; a <= 1.001; a += 0.01) {
+        const clamped = Math.min(1, a);
+        const x = 40 + clamped * (W - 60);
+        const harm = interpAlphaMetric(clamped).harm;
         const y = (H - 30) - (harm / 0.6) * (H - 50);
         if (a === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
       }
@@ -3615,18 +3940,37 @@
       const tbody = document.getElementById("replTableBody");
       if (!tbody) return;
 
-      tbody.innerHTML = REPL_DATA.map(row => `
+      const rowsHtml = REPL_DATA.map(row => `
         <tr class="hover:bg-[var(--card-hover)] transition">
-          <td class="p-2.5 font-bold text-white">${row.city}</td>
+          <th scope="row" class="p-2.5 font-bold text-[var(--foreground)]">${row.city}</th>
           <td class="p-2.5 text-right font-bold">${row.matched_buildings.toLocaleString()}</td>
           <td class="p-2.5 text-right">${row.occupied_hex_r8_cells.toLocaleString()}</td>
-          <td class="p-2.5 text-right font-bold text-emerald-400">${row.hex_rural_cell_pct.toFixed(1)}%</td>
+          <td class="p-2.5 text-right font-bold text-emerald-400">${row.hex_rural_cell_pct.toFixed(2)}%</td>
           <td class="p-2.5 text-right font-bold text-rose-400">${row.trad_rural_bldg_pct.toFixed(2)}%</td>
-          <td class="p-2.5 text-right font-bold text-rose-300">${row.rural_bldgs_misclassified_urban_pct.toFixed(1)}%</td>
+          <td class="p-2.5 text-right font-bold text-rose-300">${row.rural_bldgs_misclassified_urban_pct.toFixed(2)}%</td>
           <td class="p-2.5 text-right font-bold text-amber-300">${(row.rural_median_tess_m2 / (row.urban_core_median_tess_m2 || 1)).toFixed(1)}&times;</td>
-          <td class="p-2.5 text-right font-bold text-blue-400">${row.cell_mode_agree_pct.toFixed(1)}%</td>
+          <td class="p-2.5 text-right text-purple-300">${row.r8_mixed_lt75_pct.toFixed(2)}%</td>
+          <td class="p-2.5 text-right font-bold text-orange-300">${row.tall_or_core_smoothed_noncore_pct.toFixed(2)}%</td>
+          <td class="p-2.5 text-right font-bold text-blue-400">${row.cell_mode_ari.toFixed(3)} / ${row.cell_mode_nmi.toFixed(3)}</td>
         </tr>
       `).join("");
+
+      const summaryHtml = `
+        <tr class="bg-blue-500/10 font-bold border-t-2 border-blue-500/40">
+          <th scope="row" class="p-2.5 text-[var(--foreground)]">10-City Total / Mean</th>
+          <td class="p-2.5 text-right">36,441,680</td>
+          <td class="p-2.5 text-right">291,982</td>
+          <td class="p-2.5 text-right text-emerald-400">42.24%</td>
+          <td class="p-2.5 text-right text-rose-400">6.17%</td>
+          <td class="p-2.5 text-right text-rose-300">45.96%</td>
+          <td class="p-2.5 text-right text-amber-300">—</td>
+          <td class="p-2.5 text-right text-purple-300">37.56%</td>
+          <td class="p-2.5 text-right text-orange-300">46.14%</td>
+          <td class="p-2.5 text-right text-blue-400">0.272 / 0.277</td>
+        </tr>
+      `;
+
+      tbody.innerHTML = rowsHtml + summaryHtml;
     }
 
     // =========================================================================
