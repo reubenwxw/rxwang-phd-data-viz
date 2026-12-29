@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" class="light">
+<html lang="en" class="dark">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -10,7 +10,6 @@
 
   <!-- Leaflet CSS -->
   <link rel="stylesheet" href="web_map_data/vendor/leaflet.css" onerror="this.onerror=null;this.href='https://unpkg.com/leaflet@1.9.4/dist/leaflet.css';" />
-  <link rel="stylesheet" href="classic_2010s.css">
   
   <style>
     :root {
@@ -100,10 +99,11 @@
   <!-- ========================================================================= -->
   <header class="h-14 shrink-0 bg-[var(--card)]/95 backdrop-blur-md border-b border-[var(--border)] px-4 flex items-center justify-between gap-3 z-30 shadow-sm">
     <div class="flex items-center gap-3 min-w-0">
-      <button id="toggleOverlaySidebarBtn" onclick="toggleOverlaySidebar()" title="Toggle Navigation &amp; Layer Sidebar" class="px-2.5 py-1.5 rounded-lg bg-[var(--muted-bg)] border border-[var(--border)] text-xs font-semibold text-[var(--foreground)] hover:bg-[var(--card-hover)] cursor-pointer transition">
-        Menu
+      <button id="toggleOverlaySidebarBtn" onclick="toggleOverlaySidebar()" title="Toggle Navigation &amp; Layer Sidebar" class="p-2 rounded-lg bg-[var(--muted-bg)] border border-[var(--border)] text-[var(--foreground)] hover:bg-[var(--card-hover)] cursor-pointer transition">
+        ☰
       </button>
       <div class="flex items-center gap-2 min-w-0">
+        <span class="w-8 h-8 rounded-lg bg-gradient-to-tr from-emerald-500 to-cyan-500 flex items-center justify-center text-base shrink-0">🛰️</span>
         <div class="min-w-0">
           <div class="flex items-center gap-2">
             <h1 class="text-sm sm:text-base font-black tracking-tight text-[var(--foreground)] truncate">
@@ -124,8 +124,8 @@
       </select>
 
       <!-- Theme Switch Button -->
-      <button id="themeToggleBtn" title="Toggle Theme" class="px-2.5 py-1.5 rounded-lg bg-[var(--muted-bg)] border border-[var(--border)] text-xs font-semibold text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition cursor-pointer">
-        <span id="themeIcon">Dark</span>
+      <button id="themeToggleBtn" title="Toggle Theme" class="p-2 rounded-lg bg-[var(--muted-bg)] border border-[var(--border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition cursor-pointer">
+        <span id="themeIcon">☀️</span>
       </button>
     </div>
   </header>
@@ -149,6 +149,7 @@
           </div>
           <a href="index.html" class="flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-blue-500/12 hover:bg-blue-500/22 border border-blue-500/35 text-blue-300 transition">
             <div class="flex items-center gap-2 min-w-0">
+              <span>🏠</span>
               <div class="min-w-0">
                 <div class="text-xs font-bold leading-tight truncate">Home &amp; All Tools</div>
                 <div class="text-[10px] text-blue-400/80 truncate">Chapter 4 Companion</div>
@@ -158,6 +159,7 @@
           </a>
           <div class="flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-emerald-500/20 border-2 border-emerald-500/60 text-emerald-200">
             <div class="flex items-center gap-2 min-w-0">
+              <span>🛰️</span>
               <div class="min-w-0">
                 <div class="text-xs font-bold leading-tight truncate">Basemap Overlay</div>
                 <div class="text-[10px] text-emerald-300 truncate">Active View</div>
@@ -167,6 +169,7 @@
           </div>
           <a href="typo_morphological_ahc_explorer.html" class="flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-amber-500/12 hover:bg-amber-500/22 border border-amber-500/35 text-amber-300 transition">
             <div class="flex items-center gap-2 min-w-0">
+              <span>🏛️</span>
               <div class="min-w-0">
                 <div class="text-xs font-bold leading-tight truncate">Dual-Channel AHC</div>
                 <div class="text-[10px] text-amber-400/80 truncate">30 Cities • α = 0.50</div>
@@ -176,6 +179,7 @@
           </a>
           <a href="images/traditional_vs_hexagonal_dendrograms_and_morphometrics.png" target="_blank" rel="noopener" class="flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-rose-500/12 hover:bg-rose-500/22 border border-rose-500/35 text-rose-300 transition">
             <div class="flex items-center gap-2 min-w-0">
+              <span>📊</span>
               <div class="min-w-0">
                 <div class="text-xs font-bold leading-tight truncate">8-Panel Comparison Atlas</div>
                 <div class="text-[10px] text-rose-400/80 truncate">Glasgow &amp; Toronto PNG</div>
@@ -194,17 +198,17 @@
           <div class="space-y-1">
             <label for="layerModeSelect" class="text-[11px] font-semibold text-[var(--muted-foreground)] block px-1">Data Channel:</label>
             <select id="layerModeSelect" class="w-full bg-[var(--muted-bg)] text-[var(--foreground)] border border-[var(--border)] rounded-xl px-2.5 py-2 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-blue-500 cursor-pointer">
-              <option value="cluster">Morphotypes (Discrete Archetypes)</option>
-              <option value="rural_vacancy_index">Rural Vacancy Index (Open vs Built)</option>
-              <option value="vacant_land_ratio">Vacant Open Land Share (1 - BCR)</option>
-              <option value="vacant_land_area_m2">Vacant Unbuilt Grid Area (m²)</option>
-              <option value="far">Floor Area Ratio (FAR)</option>
-              <option value="bcr">Building Coverage (BCR)</option>
-              <option value="height_mean">Building Height (Mean m)</option>
-              <option value="betweenness_edge_mean">Street Betweenness Centrality</option>
-              <option value="shared_walls_ratio_mean">Shared Walls (Party Walls %)</option>
-              <option value="tess_area_mean">Tessellation Plot Area (m²)</option>
-              <option value="building_count">Building Multiplicity</option>
+              <option value="cluster">🎨 Morphotypes (Discrete Archetypes)</option>
+              <option value="rural_vacancy_index">🌾 Rural Vacancy Index (Open vs Built)</option>
+              <option value="vacant_land_ratio">🌿 Vacant Open Land Share (1 - BCR)</option>
+              <option value="vacant_land_area_m2">🗺️ Vacant Unbuilt Grid Area (m²)</option>
+              <option value="far">📊 Floor Area Ratio (FAR)</option>
+              <option value="bcr">🏢 Building Coverage (BCR)</option>
+              <option value="height_mean">📏 Building Height (Mean m)</option>
+              <option value="betweenness_edge_mean">🛣️ Street Betweenness Centrality</option>
+              <option value="shared_walls_ratio_mean">🧱 Shared Walls (Party Walls %)</option>
+              <option value="tess_area_mean">📐 Tessellation Plot Area (m²)</option>
+              <option value="building_count">🏘️ Building Multiplicity</option>
             </select>
           </div>
 
@@ -219,12 +223,12 @@
           <div class="space-y-1.5">
             <div class="text-[11px] font-semibold text-[var(--muted-foreground)] px-1">Basemap Style:</div>
             <div class="grid grid-cols-2 gap-1.5 bg-[var(--muted-bg)] p-1.5 rounded-xl border border-[var(--border)] text-[11px]">
-              <button class="basemap-btn px-2 py-1.5 rounded-lg font-medium text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition-all cursor-pointer" data-basemap="satellite">Satellite</button>
-              <button class="basemap-btn px-2 py-1.5 rounded-lg font-medium text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition-all cursor-pointer" data-basemap="dark">Dark</button>
-              <button class="basemap-btn px-2 py-1.5 rounded-lg font-semibold transition-all bg-blue-600 text-white shadow-xs cursor-pointer" data-basemap="light">Light</button>
-              <button class="basemap-btn px-2 py-1.5 rounded-lg font-medium text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition-all cursor-pointer" data-basemap="voyager">Voyager</button>
-              <button class="basemap-btn px-2 py-1.5 rounded-lg font-medium text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition-all cursor-pointer" data-basemap="osm">Streets</button>
-              <button class="basemap-btn px-2 py-1.5 rounded-lg font-medium text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition-all cursor-pointer" data-basemap="topo">Terrain</button>
+              <button class="basemap-btn px-2 py-1.5 rounded-lg font-semibold transition-all bg-blue-600 text-white shadow-xs cursor-pointer" data-basemap="satellite">🛰️ Satellite</button>
+              <button class="basemap-btn px-2 py-1.5 rounded-lg font-medium text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition-all cursor-pointer" data-basemap="dark">🌑 Dark</button>
+              <button class="basemap-btn px-2 py-1.5 rounded-lg font-medium text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition-all cursor-pointer" data-basemap="light">☀️ Light</button>
+              <button class="basemap-btn px-2 py-1.5 rounded-lg font-medium text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition-all cursor-pointer" data-basemap="voyager">🧭 Voyager</button>
+              <button class="basemap-btn px-2 py-1.5 rounded-lg font-medium text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition-all cursor-pointer" data-basemap="osm">🗺️ Streets</button>
+              <button class="basemap-btn px-2 py-1.5 rounded-lg font-medium text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition-all cursor-pointer" data-basemap="topo">🏔️ Terrain</button>
             </div>
           </div>
         </div>
@@ -258,7 +262,7 @@
         <div class="flex items-center gap-1.5">
           <button id="selectAllClustersBtn" title="Select All Clusters" class="px-2 py-0.5 rounded text-[10px] font-semibold bg-[var(--muted-bg)] hover:bg-[var(--card-hover)] border border-[var(--border)] text-[var(--foreground)]">All</button>
           <button id="deselectAllClustersBtn" title="Deselect All Clusters" class="px-2 py-0.5 rounded text-[10px] font-semibold bg-[var(--muted-bg)] hover:bg-[var(--card-hover)] border border-[var(--border)] text-[var(--foreground)]">None</button>
-          <button id="toggleLegendMinimizeBtn" class="p-1 rounded text-[var(--muted-foreground)] hover:text-[var(--foreground)]">−</button>
+          <button id="toggleLegendMinimizeBtn" class="p-1 rounded text-[var(--muted-foreground)] hover:text-[var(--foreground)]">➖</button>
         </div>
       </div>
 
@@ -297,7 +301,7 @@
           <p id="inspectorHexId" class="text-[10px] font-mono text-[var(--muted-foreground)] mt-0.5">H3 Res 8 Index: —</p>
         </div>
         <button id="pinCellBtn" title="Pin / Unpin Cell Inspector" class="px-2 py-1 rounded-lg text-[10px] font-bold bg-[var(--muted-bg)] border border-[var(--border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition">
-          Pin
+          📌 Pin
         </button>
       </div>
 
@@ -386,13 +390,16 @@
     // State Store
     window.CITY_DATA = {};
     let activeCity = "Amsterdam";
-    let activeBasemap = "light";
+    let activeBasemap = "satellite";
     let activeMode = "cluster";
     let currentOpacity = 0.65;
     let pinnedCell = null;
     let hiddenClusters = new Set();
     let currentPolygons = [];
     let hexLayerGroup = null;
+
+    // CARTO Official Basemaps API Key / Access Token
+    const CARTO_API_KEY = "eyJhbGciOiJIUzI1NiJ9.eyJhIjoiYWNfZm80amU3ZGwiLCJqdGkiOiI2YzFjNTViOGE3Y2NmZDJiNDhjZmNiZTM1NGM3NTNlMSIsImV4cCI6MTgyNTIwMzE4MH0.FxMevptCSn8C-708ksOkvcNV6Inetss2DAqvGBD-NeA";
 
     // Basemap Providers
     const MAPTILER_KEY_ST7 = "gakpBOIbtTRdhM7K5rbd";
@@ -712,11 +719,11 @@
           if (pinnedCell === hexId) {
             pinnedCell = null;
             pinCellBtn.classList.remove("bg-blue-600", "text-white");
-            pinCellBtn.textContent = "Pin";
+            pinCellBtn.textContent = "📌 Pin";
           } else {
             pinnedCell = hexId;
             pinCellBtn.classList.add("bg-blue-600", "text-white");
-            pinCellBtn.textContent = "Pinned";
+            pinCellBtn.textContent = "🔒 Pinned";
             updateCellInspector(h, data);
           }
         });
@@ -904,7 +911,7 @@
       activeCity = cityKey;
       pinnedCell = null;
       pinCellBtn.classList.remove("bg-blue-600", "text-white");
-      pinCellBtn.textContent = "Pin";
+      pinCellBtn.textContent = "📌 Pin";
 
       if (window.CITY_DATA[cityKey]) {
         renderCityOnMap(window.CITY_DATA[cityKey]);
@@ -974,14 +981,14 @@
       isLegendMinimized = !isLegendMinimized;
       clusterFilterContainer.classList.toggle("hidden", isLegendMinimized);
       choroplethRampContainer.classList.toggle("hidden", isLegendMinimized);
-      document.getElementById("toggleLegendMinimizeBtn").textContent = isLegendMinimized ? "+" : "−";
+      document.getElementById("toggleLegendMinimizeBtn").textContent = isLegendMinimized ? "➕" : "➖";
     });
 
     // Unpin map click
     map.on("click", () => {
       pinnedCell = null;
       pinCellBtn.classList.remove("bg-blue-600", "text-white");
-      pinCellBtn.textContent = "Pin";
+      pinCellBtn.textContent = "📌 Pin";
       currentPolygons.forEach(p => p.setStyle({ weight: 0.4, color: "#0e1117" }));
     });
 
@@ -989,7 +996,7 @@
       if (pinnedCell) {
         pinnedCell = null;
         pinCellBtn.classList.remove("bg-blue-600", "text-white");
-        pinCellBtn.textContent = "Pin";
+        pinCellBtn.textContent = "📌 Pin";
       }
     });
 
@@ -997,7 +1004,7 @@
     themeToggleBtn.addEventListener("click", () => {
       const isDark = document.documentElement.classList.toggle("dark");
       document.documentElement.classList.toggle("light", !isDark);
-      themeIcon.textContent = isDark ? "Light" : "Dark";
+      themeIcon.textContent = isDark ? "☀️" : "🌙";
     });
 
     // Keyboard Shortcuts
@@ -1015,7 +1022,7 @@
       } else if (e.key === "Escape") {
         pinnedCell = null;
         pinCellBtn.classList.remove("bg-blue-600", "text-white");
-        pinCellBtn.textContent = "Pin";
+        pinCellBtn.textContent = "📌 Pin";
       }
     });
 

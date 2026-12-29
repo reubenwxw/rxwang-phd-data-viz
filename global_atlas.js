@@ -13,7 +13,7 @@
   const NOTES_KEY = "gua4_field_notes_v1";
   const EASE_META = [
     { id: 0, label: "Converging Global Core", short: "Global Core", color: "#f43f5e", desc: "High-intensity downtowns & tall superblocks where Alpha hubs converge (−55%)." },
-    { id: 1, label: "Regional Inner Urban Fabric", short: "Inner Urban", color: "#f59e0b", desc: "Compact inner residential blocks shaped by macro-regional design (28.0%)." },
+    { id: 1, label: "Regional Inner Urban Fabric", short: "Inner Urban", color: "#f59e0b", desc: "Compact inner residential blocks shaped by macro-regional design (28.65%)." },
     { id: 2, label: "Everyday Suburbs & Edge", short: "Suburbs & Edge", color: "#38bdf8", desc: "Suburban & corridor belts where global GaWC rank fades to zero (p = 0.711)." },
     { id: 3, label: "Hillsides & Rural Fringe", short: "Slope & Rural", color: "#10b981", desc: "Steep terrain (≥10°) & low-density rural fringe (−94.6% coverage >25°)." }
   ];
@@ -922,7 +922,7 @@
     const el = document.getElementById("reasoningInsightBox");
     if (!el) return;
     if (!STATE.activeCity) {
-      el.innerHTML = `<strong>Overview First:</strong> 267 independent Rule B city-regions (coloured by 8 built-form families C1–C8) plus 68 corridor/satellite cities. Click any city to inspect its neighbourhood geometry.`;
+      el.innerHTML = `<strong>Overview First:</strong> 267 independent Rule B city-regions (coloured by 6 built-form families C1–C6) plus 68 corridor/satellite cities. Click any city to inspect its neighbourhood geometry.`;
       return;
     }
     const m = STATE.activeCity.meta;
@@ -1981,7 +1981,7 @@
           ${lines}${leavesSvg}
           <line x1="${treeL}" y1="${H - 14}" x2="${treeR}" y2="${H - 14}" stroke="#475569" stroke-width="1"/>
           <text x="${treeL}" y="${H - 3}" fill="#94a3b8" font-size="8.5" font-family="monospace">Ward d=${layout.maxDist.toFixed(2)}</text>
-          <text x="${treeR}" y="${H - 3}" text-anchor="end" fill="#94a3b8" font-size="8.5" font-family="monospace">C1–C8</text>
+          <text x="${treeR}" y="${H - 3}" text-anchor="end" fill="#94a3b8" font-size="8.5" font-family="monospace">C1–C6</text>
         </svg>
       </div>`;
       return;
@@ -2042,9 +2042,9 @@
     const sub = document.getElementById("rightStudioSubtitle");
     if (!box || !INDEX) return;
     if (!STATE.activeCity) {
-      if (sub) sub.textContent = "335 Global Cities • K=12 Fabrics • C1–C8 Ward Trees";
+      if (sub) sub.textContent = "335 Global Cities • K=12 Fabrics • C1–C6 Ward Trees";
       box.innerHTML = `<div class="text-[11px] text-[var(--muted-foreground)] leading-relaxed">
-        <strong>Whole-City Typology Overview:</strong> Across 267 independent city-regions, Ward hierarchical clustering isolates <strong>8 endogenous families (C1–C8)</strong> from built form alone—aligning 12× better with world regions than GaWC rank. Select any city to inspect its full-city fingerprint and sibling dendrogram.
+        <strong>Whole-City Typology Overview:</strong> Across 267 independent city-regions, Ward hierarchical clustering isolates <strong>6 endogenous families (C1–C6)</strong> from built form alone—aligning 18× better with world regions than GaWC rank. Select any city to inspect its full-city fingerprint and sibling dendrogram.
       </div>`;
       return;
     }
