@@ -1,0 +1,3715 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -73.971344,
+              40.765295
+            ],
+            [
+              -73.977726,
+              40.764242
+            ],
+            [
+              -73.979692,
+              40.759781
+            ],
+            [
+              -73.975278,
+              40.756375
+            ],
+            [
+              -73.968898,
+              40.757428
+            ],
+            [
+              -73.96693,
+              40.761888
+            ],
+            [
+              -73.971344,
+              40.765295
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "hex_id": "882a100d61fffff",
+        "city": "New_York",
+        "city_label": "New York",
+        "country_name": "United States",
+        "macro_region": "North America",
+        "gawc_tier": "Alpha++",
+        "gdp_pc_ppp_2021": 75698.0,
+        "archetype": "Skyscraper Vertical Surplus",
+        "rank_in_archetype": 1,
+        "lat": 40.760835,
+        "lon": -73.973311,
+        "dist_cbd_km": 5.99,
+        "building_count": 468,
+        "slope_median": 15.55,
+        "tpi_median": -0.75,
+        "permanent_water_frac": 0.0,
+        "coastal_proximity": 0.7904,
+        "bcr": 0.5349,
+        "far": 17.624,
+        "height_mean": 78.58,
+        "height_max": 187.7,
+        "delta_height": 73.28,
+        "delta_far": 17.53,
+        "orient_entropy": 0.0391,
+        "street_len": 25.44,
+        "intersection_density_km2": 169.5,
+        "edge_linearity_mean": 0.9942,
+        "morphotype_id": 0,
+        "why_outlier": "Global skyscraper core peak (6.0 km from New York CBD) reaching 78.6 m mean height and FAR 17.62 (+17.53 above bare-earth terrain prediction).",
+        "match_err": 1e-06
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -84.443143,
+              33.8571
+            ],
+            [
+              -84.438308,
+              33.859099
+            ],
+            [
+              -84.438045,
+              33.863896
+            ],
+            [
+              -84.442617,
+              33.866695
+            ],
+            [
+              -84.447453,
+              33.864696
+            ],
+            [
+              -84.447716,
+              33.859899
+            ],
+            [
+              -84.443143,
+              33.8571
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "hex_id": "8844c1ad17fffff",
+        "city": "Atlanta_(GA)",
+        "city_label": "Atlanta (GA)",
+        "country_name": "United States",
+        "macro_region": "North America",
+        "gawc_tier": "Beta+",
+        "gdp_pc_ppp_2021": 75698.0,
+        "archetype": "Skyscraper Vertical Surplus",
+        "rank_in_archetype": 2,
+        "lat": 33.861898,
+        "lon": -84.44288,
+        "dist_cbd_km": 13.47,
+        "building_count": 73,
+        "slope_median": 3.13,
+        "tpi_median": 0.07,
+        "permanent_water_frac": 0.0,
+        "coastal_proximity": 0.0,
+        "bcr": 0.4873,
+        "far": 13.882,
+        "height_mean": 30.06,
+        "height_max": 100.5,
+        "delta_height": 26.18,
+        "delta_far": 13.805,
+        "orient_entropy": 0.5546,
+        "street_len": 5.12,
+        "intersection_density_km2": 17.6,
+        "edge_linearity_mean": 0.9526,
+        "morphotype_id": 2,
+        "why_outlier": "Global skyscraper core peak (13.5 km from Atlanta (GA) CBD) reaching 30.1 m mean height and FAR 13.88 (+13.80 above bare-earth terrain prediction).",
+        "match_err": 1e-06
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -87.627692,
+              41.886096
+            ],
+            [
+              -87.633732,
+              41.884291
+            ],
+            [
+              -87.634381,
+              41.879639
+            ],
+            [
+              -87.62899,
+              41.876793
+            ],
+            [
+              -87.62295,
+              41.878597
+            ],
+            [
+              -87.622301,
+              41.883249
+            ],
+            [
+              -87.627692,
+              41.886096
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "hex_id": "882664c1a9fffff",
+        "city": "Chicago",
+        "city_label": "Chicago",
+        "country_name": "United States",
+        "macro_region": "North America",
+        "gawc_tier": "Alpha",
+        "gdp_pc_ppp_2021": 75698.0,
+        "archetype": "Skyscraper Vertical Surplus",
+        "rank_in_archetype": 3,
+        "lat": 41.881444,
+        "lon": -87.628341,
+        "dist_cbd_km": 0.07,
+        "building_count": 356,
+        "slope_median": 9.77,
+        "tpi_median": 0.39,
+        "permanent_water_frac": 0.0936,
+        "coastal_proximity": 0.0,
+        "bcr": 0.4973,
+        "far": 10.669,
+        "height_mean": 44.23,
+        "height_max": 145.6,
+        "delta_height": 39.89,
+        "delta_far": 10.667,
+        "orient_entropy": 0.0495,
+        "street_len": 21.02,
+        "intersection_density_km2": 84.1,
+        "edge_linearity_mean": 0.9998,
+        "morphotype_id": 2,
+        "why_outlier": "Global skyscraper core peak (0.1 km from Chicago CBD) reaching 44.2 m mean height and FAR 10.67 (+10.67 above bare-earth terrain prediction).",
+        "match_err": 0.0
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -95.367562,
+              29.750329
+            ],
+            [
+              -95.362658,
+              29.752982
+            ],
+            [
+              -95.362878,
+              29.7581
+            ],
+            [
+              -95.368001,
+              29.760565
+            ],
+            [
+              -95.372905,
+              29.757912
+            ],
+            [
+              -95.372685,
+              29.752794
+            ],
+            [
+              -95.367562,
+              29.750329
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "hex_id": "88446ca983fffff",
+        "city": "Houston",
+        "city_label": "Houston",
+        "country_name": "United States",
+        "macro_region": "North America",
+        "gawc_tier": "Alpha-",
+        "gdp_pc_ppp_2021": 75698.0,
+        "archetype": "Skyscraper Vertical Surplus",
+        "rank_in_archetype": 4,
+        "lat": 29.755447,
+        "lon": -95.367781,
+        "dist_cbd_km": 0.32,
+        "building_count": 110,
+        "slope_median": 2.16,
+        "tpi_median": -0.2,
+        "permanent_water_frac": 0.0,
+        "coastal_proximity": 0.0011,
+        "bcr": 0.3741,
+        "far": 10.528,
+        "height_mean": 83.24,
+        "height_max": 202.2,
+        "delta_height": 79.44,
+        "delta_far": 10.446,
+        "orient_entropy": 0.2369,
+        "street_len": 27.13,
+        "intersection_density_km2": 177.7,
+        "edge_linearity_mean": 0.9992,
+        "morphotype_id": 0,
+        "why_outlier": "Global skyscraper core peak (0.3 km from Houston CBD) reaching 83.2 m mean height and FAR 10.53 (+10.45 above bare-earth terrain prediction).",
+        "match_err": 1e-06
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -93.272396,
+              44.981872
+            ],
+            [
+              -93.2785,
+              44.979688
+            ],
+            [
+              -93.278577,
+              44.974894
+            ],
+            [
+              -93.272553,
+              44.972284
+            ],
+            [
+              -93.26645,
+              44.974467
+            ],
+            [
+              -93.266371,
+              44.979261
+            ],
+            [
+              -93.272396,
+              44.981872
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "hex_id": "882752689dfffff",
+        "city": "Minneapolis",
+        "city_label": "Minneapolis",
+        "country_name": "United States",
+        "macro_region": "North America",
+        "gawc_tier": "Gamma+",
+        "gdp_pc_ppp_2021": 75698.0,
+        "archetype": "Skyscraper Vertical Surplus",
+        "rank_in_archetype": 5,
+        "lat": 44.977078,
+        "lon": -93.272474,
+        "dist_cbd_km": 0.61,
+        "building_count": 175,
+        "slope_median": 3.14,
+        "tpi_median": 0.07,
+        "permanent_water_frac": 0.0168,
+        "coastal_proximity": 0.0,
+        "bcr": 0.5215,
+        "far": 10.44,
+        "height_mean": 46.6,
+        "height_max": 169.7,
+        "delta_height": 42.7,
+        "delta_far": 10.366,
+        "orient_entropy": 0.2689,
+        "street_len": 26.41,
+        "intersection_density_km2": 46.1,
+        "edge_linearity_mean": 0.9921,
+        "morphotype_id": 1,
+        "why_outlier": "Global skyscraper core peak (0.6 km from Minneapolis CBD) reaching 46.6 m mean height and FAR 10.44 (+10.37 above bare-earth terrain prediction).",
+        "match_err": 2e-06
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              114.216237,
+              22.322467
+            ],
+            [
+              114.216895,
+              22.327182
+            ],
+            [
+              114.212891,
+              22.330348
+            ],
+            [
+              114.208229,
+              22.328798
+            ],
+            [
+              114.20757,
+              22.324082
+            ],
+            [
+              114.211574,
+              22.320917
+            ],
+            [
+              114.216237,
+              22.322467
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "hex_id": "88411c86a1fffff",
+        "city": "Hong_Kong",
+        "city_label": "Hong Kong",
+        "country_name": "Hong Kong SAR, China",
+        "macro_region": "East Asia",
+        "gawc_tier": "Alpha+",
+        "gdp_pc_ppp_2021": 66186.0,
+        "archetype": "Skyscraper Vertical Surplus",
+        "rank_in_archetype": 6,
+        "lat": 22.325632,
+        "lon": 114.212233,
+        "dist_cbd_km": 3.12,
+        "building_count": 126,
+        "slope_median": 1.88,
+        "tpi_median": -0.54,
+        "permanent_water_frac": 0.0,
+        "coastal_proximity": 0.804,
+        "bcr": 0.3187,
+        "far": 9.549,
+        "height_mean": 57.1,
+        "height_max": 146.5,
+        "delta_height": 52.38,
+        "delta_far": 9.321,
+        "orient_entropy": 0.4482,
+        "street_len": 17.93,
+        "intersection_density_km2": 158.7,
+        "edge_linearity_mean": 0.9678,
+        "morphotype_id": 2,
+        "why_outlier": "Global skyscraper core peak (3.1 km from Hong Kong CBD) reaching 57.1 m mean height and FAR 9.55 (+9.32 above bare-earth terrain prediction).",
+        "match_err": 0.0
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -79.382891,
+              43.651057
+            ],
+            [
+              -79.38954,
+              43.649658
+            ],
+            [
+              -79.391083,
+              43.644962
+            ],
+            [
+              -79.385977,
+              43.641665
+            ],
+            [
+              -79.379329,
+              43.643064
+            ],
+            [
+              -79.377785,
+              43.64776
+            ],
+            [
+              -79.382891,
+              43.651057
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "hex_id": "882b9bc461fffff",
+        "city": "Toronto",
+        "city_label": "Toronto",
+        "country_name": "Canada",
+        "macro_region": "North America",
+        "gawc_tier": "Alpha",
+        "gdp_pc_ppp_2021": 57534.0,
+        "archetype": "Skyscraper Vertical Surplus",
+        "rank_in_archetype": 7,
+        "lat": 43.646361,
+        "lon": -79.384434,
+        "dist_cbd_km": 0.76,
+        "building_count": 198,
+        "slope_median": 2.3,
+        "tpi_median": 0.07,
+        "permanent_water_frac": 0.0062,
+        "coastal_proximity": 0.0,
+        "bcr": 0.4891,
+        "far": 8.982,
+        "height_mean": 42.85,
+        "height_max": 138.4,
+        "delta_height": 39.0,
+        "delta_far": 8.898,
+        "orient_entropy": 0.1195,
+        "street_len": 15.64,
+        "intersection_density_km2": 84.1,
+        "edge_linearity_mean": 0.9894,
+        "morphotype_id": 4,
+        "why_outlier": "Global skyscraper core peak (0.8 km from Toronto CBD) reaching 42.8 m mean height and FAR 8.98 (+8.90 above bare-earth terrain prediction).",
+        "match_err": 0.0
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              55.270059,
+              25.2003
+            ],
+            [
+              55.271821,
+              25.196009
+            ],
+            [
+              55.276929,
+              25.194884
+            ],
+            [
+              55.280274,
+              25.198051
+            ],
+            [
+              55.278512,
+              25.202343
+            ],
+            [
+              55.273404,
+              25.203468
+            ],
+            [
+              55.270059,
+              25.2003
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "hex_id": "8843a13687fffff",
+        "city": "Dubai",
+        "city_label": "Dubai",
+        "country_name": "United Arab Emirates",
+        "macro_region": "Middle East & North Africa",
+        "gawc_tier": "Alpha+",
+        "gdp_pc_ppp_2021": 69702.0,
+        "archetype": "Skyscraper Vertical Surplus",
+        "rank_in_archetype": 8,
+        "lat": 25.199176,
+        "lon": 55.275167,
+        "dist_cbd_km": 0.77,
+        "building_count": 22,
+        "slope_median": 0.79,
+        "tpi_median": -0.16,
+        "permanent_water_frac": 0.0463,
+        "coastal_proximity": 0.7551,
+        "bcr": 0.517,
+        "far": 9.023,
+        "height_mean": 41.17,
+        "height_max": 90.6,
+        "delta_height": 36.46,
+        "delta_far": 8.797,
+        "orient_entropy": 0.4957,
+        "street_len": 9.49,
+        "intersection_density_km2": 80.0,
+        "edge_linearity_mean": 0.9926,
+        "morphotype_id": 1,
+        "why_outlier": "Global skyscraper core peak (0.8 km from Dubai CBD) reaching 41.2 m mean height and FAR 9.02 (+8.80 above bare-earth terrain prediction).",
+        "match_err": 0.0
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -122.400374,
+              37.787688
+            ],
+            [
+              -122.395898,
+              37.79123
+            ],
+            [
+              -122.397346,
+              37.795922
+            ],
+            [
+              -122.403269,
+              37.797071
+            ],
+            [
+              -122.407744,
+              37.793528
+            ],
+            [
+              -122.406296,
+              37.788837
+            ],
+            [
+              -122.400374,
+              37.787688
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "hex_id": "88283082a3fffff",
+        "city": "San_Francisco",
+        "city_label": "San Francisco",
+        "country_name": "United States",
+        "macro_region": "North America",
+        "gawc_tier": "Alpha-",
+        "gdp_pc_ppp_2021": 75698.0,
+        "archetype": "Skyscraper Vertical Surplus",
+        "rank_in_archetype": 9,
+        "lat": 37.792379,
+        "lon": -122.401821,
+        "dist_cbd_km": 2.03,
+        "building_count": 611,
+        "slope_median": 3.74,
+        "tpi_median": -0.41,
+        "permanent_water_frac": 0.0374,
+        "coastal_proximity": 0.8553,
+        "bcr": 0.549,
+        "far": 7.963,
+        "height_mean": 27.94,
+        "height_max": 125.4,
+        "delta_height": 23.02,
+        "delta_far": 7.749,
+        "orient_entropy": 0.1574,
+        "street_len": 31.98,
+        "intersection_density_km2": 318.7,
+        "edge_linearity_mean": 0.9969,
+        "morphotype_id": 0,
+        "why_outlier": "Global skyscraper core peak (2.0 km from San Francisco CBD) reaching 27.9 m mean height and FAR 7.96 (+7.75 above bare-earth terrain prediction).",
+        "match_err": 0.0
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -118.250136,
+              34.045363
+            ],
+            [
+              -118.245578,
+              34.048832
+            ],
+            [
+              -118.246824,
+              34.053762
+            ],
+            [
+              -118.25263,
+              34.055221
+            ],
+            [
+              -118.257188,
+              34.051752
+            ],
+            [
+              -118.255941,
+              34.046823
+            ],
+            [
+              -118.250136,
+              34.045363
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "hex_id": "8829a1d753fffff",
+        "city": "Los_Angeles",
+        "city_label": "Los Angeles",
+        "country_name": "United States",
+        "macro_region": "North America",
+        "gawc_tier": "Alpha",
+        "gdp_pc_ppp_2021": 75698.0,
+        "archetype": "Skyscraper Vertical Surplus",
+        "rank_in_archetype": 10,
+        "lat": 34.050292,
+        "lon": -118.251383,
+        "dist_cbd_km": 0.13,
+        "building_count": 236,
+        "slope_median": 3.04,
+        "tpi_median": 0.59,
+        "permanent_water_frac": 0.0,
+        "coastal_proximity": 0.0143,
+        "bcr": 0.481,
+        "far": 7.15,
+        "height_mean": 30.64,
+        "height_max": 152.2,
+        "delta_height": 26.68,
+        "delta_far": 7.059,
+        "orient_entropy": 0.1107,
+        "street_len": 26.38,
+        "intersection_density_km2": 183.1,
+        "edge_linearity_mean": 0.9988,
+        "morphotype_id": 0,
+        "why_outlier": "Global skyscraper core peak (0.1 km from Los Angeles CBD) reaching 30.6 m mean height and FAR 7.15 (+7.06 above bare-earth terrain prediction).",
+        "match_err": 0.0
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              120.98091,
+              14.581455
+            ],
+            [
+              120.980193,
+              14.576584
+            ],
+            [
+              120.984035,
+              14.573742
+            ],
+            [
+              120.988594,
+              14.57577
+            ],
+            [
+              120.989311,
+              14.580641
+            ],
+            [
+              120.985469,
+              14.583483
+            ],
+            [
+              120.98091,
+              14.581455
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "hex_id": "88694ec061fffff",
+        "city": "Manila",
+        "city_label": "Manila",
+        "country_name": "Philippines",
+        "macro_region": "Southeast Asia",
+        "gawc_tier": "Beta",
+        "gdp_pc_ppp_2021": 10378.0,
+        "archetype": "Skyscraper Vertical Surplus",
+        "rank_in_archetype": 11,
+        "lat": 14.578612,
+        "lon": 120.984752,
+        "dist_cbd_km": 2.11,
+        "building_count": 564,
+        "slope_median": 0.56,
+        "tpi_median": 0.03,
+        "permanent_water_frac": 0.0,
+        "coastal_proximity": 0.8618,
+        "bcr": 0.5027,
+        "far": 7.199,
+        "height_mean": 25.41,
+        "height_max": 149.8,
+        "delta_height": 20.61,
+        "delta_far": 6.938,
+        "orient_entropy": 0.2968,
+        "street_len": 14.66,
+        "intersection_density_km2": 16.3,
+        "edge_linearity_mean": 0.9879,
+        "morphotype_id": 2,
+        "why_outlier": "Global skyscraper core peak (2.1 km from Manila CBD) reaching 25.4 m mean height and FAR 7.20 (+6.94 above bare-earth terrain prediction).",
+        "match_err": 0.0
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              144.957729,
+              -37.81846
+            ],
+            [
+              144.958928,
+              -37.813354
+            ],
+            [
+              144.953965,
+              -37.809943
+            ],
+            [
+              144.947802,
+              -37.811637
+            ],
+            [
+              144.946601,
+              -37.816743
+            ],
+            [
+              144.951565,
+              -37.820155
+            ],
+            [
+              144.957729,
+              -37.81846
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "hex_id": "88be635633fffff",
+        "city": "Melbourne",
+        "city_label": "Melbourne",
+        "country_name": "Australia",
+        "macro_region": "Oceania",
+        "gawc_tier": "Alpha-",
+        "gdp_pc_ppp_2021": 60310.0,
+        "archetype": "Skyscraper Vertical Surplus",
+        "rank_in_archetype": 12,
+        "lat": -37.815049,
+        "lon": 144.952765,
+        "dist_cbd_km": 0.91,
+        "building_count": 320,
+        "slope_median": 2.46,
+        "tpi_median": -0.05,
+        "permanent_water_frac": 0.0,
+        "coastal_proximity": 0.5034,
+        "bcr": 0.5613,
+        "far": 6.968,
+        "height_mean": 26.74,
+        "height_max": 82.3,
+        "delta_height": 22.3,
+        "delta_far": 6.793,
+        "orient_entropy": 0.2206,
+        "street_len": 17.98,
+        "intersection_density_km2": 94.9,
+        "edge_linearity_mean": 0.9995,
+        "morphotype_id": 4,
+        "why_outlier": "Global skyscraper core peak (0.9 km from Melbourne CBD) reaching 26.7 m mean height and FAR 6.97 (+6.79 above bare-earth terrain prediction).",
+        "match_err": 0.0
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              114.242988,
+              22.259407
+            ],
+            [
+              114.243647,
+              22.264125
+            ],
+            [
+              114.239645,
+              22.267291
+            ],
+            [
+              114.234985,
+              22.26574
+            ],
+            [
+              114.234326,
+              22.261022
+            ],
+            [
+              114.238328,
+              22.257856
+            ],
+            [
+              114.242988,
+              22.259407
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "hex_id": "8841034929fffff",
+        "city": "Hong_Kong",
+        "city_label": "Hong Kong",
+        "country_name": "Hong Kong SAR, China",
+        "macro_region": "East Asia",
+        "gawc_tier": "Alpha+",
+        "gdp_pc_ppp_2021": 66186.0,
+        "archetype": "Vertical Hillside Marvel",
+        "rank_in_archetype": 1,
+        "lat": 22.262574,
+        "lon": 114.238987,
+        "dist_cbd_km": 5.78,
+        "building_count": 141,
+        "slope_median": 11.49,
+        "tpi_median": -2.74,
+        "permanent_water_frac": 0.0,
+        "coastal_proximity": 0.8594,
+        "bcr": 0.1639,
+        "far": 2.972,
+        "height_mean": 54.65,
+        "height_max": 134.0,
+        "delta_height": 49.72,
+        "delta_far": 2.864,
+        "orient_entropy": 0.5005,
+        "street_len": 9.49,
+        "intersection_density_km2": 69.2,
+        "edge_linearity_mean": 0.9685,
+        "morphotype_id": 2,
+        "why_outlier": "Steep 11.5\u00b0 hillside district (5.8 km from Hong Kong CBD) where capital-intensive high-rise engineering achieves 54.6 m mean height (+49.7 m above terrain expectation, FAR 2.97).",
+        "match_err": 0.0
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              35.587643,
+              33.913267
+            ],
+            [
+              35.584858,
+              33.908752
+            ],
+            [
+              35.58815,
+              33.904396
+            ],
+            [
+              35.594226,
+              33.904554
+            ],
+            [
+              35.597011,
+              33.909068
+            ],
+            [
+              35.593719,
+              33.913425
+            ],
+            [
+              35.587643,
+              33.913267
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "hex_id": "882da24cdbfffff",
+        "city": "Beirut",
+        "city_label": "Beirut",
+        "country_name": "Lebanon",
+        "macro_region": "Middle East & North Africa",
+        "gawc_tier": "Beta-",
+        "gdp_pc_ppp_2021": 10469.0,
+        "archetype": "Vertical Hillside Marvel",
+        "rank_in_archetype": 2,
+        "lat": 33.90891,
+        "lon": 35.590935,
+        "dist_cbd_km": 7.93,
+        "building_count": 622,
+        "slope_median": 10.75,
+        "tpi_median": -0.16,
+        "permanent_water_frac": 0.0,
+        "coastal_proximity": 0.8025,
+        "bcr": 0.2237,
+        "far": 2.675,
+        "height_mean": 34.17,
+        "height_max": 117.7,
+        "delta_height": 29.0,
+        "delta_far": 2.523,
+        "orient_entropy": 0.609,
+        "street_len": 13.94,
+        "intersection_density_km2": 54.2,
+        "edge_linearity_mean": 0.891,
+        "morphotype_id": 2,
+        "why_outlier": "Steep 10.8\u00b0 hillside district (7.9 km from Beirut CBD) where capital-intensive high-rise engineering achieves 34.2 m mean height (+29.0 m above terrain expectation, FAR 2.67).",
+        "match_err": 1e-06
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              106.760291,
+              26.59386
+            ],
+            [
+              106.760874,
+              26.598562
+            ],
+            [
+              106.756467,
+              26.601573
+            ],
+            [
+              106.751477,
+              26.599883
+            ],
+            [
+              106.750894,
+              26.595181
+            ],
+            [
+              106.755301,
+              26.59217
+            ],
+            [
+              106.760291,
+              26.59386
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "hex_id": "88400c0f25fffff",
+        "city": "Guiyang",
+        "city_label": "Guiyang",
+        "country_name": "China",
+        "macro_region": "East Asia",
+        "gawc_tier": "Sufficiency",
+        "gdp_pc_ppp_2021": 23842.0,
+        "archetype": "Vertical Hillside Marvel",
+        "rank_in_archetype": 3,
+        "lat": 26.596871,
+        "lon": 106.755884,
+        "dist_cbd_km": 13.7,
+        "building_count": 90,
+        "slope_median": 12.9,
+        "tpi_median": 2.47,
+        "permanent_water_frac": 0.0,
+        "coastal_proximity": 0.0,
+        "bcr": 0.17,
+        "far": 2.267,
+        "height_mean": 28.31,
+        "height_max": 81.4,
+        "delta_height": 23.66,
+        "delta_far": 2.238,
+        "orient_entropy": 0.6229,
+        "street_len": 0.0,
+        "intersection_density_km2": 0.0,
+        "edge_linearity_mean": 1.0,
+        "morphotype_id": 2,
+        "why_outlier": "Steep 12.9\u00b0 hillside district (13.7 km from Guiyang CBD) where capital-intensive high-rise engineering achieves 28.3 m mean height (+23.7 m above terrain expectation, FAR 2.27).",
+        "match_err": 1e-06
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              106.515411,
+              29.642079
+            ],
+            [
+              106.515998,
+              29.646619
+            ],
+            [
+              106.511533,
+              29.649561
+            ],
+            [
+              106.506481,
+              29.647963
+            ],
+            [
+              106.505895,
+              29.643422
+            ],
+            [
+              106.51036,
+              29.64048
+            ],
+            [
+              106.515411,
+              29.642079
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "hex_id": "8840196153fffff",
+        "city": "Chongqing",
+        "city_label": "Chongqing",
+        "country_name": "China",
+        "macro_region": "East Asia",
+        "gawc_tier": "Beta",
+        "gdp_pc_ppp_2021": 23842.0,
+        "archetype": "Vertical Hillside Marvel",
+        "rank_in_archetype": 4,
+        "lat": 29.645021,
+        "lon": 106.510946,
+        "dist_cbd_km": 9.77,
+        "building_count": 139,
+        "slope_median": 10.13,
+        "tpi_median": -1.36,
+        "permanent_water_frac": 0.0012,
+        "coastal_proximity": 0.0,
+        "bcr": 0.1502,
+        "far": 1.223,
+        "height_mean": 21.95,
+        "height_max": 76.1,
+        "delta_height": 17.94,
+        "delta_far": 1.237,
+        "orient_entropy": 0.5633,
+        "street_len": 0.0,
+        "intersection_density_km2": 1.4,
+        "edge_linearity_mean": 1.0,
+        "morphotype_id": 2,
+        "why_outlier": "Steep 10.1\u00b0 hillside district (9.8 km from Chongqing CBD) where capital-intensive high-rise engineering achieves 21.9 m mean height (+17.9 m above terrain expectation, FAR 1.22).",
+        "match_err": 0.0
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              127.021244,
+              37.549687
+            ],
+            [
+              127.02073,
+              37.554031
+            ],
+            [
+              127.016523,
+              37.555983
+            ],
+            [
+              127.012829,
+              37.55359
+            ],
+            [
+              127.013343,
+              37.549246
+            ],
+            [
+              127.01755,
+              37.547294
+            ],
+            [
+              127.021244,
+              37.549687
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "hex_id": "8830e1d8bbfffff",
+        "city": "Seoul",
+        "city_label": "Seoul",
+        "country_name": "Korea, Rep.",
+        "macro_region": "East Asia",
+        "gawc_tier": "Alpha",
+        "gdp_pc_ppp_2021": 55071.0,
+        "archetype": "Vertical Hillside Marvel",
+        "rank_in_archetype": 5,
+        "lat": 37.551639,
+        "lon": 127.017036,
+        "dist_cbd_km": 2.56,
+        "building_count": 183,
+        "slope_median": 10.44,
+        "tpi_median": 0.17,
+        "permanent_water_frac": 0.0,
+        "coastal_proximity": 0.0028,
+        "bcr": 0.1644,
+        "far": 0.87,
+        "height_mean": 15.27,
+        "height_max": 62.9,
+        "delta_height": 11.03,
+        "delta_far": 0.858,
+        "orient_entropy": 0.5316,
+        "street_len": 15.6,
+        "intersection_density_km2": 189.9,
+        "edge_linearity_mean": 0.9599,
+        "morphotype_id": 0,
+        "why_outlier": "Steep 10.4\u00b0 hillside district (2.6 km from Seoul CBD) where capital-intensive high-rise engineering achieves 15.3 m mean height (+11.0 m above terrain expectation, FAR 0.87).",
+        "match_err": 0.0
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -2.918019,
+              43.253568
+            ],
+            [
+              -2.923991,
+              43.251903
+            ],
+            [
+              -2.924895,
+              43.24706
+            ],
+            [
+              -2.919829,
+              43.243883
+            ],
+            [
+              -2.913858,
+              43.245548
+            ],
+            [
+              -2.912953,
+              43.25039
+            ],
+            [
+              -2.918019,
+              43.253568
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "hex_id": "88184b5431fffff",
+        "city": "Bilbao",
+        "city_label": "Bilbao",
+        "country_name": "Spain",
+        "macro_region": "Western Europe",
+        "gawc_tier": "Gamma-",
+        "gdp_pc_ppp_2021": 48460.0,
+        "archetype": "Vertical Hillside Marvel",
+        "rank_in_archetype": 6,
+        "lat": 43.248725,
+        "lon": -2.918924,
+        "dist_cbd_km": 1.01,
+        "building_count": 153,
+        "slope_median": 11.54,
+        "tpi_median": 0.65,
+        "permanent_water_frac": 0.0,
+        "coastal_proximity": 0.9662,
+        "bcr": 0.1608,
+        "far": 0.907,
+        "height_mean": 14.66,
+        "height_max": 33.1,
+        "delta_height": 9.14,
+        "delta_far": 0.718,
+        "orient_entropy": 0.6001,
+        "street_len": 15.05,
+        "intersection_density_km2": 90.9,
+        "edge_linearity_mean": 0.9481,
+        "morphotype_id": 0,
+        "why_outlier": "Steep 11.5\u00b0 hillside district (1.0 km from Bilbao CBD) where capital-intensive high-rise engineering achieves 14.7 m mean height (+9.1 m above terrain expectation, FAR 0.91).",
+        "match_err": 0.0
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              28.994963,
+              41.062445
+            ],
+            [
+              28.992211,
+              41.057936
+            ],
+            [
+              28.996173,
+              41.053839
+            ],
+            [
+              29.002886,
+              41.054252
+            ],
+            [
+              29.005638,
+              41.058761
+            ],
+            [
+              29.001677,
+              41.062858
+            ],
+            [
+              28.994963,
+              41.062445
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "hex_id": "881ec9109dfffff",
+        "city": "Istanbul",
+        "city_label": "Istanbul",
+        "country_name": "Turkiye",
+        "macro_region": "Middle East & North Africa",
+        "gawc_tier": "Alpha",
+        "gdp_pc_ppp_2021": 36154.0,
+        "archetype": "Vertical Hillside Marvel",
+        "rank_in_archetype": 7,
+        "lat": 41.058349,
+        "lon": 28.998925,
+        "dist_cbd_km": 6.16,
+        "building_count": 790,
+        "slope_median": 10.14,
+        "tpi_median": -0.07,
+        "permanent_water_frac": 0.0,
+        "coastal_proximity": 0.6662,
+        "bcr": 0.3446,
+        "far": 1.63,
+        "height_mean": 13.12,
+        "height_max": 64.3,
+        "delta_height": 8.13,
+        "delta_far": 1.497,
+        "orient_entropy": 0.5806,
+        "street_len": 29.78,
+        "intersection_density_km2": 339.1,
+        "edge_linearity_mean": 0.9699,
+        "morphotype_id": 0,
+        "why_outlier": "Steep 10.1\u00b0 hillside district (6.2 km from Istanbul CBD) where capital-intensive high-rise engineering achieves 13.1 m mean height (+8.1 m above terrain expectation, FAR 1.63).",
+        "match_err": 0.0
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              32.923658,
+              39.910648
+            ],
+            [
+              32.920783,
+              39.906219
+            ],
+            [
+              32.924462,
+              39.901992
+            ],
+            [
+              32.931017,
+              39.902193
+            ],
+            [
+              32.933892,
+              39.906622
+            ],
+            [
+              32.930213,
+              39.91085
+            ],
+            [
+              32.923658,
+              39.910648
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "hex_id": "882d3330bbfffff",
+        "city": "Ankara",
+        "city_label": "Ankara",
+        "country_name": "Turkiye",
+        "macro_region": "Middle East & North Africa",
+        "gawc_tier": "Sufficiency",
+        "gdp_pc_ppp_2021": 36154.0,
+        "archetype": "Vertical Hillside Marvel",
+        "rank_in_archetype": 8,
+        "lat": 39.906421,
+        "lon": 32.927338,
+        "dist_cbd_km": 6.66,
+        "building_count": 430,
+        "slope_median": 10.2,
+        "tpi_median": -0.33,
+        "permanent_water_frac": 0.0,
+        "coastal_proximity": 0.0,
+        "bcr": 0.3303,
+        "far": 2.128,
+        "height_mean": 12.82,
+        "height_max": 51.3,
+        "delta_height": 8.67,
+        "delta_far": 2.124,
+        "orient_entropy": 0.561,
+        "street_len": 23.6,
+        "intersection_density_km2": 164.1,
+        "edge_linearity_mean": 0.9491,
+        "morphotype_id": 0,
+        "why_outlier": "Steep 10.2\u00b0 hillside district (6.7 km from Ankara CBD) where capital-intensive high-rise engineering achieves 12.8 m mean height (+8.7 m above terrain expectation, FAR 2.13).",
+        "match_err": 0.0
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -43.171705,
+              -22.964541
+            ],
+            [
+              -43.167535,
+              -22.96154
+            ],
+            [
+              -43.168448,
+              -22.956867
+            ],
+            [
+              -43.173532,
+              -22.955195
+            ],
+            [
+              -43.177702,
+              -22.958195
+            ],
+            [
+              -43.176789,
+              -22.962869
+            ],
+            [
+              -43.171705,
+              -22.964541
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "hex_id": "88a8a078e7fffff",
+        "city": "Rio_de_Janeiro",
+        "city_label": "Rio de Janeiro",
+        "country_name": "Brazil",
+        "macro_region": "Latin America & Caribbean",
+        "gawc_tier": "Beta-",
+        "gdp_pc_ppp_2021": 19652.0,
+        "archetype": "Vertical Hillside Marvel",
+        "rank_in_archetype": 9,
+        "lat": -22.959868,
+        "lon": -43.172619,
+        "dist_cbd_km": 6.42,
+        "building_count": 1089,
+        "slope_median": 19.71,
+        "tpi_median": -0.52,
+        "permanent_water_frac": 0.0,
+        "coastal_proximity": 0.8822,
+        "bcr": 0.1638,
+        "far": 0.932,
+        "height_mean": 12.04,
+        "height_max": 58.2,
+        "delta_height": 6.41,
+        "delta_far": 0.856,
+        "orient_entropy": 0.5839,
+        "street_len": 4.58,
+        "intersection_density_km2": 24.4,
+        "edge_linearity_mean": 0.935,
+        "morphotype_id": 2,
+        "why_outlier": "Steep 19.7\u00b0 hillside district (6.4 km from Rio de Janeiro CBD) where capital-intensive high-rise engineering achieves 12.0 m mean height (+6.4 m above terrain expectation, FAR 0.93).",
+        "match_err": 0.0
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -77.030165,
+              -12.004567
+            ],
+            [
+              -77.034484,
+              -12.007613
+            ],
+            [
+              -77.033979,
+              -12.012807
+            ],
+            [
+              -77.029154,
+              -12.014954
+            ],
+            [
+              -77.024835,
+              -12.011908
+            ],
+            [
+              -77.02534,
+              -12.006714
+            ],
+            [
+              -77.030165,
+              -12.004567
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "hex_id": "888e62c2e1fffff",
+        "city": "Lima",
+        "city_label": "Lima",
+        "country_name": "Peru",
+        "macro_region": "Latin America & Caribbean",
+        "gawc_tier": "Beta+",
+        "gdp_pc_ppp_2021": 15709.0,
+        "archetype": "Global South Steep Low-Rise",
+        "rank_in_archetype": 1,
+        "lat": -12.009761,
+        "lon": -77.029659,
+        "dist_cbd_km": 5.64,
+        "building_count": 3682,
+        "slope_median": 26.04,
+        "tpi_median": -5.54,
+        "permanent_water_frac": 0.0,
+        "coastal_proximity": 0.1083,
+        "bcr": 0.3275,
+        "far": 0.398,
+        "height_mean": 2.66,
+        "height_max": 9.0,
+        "delta_height": -1.66,
+        "delta_far": 0.616,
+        "orient_entropy": 0.5928,
+        "street_len": 12.31,
+        "intersection_density_km2": 151.9,
+        "edge_linearity_mean": 0.9733,
+        "morphotype_id": 0,
+        "why_outlier": "Dense low-rise hillside fabric (26.0\u00b0 slope, 33% ground coverage, only 2.7 m tall) in a developing economy where plots shrink without vertical tower compensation (FAR 0.40).",
+        "match_err": 0.0
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -43.246253,
+              -22.996834
+            ],
+            [
+              -43.242083,
+              -22.993837
+            ],
+            [
+              -43.242996,
+              -22.989165
+            ],
+            [
+              -43.248079,
+              -22.987491
+            ],
+            [
+              -43.252249,
+              -22.990488
+            ],
+            [
+              -43.251337,
+              -22.99516
+            ],
+            [
+              -43.246253,
+              -22.996834
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "hex_id": "88a8a07a93fffff",
+        "city": "Rio_de_Janeiro",
+        "city_label": "Rio de Janeiro",
+        "country_name": "Brazil",
+        "macro_region": "Latin America & Caribbean",
+        "gawc_tier": "Beta-",
+        "gdp_pc_ppp_2021": 19652.0,
+        "archetype": "Global South Steep Low-Rise",
+        "rank_in_archetype": 2,
+        "lat": -22.992163,
+        "lon": -43.247166,
+        "dist_cbd_km": 9.96,
+        "building_count": 3323,
+        "slope_median": 23.84,
+        "tpi_median": -5.63,
+        "permanent_water_frac": 0.0,
+        "coastal_proximity": 0.8455,
+        "bcr": 0.204,
+        "far": 0.411,
+        "height_mean": 6.04,
+        "height_max": 14.7,
+        "delta_height": 0.94,
+        "delta_far": 0.472,
+        "orient_entropy": 0.6118,
+        "street_len": 5.31,
+        "intersection_density_km2": 51.5,
+        "edge_linearity_mean": 0.974,
+        "morphotype_id": 0,
+        "why_outlier": "Dense low-rise hillside fabric (23.8\u00b0 slope, 20% ground coverage, only 6.0 m tall) in a developing economy where plots shrink without vertical tower compensation (FAR 0.41).",
+        "match_err": 0.0
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -99.15385,
+              19.551476
+            ],
+            [
+              -99.149323,
+              19.554404
+            ],
+            [
+              -99.149683,
+              19.559554
+            ],
+            [
+              -99.154571,
+              19.561775
+            ],
+            [
+              -99.159098,
+              19.558845
+            ],
+            [
+              -99.158737,
+              19.553696
+            ],
+            [
+              -99.15385,
+              19.551476
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "hex_id": "884995aa09fffff",
+        "city": "Mexico_City",
+        "city_label": "Mexico City",
+        "country_name": "Mexico",
+        "macro_region": "Latin America & Caribbean",
+        "gawc_tier": "Alpha",
+        "gdp_pc_ppp_2021": 21970.0,
+        "archetype": "Global South Steep Low-Rise",
+        "rank_in_archetype": 3,
+        "lat": 19.556625,
+        "lon": -99.15421,
+        "dist_cbd_km": 13.93,
+        "building_count": 64,
+        "slope_median": 23.56,
+        "tpi_median": -2.52,
+        "permanent_water_frac": 0.0,
+        "coastal_proximity": 0.0,
+        "bcr": 0.2289,
+        "far": 0.457,
+        "height_mean": 5.58,
+        "height_max": 7.4,
+        "delta_height": 1.1,
+        "delta_far": 0.617,
+        "orient_entropy": 0.4988,
+        "street_len": 12.91,
+        "intersection_density_km2": 88.2,
+        "edge_linearity_mean": 0.9997,
+        "morphotype_id": 0,
+        "why_outlier": "Dense low-rise hillside fabric (23.6\u00b0 slope, 23% ground coverage, only 5.6 m tall) in a developing economy where plots shrink without vertical tower compensation (FAR 0.46).",
+        "match_err": 0.0
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -68.118617,
+              -16.459367
+            ],
+            [
+              -68.122659,
+              -16.462504
+            ],
+            [
+              -68.122037,
+              -16.46746
+            ],
+            [
+              -68.117371,
+              -16.46928
+            ],
+            [
+              -68.113328,
+              -16.466143
+            ],
+            [
+              -68.113951,
+              -16.461187
+            ],
+            [
+              -68.118617,
+              -16.459367
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "hex_id": "88b3256c83fffff",
+        "city": "La_Paz",
+        "city_label": "La Paz",
+        "country_name": "Bolivia",
+        "macro_region": "Latin America & Caribbean",
+        "gawc_tier": "High sufficiency",
+        "gdp_pc_ppp_2021": 11329.0,
+        "archetype": "Global South Steep Low-Rise",
+        "rank_in_archetype": 4,
+        "lat": -16.464324,
+        "lon": -68.117994,
+        "dist_cbd_km": 3.87,
+        "building_count": 2825,
+        "slope_median": 23.31,
+        "tpi_median": -2.71,
+        "permanent_water_frac": 0.0,
+        "coastal_proximity": 0.0,
+        "bcr": 0.2308,
+        "far": 0.333,
+        "height_mean": 4.29,
+        "height_max": 11.3,
+        "delta_height": -0.15,
+        "delta_far": 0.494,
+        "orient_entropy": 0.6073,
+        "street_len": 15.97,
+        "intersection_density_km2": 105.8,
+        "edge_linearity_mean": 0.9373,
+        "morphotype_id": 0,
+        "why_outlier": "Dense low-rise hillside fabric (23.3\u00b0 slope, 23% ground coverage, only 4.3 m tall) in a developing economy where plots shrink without vertical tower compensation (FAR 0.33).",
+        "match_err": 0.0
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -75.542566,
+              6.286752
+            ],
+            [
+              -75.546608,
+              6.284111
+            ],
+            [
+              -75.546111,
+              6.279316
+            ],
+            [
+              -75.541572,
+              6.277161
+            ],
+            [
+              -75.53753,
+              6.279802
+            ],
+            [
+              -75.538027,
+              6.284597
+            ],
+            [
+              -75.542566,
+              6.286752
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "hex_id": "886619db31fffff",
+        "city": "Medellin",
+        "city_label": "Medellin",
+        "country_name": "Colombia",
+        "macro_region": "Latin America & Caribbean",
+        "gawc_tier": "Sufficiency",
+        "gdp_pc_ppp_2021": 18482.0,
+        "archetype": "Global South Steep Low-Rise",
+        "rank_in_archetype": 5,
+        "lat": 6.281957,
+        "lon": -75.542069,
+        "dist_cbd_km": 7.83,
+        "building_count": 5228,
+        "slope_median": 22.97,
+        "tpi_median": 0.83,
+        "permanent_water_frac": 0.0,
+        "coastal_proximity": 0.0,
+        "bcr": 0.3295,
+        "far": 0.721,
+        "height_mean": 6.86,
+        "height_max": 18.7,
+        "delta_height": 1.95,
+        "delta_far": 0.815,
+        "orient_entropy": 0.565,
+        "street_len": 2.04,
+        "intersection_density_km2": 19.0,
+        "edge_linearity_mean": 0.9699,
+        "morphotype_id": 3,
+        "why_outlier": "Dense low-rise hillside fabric (23.0\u00b0 slope, 33% ground coverage, only 6.9 m tall) in a developing economy where plots shrink without vertical tower compensation (FAR 0.72).",
+        "match_err": 0.0
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -66.96093,
+              10.525309
+            ],
+            [
+              -66.964584,
+              10.523024
+            ],
+            [
+              -66.964002,
+              10.518596
+            ],
+            [
+              -66.959766,
+              10.516452
+            ],
+            [
+              -66.956112,
+              10.518737
+            ],
+            [
+              -66.956694,
+              10.523166
+            ],
+            [
+              -66.96093,
+              10.525309
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "hex_id": "8867412191fffff",
+        "city": "Caracas",
+        "city_label": "Caracas",
+        "country_name": "Venezuela",
+        "macro_region": "Latin America & Caribbean",
+        "gawc_tier": "Beta-",
+        "gdp_pc_ppp_2021": 7985.0,
+        "archetype": "Global South Steep Low-Rise",
+        "rank_in_archetype": 6,
+        "lat": 10.520881,
+        "lon": -66.960348,
+        "dist_cbd_km": 5.33,
+        "building_count": 2385,
+        "slope_median": 19.91,
+        "tpi_median": 1.82,
+        "permanent_water_frac": 0.0,
+        "coastal_proximity": 0.1734,
+        "bcr": 0.2261,
+        "far": 0.417,
+        "height_mean": 5.29,
+        "height_max": 12.6,
+        "delta_height": 0.19,
+        "delta_far": 0.432,
+        "orient_entropy": 0.6101,
+        "street_len": 0.52,
+        "intersection_density_km2": 5.4,
+        "edge_linearity_mean": 0.6909,
+        "morphotype_id": 3,
+        "why_outlier": "Dense low-rise hillside fabric (19.9\u00b0 slope, 23% ground coverage, only 5.3 m tall) in a developing economy where plots shrink without vertical tower compensation (FAR 0.42).",
+        "match_err": 0.0
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -90.528265,
+              14.639717
+            ],
+            [
+              -90.523996,
+              14.642383
+            ],
+            [
+              -90.524,
+              14.647259
+            ],
+            [
+              -90.528273,
+              14.649469
+            ],
+            [
+              -90.532543,
+              14.646803
+            ],
+            [
+              -90.532539,
+              14.641927
+            ],
+            [
+              -90.528265,
+              14.639717
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "hex_id": "886d291a99fffff",
+        "city": "Guatemala_City",
+        "city_label": "Guatemala City",
+        "country_name": "Guatemala",
+        "macro_region": "Latin America & Caribbean",
+        "gawc_tier": "Gamma+",
+        "gdp_pc_ppp_2021": 12644.0,
+        "archetype": "Global South Steep Low-Rise",
+        "rank_in_archetype": 7,
+        "lat": 14.644593,
+        "lon": -90.528269,
+        "dist_cbd_km": 1.67,
+        "building_count": 2666,
+        "slope_median": 18.94,
+        "tpi_median": 1.68,
+        "permanent_water_frac": 0.0,
+        "coastal_proximity": 0.0,
+        "bcr": 0.2413,
+        "far": 0.343,
+        "height_mean": 4.05,
+        "height_max": 12.2,
+        "delta_height": -0.78,
+        "delta_far": 0.383,
+        "orient_entropy": 0.5963,
+        "street_len": 9.37,
+        "intersection_density_km2": 59.7,
+        "edge_linearity_mean": 0.9474,
+        "morphotype_id": 0,
+        "why_outlier": "Dense low-rise hillside fabric (18.9\u00b0 slope, 24% ground coverage, only 4.1 m tall) in a developing economy where plots shrink without vertical tower compensation (FAR 0.34).",
+        "match_err": 0.0
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -78.531833,
+              -0.221813
+            ],
+            [
+              -78.536036,
+              -0.224684
+            ],
+            [
+              -78.535569,
+              -0.229761
+            ],
+            [
+              -78.530899,
+              -0.231969
+            ],
+            [
+              -78.526696,
+              -0.229098
+            ],
+            [
+              -78.527163,
+              -0.224021
+            ],
+            [
+              -78.531833,
+              -0.221813
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "hex_id": "8866d338a5fffff",
+        "city": "Quito",
+        "city_label": "Quito",
+        "country_name": "Ecuador",
+        "macro_region": "Latin America & Caribbean",
+        "gawc_tier": "Gamma",
+        "gdp_pc_ppp_2021": 13922.0,
+        "archetype": "Global South Steep Low-Rise",
+        "rank_in_archetype": 8,
+        "lat": -0.226891,
+        "lon": -78.531366,
+        "dist_cbd_km": 2.18,
+        "building_count": 2626,
+        "slope_median": 18.79,
+        "tpi_median": -4.25,
+        "permanent_water_frac": 0.0,
+        "coastal_proximity": 0.0,
+        "bcr": 0.2418,
+        "far": 0.269,
+        "height_mean": 3.48,
+        "height_max": 8.0,
+        "delta_height": -0.55,
+        "delta_far": 0.415,
+        "orient_entropy": 0.6093,
+        "street_len": 17.29,
+        "intersection_density_km2": 86.8,
+        "edge_linearity_mean": 0.9541,
+        "morphotype_id": 0,
+        "why_outlier": "Dense low-rise hillside fabric (18.8\u00b0 slope, 24% ground coverage, only 3.5 m tall) in a developing economy where plots shrink without vertical tower compensation (FAR 0.27).",
+        "match_err": 0.0
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              72.911952,
+              19.102644
+            ],
+            [
+              72.911957,
+              19.107391
+            ],
+            [
+              72.907909,
+              19.109534
+            ],
+            [
+              72.903856,
+              19.106931
+            ],
+            [
+              72.90385,
+              19.102185
+            ],
+            [
+              72.907898,
+              19.100041
+            ],
+            [
+              72.911952,
+              19.102644
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "hex_id": "88608b54cdfffff",
+        "city": "Mumbai",
+        "city_label": "Mumbai",
+        "country_name": "India",
+        "macro_region": "South Asia",
+        "gawc_tier": "Alpha",
+        "gdp_pc_ppp_2021": 9416.0,
+        "archetype": "Global South Steep Low-Rise",
+        "rank_in_archetype": 9,
+        "lat": 19.104788,
+        "lon": 72.907903,
+        "dist_cbd_km": 4.56,
+        "building_count": 1667,
+        "slope_median": 18.69,
+        "tpi_median": -1.84,
+        "permanent_water_frac": 0.0,
+        "coastal_proximity": 0.32,
+        "bcr": 0.2028,
+        "far": 0.278,
+        "height_mean": 3.38,
+        "height_max": 17.4,
+        "delta_height": -1.36,
+        "delta_far": 0.321,
+        "orient_entropy": 0.5896,
+        "street_len": 0.67,
+        "intersection_density_km2": 1.4,
+        "edge_linearity_mean": 0.914,
+        "morphotype_id": 3,
+        "why_outlier": "Dense low-rise hillside fabric (18.7\u00b0 slope, 20% ground coverage, only 3.4 m tall) in a developing economy where plots shrink without vertical tower compensation (FAR 0.28).",
+        "match_err": 0.0
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -43.905663,
+              -19.943187
+            ],
+            [
+              -43.901511,
+              -19.940102
+            ],
+            [
+              -43.902414,
+              -19.935275
+            ],
+            [
+              -43.907469,
+              -19.933533
+            ],
+            [
+              -43.91162,
+              -19.936618
+            ],
+            [
+              -43.910717,
+              -19.941445
+            ],
+            [
+              -43.905663,
+              -19.943187
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "hex_id": "88a881acdbfffff",
+        "city": "Belo_Horizonte",
+        "city_label": "Belo Horizonte",
+        "country_name": "Brazil",
+        "macro_region": "Latin America & Caribbean",
+        "gawc_tier": "Sufficiency",
+        "gdp_pc_ppp_2021": 19652.0,
+        "archetype": "Global South Steep Low-Rise",
+        "rank_in_archetype": 10,
+        "lat": -19.93836,
+        "lon": -43.906566,
+        "dist_cbd_km": 3.64,
+        "building_count": 4396,
+        "slope_median": 18.31,
+        "tpi_median": 0.34,
+        "permanent_water_frac": 0.0,
+        "coastal_proximity": 0.0,
+        "bcr": 0.3334,
+        "far": 0.544,
+        "height_mean": 4.93,
+        "height_max": 13.6,
+        "delta_height": 0.3,
+        "delta_far": 0.603,
+        "orient_entropy": 0.6099,
+        "street_len": 0.82,
+        "intersection_density_km2": 4.1,
+        "edge_linearity_mean": 0.9087,
+        "morphotype_id": 3,
+        "why_outlier": "Dense low-rise hillside fabric (18.3\u00b0 slope, 33% ground coverage, only 4.9 m tall) in a developing economy where plots shrink without vertical tower compensation (FAR 0.54).",
+        "match_err": 0.0
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -74.022292,
+              4.737525
+            ],
+            [
+              -74.026306,
+              4.734849
+            ],
+            [
+              -74.025788,
+              4.730003
+            ],
+            [
+              -74.021255,
+              4.727833
+            ],
+            [
+              -74.017241,
+              4.73051
+            ],
+            [
+              -74.01776,
+              4.735356
+            ],
+            [
+              -74.022292,
+              4.737525
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "hex_id": "8866e42f45fffff",
+        "city": "Bogota",
+        "city_label": "Bogota",
+        "country_name": "Colombia",
+        "macro_region": "Latin America & Caribbean",
+        "gawc_tier": "Beta+",
+        "gdp_pc_ppp_2021": 18482.0,
+        "archetype": "Global South Steep Low-Rise",
+        "rank_in_archetype": 11,
+        "lat": 4.732679,
+        "lon": -74.021774,
+        "dist_cbd_km": 6.07,
+        "building_count": 2408,
+        "slope_median": 17.95,
+        "tpi_median": -1.57,
+        "permanent_water_frac": 0.0,
+        "coastal_proximity": 0.0,
+        "bcr": 0.221,
+        "far": 0.229,
+        "height_mean": 3.23,
+        "height_max": 6.9,
+        "delta_height": -1.12,
+        "delta_far": 0.319,
+        "orient_entropy": 0.5551,
+        "street_len": 13.92,
+        "intersection_density_km2": 138.3,
+        "edge_linearity_mean": 0.9686,
+        "morphotype_id": 0,
+        "why_outlier": "Dense low-rise hillside fabric (18.0\u00b0 slope, 22% ground coverage, only 3.2 m tall) in a developing economy where plots shrink without vertical tower compensation (FAR 0.23).",
+        "match_err": 0.0
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -46.428527,
+              -23.646797
+            ],
+            [
+              -46.424359,
+              -23.643916
+            ],
+            [
+              -46.425245,
+              -23.639274
+            ],
+            [
+              -46.430298,
+              -23.637513
+            ],
+            [
+              -46.434465,
+              -23.640393
+            ],
+            [
+              -46.43358,
+              -23.645035
+            ],
+            [
+              -46.428527,
+              -23.646797
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "hex_id": "88a8100955fffff",
+        "city": "Sao_Paulo",
+        "city_label": "Sao Paulo",
+        "country_name": "Brazil",
+        "macro_region": "Latin America & Caribbean",
+        "gawc_tier": "Alpha",
+        "gdp_pc_ppp_2021": 19652.0,
+        "archetype": "Global South Steep Low-Rise",
+        "rank_in_archetype": 12,
+        "lat": -23.642155,
+        "lon": -46.429412,
+        "dist_cbd_km": 23.14,
+        "building_count": 2882,
+        "slope_median": 17.47,
+        "tpi_median": 0.19,
+        "permanent_water_frac": 0.0,
+        "coastal_proximity": 0.0008,
+        "bcr": 0.2013,
+        "far": 0.402,
+        "height_mean": 5.99,
+        "height_max": 21.2,
+        "delta_height": 1.43,
+        "delta_far": 0.456,
+        "orient_entropy": 0.6101,
+        "street_len": 0.0,
+        "intersection_density_km2": 0.0,
+        "edge_linearity_mean": 1.0,
+        "morphotype_id": 3,
+        "why_outlier": "Dense low-rise hillside fabric (17.5\u00b0 slope, 20% ground coverage, only 6.0 m tall) in a developing economy where plots shrink without vertical tower compensation (FAR 0.40).",
+        "match_err": 0.0
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              114.269583,
+              22.29074
+            ],
+            [
+              114.270242,
+              22.295455
+            ],
+            [
+              114.266241,
+              22.298621
+            ],
+            [
+              114.261581,
+              22.297072
+            ],
+            [
+              114.260922,
+              22.292357
+            ],
+            [
+              114.264923,
+              22.289191
+            ],
+            [
+              114.269583,
+              22.29074
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "hex_id": "88411c8601fffff",
+        "city": "Hong_Kong",
+        "city_label": "Hong Kong",
+        "country_name": "Hong Kong SAR, China",
+        "macro_region": "East Asia",
+        "gawc_tier": "Alpha+",
+        "gdp_pc_ppp_2021": 66186.0,
+        "archetype": "Waterfront & Reclaimed Towers",
+        "rank_in_archetype": 1,
+        "lat": 22.293906,
+        "lon": 114.265582,
+        "dist_cbd_km": 6.78,
+        "building_count": 11,
+        "slope_median": 0.0,
+        "tpi_median": 0.0,
+        "permanent_water_frac": 0.6347,
+        "coastal_proximity": 0.9778,
+        "bcr": 0.1863,
+        "far": 5.395,
+        "height_mean": 48.56,
+        "height_max": 108.2,
+        "delta_height": 42.91,
+        "delta_far": 5.241,
+        "orient_entropy": 0.5419,
+        "street_len": 0.83,
+        "intersection_density_km2": 12.2,
+        "edge_linearity_mean": 0.9313,
+        "morphotype_id": 1,
+        "why_outlier": "Harbourfront / reclaimed shoreline cell (63% permanent water inside hex, 6.8 km from CBD) stacking 48.6 m structures onto scarce waterfront land (FAR 5.40, \u0394FAR +5.24).",
+        "match_err": 0.0
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -71.048988,
+              42.362804
+            ],
+            [
+              -71.055633,
+              42.361904
+            ],
+            [
+              -71.057946,
+              42.357422
+            ],
+            [
+              -71.053616,
+              42.353839
+            ],
+            [
+              -71.046972,
+              42.354739
+            ],
+            [
+              -71.044657,
+              42.359221
+            ],
+            [
+              -71.048988,
+              42.362804
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "hex_id": "882a30661dfffff",
+        "city": "Boston",
+        "city_label": "Boston",
+        "country_name": "United States",
+        "macro_region": "North America",
+        "gawc_tier": "Alpha-",
+        "gdp_pc_ppp_2021": 75698.0,
+        "archetype": "Waterfront & Reclaimed Towers",
+        "rank_in_archetype": 2,
+        "lat": 42.358322,
+        "lon": -71.051302,
+        "dist_cbd_km": 0.58,
+        "building_count": 249,
+        "slope_median": 0.5,
+        "tpi_median": -0.03,
+        "permanent_water_frac": 0.3184,
+        "coastal_proximity": 0.9819,
+        "bcr": 0.2597,
+        "far": 4.162,
+        "height_mean": 30.69,
+        "height_max": 114.7,
+        "delta_height": 25.38,
+        "delta_far": 3.946,
+        "orient_entropy": 0.5905,
+        "street_len": 23.5,
+        "intersection_density_km2": 282.1,
+        "edge_linearity_mean": 0.9916,
+        "morphotype_id": 0,
+        "why_outlier": "Harbourfront / reclaimed shoreline cell (32% permanent water inside hex, 0.6 km from CBD) stacking 30.7 m structures onto scarce waterfront land (FAR 4.16, \u0394FAR +3.95).",
+        "match_err": 1e-06
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              174.766506,
+              -36.84624
+            ],
+            [
+              174.76581,
+              -36.841241
+            ],
+            [
+              174.760282,
+              -36.839259
+            ],
+            [
+              174.755449,
+              -36.842278
+            ],
+            [
+              174.756145,
+              -36.847278
+            ],
+            [
+              174.761674,
+              -36.849259
+            ],
+            [
+              174.766506,
+              -36.84624
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "hex_id": "88bb500053fffff",
+        "city": "Auckland",
+        "city_label": "Auckland",
+        "country_name": "New Zealand",
+        "macro_region": "Oceania",
+        "gawc_tier": "Beta+",
+        "gdp_pc_ppp_2021": 48325.0,
+        "archetype": "Waterfront & Reclaimed Towers",
+        "rank_in_archetype": 3,
+        "lat": -36.844259,
+        "lon": 174.760978,
+        "dist_cbd_km": 0.64,
+        "building_count": 346,
+        "slope_median": 1.98,
+        "tpi_median": -0.04,
+        "permanent_water_frac": 0.3379,
+        "coastal_proximity": 0.9735,
+        "bcr": 0.3704,
+        "far": 2.678,
+        "height_mean": 17.86,
+        "height_max": 68.8,
+        "delta_height": 12.47,
+        "delta_far": 2.482,
+        "orient_entropy": 0.2886,
+        "street_len": 13.42,
+        "intersection_density_km2": 92.2,
+        "edge_linearity_mean": 0.9881,
+        "morphotype_id": 4,
+        "why_outlier": "Harbourfront / reclaimed shoreline cell (34% permanent water inside hex, 0.6 km from CBD) stacking 17.9 m structures onto scarce waterfront land (FAR 2.68, \u0394FAR +2.48).",
+        "match_err": 1e-06
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -63.568995,
+              44.654739
+            ],
+            [
+              -63.575981,
+              44.65429
+            ],
+            [
+              -63.579116,
+              44.649919
+            ],
+            [
+              -63.575265,
+              44.645997
+            ],
+            [
+              -63.56828,
+              44.646446
+            ],
+            [
+              -63.565145,
+              44.650817
+            ],
+            [
+              -63.568995,
+              44.654739
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "hex_id": "882b0c596bfffff",
+        "city": "Halifax",
+        "city_label": "Halifax",
+        "country_name": "Canada",
+        "macro_region": "North America",
+        "gawc_tier": "Sufficiency",
+        "gdp_pc_ppp_2021": 57534.0,
+        "archetype": "Waterfront & Reclaimed Towers",
+        "rank_in_archetype": 4,
+        "lat": 44.650368,
+        "lon": -63.57213,
+        "dist_cbd_km": 1.52,
+        "building_count": 145,
+        "slope_median": 0.88,
+        "tpi_median": -0.03,
+        "permanent_water_frac": 0.4889,
+        "coastal_proximity": 0.9986,
+        "bcr": 0.2263,
+        "far": 2.439,
+        "height_mean": 20.88,
+        "height_max": 87.9,
+        "delta_height": 15.34,
+        "delta_far": 2.259,
+        "orient_entropy": 0.3711,
+        "street_len": 0.0,
+        "intersection_density_km2": 0.0,
+        "edge_linearity_mean": 1.0,
+        "morphotype_id": 2,
+        "why_outlier": "Harbourfront / reclaimed shoreline cell (49% permanent water inside hex, 1.5 km from CBD) stacking 20.9 m structures onto scarce waterfront land (FAR 2.44, \u0394FAR +2.26).",
+        "match_err": 0.0
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -122.389975,
+              37.790081
+            ],
+            [
+              -122.385499,
+              37.793624
+            ],
+            [
+              -122.386946,
+              37.798315
+            ],
+            [
+              -122.39287,
+              37.799465
+            ],
+            [
+              -122.397346,
+              37.795922
+            ],
+            [
+              -122.395898,
+              37.79123
+            ],
+            [
+              -122.389975,
+              37.790081
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "hex_id": "88283082a7fffff",
+        "city": "San_Francisco",
+        "city_label": "San Francisco",
+        "country_name": "United States",
+        "macro_region": "North America",
+        "gawc_tier": "Alpha-",
+        "gdp_pc_ppp_2021": 75698.0,
+        "archetype": "Waterfront & Reclaimed Towers",
+        "rank_in_archetype": 5,
+        "lat": 37.794773,
+        "lon": -122.391422,
+        "dist_cbd_km": 2.85,
+        "building_count": 63,
+        "slope_median": 0.0,
+        "tpi_median": 0.0,
+        "permanent_water_frac": 0.5783,
+        "coastal_proximity": 0.9778,
+        "bcr": 0.1519,
+        "far": 2.293,
+        "height_mean": 33.46,
+        "height_max": 133.8,
+        "delta_height": 27.88,
+        "delta_far": 2.127,
+        "orient_entropy": 0.3325,
+        "street_len": 10.03,
+        "intersection_density_km2": 81.4,
+        "edge_linearity_mean": 0.9945,
+        "morphotype_id": 0,
+        "why_outlier": "Harbourfront / reclaimed shoreline cell (58% permanent water inside hex, 2.9 km from CBD) stacking 33.5 m structures onto scarce waterfront land (FAR 2.29, \u0394FAR +2.13).",
+        "match_err": 0.0
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -80.191252,
+              25.753478
+            ],
+            [
+              -80.186932,
+              25.755547
+            ],
+            [
+              -80.186527,
+              25.760287
+            ],
+            [
+              -80.190442,
+              25.76296
+            ],
+            [
+              -80.194763,
+              25.760892
+            ],
+            [
+              -80.195168,
+              25.756151
+            ],
+            [
+              -80.191252,
+              25.753478
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "hex_id": "8844a11285fffff",
+        "city": "Miami",
+        "city_label": "Miami",
+        "country_name": "United States",
+        "macro_region": "North America",
+        "gawc_tier": "Beta+",
+        "gdp_pc_ppp_2021": 75698.0,
+        "archetype": "Waterfront & Reclaimed Towers",
+        "rank_in_archetype": 6,
+        "lat": 25.758219,
+        "lon": -80.190847,
+        "dist_cbd_km": 1.78,
+        "building_count": 83,
+        "slope_median": 0.32,
+        "tpi_median": -0.11,
+        "permanent_water_frac": 0.3893,
+        "coastal_proximity": 0.9742,
+        "bcr": 0.1529,
+        "far": 2.172,
+        "height_mean": 30.53,
+        "height_max": 90.8,
+        "delta_height": 25.17,
+        "delta_far": 1.972,
+        "orient_entropy": 0.4519,
+        "street_len": 7.11,
+        "intersection_density_km2": 65.1,
+        "edge_linearity_mean": 0.9961,
+        "morphotype_id": 2,
+        "why_outlier": "Harbourfront / reclaimed shoreline cell (39% permanent water inside hex, 1.8 km from CBD) stacking 30.5 m structures onto scarce waterfront land (FAR 2.17, \u0394FAR +1.97).",
+        "match_err": 0.0
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              118.082746,
+              24.474152
+            ],
+            [
+              118.083442,
+              24.478658
+            ],
+            [
+              118.07963,
+              24.481843
+            ],
+            [
+              118.07512,
+              24.480521
+            ],
+            [
+              118.074424,
+              24.476015
+            ],
+            [
+              118.078237,
+              24.47283
+            ],
+            [
+              118.082746,
+              24.474152
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "hex_id": "8841a54f59fffff",
+        "city": "Xiamen",
+        "city_label": "Xiamen",
+        "country_name": "China",
+        "macro_region": "East Asia",
+        "gawc_tier": "Beta",
+        "gdp_pc_ppp_2021": 23842.0,
+        "archetype": "Waterfront & Reclaimed Towers",
+        "rank_in_archetype": 7,
+        "lat": 24.477337,
+        "lon": 118.078933,
+        "dist_cbd_km": 1.06,
+        "building_count": 59,
+        "slope_median": 0.66,
+        "tpi_median": -0.19,
+        "permanent_water_frac": 0.3166,
+        "coastal_proximity": 0.8749,
+        "bcr": 0.1627,
+        "far": 1.515,
+        "height_mean": 29.57,
+        "height_max": 99.1,
+        "delta_height": 24.41,
+        "delta_far": 1.323,
+        "orient_entropy": 0.4615,
+        "street_len": 7.71,
+        "intersection_density_km2": 35.3,
+        "edge_linearity_mean": 0.9902,
+        "morphotype_id": 1,
+        "why_outlier": "Harbourfront / reclaimed shoreline cell (32% permanent water inside hex, 1.1 km from CBD) stacking 29.6 m structures onto scarce waterfront land (FAR 1.52, \u0394FAR +1.32).",
+        "match_err": 0.0
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              14.236235,
+              40.835517
+            ],
+            [
+              14.234278,
+              40.830718
+            ],
+            [
+              14.238822,
+              40.827176
+            ],
+            [
+              14.245322,
+              40.828433
+            ],
+            [
+              14.24728,
+              40.833232
+            ],
+            [
+              14.242736,
+              40.836774
+            ],
+            [
+              14.236235,
+              40.835517
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "hex_id": "881e832989fffff",
+        "city": "Naples",
+        "city_label": "Naples",
+        "country_name": "Italy",
+        "macro_region": "Western Europe",
+        "gawc_tier": "Sufficiency",
+        "gdp_pc_ppp_2021": 53285.0,
+        "archetype": "Waterfront & Reclaimed Towers",
+        "rank_in_archetype": 8,
+        "lat": 40.831975,
+        "lon": 14.240779,
+        "dist_cbd_km": 0.82,
+        "building_count": 394,
+        "slope_median": 2.21,
+        "tpi_median": -0.18,
+        "permanent_water_frac": 0.3468,
+        "coastal_proximity": 0.9883,
+        "bcr": 0.2722,
+        "far": 1.387,
+        "height_mean": 13.91,
+        "height_max": 30.6,
+        "delta_height": 8.5,
+        "delta_far": 1.194,
+        "orient_entropy": 0.4879,
+        "street_len": 9.94,
+        "intersection_density_km2": 59.7,
+        "edge_linearity_mean": 0.9414,
+        "morphotype_id": 4,
+        "why_outlier": "Harbourfront / reclaimed shoreline cell (35% permanent water inside hex, 0.8 km from CBD) stacking 13.9 m structures onto scarce waterfront land (FAR 1.39, \u0394FAR +1.19).",
+        "match_err": 0.0
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              55.366912,
+              25.315751
+            ],
+            [
+              55.368672,
+              25.311451
+            ],
+            [
+              55.37379,
+              25.310322
+            ],
+            [
+              55.377149,
+              25.313495
+            ],
+            [
+              55.375389,
+              25.317796
+            ],
+            [
+              55.37027,
+              25.318924
+            ],
+            [
+              55.366912,
+              25.315751
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "hex_id": "8843acc131fffff",
+        "city": "Dubai",
+        "city_label": "Dubai",
+        "country_name": "United Arab Emirates",
+        "macro_region": "Middle East & North Africa",
+        "gawc_tier": "Alpha+",
+        "gdp_pc_ppp_2021": 69702.0,
+        "archetype": "Waterfront & Reclaimed Towers",
+        "rank_in_archetype": 9,
+        "lat": 25.314623,
+        "lon": 55.37203,
+        "dist_cbd_km": 15.87,
+        "building_count": 31,
+        "slope_median": 0.07,
+        "tpi_median": -0.04,
+        "permanent_water_frac": 0.3795,
+        "coastal_proximity": 0.9886,
+        "bcr": 0.1607,
+        "far": 1.282,
+        "height_mean": 28.11,
+        "height_max": 66.4,
+        "delta_height": 22.74,
+        "delta_far": 1.073,
+        "orient_entropy": 0.5722,
+        "street_len": 4.69,
+        "intersection_density_km2": 0.0,
+        "edge_linearity_mean": 0.8771,
+        "morphotype_id": 1,
+        "why_outlier": "Harbourfront / reclaimed shoreline cell (38% permanent water inside hex, 15.9 km from CBD) stacking 28.1 m structures onto scarce waterfront land (FAR 1.28, \u0394FAR +1.07).",
+        "match_err": 0.0
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -9.149944,
+              38.710675
+            ],
+            [
+              -9.15567,
+              38.708522
+            ],
+            [
+              -9.156142,
+              38.703443
+            ],
+            [
+              -9.150888,
+              38.700518
+            ],
+            [
+              -9.145163,
+              38.702672
+            ],
+            [
+              -9.14469,
+              38.70775
+            ],
+            [
+              -9.149944,
+              38.710675
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "hex_id": "88393362b7fffff",
+        "city": "Lisbon",
+        "city_label": "Lisbon",
+        "country_name": "Portugal",
+        "macro_region": "Western Europe",
+        "gawc_tier": "Alpha-",
+        "gdp_pc_ppp_2021": 42228.0,
+        "archetype": "Waterfront & Reclaimed Towers",
+        "rank_in_archetype": 10,
+        "lat": 38.705597,
+        "lon": -9.150416,
+        "dist_cbd_km": 2.16,
+        "building_count": 57,
+        "slope_median": 0.63,
+        "tpi_median": -0.19,
+        "permanent_water_frac": 0.3773,
+        "coastal_proximity": 0.9976,
+        "bcr": 0.249,
+        "far": 1.231,
+        "height_mean": 12.76,
+        "height_max": 28.1,
+        "delta_height": 7.38,
+        "delta_far": 1.029,
+        "orient_entropy": 0.4762,
+        "street_len": 12.59,
+        "intersection_density_km2": 74.6,
+        "edge_linearity_mean": 0.9863,
+        "morphotype_id": 1,
+        "why_outlier": "Harbourfront / reclaimed shoreline cell (38% permanent water inside hex, 2.2 km from CBD) stacking 12.8 m structures onto scarce waterfront land (FAR 1.23, \u0394FAR +1.03).",
+        "match_err": 0.0
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              35.621075,
+              33.967426
+            ],
+            [
+              35.618288,
+              33.962914
+            ],
+            [
+              35.621579,
+              33.958557
+            ],
+            [
+              35.627657,
+              33.958712
+            ],
+            [
+              35.630445,
+              33.963224
+            ],
+            [
+              35.627153,
+              33.967581
+            ],
+            [
+              35.621075,
+              33.967426
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "hex_id": "882da27b13fffff",
+        "city": "Beirut",
+        "city_label": "Beirut",
+        "country_name": "Lebanon",
+        "macro_region": "Middle East & North Africa",
+        "gawc_tier": "Beta-",
+        "gdp_pc_ppp_2021": 10469.0,
+        "archetype": "Extreme Contour-Twisting Grid",
+        "rank_in_archetype": 1,
+        "lat": 33.963069,
+        "lon": 35.624366,
+        "dist_cbd_km": 13.1,
+        "building_count": 457,
+        "slope_median": 10.25,
+        "tpi_median": 2.08,
+        "permanent_water_frac": 0.0,
+        "coastal_proximity": 0.6736,
+        "bcr": 0.1712,
+        "far": 0.48,
+        "height_mean": 7.14,
+        "height_max": 19.7,
+        "delta_height": 1.85,
+        "delta_far": 0.308,
+        "orient_entropy": 0.6144,
+        "street_len": 10.02,
+        "intersection_density_km2": 28.5,
+        "edge_linearity_mean": 0.8511,
+        "morphotype_id": 0,
+        "why_outlier": "Extreme contour-hugging hillside street grid (10.2\u00b0 slope, orientation entropy 0.614, 17% coverage) bending off orthogonal axes to follow natural terrain.",
+        "match_err": 0.0
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -99.136102,
+              19.56834
+            ],
+            [
+              -99.131575,
+              19.571268
+            ],
+            [
+              -99.131934,
+              19.576418
+            ],
+            [
+              -99.136821,
+              19.578639
+            ],
+            [
+              -99.141349,
+              19.57571
+            ],
+            [
+              -99.140989,
+              19.570561
+            ],
+            [
+              -99.136102,
+              19.56834
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "hex_id": "884995aa2bfffff",
+        "city": "Mexico_City",
+        "city_label": "Mexico City",
+        "country_name": "Mexico",
+        "macro_region": "Latin America & Caribbean",
+        "gawc_tier": "Alpha",
+        "gdp_pc_ppp_2021": 21970.0,
+        "archetype": "Extreme Contour-Twisting Grid",
+        "rank_in_archetype": 2,
+        "lat": 19.573489,
+        "lon": -99.136462,
+        "dist_cbd_km": 15.63,
+        "building_count": 121,
+        "slope_median": 18.74,
+        "tpi_median": -0.47,
+        "permanent_water_frac": 0.0,
+        "coastal_proximity": 0.0,
+        "bcr": 0.2681,
+        "far": 0.522,
+        "height_mean": 5.31,
+        "height_max": 8.1,
+        "delta_height": 0.78,
+        "delta_far": 0.6,
+        "orient_entropy": 0.6143,
+        "street_len": 16.03,
+        "intersection_density_km2": 166.8,
+        "edge_linearity_mean": 0.9937,
+        "morphotype_id": 0,
+        "why_outlier": "Extreme contour-hugging hillside street grid (18.7\u00b0 slope, orientation entropy 0.614, 27% coverage) bending off orthogonal axes to follow natural terrain.",
+        "match_err": 0.0
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -43.242996,
+              -22.989165
+            ],
+            [
+              -43.238825,
+              -22.986167
+            ],
+            [
+              -43.239738,
+              -22.981495
+            ],
+            [
+              -43.244821,
+              -22.97982
+            ],
+            [
+              -43.248992,
+              -22.982818
+            ],
+            [
+              -43.248079,
+              -22.987491
+            ],
+            [
+              -43.242996,
+              -22.989165
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "hex_id": "88a8a06369fffff",
+        "city": "Rio_de_Janeiro",
+        "city_label": "Rio de Janeiro",
+        "country_name": "Brazil",
+        "macro_region": "Latin America & Caribbean",
+        "gawc_tier": "Beta-",
+        "gdp_pc_ppp_2021": 19652.0,
+        "archetype": "Extreme Contour-Twisting Grid",
+        "rank_in_archetype": 3,
+        "lat": -22.984493,
+        "lon": -43.243908,
+        "dist_cbd_km": 9.05,
+        "building_count": 2474,
+        "slope_median": 18.97,
+        "tpi_median": -2.68,
+        "permanent_water_frac": 0.0,
+        "coastal_proximity": 0.7431,
+        "bcr": 0.218,
+        "far": 0.478,
+        "height_mean": 6.09,
+        "height_max": 19.5,
+        "delta_height": 0.95,
+        "delta_far": 0.46,
+        "orient_entropy": 0.6141,
+        "street_len": 9.15,
+        "intersection_density_km2": 58.3,
+        "edge_linearity_mean": 0.9059,
+        "morphotype_id": 0,
+        "why_outlier": "Extreme contour-hugging hillside street grid (19.0\u00b0 slope, orientation entropy 0.614, 22% coverage) bending off orthogonal axes to follow natural terrain.",
+        "match_err": 0.0
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -87.16171,
+              14.050731
+            ],
+            [
+              -87.157545,
+              14.053293
+            ],
+            [
+              -87.157422,
+              14.058059
+            ],
+            [
+              -87.161463,
+              14.060264
+            ],
+            [
+              -87.165628,
+              14.057703
+            ],
+            [
+              -87.165751,
+              14.052936
+            ],
+            [
+              -87.16171,
+              14.050731
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "hex_id": "886d644253fffff",
+        "city": "Tegucigalpa",
+        "city_label": "Tegucigalpa",
+        "country_name": "Honduras",
+        "macro_region": "Latin America & Caribbean",
+        "gawc_tier": "Gamma",
+        "gdp_pc_ppp_2021": 6591.0,
+        "archetype": "Extreme Contour-Twisting Grid",
+        "rank_in_archetype": 4,
+        "lat": 14.055498,
+        "lon": -87.161587,
+        "dist_cbd_km": 7.31,
+        "building_count": 3757,
+        "slope_median": 13.92,
+        "tpi_median": -0.6,
+        "permanent_water_frac": 0.0,
+        "coastal_proximity": 0.0,
+        "bcr": 0.2534,
+        "far": 0.31,
+        "height_mean": 4.0,
+        "height_max": 17.4,
+        "delta_height": -0.29,
+        "delta_far": 0.346,
+        "orient_entropy": 0.6136,
+        "street_len": 4.66,
+        "intersection_density_km2": 32.5,
+        "edge_linearity_mean": 0.9058,
+        "morphotype_id": 3,
+        "why_outlier": "Extreme contour-hugging hillside street grid (13.9\u00b0 slope, orientation entropy 0.614, 25% coverage) bending off orthogonal axes to follow natural terrain.",
+        "match_err": 0.0
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -122.25117,
+              37.882207
+            ],
+            [
+              -122.246681,
+              37.885745
+            ],
+            [
+              -122.248124,
+              37.890437
+            ],
+            [
+              -122.254057,
+              37.891591
+            ],
+            [
+              -122.258546,
+              37.888053
+            ],
+            [
+              -122.257102,
+              37.883362
+            ],
+            [
+              -122.25117,
+              37.882207
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "hex_id": "8828308ab1fffff",
+        "city": "San_Francisco",
+        "city_label": "San Francisco",
+        "country_name": "United States",
+        "macro_region": "North America",
+        "gawc_tier": "Alpha-",
+        "gdp_pc_ppp_2021": 75698.0,
+        "archetype": "Extreme Contour-Twisting Grid",
+        "rank_in_archetype": 5,
+        "lat": 37.886899,
+        "lon": -122.252613,
+        "dist_cbd_km": 18.78,
+        "building_count": 826,
+        "slope_median": 12.4,
+        "tpi_median": 0.65,
+        "permanent_water_frac": 0.0,
+        "coastal_proximity": 0.3674,
+        "bcr": 0.1752,
+        "far": 0.368,
+        "height_mean": 6.43,
+        "height_max": 19.3,
+        "delta_height": 1.6,
+        "delta_far": 0.298,
+        "orient_entropy": 0.6135,
+        "street_len": 12.09,
+        "intersection_density_km2": 66.5,
+        "edge_linearity_mean": 0.9249,
+        "morphotype_id": 0,
+        "why_outlier": "Extreme contour-hugging hillside street grid (12.4\u00b0 slope, orientation entropy 0.614, 18% coverage) bending off orthogonal axes to follow natural terrain.",
+        "match_err": 0.0
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              14.518418,
+              40.690734
+            ],
+            [
+              14.516447,
+              40.685932
+            ],
+            [
+              14.520976,
+              40.682372
+            ],
+            [
+              14.527477,
+              40.683614
+            ],
+            [
+              14.529449,
+              40.688416
+            ],
+            [
+              14.524919,
+              40.691976
+            ],
+            [
+              14.518418,
+              40.690734
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "hex_id": "881e9d82d9fffff",
+        "city": "Naples",
+        "city_label": "Naples",
+        "country_name": "Italy",
+        "macro_region": "Western Europe",
+        "gawc_tier": "Sufficiency",
+        "gdp_pc_ppp_2021": 53285.0,
+        "archetype": "Extreme Contour-Twisting Grid",
+        "rank_in_archetype": 6,
+        "lat": 40.687174,
+        "lon": 14.522947,
+        "dist_cbd_km": 28.39,
+        "building_count": 430,
+        "slope_median": 13.66,
+        "tpi_median": -2.05,
+        "permanent_water_frac": 0.0,
+        "coastal_proximity": 0.4677,
+        "bcr": 0.1633,
+        "far": 0.435,
+        "height_mean": 5.72,
+        "height_max": 19.4,
+        "delta_height": 1.07,
+        "delta_far": 0.407,
+        "orient_entropy": 0.6135,
+        "street_len": 3.8,
+        "intersection_density_km2": 10.8,
+        "edge_linearity_mean": 0.8233,
+        "morphotype_id": 4,
+        "why_outlier": "Extreme contour-hugging hillside street grid (13.7\u00b0 slope, orientation entropy 0.613, 16% coverage) bending off orthogonal axes to follow natural terrain.",
+        "match_err": 0.0
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              18.346016,
+              43.862958
+            ],
+            [
+              18.343737,
+              43.858323
+            ],
+            [
+              18.348322,
+              43.854711
+            ],
+            [
+              18.355187,
+              43.855735
+            ],
+            [
+              18.357467,
+              43.860369
+            ],
+            [
+              18.352881,
+              43.863981
+            ],
+            [
+              18.346016,
+              43.862958
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "hex_id": "881ef45947fffff",
+        "city": "Sarajevo",
+        "city_label": "Sarajevo",
+        "country_name": "Bosnia and Herzegovina",
+        "macro_region": "Eastern Europe & Eurasia",
+        "gawc_tier": "Sufficiency",
+        "gdp_pc_ppp_2021": 20578.0,
+        "archetype": "Extreme Contour-Twisting Grid",
+        "rank_in_archetype": 7,
+        "lat": 43.859347,
+        "lon": 18.350602,
+        "dist_cbd_km": 5.02,
+        "building_count": 1439,
+        "slope_median": 14.08,
+        "tpi_median": -0.31,
+        "permanent_water_frac": 0.0,
+        "coastal_proximity": 0.0,
+        "bcr": 0.2004,
+        "far": 0.312,
+        "height_mean": 4.73,
+        "height_max": 9.7,
+        "delta_height": 0.39,
+        "delta_far": 0.343,
+        "orient_entropy": 0.6132,
+        "street_len": 14.27,
+        "intersection_density_km2": 80.0,
+        "edge_linearity_mean": 0.8888,
+        "morphotype_id": 0,
+        "why_outlier": "Extreme contour-hugging hillside street grid (14.1\u00b0 slope, orientation entropy 0.613, 20% coverage) bending off orthogonal axes to follow natural terrain.",
+        "match_err": 0.0
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              18.38334,
+              -33.965336
+            ],
+            [
+              18.385728,
+              -33.961331
+            ],
+            [
+              18.382391,
+              -33.957455
+            ],
+            [
+              18.376667,
+              -33.957584
+            ],
+            [
+              18.374279,
+              -33.961588
+            ],
+            [
+              18.377615,
+              -33.965464
+            ],
+            [
+              18.38334,
+              -33.965336
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "hex_id": "88ad361455fffff",
+        "city": "Cape_Town",
+        "city_label": "Cape Town",
+        "country_name": "South Africa",
+        "macro_region": "Sub-Saharan Africa",
+        "gawc_tier": "Gamma+",
+        "gdp_pc_ppp_2021": 13598.0,
+        "archetype": "Extreme Contour-Twisting Grid",
+        "rank_in_archetype": 8,
+        "lat": -33.96146,
+        "lon": 18.380003,
+        "dist_cbd_km": 5.74,
+        "building_count": 1152,
+        "slope_median": 10.59,
+        "tpi_median": 0.06,
+        "permanent_water_frac": 0.0,
+        "coastal_proximity": 0.9183,
+        "bcr": 0.1841,
+        "far": 0.328,
+        "height_mean": 4.83,
+        "height_max": 16.3,
+        "delta_height": -0.51,
+        "delta_far": 0.149,
+        "orient_entropy": 0.6132,
+        "street_len": 13.11,
+        "intersection_density_km2": 58.3,
+        "edge_linearity_mean": 0.9458,
+        "morphotype_id": 0,
+        "why_outlier": "Extreme contour-hugging hillside street grid (10.6\u00b0 slope, orientation entropy 0.613, 18% coverage) bending off orthogonal axes to follow natural terrain.",
+        "match_err": 0.0
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              7.428538,
+              43.75297
+            ],
+            [
+              7.426959,
+              43.748252
+            ],
+            [
+              7.431766,
+              43.745159
+            ],
+            [
+              7.438151,
+              43.746785
+            ],
+            [
+              7.43973,
+              43.751503
+            ],
+            [
+              7.434923,
+              43.754596
+            ],
+            [
+              7.428538,
+              43.75297
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "hex_id": "883969a453fffff",
+        "city": "Nice",
+        "city_label": "Nice",
+        "country_name": "France",
+        "macro_region": "Western Europe",
+        "gawc_tier": "Sufficiency",
+        "gdp_pc_ppp_2021": 54799.0,
+        "archetype": "Extreme Contour-Twisting Grid",
+        "rank_in_archetype": 9,
+        "lat": 43.749878,
+        "lon": 7.433344,
+        "dist_cbd_km": 14.42,
+        "building_count": 854,
+        "slope_median": 16.45,
+        "tpi_median": -0.86,
+        "permanent_water_frac": 0.0177,
+        "coastal_proximity": 0.9299,
+        "bcr": 0.2394,
+        "far": 0.969,
+        "height_mean": 6.34,
+        "height_max": 64.5,
+        "delta_height": 0.82,
+        "delta_far": 0.863,
+        "orient_entropy": 0.6131,
+        "street_len": 15.59,
+        "intersection_density_km2": 81.4,
+        "edge_linearity_mean": 0.8188,
+        "morphotype_id": 4,
+        "why_outlier": "Extreme contour-hugging hillside street grid (16.5\u00b0 slope, orientation entropy 0.613, 24% coverage) bending off orthogonal axes to follow natural terrain.",
+        "match_err": 0.0
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -75.531932,
+              6.309056
+            ],
+            [
+              -75.535973,
+              6.306416
+            ],
+            [
+              -75.535476,
+              6.301622
+            ],
+            [
+              -75.530938,
+              6.299467
+            ],
+            [
+              -75.526896,
+              6.302107
+            ],
+            [
+              -75.527394,
+              6.306901
+            ],
+            [
+              -75.531932,
+              6.309056
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "hex_id": "886619db0bfffff",
+        "city": "Medellin",
+        "city_label": "Medellin",
+        "country_name": "Colombia",
+        "macro_region": "Latin America & Caribbean",
+        "gawc_tier": "Sufficiency",
+        "gdp_pc_ppp_2021": 18482.0,
+        "archetype": "Extreme Contour-Twisting Grid",
+        "rank_in_archetype": 10,
+        "lat": 6.304262,
+        "lon": -75.531435,
+        "dist_cbd_km": 10.47,
+        "building_count": 3582,
+        "slope_median": 16.41,
+        "tpi_median": 0.96,
+        "permanent_water_frac": 0.0,
+        "coastal_proximity": 0.0,
+        "bcr": 0.2483,
+        "far": 0.434,
+        "height_mean": 5.38,
+        "height_max": 13.8,
+        "delta_height": 0.76,
+        "delta_far": 0.464,
+        "orient_entropy": 0.6126,
+        "street_len": 6.18,
+        "intersection_density_km2": 33.9,
+        "edge_linearity_mean": 0.9364,
+        "morphotype_id": 3,
+        "why_outlier": "Extreme contour-hugging hillside street grid (16.4\u00b0 slope, orientation entropy 0.613, 25% coverage) bending off orthogonal axes to follow natural terrain.",
+        "match_err": 0.0
+      }
+    }
+  ]
+}

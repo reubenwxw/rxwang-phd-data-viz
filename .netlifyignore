@@ -1,0 +1,5 @@
+pmtiles_local
+pmtiles_local/**
+.git
+.DS_Store
+*.bak

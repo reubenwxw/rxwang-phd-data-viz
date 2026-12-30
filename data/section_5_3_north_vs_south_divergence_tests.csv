@@ -1,0 +1,23 @@
+domain,feature,label,beta_north,se_north,t_north,p_north,beta_south,se_south,t_south,p_south,delta_N_minus_S,se_delta,z_stat,p_welch_t,verdict
+Land Consumption,vacant_land_ratio,Vacant Land Ratio,0.1114,0.0153,7.28,2.001e-11,0.1159,0.0112,10.37,2.65e-18,-0.0045,0.019,-0.24,0.8126,Universal Physical Law
+Land Consumption,rural_vacancy_index,Rural Vacancy Index,-0.0167,0.0154,-1.09,0.2778,0.0179,0.0088,2.03,0.04457,-0.0346,0.0177,-1.95,0.05233,Borderline Divergence
+Density & Massing,bcr,Building Coverage Ratio (BCR),-0.1114,0.0153,-7.28,2.001e-11,-0.1159,0.0112,-10.37,2.65e-18,0.0045,0.019,0.24,0.8126,Universal Physical Law
+Density & Massing,far,Floor Area Ratio (FAR),-0.0156,0.0173,-0.9,0.368,-0.0539,0.0086,-6.24,6.984e-09,0.0383,0.0193,1.98,0.04874,Wealth-Gated Divergence
+Density & Massing,building_density_km2,Building Density (/km²),0.031,0.0141,2.21,0.02902,0.0323,0.0223,1.45,0.1502,-0.0013,0.0264,-0.05,0.9607,Universal Physical Law
+Density & Massing,height_mean,Mean Building Height (m),0.0509,0.0175,2.9,0.004269,0.0053,0.0111,0.48,0.6317,0.0456,0.0207,2.2,0.02874,Wealth-Gated Divergence
+Density & Massing,height_max,Max Building Height (m),0.0279,0.0148,1.89,0.06133,-0.0028,0.0091,-0.3,0.7632,0.0307,0.0174,1.77,0.07853,Borderline Divergence
+Plot & Footprint Form,building_area_median,Median Footprint Area (m²),-0.0202,0.0087,-2.31,0.02243,-0.0149,0.0043,-3.46,0.0007502,-0.0053,0.0097,-0.55,0.5856,Universal Physical Law
+Plot & Footprint Form,tess_area_median,Median Voronoi Plot Area (m²),-0.0222,0.0083,-2.66,0.008702,0.0007,0.0052,0.14,0.8922,-0.0229,0.0098,-2.34,0.02022,Wealth-Gated Divergence
+Plot & Footprint Form,tess_convexity_mean,Voronoi Plot Convexity,-0.0366,0.0161,-2.28,0.02428,0.0268,0.0124,2.16,0.03283,-0.0634,0.0203,-3.12,0.002016,Wealth-Gated Divergence
+Plot & Footprint Form,shared_walls_ratio_mean,Shared Walls Ratio,0.0136,0.0122,1.11,0.2687,-0.0301,0.0218,-1.38,0.1694,0.0437,0.025,1.75,0.08187,Borderline Divergence
+Plot & Footprint Form,circular_compactness_mean,Building Circular Compactness,0.0568,0.0109,5.2,6.745e-07,0.0729,0.0135,5.41,3.379e-07,-0.0161,0.0174,-0.93,0.3544,Universal Physical Law
+Plot & Footprint Form,elongation_mean,Building Elongation,0.0909,0.0125,7.26,2.23e-11,0.0932,0.0108,8.67,2.779e-14,-0.0023,0.0165,-0.14,0.8894,Universal Physical Law
+Plot & Footprint Form,building_orientation_entropy,Building Orientation Entropy,0.2156,0.0303,7.11,4.755e-11,0.2091,0.0173,12.09,2.183e-22,0.0065,0.0349,0.19,0.8524,Universal Physical Law
+Street Network,street_length_density_km_km2,Street Length Density (km/km²),0.0408,0.0214,1.91,0.05804,-0.0399,0.0157,-2.54,0.01252,0.0807,0.0265,3.04,0.00261,Wealth-Gated Divergence
+Street Network,intersection_density_km2,Intersection Density (/km²),0.0667,0.0201,3.32,0.001123,-0.0159,0.0163,-0.98,0.3314,0.0826,0.0259,3.19,0.001587,Wealth-Gated Divergence
+Street Network,meshedness_mean,Street Grid Meshedness,-0.0287,0.0142,-2.02,0.04546,-0.0215,0.0099,-2.16,0.03254,-0.0072,0.0173,-0.42,0.6778,Universal Physical Law
+Street Network,node_degree_mean,Mean Street Node Degree,-0.0373,0.0178,-2.1,0.03754,-0.0306,0.0119,-2.57,0.01149,-0.0067,0.0214,-0.31,0.7546,Universal Physical Law
+Street Network,edge_is_culdesac_ratio,Cul-de-Sac Street Ratio,0.0275,0.01,2.76,0.006475,0.0127,0.0092,1.37,0.1729,0.0148,0.0136,1.09,0.2771,Universal Physical Law
+Street Network,edge_linearity_mean,Street Segment Linearity,-0.0622,0.0132,-4.7,5.894e-06,-0.0797,0.0102,-7.81,2.633e-12,0.0175,0.0167,1.05,0.2951,Universal Physical Law
+Street Network,betweenness_edge_mean,Street Edge Betweenness,-0.0115,0.0064,-1.8,0.07345,-0.0069,0.0056,-1.22,0.2232,-0.0046,0.0085,-0.54,0.589,Universal Physical Law
+Street Network,street_openness_mean,Street Canyon Openness,-0.0567,0.0063,-9.0,1.172e-15,-0.029,0.0085,-3.43,0.0008434,-0.0277,0.0106,-2.62,0.009436,Wealth-Gated Divergence
