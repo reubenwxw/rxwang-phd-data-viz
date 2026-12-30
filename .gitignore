@@ -3,3 +3,49 @@ pmtiles_local/
 .netlify/
 .DS_Store
 *.bak
+
+# ------------------------------------------------------------------------------
+# Confidential Files, Secrets, Credentials & Unpublished Drafts
+# ------------------------------------------------------------------------------
+# Environment variables & API keys / tokens
+.env
+.env.*
+*.env
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+*.secret
+*secret*
+*credentials*
+*service_account*
+*service-account*
+*apikey*
+*api_key*
+*token*
+.maptiler_api_key
+**/.maptiler_api_key
+.aws/
+.gcloud/
+.ssh/
+id_rsa*
+id_ed25519*
+.netlify/state.json
+
+# Confidential / unpublished manuscripts, NDAs & peer-review metadata
+*NDA*
+*nda*
+*Confidential*
+*confidential*
+*Private*
+*private*
+*Author_Details*
+*Cover_Letter*
+*Submission_Checklist*
+*.docx
+*.pdf
+Written V*/
+**/Written V*/
+rewritten spin-offs/
+spin-off article/
