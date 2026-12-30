@@ -1,6 +1,6 @@
 /* global L, h3 */
 /**
- * 335-City Global Urban Morphometrics H3 Atlas — Visual Analytics Engine (v4.0)
+ * 335-City Global Urban Morphometrics H3 Atlas — Visual Analytics Engine (v4.4)
  * Operationalises: Cook & Thomas (Analytical Reasoning), Cui (6-Stage Loop),
  * Keim (Pipeline Transparency), Feng (Intuitiveness/Interpretability/Interactivity),
  * Popelka (Asymmetric Anchor, Coordinated Cross-Filtering, Granular Portals),
@@ -12,9 +12,9 @@
   const DATA_DIR = "global_atlas_data";
   const NOTES_KEY = "gua4_field_notes_v1";
   const EASE_META = [
-    { id: 0, label: "Converging Global Core", short: "Global Core", color: "#f43f5e", desc: "High-intensity downtowns & tall superblocks where Alpha hubs converge (−55%)." },
+    { id: 0, label: "Converging Global Core", short: "Global Core", color: "#f43f5e", desc: "High-intensity downtowns & tall superblocks where Alpha hubs converge (−53.4%)." },
     { id: 1, label: "Regional Inner Urban Fabric", short: "Inner Urban", color: "#f59e0b", desc: "Compact inner residential blocks shaped by macro-regional design (28.65%)." },
-    { id: 2, label: "Everyday Suburbs & Edge", short: "Suburbs & Edge", color: "#38bdf8", desc: "Suburban & corridor belts where global GaWC rank fades to zero (p = 0.711)." },
+    { id: 2, label: "Everyday Suburbs & Edge", short: "Suburbs & Edge", color: "#38bdf8", desc: "Suburban & corridor belts where global GaWC rank fades to zero (p = 0.671)." },
     { id: 3, label: "Hillsides & Rural Fringe", short: "Slope & Rural", color: "#10b981", desc: "Steep terrain (≥10°) & low-density rural fringe (−94.6% coverage >25°)." }
   ];
   const EPOCH_META = [
@@ -107,11 +107,11 @@
       title: "Floor Area Ratio (FAR)",
       badge: "3D Built Intensity • Ch. 4–7",
       unit: "m² floor / m² cell",
-      source: "OpenBuildingMap (3D footprints × height / 3 m floor height)",
-      formula: "FAR_i = Σ(footprint_area × max(1, height / 3)) / H3_area",
+      source: "GlobalBuildingAtlas (3D footprints × height / 3.2 m floor height, 134-city 2D ML imputation)",
+      formula: "FAR_i = Σ(footprint_area × max(1, height / 3.2)) / H3_area",
       whatItShows: "Measures total three-dimensional building floor space relative to hexagon land area—capturing vertical concentration in business cores, mid-rise perimeter blocks, and low-density sprawl.",
       howToRead: "Bright yellow/orange peaks (>1.5–3.5+) mark vertical business districts and dense superblocks; deep purple (<0.10) marks suburban and rural-fringe landscapes.",
-      scaleNote: "Globally, 0–5 km CBD FAR converges −55% among Alpha++ hubs, whereas outer 15–50 km FAR remains regionally divergent."
+      scaleNote: "Globally, 0–5 km CBD FAR converges −53.4% vs. Sufficiency among Alpha++ hubs, whereas outer 15–50 km FAR remains regionally divergent."
     },
     height: {
       title: "Mean Building Height (m)",
@@ -160,7 +160,7 @@
       source: "European JRC GHS-SMOD E2025 Degree of Urbanisation",
       formula: "30 → Urban Centre | 21–23 → Suburban/Cluster | 11–13 → Rural Fringe",
       whatItShows: "Independent UN/JRC functional settlement classification overlaid ex post onto H3 cells—never used to train the GNN.",
-      howToRead: "Chapter 7 §7.3 proves GaWC economic rank drives density inside Red Urban Centres (p = 0.044) but drops to statistical zero inside Amber Suburban Clusters (p = 0.711) and Green Rural Fringes (p = 0.310).",
+      howToRead: "Chapter 7 §7.3 proves GaWC economic rank drives density inside Red Urban Centres (p = 0.023) but drops to statistical zero inside Amber Suburban Clusters (p = 0.671) and Green Rural Fringes (p = 0.642 post-1995).",
       scaleNote: "Matches 99.9% of the 5.25M Rule B built hexagons."
     },
     dfar: {
@@ -928,8 +928,8 @@
     const m = STATE.activeCity.meta;
     const notes = {
       all: `Showing all <strong>${m.n_hex.toLocaleString()}</strong> built H3 Res 8 hexagons in <strong>${esc(m.label)}</strong>. ${m.kept ? `Clustered into <strong>${esc(m.clade_name || "—")}</strong>.` : `Absorbed under Rule B into <strong>${esc(m.abs_by || "—")}</strong> to prevent double-counting.`}`,
-      cbd: `<strong>CBD Convergence Lens (0–5 km):</strong> Isolates downtown core hexagons (0–5 km mean FAR = <strong>${m.cbd_far ?? "—"}</strong>, mean height = <strong>${m.cbd_h ?? "—"} m</strong>). Globally, Alpha++–Alpha cores converge −55% across continents.`,
-      suburb: `<strong>Suburban Divergence Lens (15–50 km):</strong> Isolates metropolitan outer rings where global rank attenuates and regional building/street traditions dominate (28.4% AUE regional PERMANOVA share).`,
+      cbd: `<strong>CBD Convergence Lens (0–5 km):</strong> Isolates downtown core hexagons (0–5 km mean FAR = <strong>${m.cbd_far ?? "—"}</strong>, mean height = <strong>${m.cbd_h ?? "—"} m</strong>). Globally, Alpha++–Alpha+ cores converge −53.4% vs. Sufficiency across continents.`,
+      suburb: `<strong>Suburban Divergence Lens (15–50 km):</strong> Isolates metropolitan outer rings where global rank attenuates and regional building/street traditions dominate (28.82% AUE regional PERMANOVA share).`,
       steep: `<strong>Hillside Engineering Lens (Slope ≥ 10°):</strong> Examines how steep terrain constrains coverage (−94.6% globally above 25°) and whether vertical height substitutes for ground area (mean city slope ${m.slope ?? "—"}°, ${m.saiz ?? "—"}% Saiz-constrained).`,
       contrast: `<strong>Boundary Contrast Lens (Top 10%):</strong> Highlights abrupt 1-ring morphological transitions in 32-D latent space—high-rise towers or superblocks abutting historic low-rise fabric.`,
       post95: m.has_ghsl
