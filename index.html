@@ -124,6 +124,37 @@
     #workspaceAtlas .leaflet-control-zoom a { background-color: var(--card) !important; color: var(--foreground) !important; border-bottom: 1px solid var(--border) !important; }
     #workspaceAtlas .leaflet-control-zoom a:hover { background-color: var(--card-hover) !important; color: var(--primary) !important; }
     #workspaceAtlas input[type="range"] { accent-color: var(--primary); }
+    /* Clean disclosure chevrons (Modern Web Guidance accordion) */
+    details.va-details > summary,
+    details.nav-group > summary,
+    details.atlas-panel > summary {
+      list-style: none;
+      display: flex;
+      align-items: center;
+      gap: 0.4ch;
+    }
+    details.va-details > summary::-webkit-details-marker,
+    details.nav-group > summary::-webkit-details-marker,
+    details.atlas-panel > summary::-webkit-details-marker {
+      display: none;
+    }
+    details.va-details > summary::before,
+    details.nav-group > summary::before,
+    details.atlas-panel > summary::before {
+      content: "▸";
+      display: inline-block;
+      font-size: 0.85em;
+      transition: transform 0.15s ease;
+    }
+    details.va-details[open] > summary::before,
+    details.nav-group[open] > summary::before,
+    details.atlas-panel[open] > summary::before {
+      transform: rotate(90deg);
+    }
+    button:focus-visible, a:focus-visible, summary:focus-visible, select:focus-visible, input:focus-visible {
+      outline: 2px solid var(--primary);
+      outline-offset: 2px;
+    }
   </style>
 </head>
 <body class="bg-[var(--background)] text-[var(--foreground)] antialiased min-h-screen flex flex-col">
@@ -136,32 +167,32 @@
       <button onclick="window.toggleActiveSidebar()" aria-label="Toggle navigation menu" class="lg:hidden p-2 rounded-lg bg-[var(--muted-bg)] border border-[var(--border)] text-[var(--foreground)] hover:bg-[var(--card-hover)] cursor-pointer transition">
         ☰
       </button>
-      <button onclick="switchTab('overview')" class="flex items-center gap-2.5 text-left group cursor-pointer focus:outline-none min-w-0" title="Return to Home &amp; Dissertation Atlas">
-        <span class="w-8 h-8 rounded-lg bg-gradient-to-tr from-blue-600 via-indigo-600 to-emerald-500 flex items-center justify-center text-base shrink-0 shadow-sm group-hover:scale-105 transition">📐</span>
+      <button onclick="switchTab('overview')" class="flex items-center gap-2.5 text-left group cursor-pointer focus:outline-none min-w-0" title="Return to Overview">
+        <span class="w-7 h-7 rounded-md bg-[var(--muted-bg)] border border-[var(--border)] flex items-center justify-center text-sm shrink-0 text-[var(--foreground)]">⬡</span>
         <span class="font-black text-sm sm:text-base tracking-tight text-[var(--foreground)] group-hover:text-blue-400 transition truncate">
           Global Urban Morphometrics Atlas
         </span>
       </button>
       <span class="hidden sm:inline text-[var(--border-subtle)]">/</span>
       <span id="topbarBreadcrumb" class="hidden sm:inline text-xs font-semibold text-[var(--muted-foreground)] truncate">
-        Home &amp; Dissertation Atlas
+        Overview
       </span>
     </div>
 
-    <nav aria-label="Primary Workspaces" class="flex items-center gap-1 bg-[var(--muted-bg)] border border-[var(--border)] rounded-xl p-1 shrink-0">
-      <button id="wsBtnChapters" type="button" onclick="window.switchWorkspace('chapters')" aria-current="page" class="ws-pill px-2.5 sm:px-3 py-1 rounded-lg border border-transparent text-xs font-bold cursor-pointer transition whitespace-nowrap">
-        📚 <span class="hidden sm:inline">Chapters (Ch. 4–7)</span><span class="sm:hidden">Chapters</span>
+    <nav aria-label="Primary Workspaces" class="flex items-center gap-1 bg-[var(--muted-bg)] border border-[var(--border)] rounded-lg p-0.5 shrink-0">
+      <button id="wsBtnChapters" type="button" onclick="window.switchWorkspace('chapters')" aria-current="page" class="ws-pill px-3 py-1 rounded-md border border-transparent text-xs font-semibold cursor-pointer transition whitespace-nowrap">
+        Chapters
       </button>
-      <button id="wsBtnAtlas" type="button" onclick="window.openGlobalAtlas()" class="ws-pill px-2.5 sm:px-3 py-1 rounded-lg border border-transparent text-xs font-bold text-[var(--muted-foreground)] hover:text-[var(--foreground)] cursor-pointer transition whitespace-nowrap">
-        🌍 <span class="hidden sm:inline">335-City H3 Atlas</span><span class="sm:hidden">H3 Atlas</span>
+      <button id="wsBtnAtlas" type="button" onclick="window.openGlobalAtlas()" class="ws-pill px-3 py-1 rounded-md border border-transparent text-xs font-semibold text-[var(--muted-foreground)] hover:text-[var(--foreground)] cursor-pointer transition whitespace-nowrap">
+        335-City Atlas
       </button>
     </nav>
 
     <div class="flex items-center gap-2 shrink-0">
       <span class="hidden md:inline-flex items-center px-2.5 py-1 rounded-full text-[11px] font-mono bg-[var(--muted-bg)] border border-[var(--border)] text-[var(--muted-foreground)]">
-        Dissertation v4.4 • 335 GaWC Cities • 267 Rule B • 1.17B Bldgs
+        v4.4
       </span>
-      <button type="button" onclick="openWelcomeDialog()" title="Context, Guided Tour &amp; How to Interpret Data" class="px-2.5 py-1.5 rounded-lg bg-blue-600/20 hover:bg-blue-600/35 border border-blue-500/40 text-blue-300 text-xs font-bold cursor-pointer transition flex items-center gap-1.5 shrink-0"><span>🧭</span><span class="hidden sm:inline">Guide &amp; Tour</span></button>
+      <button type="button" onclick="openWelcomeDialog()" title="Context &amp; Guided Tour" class="px-2.5 py-1.5 rounded-md bg-[var(--muted-bg)] hover:bg-[var(--card-hover)] border border-[var(--border)] text-[var(--foreground)] text-xs font-medium cursor-pointer transition shrink-0">Guide</button>
       <button onclick="toggleTheme()" title="Toggle Light / Dark Theme" class="p-2 rounded-lg bg-[var(--muted-bg)] border border-[var(--border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition cursor-pointer">
         <span id="themeIcon">☀️</span>
       </button>
@@ -176,157 +207,71 @@
   <!-- ========================================================================= -->
   <div id="workspaceChapters" class="flex-1 flex min-h-[calc(100dvh-3.5rem)]">
 
-    <!-- Persistent Left Navigation Sidebar (Organised Chapter-by-Chapter) -->
-    <aside id="appSidebar" aria-label="Primary Navigation" class="fixed lg:sticky top-14 left-0 z-50 lg:z-30 h-[calc(100vh-3.5rem)] w-64 max-w-[82vw] shrink-0 bg-[var(--card)] border-r border-[var(--border)] flex flex-col justify-between overflow-y-auto transform -translate-x-full lg:translate-x-0 transition-transform duration-200 ease-out">
-      <div class="p-3.5 space-y-4">
+    <!-- Persistent Left Navigation Sidebar (Simplified & Collapsible) -->
+    <aside id="appSidebar" aria-label="Primary Navigation" class="fixed lg:sticky top-14 left-0 z-50 lg:z-30 h-[calc(100vh-3.5rem)] w-60 max-w-[82vw] shrink-0 bg-[var(--card)] border-r border-[var(--border)] flex flex-col justify-between overflow-y-auto transform -translate-x-full lg:translate-x-0 transition-transform duration-200 ease-out">
+      <div class="p-3 space-y-3">
 
-        <!-- Home -->
+        <!-- Primary Links -->
         <div class="space-y-0.5">
-          <button onclick="switchTab('overview')" data-tab="overview" class="nav-tab active w-full text-left px-3 py-2 rounded-lg text-xs text-[var(--foreground)] hover:bg-[var(--card-hover)] transition cursor-pointer flex items-center gap-2">
-            <span>🏠</span><span>Home &amp; Dissertation Atlas</span>
+          <button onclick="switchTab('overview')" data-tab="overview" class="nav-tab active w-full text-left px-3 py-1.5 rounded-md text-xs text-[var(--foreground)] hover:bg-[var(--card-hover)] transition cursor-pointer">
+            Overview
+          </button>
+          <button type="button" onclick="window.openGlobalAtlas({ layer: 'ease' })" class="w-full text-left px-3 py-1.5 rounded-md text-xs font-semibold text-blue-400 hover:bg-[var(--card-hover)] transition cursor-pointer flex items-center justify-between">
+            <span>335-City H3 Atlas</span><span class="text-[10px] opacity-75">&rarr;</span>
           </button>
         </div>
 
-        <!-- Chapter 5 -->
-        <nav class="space-y-4">
-          <div class="space-y-0.5">
-            <div class="px-2 pb-1 text-[10px] font-bold uppercase tracking-wider text-emerald-400">
-              Chapter 5 • Global Sample (335→267)
+        <nav class="space-y-2 border-t border-[var(--border)] pt-3" aria-label="Dissertation Sections">
+          <details open class="nav-group">
+            <summary class="px-2 py-1 text-[10px] font-semibold uppercase tracking-wider text-[var(--muted-foreground)] hover:text-[var(--foreground)] cursor-pointer select-none">
+              Chapters 5–7 &amp; Data
+            </summary>
+            <div class="mt-1 space-y-0.5">
+              <button onclick="switchTab('ch5-sample')" data-tab="ch5-sample" class="nav-tab w-full text-left px-3 py-1.5 rounded-md text-xs text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:bg-[var(--card-hover)] transition cursor-pointer">5.2 Global Sample (335&rarr;267)</button>
+              <button onclick="switchTab('ch5-terrain')" data-tab="ch5-terrain" class="nav-tab w-full text-left px-3 py-1.5 rounded-md text-xs text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:bg-[var(--card-hover)] transition cursor-pointer">5.3–5.4 Terrain &amp; 12 Fabrics</button>
+              <button onclick="switchTab('ch6-convergence')" data-tab="ch6-convergence" class="nav-tab w-full text-left px-3 py-1.5 rounded-md text-xs text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:bg-[var(--card-hover)] transition cursor-pointer">6.2–6.3 Convergence vs. Region</button>
+              <button onclick="switchTab('ch6-clades')" data-tab="ch6-clades" class="nav-tab w-full text-left px-3 py-1.5 rounded-md text-xs text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:bg-[var(--card-hover)] transition cursor-pointer">6.4 6 Families &amp; AUE</button>
+              <button onclick="switchTab('ch7-era')" data-tab="ch7-era" class="nav-tab w-full text-left px-3 py-1.5 rounded-md text-xs text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:bg-[var(--card-hover)] transition cursor-pointer">7.2 Timing &amp; Alpha Jump</button>
+              <button onclick="switchTab('ch7-internal')" data-tab="ch7-internal" class="nav-tab w-full text-left px-3 py-1.5 rounded-md text-xs text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:bg-[var(--card-hover)] transition cursor-pointer">7.3 5.25M Hexes &amp; Schools</button>
+              <button onclick="switchTab('ch7-verdict')" data-tab="ch7-verdict" class="nav-tab w-full text-left px-3 py-1.5 rounded-md text-xs text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:bg-[var(--card-hover)] transition cursor-pointer">7.4–7.5 7 Rules &amp; Verdict</button>
+              <button onclick="switchTab('appendices-data')" data-tab="appendices-data" class="nav-tab w-full text-left px-3 py-1.5 rounded-md text-xs text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:bg-[var(--card-hover)] transition cursor-pointer">Appendices C–E CSVs</button>
             </div>
-            <button onclick="switchTab('ch5-sample')" data-tab="ch5-sample" class="nav-tab w-full text-left px-3 py-2 rounded-lg text-xs text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:bg-[var(--card-hover)] transition cursor-pointer flex items-center gap-2">
-              <span>🌍</span><span>§5.2 335-City World Map</span>
-            </button>
-            <button onclick="switchTab('ch5-terrain')" data-tab="ch5-terrain" class="nav-tab w-full text-left px-3 py-2 rounded-lg text-xs text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:bg-[var(--card-hover)] transition cursor-pointer flex items-center gap-2">
-              <span>⛰️</span><span>§5.3–5.4 Terrain &amp; 12 Fabrics</span>
-            </button>
-          </div>
+          </details>
 
-          <!-- Chapter 6 -->
-          <div class="space-y-0.5">
-            <div class="px-2 pb-1 text-[10px] font-bold uppercase tracking-wider text-rose-400">
-              Chapter 6 • Global vs. Regional
+          <details id="navGroupCh4" class="nav-group border-t border-[var(--border)] pt-2">
+            <summary class="px-2 py-1 text-[10px] font-semibold uppercase tracking-wider text-[var(--muted-foreground)] hover:text-[var(--foreground)] cursor-pointer select-none">
+              Chapter 4 Methodology
+            </summary>
+            <div class="mt-1 space-y-0.5">
+              <button onclick="switchTab('data-maup')" data-tab="data-maup" class="nav-tab w-full text-left px-3 py-1.5 rounded-md text-xs text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:bg-[var(--card-hover)] transition cursor-pointer">4.2.2 MAUP &amp; Hex Grids</button>
+              <button onclick="switchTab('traditional-ahc')" data-tab="traditional-ahc" class="nav-tab w-full text-left px-3 py-1.5 rounded-md text-xs text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:bg-[var(--card-hover)] transition cursor-pointer">4.2.6 Building vs. Tissue</button>
+              <button onclick="switchTab('gnn-arch')" data-tab="gnn-arch" class="nav-tab w-full text-left px-3 py-1.5 rounded-md text-xs text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:bg-[var(--card-hover)] transition cursor-pointer">4.2.7 Multi-Scale GNN</button>
+              <button onclick="switchTab('scaling-parsimony')" data-tab="scaling-parsimony" class="nav-tab w-full text-left px-3 py-1.5 rounded-md text-xs text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:bg-[var(--card-hover)] transition cursor-pointer">4.3.1–2 Speed &amp; Parsimony</button>
+              <button onclick="switchTab('tuned-k20')" data-tab="tuned-k20" class="nav-tab w-full text-left px-3 py-1.5 rounded-md text-xs text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:bg-[var(--card-hover)] transition cursor-pointer">4.3.3 K=20 Detail</button>
+              <button onclick="switchTab('xai-rural')" data-tab="xai-rural" class="nav-tab w-full text-left px-3 py-1.5 rounded-md text-xs text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:bg-[var(--card-hover)] transition cursor-pointer">4.4.1–2 Rural &amp; Boyne</button>
+              <button onclick="switchTab('macro-ca')" data-tab="macro-ca" class="nav-tab w-full text-left px-3 py-1.5 rounded-md text-xs text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:bg-[var(--card-hover)] transition cursor-pointer">4.4.3 CA Inpainting Sim</button>
+              <button onclick="switchTab('replacement-boundary')" data-tab="replacement-boundary" class="nav-tab w-full text-left px-3 py-1.5 rounded-md text-xs text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:bg-[var(--card-hover)] transition cursor-pointer">4.6 10-City Verdict</button>
+              <button onclick="switchTab('comparative-dendrograms')" data-tab="comparative-dendrograms" class="nav-tab w-full text-left px-3 py-1.5 rounded-md text-xs text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:bg-[var(--card-hover)] transition cursor-pointer">4.6 Comparative Trees</button>
             </div>
-            <button onclick="switchTab('ch6-convergence')" data-tab="ch6-convergence" class="nav-tab w-full text-left px-3 py-2 rounded-lg text-xs text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:bg-[var(--card-hover)] transition cursor-pointer flex items-center gap-2">
-              <span>📈</span><span>§6.2–6.3 Variance &amp; Curves</span>
-            </button>
-            <button onclick="switchTab('ch6-clades')" data-tab="ch6-clades" class="nav-tab w-full text-left px-3 py-2 rounded-lg text-xs text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:bg-[var(--card-hover)] transition cursor-pointer flex items-center gap-2">
-              <span>🧬</span><span>§6.4 8 Families &amp; AUE</span>
-            </button>
-          </div>
+          </details>
 
-          <!-- Chapter 7 -->
-          <div class="space-y-0.5">
-            <div class="px-2 pb-1 text-[10px] font-bold uppercase tracking-wider text-purple-400">
-              Chapter 7 • Inside the City
+          <details class="nav-group border-t border-[var(--border)] pt-2">
+            <summary class="px-2 py-1 text-[10px] font-semibold uppercase tracking-wider text-[var(--muted-foreground)] hover:text-[var(--foreground)] cursor-pointer select-none">
+              Additional Explorers
+            </summary>
+            <div class="mt-1 space-y-0.5 text-xs">
+              <a href="stage7_interactive_basemap_overlay.html" class="block px-3 py-1.5 rounded-md text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:bg-[var(--card-hover)] transition">29-City Basemap Overlay &#8599;</a>
+              <a href="typo_morphological_ahc_explorer.html" class="block px-3 py-1.5 rounded-md text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:bg-[var(--card-hover)] transition">Dual-Channel AHC &#8599;</a>
+              <button type="button" onclick="openAtlasLightbox(); closeMobileSidebar();" class="w-full text-left px-3 py-1.5 rounded-md text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:bg-[var(--card-hover)] transition cursor-pointer">8-Panel Comparison Atlas</button>
             </div>
-            <button onclick="switchTab('ch7-era')" data-tab="ch7-era" class="nav-tab w-full text-left px-3 py-2 rounded-lg text-xs text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:bg-[var(--card-hover)] transition cursor-pointer flex items-center gap-2">
-              <span>⏳</span><span>§7.2 Timing &amp; Alpha Jump</span>
-            </button>
-            <button onclick="switchTab('ch7-internal')" data-tab="ch7-internal" class="nav-tab w-full text-left px-3 py-2 rounded-lg text-xs text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:bg-[var(--card-hover)] transition cursor-pointer flex items-center gap-2">
-              <span>🏙️</span><span>§7.3 5.25M Hexes &amp; Schools</span>
-            </button>
-            <button onclick="switchTab('ch7-verdict')" data-tab="ch7-verdict" class="nav-tab w-full text-left px-3 py-2 rounded-lg text-xs text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:bg-[var(--card-hover)] transition cursor-pointer flex items-center gap-2">
-              <span>🛡️</span><span>§7.4–7.5 7 Rules &amp; Verdict</span>
-            </button>
-          </div>
-
-          <!-- Appendices C-E -->
-          <div class="space-y-0.5">
-            <div class="px-2 pb-1 text-[10px] font-bold uppercase tracking-wider text-amber-400">
-              Appendices C–E • Raw Data
-            </div>
-            <button onclick="switchTab('appendices-data')" data-tab="appendices-data" class="nav-tab w-full text-left px-3 py-2 rounded-lg text-xs text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:bg-[var(--card-hover)] transition cursor-pointer flex items-center gap-2">
-              <span>📋</span><span>App. C–E Open Data &amp; CSVs</span>
-            </button>
-          </div>
-
-          <!-- Chapter 4 -->
-          <div class="space-y-0.5 pt-2 border-t border-[var(--border)]">
-            <div class="px-2 pb-1 text-[10px] font-bold uppercase tracking-wider text-blue-400">
-              Chapter 4 • Methods Engine (29 Cities)
-            </div>
-            <button onclick="switchTab('data-maup')" data-tab="data-maup" class="nav-tab w-full text-left px-3 py-1.5 rounded-lg text-xs text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:bg-[var(--card-hover)] transition cursor-pointer flex items-center gap-2">
-              <span>🔬</span><span>§4.2.2 MAUP &amp; Hex Grids</span>
-            </button>
-            <button onclick="switchTab('traditional-ahc')" data-tab="traditional-ahc" class="nav-tab w-full text-left px-3 py-1.5 rounded-lg text-xs text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:bg-[var(--card-hover)] transition cursor-pointer flex items-center gap-2">
-              <span>🏛️</span><span>§4.2.6 Building vs. Tissue</span>
-            </button>
-            <button onclick="switchTab('gnn-arch')" data-tab="gnn-arch" class="nav-tab w-full text-left px-3 py-1.5 rounded-lg text-xs text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:bg-[var(--card-hover)] transition cursor-pointer flex items-center gap-2">
-              <span>⬡</span><span>§4.2.7 Multi-Scale GNN</span>
-            </button>
-            <button onclick="switchTab('scaling-parsimony')" data-tab="scaling-parsimony" class="nav-tab w-full text-left px-3 py-1.5 rounded-lg text-xs text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:bg-[var(--card-hover)] transition cursor-pointer flex items-center gap-2">
-              <span>⚡</span><span>§4.3.1–2 Speed &amp; Parsimony</span>
-            </button>
-            <button onclick="switchTab('tuned-k20')" data-tab="tuned-k20" class="nav-tab w-full text-left px-3 py-1.5 rounded-lg text-xs text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:bg-[var(--card-hover)] transition cursor-pointer flex items-center gap-2">
-              <span>🎯</span><span>§4.3.3 K=20 Detail</span>
-            </button>
-            <button onclick="switchTab('xai-rural')" data-tab="xai-rural" class="nav-tab w-full text-left px-3 py-1.5 rounded-lg text-xs text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:bg-[var(--card-hover)] transition cursor-pointer flex items-center gap-2">
-              <span>🌲</span><span>§4.4.1–2 Rural &amp; Boyne</span>
-            </button>
-            <button onclick="switchTab('macro-ca')" data-tab="macro-ca" class="nav-tab w-full text-left px-3 py-1.5 rounded-lg text-xs text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:bg-[var(--card-hover)] transition cursor-pointer flex items-center gap-2">
-              <span>🤖</span><span>§4.4.3 CA Inpainting Sim</span>
-            </button>
-            <button onclick="switchTab('replacement-boundary')" data-tab="replacement-boundary" class="nav-tab w-full text-left px-3 py-1.5 rounded-lg text-xs text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:bg-[var(--card-hover)] transition cursor-pointer flex items-center gap-2">
-              <span>⚖️</span><span>§4.6 10-City Verdict</span>
-            </button>
-            <button onclick="switchTab('comparative-dendrograms')" data-tab="comparative-dendrograms" class="nav-tab w-full text-left px-3 py-1.5 rounded-lg text-xs text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:bg-[var(--card-hover)] transition cursor-pointer flex items-center gap-2">
-              <span>🌳</span><span>§4.6 Comparative Trees</span>
-            </button>
-          </div>
+          </details>
         </nav>
-
-        <!-- Unified Atlas Workspace & Standalone Chapter 4 Explorers -->
-        <div class="space-y-1.5 pt-2 border-t border-[var(--border)]">
-          <div class="px-2 text-[10px] font-bold uppercase tracking-wider text-[var(--muted-foreground)]">
-            Interactive Map Explorers
-          </div>
-          <button type="button" onclick="window.openGlobalAtlas({ layer: 'ease' })" class="w-full text-left flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-cyan-500/15 hover:bg-cyan-500/25 border border-cyan-500/45 text-cyan-300 cursor-pointer transition group">
-            <div class="flex items-center gap-2 min-w-0">
-              <span>🗺️</span>
-              <div class="min-w-0">
-                <div class="text-[11px] font-bold leading-tight truncate">335-City Global H3 Atlas</div>
-                <div class="text-[10px] text-cyan-400/80 truncate">6.99M Built H3 Hexes</div>
-              </div>
-            </div>
-            <span class="text-[11px] opacity-80">→</span>
-          </button>
-          <a href="stage7_interactive_basemap_overlay.html" class="flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-emerald-500/12 hover:bg-emerald-500/22 border border-emerald-500/35 text-emerald-300 transition group">
-            <div class="flex items-center gap-2 min-w-0">
-              <span>🛰️</span>
-              <div class="min-w-0">
-                <div class="text-[11px] font-bold leading-tight truncate">29-City Basemap</div>
-                <div class="text-[10px] text-emerald-400/80 truncate">11 Live H3 Layers</div>
-              </div>
-            </div>
-            <span class="text-[11px] opacity-70">↗</span>
-          </a>
-          <a href="typo_morphological_ahc_explorer.html" class="flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-amber-500/12 hover:bg-amber-500/22 border border-amber-500/35 text-amber-300 transition group">
-            <div class="flex items-center gap-2 min-w-0">
-              <span>🏛️</span>
-              <div class="min-w-0">
-                <div class="text-[11px] font-bold leading-tight truncate">Dual-Channel AHC</div>
-                <div class="text-[10px] text-amber-400/80 truncate">30 Cities • α = 0.50</div>
-              </div>
-            </div>
-            <span class="text-[11px] opacity-70">↗</span>
-          </a>
-          <button onclick="openAtlasLightbox(); closeMobileSidebar();" class="w-full text-left flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-rose-500/12 hover:bg-rose-500/22 border border-rose-500/35 text-rose-300 transition cursor-pointer">
-            <div class="flex items-center gap-2 min-w-0">
-              <span>📊</span>
-              <div class="min-w-0">
-                <div class="text-[11px] font-bold leading-tight truncate">8-Panel Atlas</div>
-                <div class="text-[10px] text-rose-400/80 truncate">Glasgow &amp; Toronto</div>
-              </div>
-            </div>
-            <span class="text-[11px] opacity-70">🔍</span>
-          </button>
-        </div>
       </div>
 
       <!-- Compact Sidebar Footer -->
-      <div class="p-3.5 border-t border-[var(--border)] text-[10px] text-[var(--muted-foreground)] space-y-0.5">
-        <div class="font-bold text-[var(--foreground)]">PhD Dissertation • v4.4</div>
-        <div>335 GaWC Cities • 1.17B Bldgs</div>
+      <div class="p-3 border-t border-[var(--border)] text-[10px] text-[var(--muted-foreground)]">
+        <div class="font-semibold text-[var(--foreground)]">Release v4.4</div>
+        <div>335 Cities &middot; 1.17B Buildings</div>
       </div>
     </aside>
 
@@ -334,287 +279,134 @@
     <div class="flex-1 min-w-0 flex flex-col">
       <main class="flex-1 max-w-[1440px] w-full mx-auto p-4 sm:p-6 lg:p-8 space-y-6">
 
-    <!-- TAB 0: HOME & DISSERTATION ATLAS (V4.4) -->
-    <section id="tab-overview" class="tab-pane space-y-7">
+    <!-- TAB 0: HOME & DISSERTATION ATLAS (V4.4 — Clean Content-First Layout) -->
+    <section id="tab-overview" class="tab-pane space-y-8 max-w-6xl mx-auto">
 
-      <!-- Progressive "Ease Into the Data" Orientation Strip -->
-      <details id="easeInOverviewCard" open class="rounded-2xl border border-emerald-500/35 bg-gradient-to-r from-emerald-950/35 via-[var(--card)] to-blue-950/35 p-4 sm:p-5 shadow-md">
-        <summary class="flex flex-wrap items-center justify-between gap-2 cursor-pointer select-none list-none">
-          <div class="flex items-center gap-2.5">
-            <span class="px-2.5 py-0.5 rounded-full text-[10px] font-mono font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/40">START HERE • EASE INTO 1.17B BUILDINGS</span>
-            <h2 class="text-sm sm:text-base font-black text-[var(--foreground)]">Progressive 3-Step Onboarding Path</h2>
+      <!-- Clean Intro Header -->
+      <div class="rounded-xl border border-[var(--border)] bg-[var(--card)] p-6 sm:p-8 space-y-5">
+        <div class="max-w-3xl space-y-3">
+          <div class="text-[11px] font-mono font-semibold uppercase tracking-wider text-blue-400">
+            Release v4.4 &middot; Global Urban Morphometrics
           </div>
-          <span class="text-[11px] font-mono text-[var(--muted-foreground)]">Click to collapse / expand ▾</span>
-        </summary>
-        <div class="grid grid-cols-1 lg:grid-cols-3 gap-3 mt-3.5 text-xs">
-          <div class="p-3.5 rounded-xl bg-[var(--muted-bg)]/90 border border-[var(--border)] flex flex-col justify-between gap-2.5">
-            <div class="space-y-1">
-              <div class="text-[10px] font-mono font-bold uppercase text-blue-400">Step 1 • Context &amp; Verdict (2 min)</div>
-              <div class="font-bold text-[var(--foreground)]">Why only skyscrapers look alike globally</div>
-              <p class="text-[11px] text-[var(--muted-foreground)] leading-relaxed">
-                CBD cores (0–5 km) converge <strong>−53.4%</strong> across continents, whereas everyday neighbourhoods stay overwhelmingly regional (<strong>28.65%</strong> Region vs. <strong>1.04%</strong> GaWC) and steep bare-earth terrain cuts ground coverage everywhere.
-              </p>
-            </div>
-            <div class="flex flex-wrap gap-1.5">
-              <button type="button" onclick="startGuidedTour(0)" class="px-3 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-500 text-white font-bold cursor-pointer transition">🧭 Launch 6-Step Guided Tour</button>
-              <button type="button" onclick="openWelcomeDialog()" class="px-2.5 py-1.5 rounded-lg bg-[var(--card)] hover:bg-[var(--card-hover)] border border-[var(--border)] font-semibold cursor-pointer">Context Modal</button>
-            </div>
-          </div>
-          <div class="p-3.5 rounded-xl bg-[var(--muted-bg)]/90 border border-[var(--border)] flex flex-col justify-between gap-2.5">
-            <div class="space-y-1">
-              <div class="text-[10px] font-mono font-bold uppercase text-emerald-400">Step 2 • Ease In Visually (Starter Layer)</div>
-              <div class="font-bold text-[var(--foreground)]">Explore 4 intuitive zones before 12 GNN clusters</div>
-              <p class="text-[11px] text-[var(--muted-foreground)] leading-relaxed">
-                Begin with the simplified <strong>4-Zone City Anatomy</strong> layer (Global Core, Regional Inner Fabric, Everyday Suburbs, Hillsides &amp; Fringe), then step up to all 12 universal morphotypes (M0–M11) and dendrograms.
-              </p>
-            </div>
-            <div class="flex flex-wrap items-center gap-1.5">
-              <button type="button" onclick="window.openGlobalAtlas({ city: 'London', layer: 'ease' })" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-bold cursor-pointer transition">🌱 London 4-Zone Map →</button>
-              <button type="button" onclick="window.openGlobalAtlas({ city: 'Hong_Kong', layer: 'ease' })" class="px-2 py-1 rounded-md bg-[var(--card)] hover:bg-[var(--card-hover)] border border-[var(--border)] text-[10px] font-semibold cursor-pointer">Hong Kong</button>
-              <button type="button" onclick="window.openGlobalAtlas({ city: 'Singapore', layer: 'ease' })" class="px-2 py-1 rounded-md bg-[var(--card)] hover:bg-[var(--card-hover)] border border-[var(--border)] text-[10px] font-semibold cursor-pointer">Singapore</button>
-              <button type="button" onclick="window.openGlobalAtlas({ city: 'Chicago', layer: 'ease' })" class="px-2 py-1 rounded-md bg-[var(--card)] hover:bg-[var(--card-hover)] border border-[var(--border)] text-[10px] font-semibold cursor-pointer">Chicago</button>
-            </div>
-          </div>
-          <div class="p-3.5 rounded-xl bg-[var(--muted-bg)]/90 border border-[var(--border)] flex flex-col justify-between gap-2.5">
-            <div class="space-y-1">
-              <div class="text-[10px] font-mono font-bold uppercase text-rose-400">Step 3 • Full Analytical Evidence</div>
-              <div class="font-bold text-[var(--foreground)]">Inspect econometrics, models &amp; raw CSVs</div>
-              <p class="text-[11px] text-[var(--muted-foreground)] leading-relaxed">
-                Drill into exact 5-block Shapley R² decompositions, <em>k</em>=8 Spatial Error Models, PERMANOVA (Ch. 6), 5.25M-hex multilevel slopes (Ch. 7), and searchable 267-city Appendix C–E tables.
-              </p>
-            </div>
-            <div class="flex flex-wrap gap-1.5">
-              <button type="button" onclick="switchTab('ch6-convergence')" class="px-2.5 py-1.5 rounded-lg bg-rose-600/20 hover:bg-rose-600/35 border border-rose-500/40 text-rose-300 font-bold cursor-pointer">Ch. 6 Models</button>
-              <button type="button" onclick="switchTab('ch7-internal')" class="px-2.5 py-1.5 rounded-lg bg-purple-600/20 hover:bg-purple-600/35 border border-purple-500/40 text-purple-300 font-bold cursor-pointer">Ch. 7 5.25M Hexes</button>
-              <button type="button" onclick="switchTab('appendices-data')" class="px-2.5 py-1.5 rounded-lg bg-amber-600/20 hover:bg-amber-600/35 border border-amber-500/40 text-amber-300 font-bold cursor-pointer">Appendices CSV</button>
-            </div>
-          </div>
-        </div>
-      </details>
-
-      <!-- Hero Banner -->
-      <div class="relative overflow-hidden rounded-2xl border border-blue-500/35 bg-gradient-to-br from-slate-900 via-[var(--card)] to-indigo-950/60 p-6 sm:p-8 shadow-xl">
-        <div class="max-w-4xl space-y-3.5">
-          <div class="inline-flex flex-wrap items-center gap-2 px-3 py-1 rounded-full text-[11px] font-bold bg-blue-500/15 text-blue-300 border border-blue-500/30">
-            <span>🌍</span> Interactive Dissertation Platform • Release v4.4 (R. X. Wang, 2026)
-          </div>
-          <h1 class="text-2xl sm:text-3xl font-black tracking-tight text-[var(--foreground)] leading-tight">
+          <h1 class="text-2xl sm:text-3xl font-bold tracking-tight text-[var(--foreground)] leading-tight">
             Are Global Cities Converging in Urban Form?
           </h1>
-          <div class="text-sm sm:text-base font-semibold text-blue-300/95">
-            A Global Urban Morphometrics Study of 335 Cities Using Hexagonal Graph Neural Networks
-          </div>
           <p class="text-sm text-[var(--muted-foreground)] leading-relaxed">
-            This interactive visual analytics companion accompanies <strong>Part II (Chapters 4–7) and Appendices C–E</strong> of my PhD dissertation. First, in <strong>Chapter 4</strong>, I build and test a computationally efficient hexagonal Graph Neural Network across <strong>29 test cities (101.2M buildings)</strong>. Then, in <strong>Chapters 5–7</strong>, I deploy that engine across the entire <strong>335-city GaWC 2024 Global City Network (267 independent city-regions, 1.17 billion buildings, 5.25 million built neighbourhoods)</strong>, identifying <strong>12 universal fabrics (M0–M11)</strong> and <strong>6 endogenous global city families (C1–C6)</strong> from primary built geometry before checking <em>ex post</em> coincidence against the <strong>Atlas of Urban Expansion (AUE 2016)</strong> and European JRC <strong>GHSL</strong> datasets.
+            An open study of 335 GaWC global cities (267 independent city-regions, 1.17 billion building footprints, 6.99 million H3 hexagons) using terrain-controlled hexagonal graph neural networks, identifying 12 universal fabrics (M0–M11) and 6 endogenous city families (C1–C6) validated <em>ex post</em> against AUE (2016) and GHSL.
           </p>
-          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 pt-1 text-xs">
-            <div class="p-3 rounded-xl bg-[var(--muted-bg)]/80 border border-[var(--border)]">
-              <div class="text-[10px] text-[var(--muted-foreground)] uppercase font-bold">Global Coverage</div>
-              <div class="text-lg font-black text-blue-400 font-mono">335 → 267</div>
-              <div class="text-[10px] text-[var(--muted-foreground)]">GaWC cities (Rule B)</div>
-            </div>
-            <div class="p-3 rounded-xl bg-[var(--muted-bg)]/80 border border-[var(--border)]">
-              <div class="text-[10px] text-[var(--muted-foreground)] uppercase font-bold">Footprints Mapped</div>
-              <div class="text-lg font-black text-emerald-400 font-mono">1.17 Billion</div>
-              <div class="text-[10px] text-[var(--muted-foreground)]">5.25M built H3 hexes</div>
-            </div>
-            <div class="p-3 rounded-xl bg-[var(--muted-bg)]/80 border border-[var(--border)]">
-              <div class="text-[10px] text-[var(--muted-foreground)] uppercase font-bold">Downtown 0–5 km</div>
-              <div class="text-lg font-black text-rose-400 font-mono">−53.4% Closer</div>
-              <div class="text-[10px] text-[var(--muted-foreground)]">Alpha++ CBD convergence</div>
-            </div>
-            <div class="p-3 rounded-xl bg-[var(--muted-bg)]/80 border border-[var(--border)]">
-              <div class="text-[10px] text-[var(--muted-foreground)] uppercase font-bold">Full City-Region</div>
-              <div class="text-lg font-black text-amber-400 font-mono">12× Regional</div>
-              <div class="text-[10px] text-[var(--muted-foreground)]">AUE regions beat GaWC</div>
-            </div>
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
+          <div class="p-3.5 rounded-lg bg-[var(--muted-bg)] border border-[var(--border)]">
+            <div class="text-[10px] text-[var(--muted-foreground)] uppercase tracking-wide font-semibold">City-Regions</div>
+            <div class="text-lg font-bold text-[var(--foreground)] font-mono mt-0.5">335 &rarr; 267</div>
+            <div class="text-[11px] text-[var(--muted-foreground)]">112 countries (Rule B)</div>
           </div>
-          <div class="flex flex-wrap items-center gap-2.5 pt-2 text-xs">
-            <button type="button" onclick="window.openGlobalAtlas({ layer: 'ease' })" class="px-4 py-2.5 rounded-xl bg-gradient-to-r from-emerald-600 to-cyan-600 hover:from-emerald-500 hover:to-cyan-500 text-white font-bold shadow-lg shadow-emerald-600/25 cursor-pointer transition flex items-center gap-2">
-              <span>🗺️</span> Open 335-City Global H3 Atlas <span>→</span>
-            </button>
-            <button onclick="switchTab('ch5-sample')" class="px-4 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-bold shadow-lg shadow-blue-600/25 transition cursor-pointer flex items-center gap-2">
-              <span>🌍</span> Explore 335-City World Map (Ch. 5) <span>→</span>
-            </button>
-            <button onclick="switchTab('ch6-convergence')" class="px-4 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-500 text-white font-bold shadow-lg shadow-rose-600/25 transition cursor-pointer flex items-center gap-2">
-              <span>📈</span> Convergence vs. Divergence (Ch. 6) <span>→</span>
-            </button>
-            <button onclick="switchTab('ch7-internal')" class="px-4 py-2.5 rounded-xl bg-purple-600 hover:bg-purple-500 text-white font-bold shadow-lg shadow-purple-600/25 transition cursor-pointer flex items-center gap-2">
-              <span>🏙️</span> Inside 5.25M Neighbourhoods (Ch. 7) <span>→</span>
-            </button>
-            <a href="stage7_interactive_basemap_overlay.html" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold shadow-lg shadow-emerald-600/25 transition flex items-center gap-2">
-              <span>🛰️</span> 29-City Basemap Overlay <span>↗</span>
-            </a>
+          <div class="p-3.5 rounded-lg bg-[var(--muted-bg)] border border-[var(--border)]">
+            <div class="text-[10px] text-[var(--muted-foreground)] uppercase tracking-wide font-semibold">Buildings Mapped</div>
+            <div class="text-lg font-bold text-[var(--foreground)] font-mono mt-0.5">1.17B</div>
+            <div class="text-[11px] text-[var(--muted-foreground)]">5.25M built H3 hexes</div>
           </div>
+          <div class="p-3.5 rounded-lg bg-[var(--muted-bg)] border border-[var(--border)]">
+            <div class="text-[10px] text-[var(--muted-foreground)] uppercase tracking-wide font-semibold">0–5 km Cores</div>
+            <div class="text-lg font-bold text-[var(--foreground)] font-mono mt-0.5">&minus;53.4%</div>
+            <div class="text-[11px] text-[var(--muted-foreground)]">Alpha vs. Sufficiency</div>
+          </div>
+          <div class="p-3.5 rounded-lg bg-[var(--muted-bg)] border border-[var(--border)]">
+            <div class="text-[10px] text-[var(--muted-foreground)] uppercase tracking-wide font-semibold">Whole City-Region</div>
+            <div class="text-lg font-bold text-[var(--foreground)] font-mono mt-0.5">27.5&times;</div>
+            <div class="text-[11px] text-[var(--muted-foreground)]">Region beats GaWC</div>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-3 pt-1 text-xs">
+          <button type="button" onclick="window.openGlobalAtlas({ layer: 'ease' })" class="px-4 py-2 rounded-lg bg-blue-600 hover:bg-blue-500 text-white font-semibold cursor-pointer transition">
+            Open 335-City Atlas &rarr;
+          </button>
+          <button type="button" onclick="switchTab('appendices-data')" class="px-4 py-2 rounded-lg bg-[var(--muted-bg)] hover:bg-[var(--card-hover)] border border-[var(--border)] text-[var(--foreground)] font-semibold cursor-pointer transition">
+            Browse Data &amp; CSVs
+          </button>
+          <button type="button" onclick="startGuidedTour(0)" class="px-2 py-2 text-[var(--muted-foreground)] hover:text-[var(--foreground)] font-medium underline underline-offset-4 cursor-pointer transition">
+            Take guided tour
+          </button>
         </div>
       </div>
 
-      <!-- Visual Analytics Rules of the Road Banner -->
-      <div class="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-4 sm:p-5">
-        <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
-          <div class="text-xs font-black uppercase tracking-wider text-emerald-400">Visual Analytics Rules of the Road</div>
-          <span class="text-[11px] font-mono text-[var(--muted-foreground)]">Shneiderman's Mantra • Plain-English Interpretation • Zero Hidden Jargon</span>
-        </div>
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs text-[var(--muted-foreground)]">
-          <div class="p-3 rounded-xl bg-[var(--muted-bg)] border border-[var(--border)]">
-            <div class="font-bold text-[var(--foreground)] mb-1">1. Overview First → Zoom &amp; Filter → Details</div>
-            Every chapter opens with the full-network pattern (all 267–335 cities or 5.25M hexagons), lets you filter by region, era, or GaWC tier, and reveals single-city dossiers and exact statistics on click or hover.
-          </div>
-          <div class="p-3 rounded-xl bg-[var(--muted-bg)] border border-[var(--border)]">
-            <div class="font-bold text-[var(--foreground)] mb-1">2. Exact Chapter &amp; Section Traceability</div>
-            Every interactive dashboard and zoomable plate cites its exact dissertation section (<code>Ch. 4 §4.2</code> through <code>Ch. 7 §7.5</code> and <code>Appendices C–E</code>) alongside a plain-English <em>"What the data are seeing"</em> guide.
-          </div>
-          <div class="p-3 rounded-xl bg-[var(--muted-bg)] border border-[var(--border)]">
-            <div class="font-bold text-[var(--foreground)] mb-1">3. Cross-View Linking &amp; Open Verification</div>
-            Click any city on the Chapter 5 world map, the Chapter 6 morphospace, or the Appendix C raw table to trace that same city across chapters—or download the clean audited CSV files directly.
-          </div>
-        </div>
-      </div>
-
-      <!-- CHAPTER-BY-CHAPTER ROADMAP -->
-      <div class="space-y-4">
-        <div>
-          <span class="text-[11px] font-bold uppercase tracking-wider text-blue-400">Chapter-by-Chapter Guided Tour</span>
-          <h2 class="text-xl font-black text-[var(--foreground)]">Follow the Empirical Argument Across Part II &amp; Appendices</h2>
-        </div>
-
-        <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
-          <!-- Chapter 4 -->
-          <div class="bg-[var(--card)] border border-blue-500/35 rounded-2xl p-5 flex flex-col justify-between gap-4 shadow-sm">
-            <div class="space-y-2.5">
-              <div class="flex items-center justify-between">
-                <span class="px-2.5 py-0.5 rounded-full text-[10px] font-mono font-bold bg-blue-500/15 text-blue-300 border border-blue-500/30">CHAPTER 4 • §4.2–4.6</span>
-                <span class="text-[10px] font-mono text-[var(--muted-foreground)]">29 Cities • 101.2M Bldgs</span>
-              </div>
-              <h3 class="text-base font-black text-[var(--foreground)]">Methodological Engine &amp; Replacement Boundary</h3>
-              <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">
-                Why building-level Voronoi clustering breaks down across 150 × 150 km regions, how my quasi-equal-area H3 hexagonal GNN runs <strong>97.8× faster</strong> with <strong>0.0% rural leakage</strong>, and where architectural micro-audits remain indispensable.
-              </p>
-            </div>
-            <div class="flex flex-wrap gap-1.5 text-[11px]">
-              <button onclick="switchTab('data-maup')" class="px-2.5 py-1.5 rounded-lg bg-[var(--muted-bg)] hover:bg-blue-600/20 border border-[var(--border)] font-semibold cursor-pointer">§4.2.2 MAUP</button>
-              <button onclick="switchTab('traditional-ahc')" class="px-2.5 py-1.5 rounded-lg bg-[var(--muted-bg)] hover:bg-blue-600/20 border border-[var(--border)] font-semibold cursor-pointer">§4.2.6 Dual α</button>
-              <button onclick="switchTab('scaling-parsimony')" class="px-2.5 py-1.5 rounded-lg bg-[var(--muted-bg)] hover:bg-blue-600/20 border border-[var(--border)] font-semibold cursor-pointer">§4.3 Speed</button>
-              <button onclick="switchTab('macro-ca')" class="px-2.5 py-1.5 rounded-lg bg-[var(--muted-bg)] hover:bg-blue-600/20 border border-[var(--border)] font-semibold cursor-pointer">§4.4 CA Sim</button>
-              <button onclick="switchTab('replacement-boundary')" class="px-2.5 py-1.5 rounded-lg bg-blue-600 text-white font-bold cursor-pointer">§4.6 10-City Verdict →</button>
-            </div>
-          </div>
-
-          <!-- Chapter 5 -->
-          <div class="bg-[var(--card)] border border-emerald-500/35 rounded-2xl p-5 flex flex-col justify-between gap-4 shadow-sm">
-            <div class="space-y-2.5">
-              <div class="flex items-center justify-between">
-                <span class="px-2.5 py-0.5 rounded-full text-[10px] font-mono font-bold bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">CHAPTER 5 • §5.2–5.4</span>
-                <span class="text-[10px] font-mono text-[var(--muted-foreground)]">335 → 267 Cities • 1.17B Bldgs</span>
-              </div>
-              <h3 class="text-base font-black text-[var(--foreground)]">Global Sample, Landscape &amp; 12 Universal Fabrics</h3>
-              <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">
-                Deduplicating 335 GaWC cities into <strong>267 independent city-regions</strong>, proving how slopes cut footprints <strong>−95%</strong> while wealth shifts hillside height (+0.11 m/° North vs. flat South, p = 0.029), and establishing <strong>12 universal neighbourhood fabrics (M0–M11)</strong> via Ward-seeded K = 12 clustering and BIRCH+Ward hierarchy audit.
-              </p>
-            </div>
-            <div class="flex flex-wrap gap-1.5 text-[11px]">
-              <button onclick="switchTab('ch5-sample')" class="px-3 py-1.5 rounded-lg bg-emerald-600 text-white font-bold cursor-pointer">§5.2 335-City World Map →</button>
-              <button onclick="switchTab('ch5-terrain')" class="px-3 py-1.5 rounded-lg bg-[var(--muted-bg)] hover:bg-emerald-600/20 border border-[var(--border)] font-semibold cursor-pointer">§5.3–5.4 Terrain &amp; M0–M11</button>
-            </div>
-          </div>
-
-          <!-- Chapter 6 -->
-          <div class="bg-[var(--card)] border border-rose-500/35 rounded-2xl p-5 flex flex-col justify-between gap-4 shadow-sm">
-            <div class="space-y-2.5">
-              <div class="flex items-center justify-between">
-                <span class="px-2.5 py-0.5 rounded-full text-[10px] font-mono font-bold bg-rose-500/15 text-rose-300 border border-rose-500/30">CHAPTER 6 • §6.2–6.4</span>
-                <span class="text-[10px] font-mono text-[var(--muted-foreground)]">Macro-Scale Evidence</span>
-              </div>
-              <h3 class="text-base font-black text-[var(--foreground)]">Global Convergence vs. Regional Divergence</h3>
-              <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">
-                Three complementary tests prove that <strong>0–5 km downtown cores converge by −53.4%</strong> across continents, whereas full city-regions remain fiercely regional: <strong>8 AUE World Regions explain 28.82%</strong> of whole-city form vs. <strong>1.65% for GaWC</strong> (18.0× better alignment).
-              </p>
-            </div>
-            <div class="flex flex-wrap gap-1.5 text-[11px]">
-              <button onclick="switchTab('ch6-convergence')" class="px-3 py-1.5 rounded-lg bg-rose-600 text-white font-bold cursor-pointer">§6.2–6.3 Variance &amp; Curves →</button>
-              <button onclick="switchTab('ch6-clades')" class="px-3 py-1.5 rounded-lg bg-[var(--muted-bg)] hover:bg-rose-600/20 border border-[var(--border)] font-semibold cursor-pointer">§6.4 6 City Families &amp; AUE</button>
-            </div>
-          </div>
-
-          <!-- Chapter 7 -->
-          <div class="bg-[var(--card)] border border-purple-500/35 rounded-2xl p-5 flex flex-col justify-between gap-4 shadow-sm">
-            <div class="space-y-2.5">
-              <div class="flex items-center justify-between">
-                <span class="px-2.5 py-0.5 rounded-full text-[10px] font-mono font-bold bg-purple-500/15 text-purple-300 border border-purple-500/30">CHAPTER 7 • §7.2–7.5</span>
-                <span class="text-[10px] font-mono text-[var(--muted-foreground)]">5.25M Hexes • 7 Stress-Tests</span>
-              </div>
-              <h3 class="text-base font-black text-[var(--foreground)]">Inside the Global City, Schools &amp; Final Verdict</h3>
-              <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">
-                Pinpoints the <strong>Alpha-tier threshold jump</strong>, shows GaWC falling from <strong>26.2% inside 0–5 km CBDs to 0% in UN SMOD 21–23 suburbs</strong>, resolves Chicago vs. LA Schools as <em>spiky polycentricity</em>, and passes all <strong>7 stress-test rules</strong>.
-              </p>
-            </div>
-            <div class="flex flex-wrap gap-1.5 text-[11px]">
-              <button onclick="switchTab('ch7-era')" class="px-2.5 py-1.5 rounded-lg bg-[var(--muted-bg)] hover:bg-purple-600/20 border border-[var(--border)] font-semibold cursor-pointer">§7.2 Era &amp; Alpha Jump</button>
-              <button onclick="switchTab('ch7-internal')" class="px-2.5 py-1.5 rounded-lg bg-purple-600 text-white font-bold cursor-pointer">§7.3 5.25M Hexes →</button>
-              <button onclick="switchTab('ch7-verdict')" class="px-2.5 py-1.5 rounded-lg bg-[var(--muted-bg)] hover:bg-purple-600/20 border border-[var(--border)] font-semibold cursor-pointer">§7.4–5 7 Rules</button>
-            </div>
-          </div>
-
-          <!-- Appendices C-E -->
-          <div class="bg-[var(--card)] border border-amber-500/35 rounded-2xl p-5 flex flex-col justify-between gap-4 shadow-sm md:col-span-2 xl:col-span-2">
-            <div class="space-y-2.5">
-              <div class="flex items-center justify-between">
-                <span class="px-2.5 py-0.5 rounded-full text-[10px] font-mono font-bold bg-amber-500/15 text-amber-300 border border-amber-500/30">APPENDICES C–E • OPEN DATA</span>
-                <span class="text-[10px] font-mono text-[var(--muted-foreground)]">Audited CSVs • AUE (2016) • GHSL</span>
-              </div>
-              <h3 class="text-base font-black text-[var(--foreground)]">Searchable 335-City Raw Master Dataset, 70-City AUE Ground Truth &amp; CSV Downloads</h3>
-              <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">
-                Every raw metric backing Chapters 5–7 and printed in Appendices C–E is searchable, sortable, and downloadable here without hidden filters: the full 335-city GaWC master catalogue, the 267 independent Rule B morphometric panel, and the 70-city matched Atlas of Urban Expansion (Angel et al. 2016) &amp; JRC GHSL benchmark.
-              </p>
-            </div>
-            <div class="flex flex-wrap items-center gap-2 text-xs">
-              <button onclick="switchTab('appendices-data')" class="px-3.5 py-2 rounded-xl bg-amber-600 hover:bg-amber-500 text-white font-bold cursor-pointer transition">📋 Open Searchable Data Explorer →</button>
-              <a href="data/global_335_cities_master_v4.csv" download class="px-3 py-2 rounded-xl bg-[var(--muted-bg)] hover:bg-[var(--card-hover)] border border-[var(--border)] font-mono text-[11px]">⬇ 335-City Master CSV</a>
-              <a href="data/aue_70city_matched_benchmark_v4.csv" download class="px-3 py-2 rounded-xl bg-[var(--muted-bg)] hover:bg-[var(--card-hover)] border border-[var(--border)] font-mono text-[11px]">⬇ 70-City AUE Benchmark CSV</a>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- STANDALONE FULL-SCREEN MAP APPS (FROM CHAPTER 4) -->
+      <!-- Compact 2x2 Chapter Grid -->
       <div class="space-y-3">
-        <div>
-          <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-400">Flagship Full-Screen Visual Analytics Explorers</span>
-          <h2 class="text-lg font-black text-[var(--foreground)]">335-City Planetary H3 Atlas &amp; Chapter 4 Explorers</h2>
+        <h2 class="text-sm font-semibold uppercase tracking-wider text-[var(--muted-foreground)]">Chapters &amp; Findings</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+
+          <div class="rounded-xl border border-[var(--border)] bg-[var(--card)] p-5 flex flex-col justify-between gap-4">
+            <div class="space-y-1.5">
+              <div class="text-[11px] font-mono text-[var(--muted-foreground)]">Chapter 4 &middot; 29 Cities &middot; 101.2M Buildings</div>
+              <h3 class="text-base font-bold text-[var(--foreground)]">Methods Engine &amp; Replacement Boundary</h3>
+              <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">
+                Hexagonal GNN aggregation runs 97.8&times; faster with zero rural voids, while a 36.44M-building audit defines where plot-level clustering remains necessary.
+              </p>
+            </div>
+            <div class="flex flex-wrap gap-3 text-xs font-medium">
+              <button type="button" onclick="switchTab('replacement-boundary')" class="text-blue-400 hover:underline cursor-pointer">10-City Audit &rarr;</button>
+              <button type="button" onclick="switchTab('scaling-parsimony')" class="text-[var(--muted-foreground)] hover:text-[var(--foreground)] cursor-pointer">Speed &amp; Parsimony</button>
+              <button type="button" onclick="switchTab('data-maup')" class="text-[var(--muted-foreground)] hover:text-[var(--foreground)] cursor-pointer">MAUP &amp; Height ML</button>
+            </div>
+          </div>
+
+          <div class="rounded-xl border border-[var(--border)] bg-[var(--card)] p-5 flex flex-col justify-between gap-4">
+            <div class="space-y-1.5">
+              <div class="text-[11px] font-mono text-[var(--muted-foreground)]">Chapter 5 &middot; 335 &rarr; 267 Cities</div>
+              <h3 class="text-base font-bold text-[var(--foreground)]">Global Sample, Terrain &amp; 12 Fabrics</h3>
+              <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">
+                Rule B deduplication removes corridor overlap, bare-earth terrain controls halve slope leakage, and K* = 12 clustering isolates universal fabrics (M0–M11).
+              </p>
+            </div>
+            <div class="flex flex-wrap gap-3 text-xs font-medium">
+              <button type="button" onclick="switchTab('ch5-sample')" class="text-blue-400 hover:underline cursor-pointer">335-City World Map &rarr;</button>
+              <button type="button" onclick="switchTab('ch5-terrain')" class="text-[var(--muted-foreground)] hover:text-[var(--foreground)] cursor-pointer">Terrain &amp; M0–M11</button>
+            </div>
+          </div>
+
+          <div class="rounded-xl border border-[var(--border)] bg-[var(--card)] p-5 flex flex-col justify-between gap-4">
+            <div class="space-y-1.5">
+              <div class="text-[11px] font-mono text-[var(--muted-foreground)]">Chapter 6 &middot; Macro-Scale Evidence</div>
+              <h3 class="text-base font-bold text-[var(--foreground)]">Core Convergence vs. Regional Divergence</h3>
+              <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">
+                Alpha++ downtown cores converge &minus;53.4% vs. Sufficiency, while whole city-regions stay regional (28.65% vs. 1.04% GaWC) across 6 city families (C1–C6).
+              </p>
+            </div>
+            <div class="flex flex-wrap gap-3 text-xs font-medium">
+              <button type="button" onclick="switchTab('ch6-convergence')" class="text-blue-400 hover:underline cursor-pointer">Variance &amp; Curves &rarr;</button>
+              <button type="button" onclick="switchTab('ch6-clades')" class="text-[var(--muted-foreground)] hover:text-[var(--foreground)] cursor-pointer">6 Families &amp; AUE</button>
+            </div>
+          </div>
+
+          <div class="rounded-xl border border-[var(--border)] bg-[var(--card)] p-5 flex flex-col justify-between gap-4">
+            <div class="space-y-1.5">
+              <div class="text-[11px] font-mono text-[var(--muted-foreground)]">Chapter 7 &middot; 5.25M Hexes &middot; 7 Rules</div>
+              <h3 class="text-base font-bold text-[var(--foreground)]">Intra-Urban Structure &amp; Final Verdict</h3>
+              <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">
+                GaWC drives density inside 0–5 km cores, attenuates to null in suburbs, produces spiky polycentricity, and holds across alternative specification tests.
+              </p>
+            </div>
+            <div class="flex flex-wrap gap-3 text-xs font-medium">
+              <button type="button" onclick="switchTab('ch7-internal')" class="text-blue-400 hover:underline cursor-pointer">5.25M Hexes &rarr;</button>
+              <button type="button" onclick="switchTab('ch7-era')" class="text-[var(--muted-foreground)] hover:text-[var(--foreground)] cursor-pointer">Era &amp; Alpha Jump</button>
+              <button type="button" onclick="switchTab('ch7-verdict')" class="text-[var(--muted-foreground)] hover:text-[var(--foreground)] cursor-pointer">7 Rules &amp; Verdict</button>
+            </div>
+          </div>
+
         </div>
-        <div class="grid grid-cols-1 lg:grid-cols-4 gap-4">
-          <div class="bg-[var(--card)] border border-cyan-500/45 rounded-2xl p-4 flex flex-col justify-between gap-3">
-            <div class="space-y-1.5">
-              <div class="flex items-center justify-between text-[10px] font-mono"><span class="text-cyan-400 font-bold">🌍 Planetary Atlas</span><span>335 Cities • 6.99M Hexes</span></div>
-              <h3 class="text-sm font-black text-[var(--foreground)]">🗺️ 335-City Global H3 Atlas</h3>
-              <p class="text-xs text-[var(--muted-foreground)]">Explore every built H3 Res 8 hexagon across all 335 GaWC cities with linked histograms, Cui cross-filtering, side-by-side comparator, and field notes.</p>
-            </div>
-            <button type="button" onclick="window.openGlobalAtlas({ layer: 'ease' })" class="w-full text-center py-2 px-3 rounded-xl bg-cyan-600 hover:bg-cyan-500 text-white font-bold text-xs cursor-pointer transition">Switch to 335-City Global H3 Atlas →</button>
-          </div>
-          <div class="bg-[var(--card)] border border-emerald-500/35 rounded-2xl p-4 flex flex-col justify-between gap-3">
-            <div class="space-y-1.5">
-              <div class="flex items-center justify-between text-[10px] font-mono"><span class="text-emerald-400 font-bold">🔭 Macro Telescope</span><span>29 Cities • 875k Hexes</span></div>
-              <h3 class="text-sm font-black text-[var(--foreground)]">🛰️ Interactive H3 Basemap Overlay</h3>
-              <p class="text-xs text-[var(--muted-foreground)]">Pan across 11 live morphological layers (GNN types, FAR, height, street centrality, rural vacancy) overlaid directly on live satellite imagery.</p>
-            </div>
-            <a href="stage7_interactive_basemap_overlay.html" class="w-full text-center py-2 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs transition">Open Live Basemap Overlay ↗</a>
-          </div>
-          <div class="bg-[var(--card)] border border-amber-500/35 rounded-2xl p-4 flex flex-col justify-between gap-3">
-            <div class="space-y-1.5">
-              <div class="flex items-center justify-between text-[10px] font-mono"><span class="text-amber-400 font-bold">🔬 Architectural Microscope</span><span>30 Cities • α* = 0.50</span></div>
-              <h3 class="text-sm font-black text-[var(--foreground)]">🏛️ Dual-Channel AHC Explorer</h3>
-              <p class="text-xs text-[var(--muted-foreground)]">Inspect the 6×6 Building × Tissue matrix across 101.6M footprints and sweep coupling weight α to expose vertical skyscraper insertions.</p>
-            </div>
-            <a href="typo_morphological_ahc_explorer.html" class="w-full text-center py-2 px-3 rounded-xl bg-amber-600 hover:bg-amber-500 text-white font-bold text-xs transition">Open Dual-Channel AHC Explorer ↗</a>
-          </div>
-          <div class="bg-[var(--card)] border border-rose-500/35 rounded-2xl p-4 flex flex-col justify-between gap-3">
-            <div class="space-y-1.5">
-              <div class="flex items-center justify-between text-[10px] font-mono"><span class="text-rose-400 font-bold">⚖️ Head-to-Head Proof</span><span>Glasgow &amp; Toronto</span></div>
-              <h3 class="text-sm font-black text-[var(--foreground)]">📊 8-Panel Comparison Atlas</h3>
-              <p class="text-xs text-[var(--muted-foreground)]">Side-by-side Ward dendrograms proving how H3 hexagons eliminate 20×–78× Voronoi rural ballooning while retaining crisp inner-city zones.</p>
-            </div>
-            <button onclick="openAtlasLightbox()" class="w-full text-center py-2 px-3 rounded-xl bg-rose-600 hover:bg-rose-500 text-white font-bold text-xs transition cursor-pointer">🔍 Open 8-Panel Comparison Lightbox</button>
-          </div>
+      </div>
+
+      <!-- Quiet Companion Tools & Open Data Bar -->
+      <div class="rounded-xl border border-[var(--border)] bg-[var(--muted-bg)] px-5 py-3.5 flex flex-wrap items-center justify-between gap-3 text-xs">
+        <span class="font-semibold text-[var(--foreground)]">Open Data &amp; Tools</span>
+        <div class="flex flex-wrap items-center gap-x-4 gap-y-2 text-[var(--muted-foreground)]">
+          <a href="stage7_interactive_basemap_overlay.html" class="hover:text-[var(--foreground)] underline underline-offset-2">29-City Basemap</a>
+          <a href="typo_morphological_ahc_explorer.html" class="hover:text-[var(--foreground)] underline underline-offset-2">Dual-Channel AHC</a>
+          <button type="button" onclick="openAtlasLightbox()" class="hover:text-[var(--foreground)] underline underline-offset-2 cursor-pointer">8-Panel Comparison</button>
+          <a href="data/global_335_cities_master_v4.csv" download class="hover:text-[var(--foreground)] font-mono text-[11px] underline underline-offset-2">335-City CSV</a>
+          <a href="data/aue_70city_matched_benchmark_v4.csv" download class="hover:text-[var(--foreground)] font-mono text-[11px] underline underline-offset-2">70-City AUE CSV</a>
         </div>
       </div>
 
@@ -638,20 +430,20 @@
         </div>
       </div>
 
-      <div class="rounded-2xl border border-blue-500/35 bg-blue-500/10 p-4 sm:p-5 space-y-2 shadow-sm">
-        <div class="flex flex-wrap items-center justify-between gap-2">
-          <div class="flex flex-wrap items-center gap-2">
-            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-mono font-bold border bg-blue-500/20 border-blue-500/40 text-blue-300">Chapter 4 • §4.2.2</span>
-            <h2 class="text-base sm:text-lg font-black text-[var(--foreground)]">Operational Taxonomical Units & the Modifiable Areal Unit Problem (MAUP)</h2>
+      <div class="pb-4 border-b border-[var(--border)] space-y-2">
+        <div class="flex flex-wrap items-baseline justify-between gap-2">
+          <div class="space-y-1">
+            <span class="text-[11px] font-mono font-semibold uppercase tracking-wider text-blue-400">Chapter 4 • §4.2.2</span>
+            <h2 class="text-lg sm:text-xl font-bold tracking-tight text-[var(--foreground)]">Operational Taxonomical Units & the Modifiable Areal Unit Problem (MAUP)</h2>
           </div>
-          <span class="text-[10px] font-mono uppercase tracking-wider text-[var(--muted-foreground)]">Overview → Filter → Details</span>
         </div>
-        <p class="text-xs sm:text-[13px] text-[var(--foreground)]/90 leading-relaxed">
-          <strong class="text-blue-300">What the data are seeing:</strong> Administrative boundaries and Voronoi building plots change shape wildly between dense city centres and open farmland, making cross-city comparisons unstable. A fixed quasi-equal-area H3 hexagonal grid (~0.74 km² per cell) holds the spatial ruler constant across every continent.
+        <p class="text-sm text-[var(--muted-foreground)] leading-relaxed max-w-4xl">
+          Administrative boundaries and Voronoi building plots change shape wildly between dense city centres and open farmland, making cross-city comparisons unstable. A fixed quasi-equal-area H3 hexagonal grid (~0.74 km² per cell) holds the spatial ruler constant across every continent.
         </p>
-        <p class="text-[11px] text-[var(--muted-foreground)] leading-relaxed">
-          <strong>How to read &amp; interact:</strong> Drag the Grid Scale and Offset sliders below to watch how measured Floor-Area Ratio (FAR) and Building Coverage Ratio (BCR) shift under shifting boundaries, illustrating why I adopt a quasi-equal-area H3 hexagonal lattice.
-        </p>
+        <details class="va-details text-xs text-[var(--muted-foreground)] pt-0.5">
+          <summary class="cursor-pointer select-none font-medium text-[var(--foreground)]/80 hover:text-[var(--foreground)] w-fit">How to read this view</summary>
+          <p class="mt-1.5 pl-4 text-xs text-[var(--muted-foreground)] leading-relaxed max-w-4xl">Drag the Grid Scale and Offset sliders below to watch how measured Floor-Area Ratio (FAR) and Building Coverage Ratio (BCR) shift under shifting boundaries, illustrating why I adopt a quasi-equal-area H3 hexagonal lattice.</p>
+        </details>
       </div>
 
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
@@ -744,20 +536,20 @@
     <!-- TAB 2: TRADITIONAL UMM & TIPO-TESSUTO (§4.3) -->
     <section id="tab-traditional-ahc" class="tab-pane hidden space-y-6">
 
-      <div class="rounded-2xl border border-blue-500/35 bg-blue-500/10 p-4 sm:p-5 space-y-2 shadow-sm">
-        <div class="flex flex-wrap items-center justify-between gap-2">
-          <div class="flex flex-wrap items-center gap-2">
-            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-mono font-bold border bg-blue-500/20 border-blue-500/40 text-blue-300">Chapter 4 • §4.2.6</span>
-            <h2 class="text-base sm:text-lg font-black text-[var(--foreground)]">Separating Building Architecture from Neighbourhood Tissue (Dual-Channel α = 0.50)</h2>
+      <div class="pb-4 border-b border-[var(--border)] space-y-2">
+        <div class="flex flex-wrap items-baseline justify-between gap-2">
+          <div class="space-y-1">
+            <span class="text-[11px] font-mono font-semibold uppercase tracking-wider text-blue-400">Chapter 4 • §4.2.6</span>
+            <h2 class="text-lg sm:text-xl font-bold tracking-tight text-[var(--foreground)]">Separating Building Architecture from Neighbourhood Tissue (Dual-Channel α = 0.50)</h2>
           </div>
-          <span class="text-[10px] font-mono uppercase tracking-wider text-[var(--muted-foreground)]">Overview → Filter → Details</span>
         </div>
-        <p class="text-xs sm:text-[13px] text-[var(--foreground)]/90 leading-relaxed">
-          <strong class="text-blue-300">What the data are seeing:</strong> In standard 103-variable building clustering, 86 neighbourhood-context variables outvote 17 architectural variables 5-to-1, drowning out individual towers placed inside low-rise historic fabric. Equal block weighting (α = 0.50) separates Building Type from Tissue across 29 cities (39.5% Congruent Base, 25.6% Historical Relicts, 20.7% Vertical Insertions).
+        <p class="text-sm text-[var(--muted-foreground)] leading-relaxed max-w-4xl">
+          In standard 103-variable building clustering, 86 neighbourhood-context variables outvote 17 architectural variables 5-to-1, drowning out individual towers placed inside low-rise historic fabric. Equal block weighting (α = 0.50) separates Building Type from Tissue across 29 cities (39.5% Congruent Base, 25.6% Historical Relicts, 20.7% Vertical Insertions).
         </p>
-        <p class="text-[11px] text-[var(--muted-foreground)] leading-relaxed">
-          <strong>How to read &amp; interact:</strong> Move the α balance slider to compare unweighted clustering against balanced Muratorian separation, and scan the 29-city comparative decomposition table below (or launch the full-screen Dual-Channel AHC Explorer).
-        </p>
+        <details class="va-details text-xs text-[var(--muted-foreground)] pt-0.5">
+          <summary class="cursor-pointer select-none font-medium text-[var(--foreground)]/80 hover:text-[var(--foreground)] w-fit">How to read this view</summary>
+          <p class="mt-1.5 pl-4 text-xs text-[var(--muted-foreground)] leading-relaxed max-w-4xl">Move the α balance slider to compare unweighted clustering against balanced Muratorian separation, and scan the 29-city comparative decomposition table below (or launch the full-screen Dual-Channel AHC Explorer).</p>
+        </details>
       </div>
 
       
@@ -863,20 +655,20 @@
     <!-- TAB 3: MULTI-SCALE DGGS GNN (§4.4) -->
     <section id="tab-gnn-arch" class="tab-pane hidden space-y-6">
 
-      <div class="rounded-2xl border border-blue-500/35 bg-blue-500/10 p-4 sm:p-5 space-y-2 shadow-sm">
-        <div class="flex flex-wrap items-center justify-between gap-2">
-          <div class="flex flex-wrap items-center gap-2">
-            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-mono font-bold border bg-blue-500/20 border-blue-500/40 text-blue-300">Chapter 4 • §4.2.7</span>
-            <h2 class="text-base sm:text-lg font-black text-[var(--foreground)]">Multi-Scale Hexagonal Graph Neural Network (H3 Res 8 ↔ Res 9)</h2>
+      <div class="pb-4 border-b border-[var(--border)] space-y-2">
+        <div class="flex flex-wrap items-baseline justify-between gap-2">
+          <div class="space-y-1">
+            <span class="text-[11px] font-mono font-semibold uppercase tracking-wider text-blue-400">Chapter 4 • §4.2.7</span>
+            <h2 class="text-lg sm:text-xl font-bold tracking-tight text-[var(--foreground)]">Multi-Scale Hexagonal Graph Neural Network (H3 Res 8 ↔ Res 9)</h2>
           </div>
-          <span class="text-[10px] font-mono uppercase tracking-wider text-[var(--muted-foreground)]">Overview → Filter → Details</span>
         </div>
-        <p class="text-xs sm:text-[13px] text-[var(--foreground)]/90 leading-relaxed">
-          <strong class="text-blue-300">What the data are seeing:</strong> A single neighbourhood hexagon captures local building density, while passing messages across its 6 uniform 1-ring neighbours and linking downward to its 7 finer sub-hexagons captures street corridors and urban-edge transitions without irregular Voronoi polygons.
+        <p class="text-sm text-[var(--muted-foreground)] leading-relaxed max-w-4xl">
+          A single neighbourhood hexagon captures local building density, while passing messages across its 6 uniform 1-ring neighbours and linking downward to its 7 finer sub-hexagons captures street corridors and urban-edge transitions without irregular Voronoi polygons.
         </p>
-        <p class="text-[11px] text-[var(--muted-foreground)] leading-relaxed">
-          <strong>How to read &amp; interact:</strong> Click any hexagon inside the interactive Aperture-7 inspector to see how parent H3 Resolution 8 cells aggregate 7 child Resolution 9 micro-blocks into a compact 32-dimensional morphological fingerprint.
-        </p>
+        <details class="va-details text-xs text-[var(--muted-foreground)] pt-0.5">
+          <summary class="cursor-pointer select-none font-medium text-[var(--foreground)]/80 hover:text-[var(--foreground)] w-fit">How to read this view</summary>
+          <p class="mt-1.5 pl-4 text-xs text-[var(--muted-foreground)] leading-relaxed max-w-4xl">Click any hexagon inside the interactive Aperture-7 inspector to see how parent H3 Resolution 8 cells aggregate 7 child Resolution 9 micro-blocks into a compact 32-dimensional morphological fingerprint.</p>
+        </details>
       </div>
 
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
@@ -970,20 +762,20 @@
     <!-- TAB 4: SCALING & OCCAM'S RAZOR (§4.5.1 – §4.5.2) -->
     <section id="tab-scaling-parsimony" class="tab-pane hidden space-y-6">
 
-      <div class="rounded-2xl border border-blue-500/35 bg-blue-500/10 p-4 sm:p-5 space-y-2 shadow-sm">
-        <div class="flex flex-wrap items-center justify-between gap-2">
-          <div class="flex flex-wrap items-center gap-2">
-            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-mono font-bold border bg-blue-500/20 border-blue-500/40 text-blue-300">Chapter 4 • §4.3.1–4.3.2</span>
-            <h2 class="text-base sm:text-lg font-black text-[var(--foreground)]">Breaking the 41-Petabyte Memory Wall & Testing Occam's Razor</h2>
+      <div class="pb-4 border-b border-[var(--border)] space-y-2">
+        <div class="flex flex-wrap items-baseline justify-between gap-2">
+          <div class="space-y-1">
+            <span class="text-[11px] font-mono font-semibold uppercase tracking-wider text-blue-400">Chapter 4 • §4.3.1–4.3.2</span>
+            <h2 class="text-lg sm:text-xl font-bold tracking-tight text-[var(--foreground)]">Breaking the 41-Petabyte Memory Wall & Testing Occam's Razor</h2>
           </div>
-          <span class="text-[10px] font-mono uppercase tracking-wider text-[var(--muted-foreground)]">Overview → Filter → Details</span>
         </div>
-        <p class="text-xs sm:text-[13px] text-[var(--foreground)]/90 leading-relaxed">
-          <strong class="text-blue-300">What the data are seeing:</strong> Pairwise building-level clustering scales quadratically in memory and hits an impossible 41-petabyte wall at regional scale. Aggregating onto quasi-equal-area hexagons cuts runtime by 97.8× while preserving 90% of spatial variance—and adding distant Queen-3 graph hops adds almost zero new information.
+        <p class="text-sm text-[var(--muted-foreground)] leading-relaxed max-w-4xl">
+          Pairwise building-level clustering scales quadratically in memory and hits an impossible 41-petabyte wall at regional scale. Aggregating onto quasi-equal-area hexagons cuts runtime by 97.8× while preserving 90% of spatial variance—and adding distant Queen-3 graph hops adds almost zero new information.
         </p>
-        <p class="text-[11px] text-[var(--muted-foreground)] leading-relaxed">
-          <strong>How to read &amp; interact:</strong> Slide the building count from 100k to 10M to compare raw pairwise RAM against BIRCH condensation and my linear-scaling Hexagonal GNN, then inspect the Queen-3 parsimony audit plate.
-        </p>
+        <details class="va-details text-xs text-[var(--muted-foreground)] pt-0.5">
+          <summary class="cursor-pointer select-none font-medium text-[var(--foreground)]/80 hover:text-[var(--foreground)] w-fit">How to read this view</summary>
+          <p class="mt-1.5 pl-4 text-xs text-[var(--muted-foreground)] leading-relaxed max-w-4xl">Slide the building count from 100k to 10M to compare raw pairwise RAM against BIRCH condensation and my linear-scaling Hexagonal GNN, then inspect the Queen-3 parsimony audit plate.</p>
+        </details>
       </div>
 
       
@@ -1058,20 +850,20 @@
     <!-- TAB 5: TUNED K=20 INTRA-URBAN DIFFERENTIATION (§4.5.4) -->
     <section id="tab-tuned-k20" class="tab-pane hidden space-y-6">
 
-      <div class="rounded-2xl border border-blue-500/35 bg-blue-500/10 p-4 sm:p-5 space-y-2 shadow-sm">
-        <div class="flex flex-wrap items-center justify-between gap-2">
-          <div class="flex flex-wrap items-center gap-2">
-            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-mono font-bold border bg-blue-500/20 border-blue-500/40 text-blue-300">Chapter 4 • §4.3.3</span>
-            <h2 class="text-base sm:text-lg font-black text-[var(--foreground)]">Tuned K = 20 Inner-City Detail Across 29 Global Test Metropolises</h2>
+      <div class="pb-4 border-b border-[var(--border)] space-y-2">
+        <div class="flex flex-wrap items-baseline justify-between gap-2">
+          <div class="space-y-1">
+            <span class="text-[11px] font-mono font-semibold uppercase tracking-wider text-blue-400">Chapter 4 • §4.3.3</span>
+            <h2 class="text-lg sm:text-xl font-bold tracking-tight text-[var(--foreground)]">Tuned K = 20 Inner-City Detail Across 29 Global Test Metropolises</h2>
           </div>
-          <span class="text-[10px] font-mono uppercase tracking-wider text-[var(--muted-foreground)]">Overview → Filter → Details</span>
         </div>
-        <p class="text-xs sm:text-[13px] text-[var(--foreground)]/90 leading-relaxed">
-          <strong class="text-blue-300">What the data are seeing:</strong> Coarse K = 8 clustering lumps distinct inner-city quarters together. Tuning the hexagonal latent space to K = 20 cleanly separates 15 urban morphotypes from 5 rural/exurban landscapes (R² = 89.85% in Glasgow) while remaining fast enough to scale worldwide in Chapters 5–7.
+        <p class="text-sm text-[var(--muted-foreground)] leading-relaxed max-w-4xl">
+          Coarse K = 8 clustering lumps distinct inner-city quarters together. Tuning the hexagonal latent space to K = 20 cleanly separates 15 urban morphotypes from 5 rural/exurban landscapes (R² = 89.85% in Glasgow) while remaining fast enough to scale worldwide in Chapters 5–7.
         </p>
-        <p class="text-[11px] text-[var(--muted-foreground)] leading-relaxed">
-          <strong>How to read &amp; interact:</strong> Inspect the K = 20 morphotype taxonomy and zoom into the Glasgow cross-scale comparison plate to verify how Victorian tenement belts, post-war estates, and peripheral countryside separate cleanly.
-        </p>
+        <details class="va-details text-xs text-[var(--muted-foreground)] pt-0.5">
+          <summary class="cursor-pointer select-none font-medium text-[var(--foreground)]/80 hover:text-[var(--foreground)] w-fit">How to read this view</summary>
+          <p class="mt-1.5 pl-4 text-xs text-[var(--muted-foreground)] leading-relaxed max-w-4xl">Inspect the K = 20 morphotype taxonomy and zoom into the Glasgow cross-scale comparison plate to verify how Victorian tenement belts, post-war estates, and peripheral countryside separate cleanly.</p>
+        </details>
       </div>
 
       
@@ -1201,20 +993,20 @@
     <!-- TAB 6: XAI & BOYNE VALLEY PROOF (§4.6.1 – §4.6.2) -->
     <section id="tab-xai-rural" class="tab-pane hidden space-y-6">
 
-      <div class="rounded-2xl border border-blue-500/35 bg-blue-500/10 p-4 sm:p-5 space-y-2 shadow-sm">
-        <div class="flex flex-wrap items-center justify-between gap-2">
-          <div class="flex flex-wrap items-center gap-2">
-            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-mono font-bold border bg-blue-500/20 border-blue-500/40 text-blue-300">Chapter 4 • §4.4.1–4.4.2</span>
-            <h2 class="text-base sm:text-lg font-black text-[var(--foreground)]">Explainable AI Attribution & Solving Rural Voronoi Ballooning (Boyne Valley Proof)</h2>
+      <div class="pb-4 border-b border-[var(--border)] space-y-2">
+        <div class="flex flex-wrap items-baseline justify-between gap-2">
+          <div class="space-y-1">
+            <span class="text-[11px] font-mono font-semibold uppercase tracking-wider text-blue-400">Chapter 4 • §4.4.1–4.4.2</span>
+            <h2 class="text-lg sm:text-xl font-bold tracking-tight text-[var(--foreground)]">Explainable AI Attribution & Solving Rural Voronoi Ballooning (Boyne Valley Proof)</h2>
           </div>
-          <span class="text-[10px] font-mono uppercase tracking-wider text-[var(--muted-foreground)]">Overview → Filter → Details</span>
         </div>
-        <p class="text-xs sm:text-[13px] text-[var(--foreground)]/90 leading-relaxed">
-          <strong class="text-blue-300">What the data are seeing:</strong> Traditional building-Voronoi plots stretch 19.8× to 78.0× larger across 8 cities' low-density countryside (20.2× in Greater Toronto, causing 97.75% of Toronto's rural-hex buildings to be misclassified as urban). Inside Boyne Valley Provincial Park (429.4 ha, 0 interior building centroids), 25 perimeter Voronoi polygons spill across the reserve (327,466 m² mean, up to 1,064,366 m²), whereas wall-to-wall H3 Res 8 fills all 6 unbuilt interior park hexagons continuously as high-vacancy rural reserve (0.0% leakage).
+        <p class="text-sm text-[var(--muted-foreground)] leading-relaxed max-w-4xl">
+          Traditional building-Voronoi plots stretch 19.8× to 78.0× larger across 8 cities' low-density countryside (20.2× in Greater Toronto, causing 97.75% of Toronto's rural-hex buildings to be misclassified as urban). Inside Boyne Valley Provincial Park (429.4 ha, 0 interior building centroids), 25 perimeter Voronoi polygons spill across the reserve (327,466 m² mean, up to 1,064,366 m²), whereas wall-to-wall H3 Res 8 fills all 6 unbuilt interior park hexagons continuously as high-vacancy rural reserve (0.0% leakage).
         </p>
-        <p class="text-[11px] text-[var(--muted-foreground)] leading-relaxed">
-          <strong>How to read &amp; interact:</strong> Review the 7-domain XAI feature attribution breakdown (68.54% live cohort accuracy) showing which physical variables separate urban from rural hexagons, and inspect the Boyne Valley Voronoi dilation and 10-tier hexagonal proof plates.
-        </p>
+        <details class="va-details text-xs text-[var(--muted-foreground)] pt-0.5">
+          <summary class="cursor-pointer select-none font-medium text-[var(--foreground)]/80 hover:text-[var(--foreground)] w-fit">How to read this view</summary>
+          <p class="mt-1.5 pl-4 text-xs text-[var(--muted-foreground)] leading-relaxed max-w-4xl">Review the 7-domain XAI feature attribution breakdown (68.54% live cohort accuracy) showing which physical variables separate urban from rural hexagons, and inspect the Boyne Valley Voronoi dilation and 10-tier hexagonal proof plates.</p>
+        </details>
       </div>
 
       
@@ -1329,20 +1121,20 @@
     <!-- TAB 7: MACRO CITIES & CA INPAINTING (§4.6.3 – §4.6.5) -->
     <section id="tab-macro-ca" class="tab-pane hidden space-y-6">
 
-      <div class="rounded-2xl border border-blue-500/35 bg-blue-500/10 p-4 sm:p-5 space-y-2 shadow-sm">
-        <div class="flex flex-wrap items-center justify-between gap-2">
-          <div class="flex flex-wrap items-center gap-2">
-            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-mono font-bold border bg-blue-500/20 border-blue-500/40 text-blue-300">Chapter 4 • §4.4.3</span>
-            <h2 class="text-base sm:text-lg font-black text-[var(--foreground)]">Generative Cellular Automata Inpainting & Legacy 29-City Pilot Context</h2>
+      <div class="pb-4 border-b border-[var(--border)] space-y-2">
+        <div class="flex flex-wrap items-baseline justify-between gap-2">
+          <div class="space-y-1">
+            <span class="text-[11px] font-mono font-semibold uppercase tracking-wider text-blue-400">Chapter 4 • §4.4.3</span>
+            <h2 class="text-lg sm:text-xl font-bold tracking-tight text-[var(--foreground)]">Generative Cellular Automata Inpainting & Legacy 29-City Pilot Context</h2>
           </div>
-          <span class="text-[10px] font-mono uppercase tracking-wider text-[var(--muted-foreground)]">Overview → Filter → Details</span>
         </div>
-        <p class="text-xs sm:text-[13px] text-[var(--foreground)]/90 leading-relaxed">
-          <strong class="text-blue-300">What the data are seeing:</strong> H3's uniform six-neighbour lattice lets a 1-ring Cellular Automaton reconstruct masked neighbourhoods purely from their 6 immediate neighbours (~65% morphotype accuracy, FAR R² = 0.7293; 0.7345 with 2-ring context). Note: the 29-city pilot plates archived below are exploratory context superseded by the balanced 267-city planetary analysis in Chapters 5–7.
+        <p class="text-sm text-[var(--muted-foreground)] leading-relaxed max-w-4xl">
+          H3's uniform six-neighbour lattice lets a 1-ring Cellular Automaton reconstruct masked neighbourhoods purely from their 6 immediate neighbours (~65% morphotype accuracy, FAR R² = 0.7293; 0.7345 with 2-ring context). Note: the 29-city pilot plates archived below are exploratory context superseded by the balanced 267-city planetary analysis in Chapters 5–7.
         </p>
-        <p class="text-[11px] text-[var(--muted-foreground)] leading-relaxed">
-          <strong>How to read &amp; interact:</strong> Click or drag hexagons on the live canvas to mask out neighbourhoods (or press 'Mask 20% Random'), then press 'Run Inpainting' to watch wave-by-wave spatial reconstruction and inspect Figure 4.39 below.
-        </p>
+        <details class="va-details text-xs text-[var(--muted-foreground)] pt-0.5">
+          <summary class="cursor-pointer select-none font-medium text-[var(--foreground)]/80 hover:text-[var(--foreground)] w-fit">How to read this view</summary>
+          <p class="mt-1.5 pl-4 text-xs text-[var(--muted-foreground)] leading-relaxed max-w-4xl">Click or drag hexagons on the live canvas to mask out neighbourhoods (or press 'Mask 20% Random'), then press 'Run Inpainting' to watch wave-by-wave spatial reconstruction and inspect Figure 4.39 below.</p>
+        </details>
       </div>
 
       
@@ -1435,20 +1227,20 @@
     <!-- TAB 8: 10-CITY REPLACEMENT BOUNDARY (§4.7 – §4.8) -->
     <section id="tab-replacement-boundary" class="tab-pane hidden space-y-6">
 
-      <div class="rounded-2xl border border-blue-500/35 bg-blue-500/10 p-4 sm:p-5 space-y-2 shadow-sm">
-        <div class="flex flex-wrap items-center justify-between gap-2">
-          <div class="flex flex-wrap items-center gap-2">
-            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-mono font-bold border bg-blue-500/20 border-blue-500/40 text-blue-300">Chapter 4 • §4.6</span>
-            <h2 class="text-base sm:text-lg font-black text-[var(--foreground)]">The Asymmetric Replacement Boundary: When to Use Hexagons vs. Individual Buildings</h2>
+      <div class="pb-4 border-b border-[var(--border)] space-y-2">
+        <div class="flex flex-wrap items-baseline justify-between gap-2">
+          <div class="space-y-1">
+            <span class="text-[11px] font-mono font-semibold uppercase tracking-wider text-blue-400">Chapter 4 • §4.6</span>
+            <h2 class="text-lg sm:text-xl font-bold tracking-tight text-[var(--foreground)]">The Asymmetric Replacement Boundary: When to Use Hexagons vs. Individual Buildings</h2>
           </div>
-          <span class="text-[10px] font-mono uppercase tracking-wider text-[var(--muted-foreground)]">Overview → Filter → Details</span>
         </div>
-        <p class="text-xs sm:text-[13px] text-[var(--foreground)]/90 leading-relaxed">
-          <strong class="text-blue-300">What the data are seeing:</strong> Across 36.44 million joined buildings in 10 flagship metropolises, my hexagonal model cleanly replaces building-level clustering for metropolitan zoning and global comparison (eliminating rural misclassifications and running 97.8× faster), whereas building-level models remain necessary for plot-level heritage and tall-building insertion audits (since 37.6% of cells contain mixed architectural types).
+        <p class="text-sm text-[var(--muted-foreground)] leading-relaxed max-w-4xl">
+          Across 36.44 million joined buildings in 10 flagship metropolises, my hexagonal model cleanly replaces building-level clustering for metropolitan zoning and global comparison (eliminating rural misclassifications and running 97.8× faster), whereas building-level models remain necessary for plot-level heritage and tall-building insertion audits (since 37.6% of cells contain mixed architectural types).
         </p>
-        <p class="text-[11px] text-[var(--muted-foreground)] leading-relaxed">
-          <strong>How to read &amp; interact:</strong> Compare all 10 flagship metropolises row-by-row in the live joined-buildings table to see exact rural misclassification rates, Voronoi dilation factors, and cross-paradigm agreement.
-        </p>
+        <details class="va-details text-xs text-[var(--muted-foreground)] pt-0.5">
+          <summary class="cursor-pointer select-none font-medium text-[var(--foreground)]/80 hover:text-[var(--foreground)] w-fit">How to read this view</summary>
+          <p class="mt-1.5 pl-4 text-xs text-[var(--muted-foreground)] leading-relaxed max-w-4xl">Compare all 10 flagship metropolises row-by-row in the live joined-buildings table to see exact rural misclassification rates, Voronoi dilation factors, and cross-paradigm agreement.</p>
+        </details>
       </div>
 
       
@@ -1518,20 +1310,20 @@
     <!-- TAB 9: COMPARATIVE DENDROGRAMS (§4.9) -->
     <section id="tab-comparative-dendrograms" class="tab-pane hidden space-y-6">
 
-      <div class="rounded-2xl border border-blue-500/35 bg-blue-500/10 p-4 sm:p-5 space-y-2 shadow-sm">
-        <div class="flex flex-wrap items-center justify-between gap-2">
-          <div class="flex flex-wrap items-center gap-2">
-            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-mono font-bold border bg-blue-500/20 border-blue-500/40 text-blue-300">Chapter 4 • §4.3.3 & §4.6 (Figures 4.24–4.27)</span>
-            <h2 class="text-base sm:text-lg font-black text-[var(--foreground)]">Head-to-Head Diagnostic Trees: Traditional Building Clustering vs. Hexagonal GNN</h2>
+      <div class="pb-4 border-b border-[var(--border)] space-y-2">
+        <div class="flex flex-wrap items-baseline justify-between gap-2">
+          <div class="space-y-1">
+            <span class="text-[11px] font-mono font-semibold uppercase tracking-wider text-blue-400">Chapter 4 • §4.3.3 & §4.6 (Figures 4.24–4.27)</span>
+            <h2 class="text-lg sm:text-xl font-bold tracking-tight text-[var(--foreground)]">Head-to-Head Diagnostic Trees: Traditional Building Clustering vs. Hexagonal GNN</h2>
           </div>
-          <span class="text-[10px] font-mono uppercase tracking-wider text-[var(--muted-foreground)]">Overview → Filter → Details</span>
         </div>
-        <p class="text-xs sm:text-[13px] text-[var(--foreground)]/90 leading-relaxed">
-          <strong class="text-blue-300">What the data are seeing:</strong> Placing Glasgow and Toronto dendrograms side-by-side demonstrates the core methodological breakthrough of Part II: quasi-equal-area hexagonal representation turns chaotic fringe dilation into a clean urban-to-rural morphological hierarchy capable of scaling to the entire world-city network.
+        <p class="text-sm text-[var(--muted-foreground)] leading-relaxed max-w-4xl">
+          Placing Glasgow and Toronto dendrograms side-by-side demonstrates the core methodological breakthrough of Part II: quasi-equal-area hexagonal representation turns chaotic fringe dilation into a clean urban-to-rural morphological hierarchy capable of scaling to the entire world-city network.
         </p>
-        <p class="text-[11px] text-[var(--muted-foreground)] leading-relaxed">
-          <strong>How to read &amp; interact:</strong> Click the Panel A–H focus buttons below to isolate each diagnostic panel, or open the full-resolution 8-Panel Comparison Atlas lightbox.
-        </p>
+        <details class="va-details text-xs text-[var(--muted-foreground)] pt-0.5">
+          <summary class="cursor-pointer select-none font-medium text-[var(--foreground)]/80 hover:text-[var(--foreground)] w-fit">How to read this view</summary>
+          <p class="mt-1.5 pl-4 text-xs text-[var(--muted-foreground)] leading-relaxed max-w-4xl">Click the Panel A–H focus buttons below to isolate each diagnostic panel, or open the full-resolution 8-Panel Comparison Atlas lightbox.</p>
+        </details>
       </div>
 
       
@@ -1586,20 +1378,20 @@
     <!-- ======================================================================= -->
     <section id="tab-ch5-sample" class="tab-pane hidden space-y-6">
       
-      <div class="rounded-2xl border border-emerald-500/35 bg-emerald-500/10 p-4 sm:p-5 space-y-2 shadow-sm">
-        <div class="flex flex-wrap items-center justify-between gap-2">
-          <div class="flex flex-wrap items-center gap-2">
-            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-mono font-bold border bg-emerald-500/20 border-emerald-500/40 text-emerald-300">Chapter 5 • §5.2</span>
-            <h2 class="text-base sm:text-lg font-black text-[var(--foreground)]">Building a Fair Global Sample: 335 GaWC Cities → 267 Independent City-Regions</h2>
+      <div class="pb-4 border-b border-[var(--border)] space-y-2">
+        <div class="flex flex-wrap items-baseline justify-between gap-2">
+          <div class="space-y-1">
+            <span class="text-[11px] font-mono font-semibold uppercase tracking-wider text-emerald-400">Chapter 5 • §5.2</span>
+            <h2 class="text-lg sm:text-xl font-bold tracking-tight text-[var(--foreground)]">Building a Fair Global Sample: 335 GaWC Cities → 267 Independent City-Regions</h2>
           </div>
-          <span class="text-[10px] font-mono uppercase tracking-wider text-[var(--muted-foreground)]">Overview → Filter → Details</span>
         </div>
-        <p class="text-xs sm:text-[13px] text-[var(--foreground)]/90 leading-relaxed">
-          <strong class="text-emerald-300">What the data are seeing:</strong> Placing a 150 × 150 km square over every GaWC 2024 city creates massive overlap in dense urban corridors (such as Hong Kong–Shenzhen–Guangzhou, Tokyo–Yokohama, or the Dutch Randstad). Rule B deduplication keeps 267 geographically independent city-regions and merges 67 overlapping corridor neighbours (plus 1 duplicate coordinate entry)—spanning 1.17 billion buildings across all 10 UN M49 regions and all 8 Atlas of Urban Expansion (AUE 2016) world regions.
+        <p class="text-sm text-[var(--muted-foreground)] leading-relaxed max-w-4xl">
+          Placing a 150 × 150 km square over every GaWC 2024 city creates massive overlap in dense urban corridors (such as Hong Kong–Shenzhen–Guangzhou, Tokyo–Yokohama, or the Dutch Randstad). Rule B deduplication keeps 267 geographically independent city-regions and merges 67 overlapping corridor neighbours (plus 1 duplicate coordinate entry)—spanning 1.17 billion buildings across all 10 UN M49 regions and all 8 Atlas of Urban Expansion (AUE 2016) world regions.
         </p>
-        <p class="text-[11px] text-[var(--muted-foreground)] leading-relaxed">
-          <strong>How to read &amp; interact:</strong> Filter by UN Region, AUE World Region, GaWC Tier, Rule B status, or Global Family, switch the colour encoding, and click ANY city dot on the map to inspect its complete morphological dossier, 12-fabric profile, and AUE ground truth on the right.
-        </p>
+        <details class="va-details text-xs text-[var(--muted-foreground)] pt-0.5">
+          <summary class="cursor-pointer select-none font-medium text-[var(--foreground)]/80 hover:text-[var(--foreground)] w-fit">How to read this view</summary>
+          <p class="mt-1.5 pl-4 text-xs text-[var(--muted-foreground)] leading-relaxed max-w-4xl">Filter by UN Region, AUE World Region, GaWC Tier, Rule B status, or Global Family, switch the colour encoding, and click ANY city dot on the map to inspect its complete morphological dossier, 12-fabric profile, and AUE ground truth on the right.</p>
+        </details>
       </div>
 
 
@@ -1693,20 +1485,20 @@
     <!-- ======================================================================= -->
     <section id="tab-ch5-terrain" class="tab-pane hidden space-y-6">
       
-      <div class="rounded-2xl border border-emerald-500/35 bg-emerald-500/10 p-4 sm:p-5 space-y-2 shadow-sm">
-        <div class="flex flex-wrap items-center justify-between gap-2">
-          <div class="flex flex-wrap items-center gap-2">
-            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-mono font-bold border bg-emerald-500/20 border-emerald-500/40 text-emerald-300">Chapter 5 • §5.3–5.4</span>
-            <h2 class="text-base sm:text-lg font-black text-[var(--foreground)]">How Hills Shape Global Cities — and Twelve Universal Neighbourhood Fabrics (M0–M11)</h2>
+      <div class="pb-4 border-b border-[var(--border)] space-y-2">
+        <div class="flex flex-wrap items-baseline justify-between gap-2">
+          <div class="space-y-1">
+            <span class="text-[11px] font-mono font-semibold uppercase tracking-wider text-emerald-400">Chapter 5 • §5.3–5.4</span>
+            <h2 class="text-lg sm:text-xl font-bold tracking-tight text-[var(--foreground)]">How Hills Shape Global Cities — and Twelve Universal Neighbourhood Fabrics (M0–M11)</h2>
           </div>
-          <span class="text-[10px] font-mono uppercase tracking-wider text-[var(--muted-foreground)]">Overview → Filter → Details</span>
         </div>
-        <p class="text-xs sm:text-[13px] text-[var(--foreground)]/90 leading-relaxed">
-          <strong class="text-emerald-300">What the data are seeing:</strong> Two clear patterns emerge before testing globalisation: first, physical gravity constrains building coverage identically everywhere (−94.6% above 25° across 8.06 million unique hexagons), yet wealthy Global North cities substitute taller structures onto hillsides (β = +0.051**, +0.11 m/°; formal divergence p = 0.029) while lower-income cities stay low-rise and lose floor space (FAR −0.053***); second, Ward-seeded MiniBatchKMeans clustering across 159,834 balanced built hexagons establishes K = 12 universal physical fabrics (M0–M11, corroborated by a BIRCH + Ward merge-distance elbow at K = 12 and cophenetic r = 0.62).
+        <p class="text-sm text-[var(--muted-foreground)] leading-relaxed max-w-4xl">
+          Two clear patterns emerge before testing globalisation: first, physical gravity constrains building coverage identically everywhere (−94.6% above 25° across 8.06 million unique hexagons), yet wealthy Global North cities substitute taller structures onto hillsides (β = +0.051**, +0.11 m/°; formal divergence p = 0.029) while lower-income cities stay low-rise and lose floor space (FAR −0.053***); second, Ward-seeded MiniBatchKMeans clustering across 159,834 balanced built hexagons establishes K = 12 universal physical fabrics (M0–M11, corroborated by a BIRCH + Ward merge-distance elbow at K = 12 and cophenetic r = 0.62).
         </p>
-        <p class="text-[11px] text-[var(--muted-foreground)] leading-relaxed">
-          <strong>How to read &amp; interact:</strong> Toggle the bare-earth slope curves below to compare footprint collapse against North-vs-South hillside height engineering, inspect all 22 within-city fixed-effects regressions in the Section 5.3 Explorer, and switch the regional fabric chart between 10 UN Regions and 8 AUE World Regions.
-        </p>
+        <details class="va-details text-xs text-[var(--muted-foreground)] pt-0.5">
+          <summary class="cursor-pointer select-none font-medium text-[var(--foreground)]/80 hover:text-[var(--foreground)] w-fit">How to read this view</summary>
+          <p class="mt-1.5 pl-4 text-xs text-[var(--muted-foreground)] leading-relaxed max-w-4xl">Toggle the bare-earth slope curves below to compare footprint collapse against North-vs-South hillside height engineering, inspect all 22 within-city fixed-effects regressions in the Section 5.3 Explorer, and switch the regional fabric chart between 10 UN Regions and 8 AUE World Regions.</p>
+        </details>
       </div>
 
 
@@ -1935,20 +1727,20 @@
     <!-- ======================================================================= -->
     <section id="tab-ch6-convergence" class="tab-pane hidden space-y-6">
       
-      <div class="rounded-2xl border border-rose-500/35 bg-rose-500/10 p-4 sm:p-5 space-y-2 shadow-sm">
-        <div class="flex flex-wrap items-center justify-between gap-2">
-          <div class="flex flex-wrap items-center gap-2">
-            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-mono font-bold border bg-rose-500/20 border-rose-500/40 text-rose-300">Chapter 6 • §6.2–6.3</span>
-            <h2 class="text-base sm:text-lg font-black text-[var(--foreground)]">Where Globalisation Switches On — and Where Regional Geography Still Rules</h2>
+      <div class="pb-4 border-b border-[var(--border)] space-y-2">
+        <div class="flex flex-wrap items-baseline justify-between gap-2">
+          <div class="space-y-1">
+            <span class="text-[11px] font-mono font-semibold uppercase tracking-wider text-rose-400">Chapter 6 • §6.2–6.3</span>
+            <h2 class="text-lg sm:text-xl font-bold tracking-tight text-[var(--foreground)]">Where Globalisation Switches On — and Where Regional Geography Still Rules</h2>
           </div>
-          <span class="text-[10px] font-mono uppercase tracking-wider text-[var(--muted-foreground)]">Overview → Filter → Details</span>
         </div>
-        <p class="text-xs sm:text-[13px] text-[var(--foreground)]/90 leading-relaxed">
-          <strong class="text-rose-300">What the data are seeing:</strong> Decomposing 12 urban form indicators across five competing explanations (Terrain, Scale & Wealth, Growth Era, Published Region, and GaWC World-City Rank) reveals a stark geographic split: inside 0–5 km downtown cores, GaWC rank explains 24–27% of density and height and draws cross-continental Alpha++ cities 55% closer together; across the whole 150 × 150 km city-region, GaWC shrinks to statistical insignificance while AUE World Regions alone explain 28.4% of multivariate urban form.
+        <p class="text-sm text-[var(--muted-foreground)] leading-relaxed max-w-4xl">
+          Decomposing 12 urban form indicators across five competing explanations (Terrain, Scale & Wealth, Growth Era, Published Region, and GaWC World-City Rank) reveals a stark geographic split: inside 0–5 km downtown cores, GaWC rank explains 24–27% of density and height and draws cross-continental Alpha++ cities 55% closer together; across the whole 150 × 150 km city-region, GaWC shrinks to statistical insignificance while AUE World Regions alone explain 28.4% of multivariate urban form.
         </p>
-        <p class="text-[11px] text-[var(--muted-foreground)] leading-relaxed">
-          <strong>How to read &amp; interact:</strong> Switch regional frameworks (UN M49 vs. AUE 8 World Regions vs. GHSL SDG), click any of the 12 outcome bars on the left to inspect its Spatial Error Model readout, and toggle the cross-continental distance curve on the right between Downtown Core (−53.4% convergence) and Outer Suburbs / Whole City (zero convergence).
-        </p>
+        <details class="va-details text-xs text-[var(--muted-foreground)] pt-0.5">
+          <summary class="cursor-pointer select-none font-medium text-[var(--foreground)]/80 hover:text-[var(--foreground)] w-fit">How to read this view</summary>
+          <p class="mt-1.5 pl-4 text-xs text-[var(--muted-foreground)] leading-relaxed max-w-4xl">Switch regional frameworks (UN M49 vs. AUE 8 World Regions vs. GHSL SDG), click any of the 12 outcome bars on the left to inspect its Spatial Error Model readout, and toggle the cross-continental distance curve on the right between Downtown Core (−53.4% convergence) and Outer Suburbs / Whole City (zero convergence).</p>
+        </details>
       </div>
 
 
@@ -2048,20 +1840,20 @@
     <!-- ======================================================================= -->
     <section id="tab-ch6-clades" class="tab-pane hidden space-y-6">
       
-      <div class="rounded-2xl border border-rose-500/35 bg-rose-500/10 p-4 sm:p-5 space-y-2 shadow-sm">
-        <div class="flex flex-wrap items-center justify-between gap-2">
-          <div class="flex flex-wrap items-center gap-2">
-            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-mono font-bold border bg-rose-500/20 border-rose-500/40 text-rose-300">Chapter 6 • §6.4</span>
-            <h2 class="text-base sm:text-lg font-black text-[var(--foreground)]">How Six Global City Families Emerge Purely from Built Form — and Ex Post External Coincidence</h2>
+      <div class="pb-4 border-b border-[var(--border)] space-y-2">
+        <div class="flex flex-wrap items-baseline justify-between gap-2">
+          <div class="space-y-1">
+            <span class="text-[11px] font-mono font-semibold uppercase tracking-wider text-rose-400">Chapter 6 • §6.4</span>
+            <h2 class="text-lg sm:text-xl font-bold tracking-tight text-[var(--foreground)]">How Six Global City Families Emerge Purely from Built Form — and Ex Post External Coincidence</h2>
           </div>
-          <span class="text-[10px] font-mono uppercase tracking-wider text-[var(--muted-foreground)]">Overview → Filter → Details</span>
         </div>
-        <p class="text-xs sm:text-[13px] text-[var(--foreground)]/90 leading-relaxed">
-          <strong class="text-rose-300">What the data are seeing:</strong> All 267 cities are clustered strictly from this dissertation's own primary data (GlobalBuildingAtlas 3D footprints/heights + GRIP4/OSM roads + FABDEM terrain controls via unit-normalised 32D embeddings), with zero GHSL, AUE, UN region, or GaWC inputs. Ward hierarchical clustering at K = 6 (cosine silhouette = 0.383, alongside parameter-free Louvain modularity Q = 0.7104) isolates 30/31 Mainland Chinese cities in C3 and produces eight endogenous city families (Table 6.3). Held-out AUE (2016) and GHSL datasets are overlaid only ex post to verify external coincidence.
+        <p class="text-sm text-[var(--muted-foreground)] leading-relaxed max-w-4xl">
+          All 267 cities are clustered strictly from this dissertation's own primary data (GlobalBuildingAtlas 3D footprints/heights + GRIP4/OSM roads + FABDEM terrain controls via unit-normalised 32D embeddings), with zero GHSL, AUE, UN region, or GaWC inputs. Ward hierarchical clustering at K = 6 (cosine silhouette = 0.383, alongside parameter-free Louvain modularity Q = 0.7104) isolates 30/31 Mainland Chinese cities in C3 and produces eight endogenous city families (Table 6.3). Held-out AUE (2016) and GHSL datasets are overlaid only ex post to verify external coincidence.
         </p>
-        <p class="text-[11px] text-[var(--muted-foreground)] leading-relaxed">
-          <strong>How to read &amp; interact:</strong> Inspect the 267-city PC1 × PC2 morphospace on the left (switching between Endogenous Families, AUE World Regions, UN Regions, and GaWC Tier), review primary morphometric profiles in Table 6.3 below, and toggle the held-out ex post AUE/GHSL coincidence bars on the right.
-        </p>
+        <details class="va-details text-xs text-[var(--muted-foreground)] pt-0.5">
+          <summary class="cursor-pointer select-none font-medium text-[var(--foreground)]/80 hover:text-[var(--foreground)] w-fit">How to read this view</summary>
+          <p class="mt-1.5 pl-4 text-xs text-[var(--muted-foreground)] leading-relaxed max-w-4xl">Inspect the 267-city PC1 × PC2 morphospace on the left (switching between Endogenous Families, AUE World Regions, UN Regions, and GaWC Tier), review primary morphometric profiles in Table 6.3 below, and toggle the held-out ex post AUE/GHSL coincidence bars on the right.</p>
+        </details>
       </div>
 
 
@@ -2161,20 +1953,20 @@
     <!-- ======================================================================= -->
     <section id="tab-ch7-era" class="tab-pane hidden space-y-6">
       
-      <div class="rounded-2xl border border-purple-500/35 bg-purple-500/10 p-4 sm:p-5 space-y-2 shadow-sm">
-        <div class="flex flex-wrap items-center justify-between gap-2">
-          <div class="flex flex-wrap items-center gap-2">
-            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-mono font-bold border bg-purple-500/20 border-purple-500/40 text-purple-300">Chapter 7 • §7.2</span>
-            <h2 class="text-base sm:text-lg font-black text-[var(--foreground)]">When and At What Rank Does Downtown Convergence Switch On?</h2>
+      <div class="pb-4 border-b border-[var(--border)] space-y-2">
+        <div class="flex flex-wrap items-baseline justify-between gap-2">
+          <div class="space-y-1">
+            <span class="text-[11px] font-mono font-semibold uppercase tracking-wider text-purple-400">Chapter 7 • §7.2</span>
+            <h2 class="text-lg sm:text-xl font-bold tracking-tight text-[var(--foreground)]">When and At What Rank Does Downtown Convergence Switch On?</h2>
           </div>
-          <span class="text-[10px] font-mono uppercase tracking-wider text-[var(--muted-foreground)]">Overview → Filter → Details</span>
         </div>
-        <p class="text-xs sm:text-[13px] text-[var(--foreground)]/90 leading-relaxed">
-          <strong class="text-purple-300">What the data are seeing:</strong> Globalisation does not paint onto a blank canvas, nor does it scale smoothly across every city rank. Historic European capitals preserve low-rise pre-1975 cores (London 8.4 m, Vienna 8.2 m, Prague 8.2 m, Paris 8.8 m), whereas East Asian hubs vertically rebuilt their older footprints (Hong Kong 72.6 m, Beijing 33.1 m, Shanghai 28.2 m, Singapore 13.8 m). Holding controls fixed, a non-linear Random Forest model proves that GaWC downtown density stays virtually flat from Sufficiency through Beta+ before jumping abruptly at the Alpha / Alpha+ / Alpha++ summit.
+        <p class="text-sm text-[var(--muted-foreground)] leading-relaxed max-w-4xl">
+          Globalisation does not paint onto a blank canvas, nor does it scale smoothly across every city rank. Historic European capitals preserve low-rise pre-1975 cores (London 8.4 m, Vienna 8.2 m, Prague 8.2 m, Paris 8.8 m), whereas East Asian hubs vertically rebuilt their older footprints (Hong Kong 72.6 m, Beijing 33.1 m, Shanghai 28.2 m, Singapore 13.8 m). Holding controls fixed, a non-linear Random Forest model proves that GaWC downtown density stays virtually flat from Sufficiency through Beta+ before jumping abruptly at the Alpha / Alpha+ / Alpha++ summit.
         </p>
-        <p class="text-[11px] text-[var(--muted-foreground)] leading-relaxed">
-          <strong>How to read &amp; interact:</strong> Filter the Historical Timing scatterplot on the left by UN region and click any dot to inspect that city on the World Map; toggle the Partial Dependence curve on the right between Downtown 0–5 km FAR, Downtown Height, and the flat Citywide ΔFAR null.
-        </p>
+        <details class="va-details text-xs text-[var(--muted-foreground)] pt-0.5">
+          <summary class="cursor-pointer select-none font-medium text-[var(--foreground)]/80 hover:text-[var(--foreground)] w-fit">How to read this view</summary>
+          <p class="mt-1.5 pl-4 text-xs text-[var(--muted-foreground)] leading-relaxed max-w-4xl">Filter the Historical Timing scatterplot on the left by UN region and click any dot to inspect that city on the World Map; toggle the Partial Dependence curve on the right between Downtown 0–5 km FAR, Downtown Height, and the flat Citywide ΔFAR null.</p>
+        </details>
       </div>
 
 
@@ -2236,20 +2028,20 @@
     <!-- ======================================================================= -->
     <section id="tab-ch7-internal" class="tab-pane hidden space-y-6">
       
-      <div class="rounded-2xl border border-purple-500/35 bg-purple-500/10 p-4 sm:p-5 space-y-2 shadow-sm">
-        <div class="flex flex-wrap items-center justify-between gap-2">
-          <div class="flex flex-wrap items-center gap-2">
-            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-mono font-bold border bg-purple-500/20 border-purple-500/40 text-purple-300">Chapter 7 • §7.3</span>
-            <h2 class="text-base sm:text-lg font-black text-[var(--foreground)]">Inside 5.25 Million Neighbourhoods: Where Globalisation Stops & Chicago vs. LA School</h2>
+      <div class="pb-4 border-b border-[var(--border)] space-y-2">
+        <div class="flex flex-wrap items-baseline justify-between gap-2">
+          <div class="space-y-1">
+            <span class="text-[11px] font-mono font-semibold uppercase tracking-wider text-purple-400">Chapter 7 • §7.3</span>
+            <h2 class="text-lg sm:text-xl font-bold tracking-tight text-[var(--foreground)]">Inside 5.25 Million Neighbourhoods: Where Globalisation Stops & Chicago vs. LA School</h2>
           </div>
-          <span class="text-[10px] font-mono uppercase tracking-wider text-[var(--muted-foreground)]">Overview → Filter → Details</span>
         </div>
-        <p class="text-xs sm:text-[13px] text-[var(--foreground)]/90 leading-relaxed">
-          <strong class="text-purple-300">What the data are seeing:</strong> Slicing all 5.25 million built hexagons by distance ring, GHSL construction epoch, and UN GHS-SMOD E2025 functional tier traces the exact boundary of global convergence: GaWC rank peaks at 26.2% of between-city variance inside 0–5 km CBDs, attenuates in 15–50 km suburbs, and drops to zero in UN Suburban/Urban Cluster (SMOD 21–23) and Rural Fringe (SMOD 11–13) zones. Meanwhile, elite cities do not choose between the monocentric Chicago School and the polycentric Los Angeles School—they combine steep central peaks with ~30 secondary sub-centres ('Spiky Polycentricity').
+        <p class="text-sm text-[var(--muted-foreground)] leading-relaxed max-w-4xl">
+          Slicing all 5.25 million built hexagons by distance ring, GHSL construction epoch, and UN GHS-SMOD E2025 functional tier traces the exact boundary of global convergence: GaWC rank peaks at 26.2% of between-city variance inside 0–5 km CBDs, attenuates in 15–50 km suburbs, and drops to zero in UN Suburban/Urban Cluster (SMOD 21–23) and Rural Fringe (SMOD 11–13) zones. Meanwhile, elite cities do not choose between the monocentric Chicago School and the polycentric Los Angeles School—they combine steep central peaks with ~30 secondary sub-centres ('Spiky Polycentricity').
         </p>
-        <p class="text-[11px] text-[var(--muted-foreground)] leading-relaxed">
-          <strong>How to read &amp; interact:</strong> Switch the multilevel slice buttons on the left between Distance Rings, Build Eras, and UN GHS-SMOD Tiers; then toggle the Chicago vs. LA School table on the right across GaWC Tiers, 8 AUE World Regions, 4 World Bank Income Groups, and 4 Growth Eras.
-        </p>
+        <details class="va-details text-xs text-[var(--muted-foreground)] pt-0.5">
+          <summary class="cursor-pointer select-none font-medium text-[var(--foreground)]/80 hover:text-[var(--foreground)] w-fit">How to read this view</summary>
+          <p class="mt-1.5 pl-4 text-xs text-[var(--muted-foreground)] leading-relaxed max-w-4xl">Switch the multilevel slice buttons on the left between Distance Rings, Build Eras, and UN GHS-SMOD Tiers; then toggle the Chicago vs. LA School table on the right across GaWC Tiers, 8 AUE World Regions, 4 World Bank Income Groups, and 4 Growth Eras.</p>
+        </details>
       </div>
 
 
@@ -2348,20 +2140,20 @@
     <!-- ======================================================================= -->
     <section id="tab-ch7-verdict" class="tab-pane hidden space-y-6">
       
-      <div class="rounded-2xl border border-purple-500/35 bg-purple-500/10 p-4 sm:p-5 space-y-2 shadow-sm">
-        <div class="flex flex-wrap items-center justify-between gap-2">
-          <div class="flex flex-wrap items-center gap-2">
-            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-mono font-bold border bg-purple-500/20 border-purple-500/40 text-purple-300">Chapter 7 • §7.4–7.5</span>
-            <h2 class="text-base sm:text-lg font-black text-[var(--foreground)]">Stress-Testing Seven Alternative Rules & Final Theoretical Synthesis</h2>
+      <div class="pb-4 border-b border-[var(--border)] space-y-2">
+        <div class="flex flex-wrap items-baseline justify-between gap-2">
+          <div class="space-y-1">
+            <span class="text-[11px] font-mono font-semibold uppercase tracking-wider text-purple-400">Chapter 7 • §7.4–7.5</span>
+            <h2 class="text-lg sm:text-xl font-bold tracking-tight text-[var(--foreground)]">Stress-Testing Seven Alternative Rules & Final Theoretical Synthesis</h2>
           </div>
-          <span class="text-[10px] font-mono uppercase tracking-wider text-[var(--muted-foreground)]">Overview → Filter → Details</span>
         </div>
-        <p class="text-xs sm:text-[13px] text-[var(--foreground)]/90 leading-relaxed">
-          <strong class="text-purple-300">What the data are seeing:</strong> Every analytical decision was stress-tested across seven alternative definitions (Rules 1–7: stricter or looser overlap boundaries, scale-first tie-breakers, sovereign cross-border twins kept separate, best-mapped 58-city subset, and raw uncontrolled density). Across ALL seven rules without exception, downtown 0–5 km convergence remains positive and significant while citywide regional divergence holds rock-solid.
+        <p class="text-sm text-[var(--muted-foreground)] leading-relaxed max-w-4xl">
+          Every analytical decision was stress-tested across seven alternative definitions (Rules 1–7: stricter or looser overlap boundaries, scale-first tie-breakers, sovereign cross-border twins kept separate, best-mapped 58-city subset, and raw uncontrolled density). Across ALL seven rules without exception, downtown 0–5 km convergence remains positive and significant while citywide regional divergence holds rock-solid.
         </p>
-        <p class="text-[11px] text-[var(--muted-foreground)] leading-relaxed">
-          <strong>How to read &amp; interact:</strong> Click any of the seven rules on the left to inspect its exact sampling rule and compare its Downtown β (± 95% CI, red dots) against the Citywide null (blue squares) in the forest plot on the right.
-        </p>
+        <details class="va-details text-xs text-[var(--muted-foreground)] pt-0.5">
+          <summary class="cursor-pointer select-none font-medium text-[var(--foreground)]/80 hover:text-[var(--foreground)] w-fit">How to read this view</summary>
+          <p class="mt-1.5 pl-4 text-xs text-[var(--muted-foreground)] leading-relaxed max-w-4xl">Click any of the seven rules on the left to inspect its exact sampling rule and compare its Downtown β (± 95% CI, red dots) against the Citywide null (blue squares) in the forest plot on the right.</p>
+        </details>
       </div>
 
 
@@ -2438,20 +2230,20 @@
     <!-- ======================================================================= -->
     <section id="tab-appendices-data" class="tab-pane hidden space-y-6">
       
-      <div class="rounded-2xl border border-amber-500/35 bg-amber-500/10 p-4 sm:p-5 space-y-2 shadow-sm">
-        <div class="flex flex-wrap items-center justify-between gap-2">
-          <div class="flex flex-wrap items-center gap-2">
-            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-mono font-bold border bg-amber-500/20 border-amber-500/40 text-amber-300">Appendices C–E • Open Data</span>
-            <h2 class="text-base sm:text-lg font-black text-[var(--foreground)]">Searchable Global 335-City Master Dataset, 70-City AUE Ground Truth & Audited Downloads</h2>
+      <div class="pb-4 border-b border-[var(--border)] space-y-2">
+        <div class="flex flex-wrap items-baseline justify-between gap-2">
+          <div class="space-y-1">
+            <span class="text-[11px] font-mono font-semibold uppercase tracking-wider text-amber-400">Appendices C–E • Open Data</span>
+            <h2 class="text-lg sm:text-xl font-bold tracking-tight text-[var(--foreground)]">Searchable Global 335-City Master Dataset, 70-City AUE Ground Truth & Audited Downloads</h2>
           </div>
-          <span class="text-[10px] font-mono uppercase tracking-wider text-[var(--muted-foreground)]">Overview → Filter → Details</span>
         </div>
-        <p class="text-xs sm:text-[13px] text-[var(--foreground)]/90 leading-relaxed">
-          <strong class="text-amber-300">What the data are seeing:</strong> All raw global datasets assembled and analysed for Chapters 5–7 are published in full in Appendices C, D, and E of Dissertation v4.4—including the 335-city GaWC 2024 catalogue, 267 independent Rule B morphometrics & 12 universal fabric shares (M0–M11), Angel et al. (2016) Atlas of Urban Expansion blocks/roads ground truth, and European JRC GHSL R2024A/E2025 benchmarks.
+        <p class="text-sm text-[var(--muted-foreground)] leading-relaxed max-w-4xl">
+          All raw global datasets assembled and analysed for Chapters 5–7 are published in full in Appendices C, D, and E of Dissertation v4.4—including the 335-city GaWC 2024 catalogue, 267 independent Rule B morphometrics & 12 universal fabric shares (M0–M11), Angel et al. (2016) Atlas of Urban Expansion blocks/roads ground truth, and European JRC GHSL R2024A/E2025 benchmarks.
         </p>
-        <p class="text-[11px] text-[var(--muted-foreground)] leading-relaxed">
-          <strong>How to read &amp; interact:</strong> Switch between the 335-City Master Table and the 70-City AUE Ground-Truth Table, filter by keyword, region, or GaWC tier, click any column header to sort, click any city row to jump straight to its World Map dossier, or download the clean CSV files below.
-        </p>
+        <details class="va-details text-xs text-[var(--muted-foreground)] pt-0.5">
+          <summary class="cursor-pointer select-none font-medium text-[var(--foreground)]/80 hover:text-[var(--foreground)] w-fit">How to read this view</summary>
+          <p class="mt-1.5 pl-4 text-xs text-[var(--muted-foreground)] leading-relaxed max-w-4xl">Switch between the 335-City Master Table and the 70-City AUE Ground-Truth Table, filter by keyword, region, or GaWC tier, click any column header to sort, click any city row to jump straight to its World Map dossier, or download the clean CSV files below.</p>
+        </details>
       </div>
 
 
@@ -2541,38 +2333,32 @@
   <div id="workspaceAtlas" data-tier="guided" class="hidden flex-col h-[calc(100dvh-3.5rem)] w-full overflow-hidden">
 
     <!-- Slim Sub-Toolbar for H3 Studio Controls -->
-    <div class="h-11 shrink-0 bg-[var(--card)]/95 border-b border-[var(--border)] px-3 flex items-center justify-between gap-2 z-30">
+    <div class="h-10 shrink-0 bg-[var(--card)] border-b border-[var(--border)] px-3 flex items-center justify-between gap-2 z-30">
       <div class="flex items-center gap-2 min-w-0">
-        <button id="btnToggleSidebar" type="button" onclick="window.toggleSidebar()" aria-label="Toggle H3 Controls Sidebar" title="Toggle Left Controls" class="p-1.5 rounded-lg bg-[var(--muted-bg)] hover:bg-[var(--card-hover)] border border-[var(--border)] text-xs cursor-pointer">
-          ◧
+        <button id="btnToggleSidebar" type="button" onclick="window.toggleSidebar()" aria-label="Toggle H3 Controls Sidebar" title="Toggle Controls" class="px-2 py-1 rounded-md bg-[var(--muted-bg)] hover:bg-[var(--card-hover)] border border-[var(--border)] text-[11px] font-medium cursor-pointer">
+          Sidebar
         </button>
-        <button id="btnWorldView" type="button" onclick="window.showWorldOverview()" class="px-2.5 py-1 rounded-lg bg-emerald-600/20 hover:bg-emerald-600/35 border border-emerald-500/40 text-emerald-300 text-[11px] font-bold cursor-pointer transition whitespace-nowrap">
-          🌐 335-City World
-        </button>
-        <span class="hidden xl:inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-mono font-bold bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">
-          6.99M Built H3 Hexes • v4.4
-        </span>
-        <button type="button" onclick="window.switchWorkspace('chapters')" class="hidden sm:inline-flex px-2.5 py-1 rounded-lg bg-[var(--muted-bg)] hover:bg-[var(--card-hover)] border border-[var(--border)] text-[11px] font-semibold cursor-pointer transition">
-          ← Chapters
+        <button id="btnWorldView" type="button" onclick="window.showWorldOverview()" class="px-2.5 py-1 rounded-md bg-[var(--muted-bg)] hover:bg-[var(--card-hover)] border border-[var(--border)] text-[var(--foreground)] text-[11px] font-semibold cursor-pointer transition whitespace-nowrap">
+          World View
         </button>
       </div>
 
       <div class="flex items-center gap-1.5 shrink-0 text-[11px]">
-        <div class="hidden md:flex items-center bg-[var(--muted-bg)] border border-[var(--border)] rounded-lg p-0.5 gap-0.5">
-          <button type="button" onclick="window.setBasemap('satellite')" data-base="satellite" class="base-btn active px-2 py-0.5 rounded-md font-semibold cursor-pointer">🛰 Sat</button>
-          <button type="button" onclick="window.setBasemap('dark')" data-base="dark" class="base-btn px-2 py-0.5 rounded-md font-semibold text-[var(--muted-foreground)] cursor-pointer">Dark</button>
-          <button type="button" onclick="window.setBasemap('light')" data-base="light" class="base-btn px-2 py-0.5 rounded-md font-semibold text-[var(--muted-foreground)] cursor-pointer">Light</button>
-          <button type="button" onclick="window.setBasemap('street')" data-base="street" class="base-btn px-2 py-0.5 rounded-md font-semibold text-[var(--muted-foreground)] cursor-pointer">Street</button>
+        <div class="hidden md:flex items-center bg-[var(--muted-bg)] border border-[var(--border)] rounded-md p-0.5 gap-0.5">
+          <button type="button" onclick="window.setBasemap('satellite')" data-base="satellite" class="base-btn active px-2 py-0.5 rounded font-medium cursor-pointer">Sat</button>
+          <button type="button" onclick="window.setBasemap('dark')" data-base="dark" class="base-btn px-2 py-0.5 rounded font-medium text-[var(--muted-foreground)] cursor-pointer">Dark</button>
+          <button type="button" onclick="window.setBasemap('light')" data-base="light" class="base-btn px-2 py-0.5 rounded font-medium text-[var(--muted-foreground)] cursor-pointer">Light</button>
+          <button type="button" onclick="window.setBasemap('street')" data-base="street" class="base-btn px-2 py-0.5 rounded font-medium text-[var(--muted-foreground)] cursor-pointer">Street</button>
         </div>
 
-        <button id="btnCompareMode" type="button" onclick="window.toggleCompareMode()" class="tier-analyst px-2.5 py-1 rounded-lg bg-[var(--muted-bg)] hover:bg-[var(--card-hover)] border border-[var(--border)] font-semibold cursor-pointer transition" title="Side-by-Side City Comparator">
-          ⚖️ Compare
+        <button id="btnCompareMode" type="button" onclick="window.toggleCompareMode()" class="tier-analyst px-2.5 py-1 rounded-md bg-[var(--muted-bg)] hover:bg-[var(--card-hover)] border border-[var(--border)] font-medium cursor-pointer transition" title="Side-by-Side City Comparator">
+          Compare
         </button>
-        <button id="btnDistDrawer" type="button" onclick="window.toggleDistDrawer()" class="px-2.5 py-1 rounded-lg bg-blue-600/20 hover:bg-blue-600/35 border border-blue-500/40 text-blue-300 font-bold cursor-pointer transition">
-          📊 Distributions
+        <button id="btnDistDrawer" type="button" onclick="window.toggleDistDrawer()" class="px-2.5 py-1 rounded-md bg-[var(--muted-bg)] hover:bg-[var(--card-hover)] border border-[var(--border)] text-[var(--foreground)] font-medium cursor-pointer transition">
+          Distributions
         </button>
-        <button id="btnToggleRightStudio" type="button" onclick="window.toggleRightStudio()" class="px-2.5 py-1 rounded-lg bg-emerald-600/25 hover:bg-emerald-600/40 border border-emerald-500/45 text-emerald-300 font-bold cursor-pointer transition" title="Toggle H3 Layer Explainer &amp; Typology Dendrogram Studio">
-          🌳 Typology Studio
+        <button id="btnToggleRightStudio" type="button" onclick="window.toggleRightStudio()" class="px-2.5 py-1 rounded-md bg-[var(--muted-bg)] hover:bg-[var(--card-hover)] border border-[var(--border)] text-[var(--foreground)] font-medium cursor-pointer transition opacity-75" title="Toggle Layer Explainer &amp; Typology Dendrograms">
+          Typology
         </button>
       </div>
     </div>
@@ -2582,81 +2368,56 @@
 
       <!-- Left Visual Analytics Control & Sensemaking Sidebar -->
       <aside id="vaSidebar" aria-label="Visual Analytics Controls" class="w-72 max-w-[85vw] shrink-0 bg-[var(--card)] border-r border-[var(--border)] flex flex-col min-h-0 z-30 transition-all duration-200">
-        <div class="flex-1 overflow-y-auto p-3 space-y-3.5 text-xs">
+        <div class="flex-1 overflow-y-auto p-3 space-y-3 text-xs">
 
-          <!-- 1. Audience Stratification -->
-          <div id="tierSectionBox" class="p-2.5 rounded-xl bg-[var(--muted-bg)] border border-[var(--border)] space-y-1.5">
-            <div class="flex items-center justify-between">
-              <span class="text-[10px] font-bold uppercase tracking-wider text-blue-400">Workspace Tier</span>
-              <span class="text-[10px] font-mono text-[var(--muted-foreground)]">Heer Stratification</span>
-            </div>
+          <!-- 1. Workspace Mode -->
+          <div id="tierSectionBox" class="p-2.5 rounded-lg bg-[var(--muted-bg)] border border-[var(--border)] space-y-1.5">
+            <div class="text-[10px] font-semibold uppercase tracking-wider text-[var(--muted-foreground)]">Mode</div>
             <div class="grid grid-cols-3 gap-1 text-[11px]">
-              <button type="button" onclick="window.setAudienceTier('guided')" data-tier-btn="guided" class="tier-btn active py-1 rounded-lg border border-[var(--border)] font-bold cursor-pointer">Guided</button>
-              <button type="button" onclick="window.setAudienceTier('analyst')" data-tier-btn="analyst" class="tier-btn py-1 rounded-lg border border-[var(--border)] text-[var(--muted-foreground)] font-semibold cursor-pointer">Analyst</button>
-              <button type="button" onclick="window.setAudienceTier('researcher')" data-tier-btn="researcher" class="tier-btn py-1 rounded-lg border border-[var(--border)] text-[var(--muted-foreground)] font-semibold cursor-pointer">Researcher</button>
+              <button type="button" onclick="window.setAudienceTier('guided')" data-tier-btn="guided" class="tier-btn active py-1 rounded border border-[var(--border)] font-semibold cursor-pointer">Guided</button>
+              <button type="button" onclick="window.setAudienceTier('analyst')" data-tier-btn="analyst" class="tier-btn py-1 rounded border border-[var(--border)] text-[var(--muted-foreground)] font-medium cursor-pointer">Analyst</button>
+              <button type="button" onclick="window.setAudienceTier('researcher')" data-tier-btn="researcher" class="tier-btn py-1 rounded border border-[var(--border)] text-[var(--muted-foreground)] font-medium cursor-pointer">Researcher</button>
             </div>
             <p id="tierHint" class="text-[10px] text-[var(--muted-foreground)] leading-snug">
-              Guided: plain-English presets, core layers, and click-to-inspect dossiers.
+              Plain-English presets, core layers, and click-to-inspect dossiers.
             </p>
           </div>
 
           <!-- 2. 335-City Search & Selector -->
           <div class="space-y-1.5">
             <div class="flex items-center justify-between">
-              <span class="text-[10px] font-bold uppercase tracking-wider text-emerald-400">335 GaWC Cities</span>
+              <span class="text-[10px] font-semibold uppercase tracking-wider text-[var(--muted-foreground)]">Cities</span>
               <span id="cityMatchCount" class="text-[10px] font-mono text-[var(--muted-foreground)]">335 cities</span>
             </div>
-            <div class="space-y-1">
-              <div class="text-[10px] text-[var(--muted-foreground)] font-semibold">Starter Cities (1-Click Ease In):</div>
-              <div class="grid grid-cols-4 gap-1 text-[10px]">
-                <button type="button" onclick="window.selectCity('Hong_Kong')" class="py-1 px-1.5 rounded-md bg-emerald-600/20 hover:bg-emerald-600/35 border border-emerald-500/40 text-emerald-300 font-bold truncate cursor-pointer" title="Steep terrain + vertical core">HKG</button>
-                <button type="button" onclick="window.selectCity('London')" class="py-1 px-1.5 rounded-md bg-blue-600/20 hover:bg-blue-600/35 border border-blue-500/40 text-blue-300 font-bold truncate cursor-pointer" title="Historic European core + green belt">LDN</button>
-                <button type="button" onclick="window.selectCity('Singapore')" class="py-1 px-1.5 rounded-md bg-amber-600/20 hover:bg-amber-600/35 border border-amber-500/40 text-amber-300 font-bold truncate cursor-pointer" title="Master-planned high-rise estates">SGP</button>
-                <button type="button" onclick="window.selectCity('Chicago')" class="py-1 px-1.5 rounded-md bg-purple-600/20 hover:bg-purple-600/35 border border-purple-500/40 text-purple-300 font-bold truncate cursor-pointer" title="Flat grid + North American sprawl">CHI</button>
-              </div>
+            <div class="grid grid-cols-4 gap-1 text-[10px]">
+              <button type="button" onclick="window.selectCity('Hong_Kong')" class="py-1 px-1.5 rounded bg-[var(--muted-bg)] hover:bg-[var(--card-hover)] border border-[var(--border)] text-[var(--foreground)] font-medium truncate cursor-pointer" title="Steep terrain + vertical core">HKG</button>
+              <button type="button" onclick="window.selectCity('London')" class="py-1 px-1.5 rounded bg-[var(--muted-bg)] hover:bg-[var(--card-hover)] border border-[var(--border)] text-[var(--foreground)] font-medium truncate cursor-pointer" title="Historic European core + green belt">LDN</button>
+              <button type="button" onclick="window.selectCity('Singapore')" class="py-1 px-1.5 rounded bg-[var(--muted-bg)] hover:bg-[var(--card-hover)] border border-[var(--border)] text-[var(--foreground)] font-medium truncate cursor-pointer" title="Master-planned high-rise estates">SGP</button>
+              <button type="button" onclick="window.selectCity('Chicago')" class="py-1 px-1.5 rounded bg-[var(--muted-bg)] hover:bg-[var(--card-hover)] border border-[var(--border)] text-[var(--foreground)] font-medium truncate cursor-pointer" title="Flat grid + North American sprawl">CHI</button>
             </div>
-            <input id="citySearchInput" oninput="window.filterCityList()" type="text" placeholder="Search city, country, or ISO…" class="w-full px-2.5 py-1.5 rounded-lg bg-[var(--muted-bg)] border border-[var(--border)] text-xs focus:outline-none focus:border-blue-500" />
+            <input id="citySearchInput" oninput="window.filterCityList()" type="text" placeholder="Search city, country, or ISO…" class="w-full px-2.5 py-1.5 rounded-md bg-[var(--muted-bg)] border border-[var(--border)] text-xs focus:outline-none focus:border-blue-500" />
             <div class="grid grid-cols-2 gap-1.5">
-              <select id="cityRegionFilter" onchange="window.filterCityList()" class="px-2 py-1 rounded-lg bg-[var(--muted-bg)] border border-[var(--border)] text-[11px]">
+              <select id="cityRegionFilter" onchange="window.filterCityList()" class="px-2 py-1 rounded-md bg-[var(--muted-bg)] border border-[var(--border)] text-[11px]">
                 <option value="ALL">All Regions</option>
               </select>
-              <select id="cityRuleFilter" onchange="window.filterCityList()" class="px-2 py-1 rounded-lg bg-[var(--muted-bg)] border border-[var(--border)] text-[11px]">
+              <select id="cityRuleFilter" onchange="window.filterCityList()" class="px-2 py-1 rounded-md bg-[var(--muted-bg)] border border-[var(--border)] text-[11px]">
                 <option value="ALL">All 335 Cities</option>
                 <option value="KEPT">Rule B Kept (267)</option>
                 <option value="MERGED">Merged Corr. (68)</option>
                 <option value="ALPHA">Alpha++ / + / Alpha</option>
               </select>
             </div>
-            <div id="cityListBox" class="max-h-44 overflow-y-auto rounded-xl border border-[var(--border)] bg-[var(--muted-bg)] divide-y divide-[var(--border)]"></div>
+            <div id="cityListBox" class="max-h-48 overflow-y-auto rounded-lg border border-[var(--border)] bg-[var(--muted-bg)] divide-y divide-[var(--border)]"></div>
           </div>
 
-          <!-- 3. Hypothesis Presets -->
-          <div id="hypothesisSectionBox" class="space-y-1.5">
+          <!-- 3. Active Map Layer & Interactive Cross-Filter Legend -->
+          <div id="layerControlBox" class="space-y-1.5 pt-2 border-t border-[var(--border)]">
             <div class="flex items-center justify-between">
-              <span class="text-[10px] font-bold uppercase tracking-wider text-purple-400">Hypothesis Lenses</span>
-              <span class="text-[10px] font-mono text-[var(--muted-foreground)]">Overview → Filter</span>
+              <span class="text-[10px] font-semibold uppercase tracking-wider text-[var(--muted-foreground)]">Map Layer</span>
+              <button id="btnClearBrush" type="button" onclick="window.clearActiveFilters()" class="hidden text-[10px] font-mono text-rose-400 hover:underline cursor-pointer">Reset</button>
             </div>
-            <div class="grid grid-cols-2 gap-1 text-[10px]">
-              <button type="button" onclick="window.applyPreset('all')" data-preset="all" class="preset-btn active px-2 py-1.5 rounded-lg border border-[var(--border)] font-semibold text-left cursor-pointer">🌍 Full Region</button>
-              <button type="button" onclick="window.applyPreset('cbd')" data-preset="cbd" class="preset-btn px-2 py-1.5 rounded-lg border border-[var(--border)] text-[var(--muted-foreground)] font-semibold text-left cursor-pointer">🏙️ 0–5 km CBD Core</button>
-              <button type="button" onclick="window.applyPreset('suburb')" data-preset="suburb" class="preset-btn px-2 py-1.5 rounded-lg border border-[var(--border)] text-[var(--muted-foreground)] font-semibold text-left cursor-pointer">🏘️ 15–50 km Suburbs</button>
-              <button type="button" onclick="window.applyPreset('steep')" data-preset="steep" class="preset-btn px-2 py-1.5 rounded-lg border border-[var(--border)] text-[var(--muted-foreground)] font-semibold text-left cursor-pointer">⛰️ Steep Slopes ≥10°</button>
-              <button type="button" onclick="window.applyPreset('contrast')" data-preset="contrast" class="preset-btn px-2 py-1.5 rounded-lg border border-[var(--border)] text-[var(--muted-foreground)] font-semibold text-left cursor-pointer">⚡ Boundary Jumps</button>
-              <button type="button" onclick="window.applyPreset('post95')" data-preset="post95" class="preset-btn px-2 py-1.5 rounded-lg border border-[var(--border)] text-[var(--muted-foreground)] font-semibold text-left cursor-pointer">⏳ Post-1995 Growth</button>
-            </div>
-            <div id="reasoningInsightBox" class="p-2.5 rounded-xl bg-blue-500/10 border border-blue-500/30 text-[11px] leading-relaxed text-[var(--foreground)]/90">
-              Click any city on the world map or list above to stream its H3 Resolution 8 neighbourhood hexagons (~0.74 km² each).
-            </div>
-          </div>
-
-          <!-- 4. Active Map Layer & Interactive Cross-Filter Legend -->
-          <div id="layerControlBox" class="space-y-1.5">
-            <div class="flex items-center justify-between">
-              <span class="text-[10px] font-bold uppercase tracking-wider text-amber-400">H3 Hexagon Layer</span>
-              <button id="btnClearBrush" type="button" onclick="window.clearActiveFilters()" class="hidden text-[10px] font-mono text-rose-400 hover:underline cursor-pointer">↺ Reset Brush</button>
-            </div>
-            <select id="layerSelect" onchange="window.setHexLayer(this.value)" class="w-full px-2.5 py-1.5 rounded-lg bg-[var(--muted-bg)] border border-blue-500/40 text-xs font-bold">
-              <option value="ease" selected>🌱 Easy Start: 4-Zone City Anatomy</option>
+            <select id="layerSelect" onchange="window.setHexLayer(this.value)" class="w-full px-2.5 py-1.5 rounded-md bg-[var(--muted-bg)] border border-[var(--border)] text-xs font-semibold">
+              <option value="ease" selected>4-Zone City Anatomy</option>
               <option value="morph">12 Universal Fabrics (M0–M11)</option>
               <option value="far">Floor Area Ratio (FAR)</option>
               <option value="height">Mean Building Height (m)</option>
@@ -2672,80 +2433,96 @@
             <div id="layerLegendBox" class="space-y-1"></div>
           </div>
 
-          <!-- 5. Cui-Loop Iterative Controls & Anomaly Metal Detector -->
-          <div class="tier-analyst p-2.5 rounded-xl bg-[var(--muted-bg)] border border-[var(--border)] space-y-2.5">
-            <div class="flex items-center justify-between">
-              <span class="text-[10px] font-bold uppercase tracking-wider text-cyan-400">Iterative Cross-Filters (Cui Loop)</span>
-              <button type="button" onclick="window.clearActiveFilters()" class="text-[10px] text-[var(--muted-foreground)] hover:text-blue-400 cursor-pointer">Reset</button>
-            </div>
-            <div class="space-y-1 text-[10px]">
-              <div class="flex justify-between"><span>Max CBD Distance</span><span id="lblMaxDist" class="font-mono font-bold">All (≤106 km)</span></div>
-              <input id="rngMaxDist" type="range" min="5" max="106" step="1" value="106" oninput="window.onSliderFilterChange()" class="w-full" />
-            </div>
-            <div class="space-y-1 text-[10px]">
-              <div class="flex justify-between"><span>Min FAR</span><span id="lblMinFar" class="font-mono font-bold">≥ 0.00</span></div>
-              <input id="rngMinFar" type="range" min="0" max="2.5" step="0.05" value="0" oninput="window.onSliderFilterChange()" class="w-full" />
-            </div>
-            <div class="space-y-1 text-[10px]">
-              <div class="flex justify-between"><span>Min Height (m)</span><span id="lblMinH" class="font-mono font-bold">≥ 0 m</span></div>
-              <input id="rngMinH" type="range" min="0" max="35" step="1" value="0" oninput="window.onSliderFilterChange()" class="w-full" />
-            </div>
-            <div class="space-y-1 text-[10px]">
-              <div class="flex justify-between"><span>Min Slope (°)</span><span id="lblMinSlope" class="font-mono font-bold">≥ 0°</span></div>
-              <input id="rngMinSlope" type="range" min="0" max="25" step="1" value="0" oninput="window.onSliderFilterChange()" class="w-full" />
-            </div>
-            <div class="space-y-1 text-[10px]">
-              <div class="flex justify-between"><span>Hex Opacity</span><span id="lblOpacity" class="font-mono font-bold">78%</span></div>
-              <input id="rngOpacity" type="range" min="25" max="95" step="5" value="78" oninput="window.onOpacityChange()" class="w-full" />
-            </div>
-            <div class="pt-1 border-t border-[var(--border)] space-y-1">
-              <div class="text-[10px] font-bold text-amber-400">Anomaly "Metal Detector"</div>
+          <!-- 4. Quick Presets (Collapsible) -->
+          <details id="hypothesisSectionBox" class="atlas-panel rounded-lg bg-[var(--muted-bg)] border border-[var(--border)] p-2.5">
+            <summary class="text-[11px] font-semibold text-[var(--foreground)] cursor-pointer select-none">Quick Lenses</summary>
+            <div class="mt-2 space-y-2">
               <div class="grid grid-cols-2 gap-1 text-[10px]">
-                <button type="button" onclick="window.setAnomalyMode('none')" data-anom="none" class="anom-btn active px-2 py-1 rounded border border-[var(--border)] cursor-pointer">Off</button>
-                <button type="button" onclick="window.setAnomalyMode('dfar_top5')" data-anom="dfar_top5" class="anom-btn px-2 py-1 rounded border border-[var(--border)] text-[var(--muted-foreground)] cursor-pointer">Top 5% ΔFAR</button>
-                <button type="button" onclick="window.setAnomalyMode('contrast_top5')" data-anom="contrast_top5" class="anom-btn px-2 py-1 rounded border border-[var(--border)] text-[var(--muted-foreground)] cursor-pointer">Top 5% Jumps</button>
-                <button type="button" onclick="window.setAnomalyMode('steep_tall')" data-anom="steep_tall" class="anom-btn px-2 py-1 rounded border border-[var(--border)] text-[var(--muted-foreground)] cursor-pointer">Steep &amp; Tall</button>
+                <button type="button" onclick="window.applyPreset('all')" data-preset="all" class="preset-btn active px-2 py-1.5 rounded border border-[var(--border)] font-medium text-left cursor-pointer">Full Region</button>
+                <button type="button" onclick="window.applyPreset('cbd')" data-preset="cbd" class="preset-btn px-2 py-1.5 rounded border border-[var(--border)] text-[var(--muted-foreground)] font-medium text-left cursor-pointer">0–5 km CBD Core</button>
+                <button type="button" onclick="window.applyPreset('suburb')" data-preset="suburb" class="preset-btn px-2 py-1.5 rounded border border-[var(--border)] text-[var(--muted-foreground)] font-medium text-left cursor-pointer">15–50 km Suburbs</button>
+                <button type="button" onclick="window.applyPreset('steep')" data-preset="steep" class="preset-btn px-2 py-1.5 rounded border border-[var(--border)] text-[var(--muted-foreground)] font-medium text-left cursor-pointer">Steep Slopes ≥10°</button>
+                <button type="button" onclick="window.applyPreset('contrast')" data-preset="contrast" class="preset-btn px-2 py-1.5 rounded border border-[var(--border)] text-[var(--muted-foreground)] font-medium text-left cursor-pointer">Boundary Jumps</button>
+                <button type="button" onclick="window.applyPreset('post95')" data-preset="post95" class="preset-btn px-2 py-1.5 rounded border border-[var(--border)] text-[var(--muted-foreground)] font-medium text-left cursor-pointer">Post-1995 Growth</button>
+              </div>
+              <div id="reasoningInsightBox" class="p-2 rounded bg-[var(--card)] border border-[var(--border)] text-[11px] leading-relaxed text-[var(--muted-foreground)]">
+                Click any city on the world map or list above to stream its H3 Resolution 8 neighbourhood hexagons (~0.74 km² each).
               </div>
             </div>
-          </div>
+          </details>
+
+          <!-- 5. Filters & Anomalies (Analyst+, Collapsible) -->
+          <details class="tier-analyst atlas-panel rounded-lg bg-[var(--muted-bg)] border border-[var(--border)] p-2.5">
+            <summary class="text-[11px] font-semibold text-[var(--foreground)] cursor-pointer select-none">Filters &amp; Anomalies</summary>
+            <div class="mt-2 space-y-2.5">
+              <div class="flex justify-end">
+                <button type="button" onclick="window.clearActiveFilters()" class="text-[10px] text-[var(--muted-foreground)] hover:text-blue-400 cursor-pointer">Reset filters</button>
+              </div>
+              <div class="space-y-1 text-[10px]">
+                <div class="flex justify-between"><span>Max CBD Distance</span><span id="lblMaxDist" class="font-mono font-bold">All (≤106 km)</span></div>
+                <input id="rngMaxDist" type="range" min="5" max="106" step="1" value="106" oninput="window.onSliderFilterChange()" class="w-full" />
+              </div>
+              <div class="space-y-1 text-[10px]">
+                <div class="flex justify-between"><span>Min FAR</span><span id="lblMinFar" class="font-mono font-bold">≥ 0.00</span></div>
+                <input id="rngMinFar" type="range" min="0" max="2.5" step="0.05" value="0" oninput="window.onSliderFilterChange()" class="w-full" />
+              </div>
+              <div class="space-y-1 text-[10px]">
+                <div class="flex justify-between"><span>Min Height (m)</span><span id="lblMinH" class="font-mono font-bold">≥ 0 m</span></div>
+                <input id="rngMinH" type="range" min="0" max="35" step="1" value="0" oninput="window.onSliderFilterChange()" class="w-full" />
+              </div>
+              <div class="space-y-1 text-[10px]">
+                <div class="flex justify-between"><span>Min Slope (°)</span><span id="lblMinSlope" class="font-mono font-bold">≥ 0°</span></div>
+                <input id="rngMinSlope" type="range" min="0" max="25" step="1" value="0" oninput="window.onSliderFilterChange()" class="w-full" />
+              </div>
+              <div class="space-y-1 text-[10px]">
+                <div class="flex justify-between"><span>Hex Opacity</span><span id="lblOpacity" class="font-mono font-bold">78%</span></div>
+                <input id="rngOpacity" type="range" min="25" max="95" step="5" value="78" oninput="window.onOpacityChange()" class="w-full" />
+              </div>
+              <div class="pt-1.5 border-t border-[var(--border)] space-y-1">
+                <div class="text-[10px] font-semibold text-[var(--muted-foreground)]">Highlight Anomalies</div>
+                <div class="grid grid-cols-2 gap-1 text-[10px]">
+                  <button type="button" onclick="window.setAnomalyMode('none')" data-anom="none" class="anom-btn active px-2 py-1 rounded border border-[var(--border)] cursor-pointer">Off</button>
+                  <button type="button" onclick="window.setAnomalyMode('dfar_top5')" data-anom="dfar_top5" class="anom-btn px-2 py-1 rounded border border-[var(--border)] text-[var(--muted-foreground)] cursor-pointer">Top 5% ΔFAR</button>
+                  <button type="button" onclick="window.setAnomalyMode('contrast_top5')" data-anom="contrast_top5" class="anom-btn px-2 py-1 rounded border border-[var(--border)] text-[var(--muted-foreground)] cursor-pointer">Top 5% Jumps</button>
+                  <button type="button" onclick="window.setAnomalyMode('steep_tall')" data-anom="steep_tall" class="anom-btn px-2 py-1 rounded border border-[var(--border)] text-[var(--muted-foreground)] cursor-pointer">Steep &amp; Tall</button>
+                </div>
+              </div>
+            </div>
+          </details>
 
           <!-- 6. Researcher Subset Exports -->
-          <div class="tier-researcher p-2.5 rounded-xl bg-[var(--muted-bg)] border border-emerald-500/30 space-y-2">
-            <div class="text-[10px] font-bold uppercase tracking-wider text-emerald-400">Researcher Data Export</div>
-            <div class="grid grid-cols-1 gap-1.5 text-[11px]">
-              <button type="button" onclick="window.exportFilteredCsv()" class="w-full py-1.5 px-2.5 rounded-lg bg-emerald-600/20 hover:bg-emerald-600/35 border border-emerald-500/40 text-emerald-300 font-bold cursor-pointer text-left">⬇ Download Filtered Hexes (CSV)</button>
-              <button type="button" onclick="window.exportFilteredGeoJson()" class="w-full py-1.5 px-2.5 rounded-lg bg-blue-600/20 hover:bg-blue-600/35 border border-blue-500/40 text-blue-300 font-bold cursor-pointer text-left">⬇ Download Filtered Hexes (GeoJSON)</button>
+          <div class="tier-researcher p-2.5 rounded-lg bg-[var(--muted-bg)] border border-[var(--border)] space-y-2">
+            <div class="text-[10px] font-semibold uppercase tracking-wider text-[var(--muted-foreground)]">Export Subset</div>
+            <div class="grid grid-cols-2 gap-1.5 text-[11px]">
+              <button type="button" onclick="window.exportFilteredCsv()" class="py-1.5 px-2 rounded bg-[var(--card)] hover:bg-[var(--card-hover)] border border-[var(--border)] font-medium cursor-pointer">CSV</button>
+              <button type="button" onclick="window.exportFilteredGeoJson()" class="py-1.5 px-2 rounded bg-[var(--card)] hover:bg-[var(--card-hover)] border border-[var(--border)] font-medium cursor-pointer">GeoJSON</button>
             </div>
           </div>
 
-          <!-- 7. Keim Pipeline Transparency Disclosure -->
-          <details class="rounded-xl bg-[var(--muted-bg)] border border-[var(--border)] p-2.5">
-            <summary class="text-[11px] font-bold text-[var(--foreground)] cursor-pointer select-none">
-              🔍 How the Model Arrived Here (Pipeline)
-            </summary>
+          <!-- 7. Model Pipeline -->
+          <details class="atlas-panel rounded-lg bg-[var(--muted-bg)] border border-[var(--border)] p-2.5">
+            <summary class="text-[11px] font-semibold text-[var(--foreground)] cursor-pointer select-none">Model pipeline</summary>
             <div class="mt-2 space-y-1.5 text-[10px] text-[var(--muted-foreground)] leading-relaxed">
-              <p><strong>1. Inputs:</strong> OpenBuildingMap 3D footprints, GRIP4/OSM vehicular streets, FABDEM v1-2 30 m bare-earth DTM, JRC Surface Water.</p>
+              <p><strong>1. Inputs:</strong> GlobalBuildingAtlas 3D footprints (134-city 2D ML height prediction, 3.2 m/storey), GRIP4/OSM streets, FABDEM v1-2 bare-earth DTM, JRC Surface Water.</p>
               <p><strong>2. Spatial Unit:</strong> Quasi-equal-area Uber H3 Res 8 (~0.737 km², 123 Momepy &amp; vacancy channels).</p>
               <p><strong>3. Terrain Control:</strong> 4 orthogonal factors (Slope, TPI, Permanent Water, 5–15 km Coast) via FiLM decoder + 1-ring edge barriers.</p>
-              <p><strong>4. Global GNN:</strong> Frozen 80-city→335-city <code>TerrainControlledMultiScaleUrbanGNN</code> → 32-D latent <code>Z_ortho</code> → Ward-seeded <code>K=12</code> universal fabrics (<code>M0–M11</code>).</p>
+              <p><strong>4. Global GNN:</strong> Frozen 80-city&rarr;335-city <code>TerrainControlledMultiScaleUrbanGNN</code> &rarr; 32-D latent <code>Z_ortho</code> &rarr; <code>K*=12</code> universal fabrics (<code>M0–M11</code>).</p>
               <p><strong>5. Terrain Residual:</strong> <code>ΔFAR = FAR_obs − E[FAR | C4]</code> via global Frisch–Waugh–Lovell baseline.</p>
               <div id="pipelineCityNote" class="pt-1 border-t border-[var(--border)] font-mono text-[10px]"></div>
             </div>
           </details>
 
-          <!-- 8. Epistemic Humility & Participatory Annotations -->
-          <details class="rounded-xl bg-[var(--muted-bg)] border border-[var(--border)] p-2.5">
-            <summary class="text-[11px] font-bold text-[var(--foreground)] cursor-pointer select-none">
-              🧭 Epistemic Humility &amp; Field Notes (<span id="notesCountBadge">0</span>)
-            </summary>
+          <!-- 8. Field Notes -->
+          <details class="atlas-panel rounded-lg bg-[var(--muted-bg)] border border-[var(--border)] p-2.5">
+            <summary class="text-[11px] font-semibold text-[var(--foreground)] cursor-pointer select-none">Field notes (<span id="notesCountBadge">0</span>)</summary>
             <div class="mt-2 space-y-2 text-[10px] text-[var(--muted-foreground)] leading-relaxed">
               <p>
-                <strong>Locale vs. Sense of Place:</strong> Morphological clusters are exploratory "metal detectors" measuring physical built geometry, not lived street life or heritage value. Click any hexagon to record local qualitative observations.
+                Morphological clusters measure physical built geometry (<em>locale</em>), not lived street life or heritage value. Click any hexagon to record local observations.
               </p>
               <div class="flex gap-1.5">
-                <button type="button" onclick="window.exportAnnotationsJson()" class="flex-1 py-1 px-2 rounded bg-[var(--card)] border border-[var(--border)] hover:border-blue-500 font-semibold cursor-pointer">⬇ Export Notes</button>
-                <label class="flex-1 py-1 px-2 rounded bg-[var(--card)] border border-[var(--border)] hover:border-blue-500 font-semibold cursor-pointer text-center">
-                  ⬆ Import <input type="file" accept=".json" onchange="window.importAnnotationsJson(event)" class="hidden" />
+                <button type="button" onclick="window.exportAnnotationsJson()" class="flex-1 py-1 px-2 rounded bg-[var(--card)] border border-[var(--border)] hover:border-blue-500 font-medium cursor-pointer">Export</button>
+                <label class="flex-1 py-1 px-2 rounded bg-[var(--card)] border border-[var(--border)] hover:border-blue-500 font-medium cursor-pointer text-center">
+                  Import <input type="file" accept=".json" onchange="window.importAnnotationsJson(event)" class="hidden" />
                 </label>
               </div>
               <div id="notesListBox" class="max-h-28 overflow-y-auto space-y-1"></div>
@@ -2804,8 +2581,8 @@
 
       </div>
 
-      <!-- Right Full-Height H3 Layer Explainer & Urban Typology Dendrogram Studio -->
-      <aside id="rightStudio" aria-label="H3 Layer Explainer and Urban Typology Studio" class="hidden lg:flex fixed lg:static right-0 top-12 lg:top-0 h-[calc(100dvh-3.5rem)] lg:h-full w-[92vw] sm:w-[440px] lg:w-[420px] xl:w-[460px] 2xl:w-[500px] shrink-0 bg-[var(--card)] border-l border-[var(--border)] flex-col min-h-0 z-30 shadow-2xl lg:shadow-none">
+      <!-- Right Full-Height H3 Layer Explainer & Urban Typology Dendrogram Studio (collapsed by default) -->
+      <aside id="rightStudio" aria-label="H3 Layer Explainer and Urban Typology Studio" class="hidden fixed lg:static right-0 top-12 lg:top-0 h-[calc(100dvh-3.5rem)] lg:h-full w-[92vw] sm:w-[440px] lg:w-[420px] xl:w-[460px] 2xl:w-[500px] shrink-0 bg-[var(--card)] border-l border-[var(--border)] flex-col min-h-0 z-30 shadow-2xl lg:shadow-none">
         <div class="px-3.5 py-2.5 border-b border-[var(--border)] bg-[var(--muted-bg)] flex items-center justify-between gap-2 shrink-0">
           <div class="min-w-0">
             <div class="text-[10px] font-mono font-bold uppercase tracking-wider text-emerald-400">H3 Explainer &amp; Typology Studio</div>
@@ -3063,6 +2840,10 @@
 
       if (typeof window.switchWorkspace === "function" && window._activeWorkspace === "atlas") {
         window.switchWorkspace("chapters", { skipTabRefresh: true });
+      }
+      if (["data-maup","traditional-ahc","gnn-arch","scaling-parsimony","tuned-k20","xai-rural","macro-ca","replacement-boundary","comparative-dendrograms"].includes(tabId)) {
+        const ch4g = document.getElementById("navGroupCh4");
+        if (ch4g) ch4g.open = true;
       }
       if (tabId === "macro-ca") {
         requestAnimationFrame(() => { renderCaCanvas(); });
@@ -4353,8 +4134,6 @@
         if (params.get("tour") === "1") {
           localStorage.setItem(WELCOME_KEY, "1");
           window.startGuidedTour(wantsAtlas ? 4 : 0);
-        } else if (params.get("notour") !== "1" && localStorage.getItem(WELCOME_KEY) !== "1") {
-          setTimeout(() => { window.openWelcomeDialog(); }, 250);
         }
       });
     })();
