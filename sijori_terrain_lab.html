@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SIJORI Fine-Scale H3 Terrain Lab (174 m → 25 m) — Exploratory Open-Data Analytics</title>
+  <link rel="stylesheet" href="vendor/leaflet.css" />
+  <script src="vendor/leaflet.js"></script>
+  <script src="web_map_data/vendor/h3-js.umd.js" onerror="this.onerror=null;this.src='https://unpkg.com/h3-js@4.1.0/dist/h3-js.umd.js';"></script>
+  <script src="vendor/tailwindcss.min.js"></script>
+  <style>
+    :root {
+      --bg: #070b13;
+      --card: #0f172a;
+      --muted-bg: #1e293b;
+      --border: #334155;
+      --fg: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #06b6d4;
+    }
+    html.light {
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --muted-bg: #f8fafc;
+      --border: #cbd5e1;
+      --fg: #0f172a;
+      --muted: #475569;
+      --accent: #0284c7;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--fg); font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, sans-serif; height: 100vh; overflow: hidden; display: flex; flex-direction: column; }
+    .leaflet-container { background: var(--bg); font-family: inherit; }
+    .leaflet-control-zoom { border: 1px solid var(--border) !important; border-radius: 8px !important; overflow: hidden; }
+    .leaflet-control-zoom a { background: var(--card) !important; color: var(--fg) !important; border-bottom: 1px solid var(--border) !important; }
+    [aria-pressed="true"].tb-btn { background: #0284c7; color: #fff; border-color: #38bdf8; }
+    .tb-btn { min-inline-size: 24px; min-block-size: 28px; transition: background 0.15s ease, border-color 0.15s ease; }
+    @media (hover: hover) { .tb-btn:hover:not([aria-pressed="true"]) { border-color: #38bdf8; color: var(--fg); } }
+    button:focus-visible, select:focus-visible, input:focus-visible, a:focus-visible { outline: 2px solid #38bdf8; outline-offset: 2px; }
+    .leg-item.dim { opacity: 0.35; }
+    .leg-item.active { border-color: #38bdf8; background: rgba(56,189,248,0.12); }
+    @media (max-width: 960px) {
+      #leftDrawer, #rightDrawer { position: fixed; top: 48px; bottom: 0; z-index: 40; max-width: 88vw; }
+      #leftDrawer { left: 0; }
+      #rightDrawer { right: 0; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Compact single-row top bar (<10% viewport height) -->
+  <header class="shrink-0 h-12 px-3 flex items-center justify-between gap-2 bg-[var(--card)] border-b border-[var(--border)] z-30">
+    <div class="flex items-center gap-2 min-w-0">
+      <a href="index.html" class="shrink-0 px-2 py-1 rounded-md border border-[var(--border)] bg-[var(--muted-bg)] text-[11px] font-semibold text-[var(--muted)] hover:text-[var(--fg)] hover:border-sky-400">← 335-City Atlas</a>
+      <h1 class="text-xs sm:text-sm font-bold truncate">SIJORI Fine-H3 Terrain Lab <span class="hidden md:inline text-[11px] font-normal text-[var(--muted)]">— 174 m → 25 m Artificiality Explorer</span></h1>
+      <span class="hidden xl:inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-mono font-semibold bg-amber-500/15 text-amber-300 border border-amber-500/40">Exploratory · Zero ML · Separate from v4.5 Model</span>
+    </div>
+
+    <!-- Accessible toolbar for H3 resolution switching -->
+    <div id="resToolbar" role="toolbar" focusgroup="toolbar wrap" aria-label="H3 spatial resolution" aria-controls="sijoriMap" class="flex items-center gap-1 shrink-0">
+      <div role="group" aria-label="Resolution scale" class="flex items-center gap-1">
+        <button id="btnRes9" type="button" class="tb-btn px-2 py-1 rounded-md border border-[var(--border)] bg-[var(--muted-bg)] text-[11px] font-semibold text-[var(--muted)] cursor-pointer" aria-pressed="true" data-res="9" title="H3 Resolution 9 (~174 m edge, full SIJORI)">Res 9 <span class="hidden sm:inline opacity-75">174m</span></button>
+        <button id="btnRes10" type="button" class="tb-btn px-2 py-1 rounded-md border border-[var(--border)] bg-[var(--muted-bg)] text-[11px] font-semibold text-[var(--muted)] cursor-pointer" aria-pressed="false" data-res="10" title="H3 Resolution 10 (~66 m edge, full SIJORI)">Res 10 <span class="hidden sm:inline opacity-75">66m</span></button>
+        <button id="btnRes11" type="button" class="tb-btn px-2 py-1 rounded-md border border-[var(--border)] bg-[var(--muted-bg)] text-[11px] font-semibold text-[var(--muted)] cursor-pointer" aria-pressed="false" data-res="11" title="H3 Resolution 11 (~25 m edge, native 20–30 m terrain tiles)">Res 11 <span class="hidden sm:inline opacity-75">25m</span></button>
+      </div>
+      <span role="separator" aria-orientation="vertical" class="h-5 border-l border-[var(--border)] mx-0.5"></span>
+      <button id="btnToggleLeft" type="button" class="tb-btn px-2 py-1 rounded-md border border-[var(--border)] bg-[var(--muted-bg)] text-[11px] font-semibold text-[var(--muted)] cursor-pointer" aria-pressed="true" title="Toggle controls sidebar">Controls</button>
+      <button id="btnToggleRight" type="button" class="tb-btn px-2 py-1 rounded-md border border-[var(--border)] bg-[var(--muted-bg)] text-[11px] font-semibold text-[var(--muted)] cursor-pointer" aria-pressed="true" title="Toggle analytics sidebar">Analytics</button>
+    </div>
+  </header>
+  <p id="liveStatus" role="status" class="sr-only"></p>
+
+  <!-- Main Workspace -->
+  <div class="relative flex-1 flex min-h-0 overflow-hidden">
+    <!-- Left Control Drawer -->
+    <aside id="leftDrawer" class="w-72 shrink-0 h-full overflow-y-auto bg-[var(--card)] border-r border-[var(--border)] p-3 space-y-3 text-xs">
+      <div class="space-y-1.5">
+        <label for="layerSelect" class="block text-[10px] font-semibold uppercase tracking-wider text-[var(--muted)]">Visual Layer</label>
+        <select id="layerSelect" class="w-full px-2.5 py-1.5 rounded-md bg-[var(--muted-bg)] border border-[var(--border)] text-xs font-semibold text-[var(--fg)]">
+          <option value="regime" selected>Anthropogenic Geomorphology (7-Class)</option>
+          <option value="tai">Topographic Artificiality Index (0–100)</option>
+          <option value="slope">20–30 m Bare-Earth Slope (FABDEM °)</option>
+          <option value="step90">20–30 m Elevation Breakline (ΔZ 90 m)</option>
+          <option value="elev">Bare-Earth Elevation (m)</option>
+          <option value="gsw">Post-1984 Reclamation Proof (GSW %)</option>
+          <option value="epoch_flat">Epoch (Pre/Post-1975) × Flatness</option>
+          <option value="height">Building Height (m)</option>
+        </select>
+
+        <div class="grid grid-cols-2 gap-1.5 pt-1">
+          <button id="btnToggleGrid" type="button" aria-pressed="true" class="tb-btn px-2 py-1.5 rounded-md border border-[var(--border)] bg-[var(--muted-bg)] text-[11px] font-bold text-[var(--muted)] cursor-pointer">Hex Grid: ON</button>
+          <button id="btnToggle3D" type="button" aria-pressed="false" class="tb-btn px-2 py-1.5 rounded-md border border-[var(--border)] bg-[var(--muted-bg)] text-[11px] font-bold text-[var(--muted)] cursor-pointer">3D Height: OFF</button>
+        </div>
+
+        <div id="extrudeScaleWrap" class="hidden px-2 py-1.5 rounded-md bg-[var(--muted-bg)] border border-[var(--border)] space-y-1 text-[10px]">
+          <div class="flex justify-between"><span>3D Height Scale</span><span id="lblExtrudeScale" class="font-mono font-bold text-cyan-400">1.4×</span></div>
+          <input id="rngExtrudeScale" type="range" min="0.5" max="3.0" step="0.1" value="1.4" class="w-full accent-sky-500" />
+        </div>
+
+        <div class="grid grid-cols-2 gap-1.5 pt-1 items-center text-[10px]">
+          <select id="basemapSelect" aria-label="Basemap style" class="px-2 py-1 rounded-md bg-[var(--muted-bg)] border border-[var(--border)] text-[11px] font-semibold text-[var(--fg)]">
+            <option value="dark">Dark Basemap</option>
+            <option value="light">Light Basemap</option>
+            <option value="satellite">Esri Satellite</option>
+          </select>
+          <label class="flex items-center gap-1.5">
+            <span class="text-[var(--muted)]">α</span>
+            <input id="rngOpacity" type="range" min="0.2" max="1.0" step="0.05" value="0.82" class="w-full accent-sky-500" />
+          </label>
+        </div>
+      </div>
+
+      <!-- Res-11 Zone Tile Selector -->
+      <div id="res11TileBox" class="hidden space-y-1.5 pt-2 border-t border-[var(--border)]">
+        <div class="flex items-center justify-between">
+          <span class="text-[10px] font-semibold uppercase tracking-wider text-cyan-400">Res-11 (25 m) Zone Tiles</span>
+          <button id="btnLoadAllR11" type="button" class="text-[10px] font-mono text-sky-400 hover:underline cursor-pointer">Load Visible</button>
+        </div>
+        <div id="res11TileList" class="space-y-1"></div>
+      </div>
+
+      <!-- Legend / Cross-Filter -->
+      <div class="space-y-1.5 pt-2 border-t border-[var(--border)]">
+        <div class="flex items-center justify-between">
+          <span id="legendTitle" class="text-[10px] font-semibold uppercase tracking-wider text-[var(--muted)]">Legend (click to filter)</span>
+          <button id="btnResetFilter" type="button" class="hidden text-[10px] font-mono text-rose-400 hover:underline cursor-pointer">Reset</button>
+        </div>
+        <div id="legendBox" class="space-y-1"></div>
+      </div>
+
+      <!-- Landmark Fly-To Chips -->
+      <div class="space-y-1.5 pt-2 border-t border-[var(--border)]">
+        <span class="block text-[10px] font-semibold uppercase tracking-wider text-[var(--muted)]">Landmark Jump (Auto 25 m Res-11)</span>
+        <div id="landmarkBox" class="grid grid-cols-2 gap-1"></div>
+      </div>
+
+      <details class="rounded-lg bg-[var(--muted-bg)] border border-[var(--border)] p-2 text-[10px] text-[var(--muted)]">
+        <summary class="font-semibold text-[var(--fg)] cursor-pointer select-none">Why Res-11 (25 m) matters</summary>
+        <p class="mt-1.5 leading-relaxed">At H3 Res 8 (~460 m edge), Singapore's reclaimed coastal strips, steep cut-slopes (Kent Ridge, Mount Faber), and flat HDB pads blur into mixed cells. At Res 10 (~66 m) and Res 11 (~25 m), each hexagon resolves native 30 m FABDEM bare-earth terrain and 30 m JRC Global Surface Water (1984–2021) occurrence directly—separating levelled plateaus from Johor and Batam's naturally undulating hillsides without any ML model.</p>
+      </details>
+    </aside>
+
+    <!-- Map Canvas -->
+    <main class="relative flex-1 min-w-0 h-full">
+      <div id="sijoriMap" class="w-full h-full"></div>
+      <!-- Compact floating status pill -->
+      <div id="mapHud" class="absolute top-3 left-14 z-20 pointer-events-none flex flex-wrap items-center gap-2">
+        <div id="hudStats" class="pointer-events-auto px-2.5 py-1 rounded-full bg-[var(--card)]/90 backdrop-blur border border-[var(--border)] text-[11px] font-mono text-[var(--fg)] shadow">Loading SIJORI fine-H3 data…</div>
+      </div>
+      <div id="hoverTip" class="hidden absolute bottom-3 left-3 z-20 pointer-events-none max-w-xs px-2.5 py-1.5 rounded-lg bg-[var(--card)]/95 backdrop-blur border border-[var(--border)] text-[10.5px] font-mono shadow-lg"></div>
+    </main>
+
+    <!-- Right Visual Analytics Drawer -->
+    <aside id="rightDrawer" class="w-80 shrink-0 h-full overflow-y-auto bg-[var(--card)] border-l border-[var(--border)] p-3 space-y-3 text-xs">
+      <!-- Live Cell Inspector -->
+      <section class="rounded-lg bg-[var(--muted-bg)] border border-[var(--border)] p-2.5 space-y-1.5">
+        <div class="flex items-center justify-between">
+          <h2 class="text-[10px] font-semibold uppercase tracking-wider text-cyan-400">25 m / Fine-H3 Inspector</h2>
+          <span id="inspRes" class="text-[10px] font-mono text-[var(--muted)]">Hover or click map</span>
+        </div>
+        <div id="inspectorBody" class="text-[11px] text-[var(--muted)] leading-relaxed">
+          Move across the map to compare reclaimed coastal platforms, steep 20–30 m cut-slopes, levelled post-1975 plateaus, and terrain-following Johor/Batam neighbourhoods.
+        </div>
+      </section>
+
+      <!-- Cross-Border Regime Comparison -->
+      <details open class="rounded-lg bg-[var(--muted-bg)] border border-[var(--border)] p-2.5">
+        <summary class="text-[11px] font-semibold text-[var(--fg)] cursor-pointer select-none">Singapore vs. Johor vs. Batam</summary>
+        <div id="crossBorderBox" class="mt-2 space-y-2"></div>
+      </details>
+
+      <!-- Slope -> Urban Form Response Chart -->
+      <details open class="rounded-lg bg-[var(--muted-bg)] border border-[var(--border)] p-2.5">
+        <summary class="text-[11px] font-semibold text-[var(--fg)] cursor-pointer select-none">Slope → Urban Form Response</summary>
+        <div id="slopeChartBox" class="mt-2"></div>
+      </details>
+
+      <!-- Methodology & Formula Disclosure -->
+      <details class="rounded-lg bg-[var(--muted-bg)] border border-[var(--border)] p-2.5 text-[10.5px] text-[var(--muted)] leading-relaxed">
+        <summary class="font-semibold text-[var(--fg)] cursor-pointer select-none">Indicators, Formulas &amp; Open Data</summary>
+        <ul class="mt-2 space-y-1 list-disc pl-4">
+          <li><b>FABDEM v1-2 (30 m):</b> bare-earth DTM (forest/buildings stripped) → slope°, 90 m relief (ΔZ), and 1 km macro-slope.</li>
+          <li><b>JRC GSW v1.4 (30 m):</b> 1984–2021 water occurrence%. Built/dry land with ≥5% historical water = direct satellite reclamation proof.</li>
+          <li><b>GHSL R2023A:</b> 1975–2025 built-up epoch joined via H3 Res-8 parent.</li>
+          <li><b>Topographic Artificiality Index (TAI, 0–100):</b> Reclamation (0–35) + Flatness-in-Hills Anomaly (0–25) + Vertical-on-Flat Decoupling (0–25) + Orthogonal Grid Rigidity (0–15).</li>
+          <li><b>Note:</b> Strictly exploratory visual analytics; does not alter Release v4.5 GNN weights or dissertation model tables.</li>
+        </ul>
+      </details>
+    </aside>
+  </div>
+
+  <script src="sijori_terrain_lab.js"></script>
+</body>
+</html>

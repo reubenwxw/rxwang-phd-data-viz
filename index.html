@@ -2436,6 +2436,7 @@
               <button id="btnToggleGrid" type="button" aria-pressed="true" onclick="window.toggleHexGrid()" title="Show or hide the H3 hexagon grid overlay to inspect the basemap underneath" class="active px-2.5 py-1.5 rounded-md border border-[var(--border)] bg-[var(--muted-bg)] text-[11px] font-bold text-[var(--muted-foreground)] hover:border-blue-500 cursor-pointer transition">Hex Grid: ON</button>
               <button id="btnToggle3D" type="button" aria-pressed="false" onclick="window.toggle3DExtrusion()" title="Extrude each H3 hexagon vertically by measured mean building height (m)" class="px-2.5 py-1.5 rounded-md border border-[var(--border)] bg-[var(--muted-bg)] text-[11px] font-bold text-[var(--muted-foreground)] hover:border-blue-500 cursor-pointer transition">3D Height: OFF</button>
             </div>
+            <a href="sijori_terrain_lab.html" title="Open the exploratory zero-ML H3 Res 9/10/11 (174 m to 25 m) terrain &amp; reclamation lab for Singapore, Johor &amp; Batam" class="block w-full text-center px-2.5 py-1.5 rounded-md border border-cyan-500/40 bg-cyan-500/10 text-cyan-300 text-[10.5px] font-bold hover:bg-cyan-500/20 transition">Fine-Scale 25 m Terrain Lab (SIJORI) →</a>
             <div id="extrudeScaleRow" class="hidden px-2 py-1.5 rounded-md bg-[var(--muted-bg)] border border-[var(--border)] space-y-1 text-[10px]">
               <div class="flex items-center justify-between">
                 <label for="rngExtrudeScale" class="font-semibold text-[var(--foreground)]">3D Height Scale</label>
@@ -2557,6 +2558,7 @@
                 <span id="hudStats" class="font-mono text-[11px] text-[var(--muted-foreground)]">Click any city dot to stream its H3 hexagons</span>
                 <span id="hudLoading" class="hidden text-[11px] font-mono text-blue-400 animate-pulse">⏳ Streaming H3…</span>
                 <button id="hudBtnToggleGrid" type="button" aria-pressed="true" onclick="window.toggleHexGrid()" title="Toggle H3 hexagon grid visibility" class="hidden active px-2.5 py-0.5 rounded-md border border-[var(--border)] bg-[var(--muted-bg)] text-[11px] font-bold cursor-pointer transition">Grid: ON</button>
+                <a id="hudLinkSijoriLab" href="sijori_terrain_lab.html" title="Explore Singapore, Johor &amp; Batam at H3 Res 9/10/11 (25 m native terrain)" class="hidden px-2.5 py-0.5 rounded-md border border-cyan-500/50 bg-cyan-500/15 text-cyan-300 text-[11px] font-bold hover:bg-cyan-500/25 transition">25 m Terrain Lab →</a>
               </div>
             </div>
           </div>

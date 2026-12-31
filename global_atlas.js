@@ -1226,15 +1226,21 @@
     const titleEl = document.getElementById("hudTitle");
     const statsEl = document.getElementById("hudStats");
     const gridBtn = document.getElementById("hudBtnToggleGrid");
+    const sijoriBtn = document.getElementById("hudLinkSijoriLab");
     if (!titleEl || !statsEl) return;
 
     if (STATE.viewMode === "world" || !STATE.activeCity) {
       if (gridBtn) gridBtn.classList.add("hidden");
+      if (sijoriBtn) sijoriBtn.classList.add("hidden");
       titleEl.textContent = "Global Overview (335 GaWC Cities)";
       statsEl.textContent = `${INDEX ? INDEX.meta.total_hexes.toLocaleString() : "6,987,779"} built H3 Res 8 hexes • Click any dot or pick from sidebar`;
       return;
     }
     if (gridBtn) gridBtn.classList.remove("hidden");
+    if (sijoriBtn) {
+      const isSg = STATE.activeCity.raw === "Singapore" || (STATE.activeCity.meta && String(STATE.activeCity.meta.raw || STATE.activeCity.meta.city || "").includes("Singapore"));
+      sijoriBtn.classList.toggle("hidden", !isSg);
+    }
 
     const c = STATE.activeCity;
     const m = c.meta;

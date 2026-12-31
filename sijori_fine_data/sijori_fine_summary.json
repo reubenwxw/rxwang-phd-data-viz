@@ -1,0 +1,801 @@
+{
+  "title": "SIJORI Fine-Scale H3 Anthropogenic Geomorphology Lab",
+  "disclaimer": "Exploratory zero-ML open-data analytics (FABDEM 30 m + JRC GSW 30 m + GHSL 1975\u20132025 + GBA footprints). Independent of frozen Dissertation Model v4.5.",
+  "bbox": [
+    103.58,
+    1.0,
+    104.18,
+    1.6
+  ],
+  "regimes": [
+    {
+      "id": 0,
+      "short": "Post-1984 Reclaimed",
+      "label": "Post-1984 Satellite-Verified Reclamation",
+      "color": "#06b6d4",
+      "desc": "Built or dry ground where JRC GSW (1984\u20132021) still records \u22655% historical water occurrence (Marina South, Tuas, Jurong Island, Changi East, Forest City)."
+    },
+    {
+      "id": 1,
+      "short": "Coastal Platform",
+      "label": "1970s\u201380s Engineered Coastal Platform",
+      "color": "#2563eb",
+      "desc": "Low, ultra-flat built land (<1.5\u00b0 slope, \u22647.5 m elev, <2.2 km from sea) \u2014 captures East Coast / Marine Parade & coastal industrial strips."
+    },
+    {
+      "id": 2,
+      "short": "Levelled Plateau",
+      "label": "Post-1975 Cut-and-Fill / Levelled Plateau",
+      "color": "#a855f7",
+      "desc": "Post-1975 graded flat pad (<1.6\u00b0 slope, <2.5 m 90 m relief) sitting inside hillier terrain, supporting tall estates, or rigidly gridded."
+    },
+    {
+      "id": 3,
+      "short": "20\u201330 m Cut-Slope",
+      "label": "20\u201330 m Cut-Slope / Terrace Breakline",
+      "color": "#ef4444",
+      "desc": "Steep micro-relief (slope \u22655.5\u00b0 or 90 m \u0394Z \u22658 m) combined with tall buildings, post-1975 construction, or sharp terrace breaklines (Kent Ridge, Bukit Batok)."
+    },
+    {
+      "id": 4,
+      "short": "Natural Undulating",
+      "label": "Naturally Undulating / Terrain-Following Fabric",
+      "color": "#f59e0b",
+      "desc": "Low-to-mid-rise fabric (H <8.5 m) draped across \u22651.6\u00b0 natural slopes \u2014 the dominant Johor & Batam urbanisation signature."
+    },
+    {
+      "id": 5,
+      "short": "Pre-1975 Lowland",
+      "label": "Pre-1975 Historic Lowland Fabric",
+      "color": "#d6b98c",
+      "desc": "Pre-1975 built lowland neighbourhoods (<3.5\u00b0 slope) predating modern cut-and-fill superblocks."
+    },
+    {
+      "id": 6,
+      "short": "Steep Ridge Context",
+      "label": "Steep Natural Ridge / Hillside Enclave",
+      "color": "#16a34a",
+      "desc": "Unbuilt or sparse steep slopes (\u22655.5\u00b0, BCR <12%) anchoring topographic context (Bukit Timah, Central Catchment, Mount Faber, Johor/Batam hills)."
+    }
+  ],
+  "tiles": {
+    "res9": {
+      "file": "sijori_res9.bin.gz",
+      "res": 9,
+      "n_cells": 21022,
+      "mb": 0.25,
+      "bounds": [
+        1.0,
+        103.58,
+        1.6,
+        104.18
+      ],
+      "label": "Full SIJORI Res-9"
+    },
+    "res10": {
+      "file": "sijori_res10.bin.gz",
+      "res": 10,
+      "n_cells": 111444,
+      "mb": 1.22,
+      "bounds": [
+        1.0,
+        103.58,
+        1.6,
+        104.18
+      ],
+      "label": "Full SIJORI Res-10"
+    },
+    "res11_sg_central_south": {
+      "file": "res11_sg_central_south.bin.gz",
+      "res": 11,
+      "n_cells": 38067,
+      "mb": 0.41,
+      "bounds": [
+        1.245,
+        103.79,
+        1.365,
+        103.94
+      ],
+      "label": "SG Central & South (Marina Bay / East Coast / Mt Faber)"
+    },
+    "res11_sg_west_bukit_tuas": {
+      "file": "res11_sg_west_bukit_tuas.bin.gz",
+      "res": 11,
+      "n_cells": 65513,
+      "mb": 0.67,
+      "bounds": [
+        1.22,
+        103.6,
+        1.4,
+        103.79
+      ],
+      "label": "SG West (Bukit Timah / Kent Ridge / Jurong / Tuas)"
+    },
+    "res11_sg_north_east": {
+      "file": "res11_sg_north_east.bin.gz",
+      "res": 11,
+      "n_cells": 95725,
+      "mb": 0.98,
+      "bounds": [
+        1.31,
+        103.77,
+        1.475,
+        104.06
+      ],
+      "label": "SG North & East (Tampines / Changi / Punggol / Woodlands)"
+    },
+    "res11_johor_core": {
+      "file": "res11_johor_core.bin.gz",
+      "res": 11,
+      "n_cells": 255383,
+      "mb": 2.55,
+      "bounds": [
+        1.32,
+        103.585,
+        1.595,
+        104.01
+      ],
+      "label": "Johor Bahru & Iskandar (Malaysia)"
+    },
+    "res11_batam_core": {
+      "file": "res11_batam_core.bin.gz",
+      "res": 11,
+      "n_cells": 104750,
+      "mb": 1.07,
+      "bounds": [
+        1.015,
+        103.89,
+        1.205,
+        104.165
+      ],
+      "label": "Batam Centre, Nagoya, Sekupang & Batu Aji (Indonesia)"
+    }
+  },
+  "stats": {
+    "res9": {
+      "Singapore": {
+        "n_total": 6095,
+        "n_built": 5028,
+        "mean_slope": 2.14,
+        "median_slope": 0.88,
+        "mean_step90_m": 3.14,
+        "mean_tai": 20.5,
+        "pct_flat_1deg": 52.8,
+        "pct_reclaimed_gsw5": 17.7,
+        "pct_eng_0_1_2": 48.6,
+        "pct_natural_4": 14.3,
+        "mean_height_m": 7.01,
+        "mean_bcr_pct": 19.01,
+        "pre75_flat_pct": 65.9,
+        "post75_flat_pct": 56.3,
+        "pre75_tai": 20.7,
+        "post75_tai": 19.7,
+        "pre75_gsw5_pct": 12.0,
+        "post75_gsw5_pct": 23.8,
+        "regime_pct": [
+          17.74,
+          19.49,
+          11.4,
+          11.42,
+          14.3,
+          25.66,
+          0.0
+        ],
+        "slope_bins": [
+          {
+            "bin": "0\u20131\u00b0",
+            "n": 2654,
+            "share_pct": 52.78,
+            "h_m": 6.74,
+            "bcr_pct": 20.96,
+            "tai": 31.8
+          },
+          {
+            "bin": "1\u20132.5\u00b0",
+            "n": 1040,
+            "share_pct": 20.68,
+            "h_m": 7.79,
+            "bcr_pct": 20.64,
+            "tai": 14.3
+          },
+          {
+            "bin": "2.5\u20135\u00b0",
+            "n": 682,
+            "share_pct": 13.56,
+            "h_m": 6.97,
+            "bcr_pct": 16.34,
+            "tai": 4.2
+          },
+          {
+            "bin": "5\u201310\u00b0",
+            "n": 491,
+            "share_pct": 9.77,
+            "h_m": 6.84,
+            "bcr_pct": 11.94,
+            "tai": 1.6
+          },
+          {
+            "bin": "10\u00b0+",
+            "n": 161,
+            "share_pct": 3.2,
+            "h_m": 6.97,
+            "bcr_pct": 9.33,
+            "tai": 1.5
+          }
+        ]
+      },
+      "Johor (MY)": {
+        "n_total": 10027,
+        "n_built": 6512,
+        "mean_slope": 2.63,
+        "median_slope": 1.63,
+        "mean_step90_m": 3.71,
+        "mean_tai": 11.8,
+        "pct_flat_1deg": 35.7,
+        "pct_reclaimed_gsw5": 6.5,
+        "pct_eng_0_1_2": 41.1,
+        "pct_natural_4": 34.9,
+        "mean_height_m": 3.1,
+        "mean_bcr_pct": 14.49,
+        "pre75_flat_pct": 54.1,
+        "post75_flat_pct": 46.0,
+        "pre75_tai": 12.4,
+        "post75_tai": 11.7,
+        "pre75_gsw5_pct": 4.9,
+        "post75_gsw5_pct": 6.3,
+        "regime_pct": [
+          6.46,
+          9.06,
+          25.55,
+          12.71,
+          34.89,
+          11.32,
+          0.0
+        ],
+        "slope_bins": [
+          {
+            "bin": "0\u20131\u00b0",
+            "n": 2327,
+            "share_pct": 35.73,
+            "h_m": 3.14,
+            "bcr_pct": 17.15,
+            "tai": 24.7
+          },
+          {
+            "bin": "1\u20132.5\u00b0",
+            "n": 1792,
+            "share_pct": 27.52,
+            "h_m": 3.43,
+            "bcr_pct": 17.78,
+            "tai": 9.5
+          },
+          {
+            "bin": "2.5\u20135\u00b0",
+            "n": 1389,
+            "share_pct": 21.33,
+            "h_m": 2.93,
+            "bcr_pct": 11.63,
+            "tai": 1.1
+          },
+          {
+            "bin": "5\u201310\u00b0",
+            "n": 793,
+            "share_pct": 12.18,
+            "h_m": 2.67,
+            "bcr_pct": 6.59,
+            "tai": 1.0
+          },
+          {
+            "bin": "10\u00b0+",
+            "n": 211,
+            "share_pct": 3.24,
+            "h_m": 2.71,
+            "bcr_pct": 5.74,
+            "tai": 0.7
+          }
+        ]
+      },
+      "Batam/Riau (ID)": {
+        "n_total": 4592,
+        "n_built": 3028,
+        "mean_slope": 3.5,
+        "median_slope": 1.68,
+        "mean_step90_m": 4.94,
+        "mean_tai": 14.8,
+        "pct_flat_1deg": 39.4,
+        "pct_reclaimed_gsw5": 16.3,
+        "pct_eng_0_1_2": 48.3,
+        "pct_natural_4": 24.9,
+        "mean_height_m": 3.18,
+        "mean_bcr_pct": 14.7,
+        "pre75_flat_pct": 39.3,
+        "post75_flat_pct": 48.5,
+        "pre75_tai": 11.9,
+        "post75_tai": 14.6,
+        "pre75_gsw5_pct": 12.3,
+        "post75_gsw5_pct": 14.9,
+        "regime_pct": [
+          16.28,
+          18.39,
+          13.64,
+          23.18,
+          24.87,
+          3.63,
+          0.0
+        ],
+        "slope_bins": [
+          {
+            "bin": "0\u20131\u00b0",
+            "n": 1192,
+            "share_pct": 39.37,
+            "h_m": 3.22,
+            "bcr_pct": 17.98,
+            "tai": 30.6
+          },
+          {
+            "bin": "1\u20132.5\u00b0",
+            "n": 582,
+            "share_pct": 19.22,
+            "h_m": 3.32,
+            "bcr_pct": 18.28,
+            "tai": 11.9
+          },
+          {
+            "bin": "2.5\u20135\u00b0",
+            "n": 520,
+            "share_pct": 17.17,
+            "h_m": 3.2,
+            "bcr_pct": 13.7,
+            "tai": 2.0
+          },
+          {
+            "bin": "5\u201310\u00b0",
+            "n": 449,
+            "share_pct": 14.83,
+            "h_m": 2.99,
+            "bcr_pct": 8.53,
+            "tai": 0.5
+          },
+          {
+            "bin": "10\u00b0+",
+            "n": 285,
+            "share_pct": 9.41,
+            "h_m": 2.95,
+            "bcr_pct": 5.24,
+            "tai": 0.4
+          }
+        ]
+      }
+    },
+    "res10": {
+      "Singapore": {
+        "n_total": 35431,
+        "n_built": 25888,
+        "mean_slope": 1.96,
+        "median_slope": 0.86,
+        "mean_step90_m": 2.87,
+        "mean_tai": 19.1,
+        "pct_flat_1deg": 53.8,
+        "pct_reclaimed_gsw5": 12.4,
+        "pct_eng_0_1_2": 45.9,
+        "pct_natural_4": 13.3,
+        "mean_height_m": 8.09,
+        "mean_bcr_pct": 24.75,
+        "pre75_flat_pct": 67.1,
+        "post75_flat_pct": 57.1,
+        "pre75_tai": 19.9,
+        "post75_tai": 17.7,
+        "pre75_gsw5_pct": 9.0,
+        "post75_gsw5_pct": 18.2,
+        "regime_pct": [
+          12.41,
+          22.32,
+          11.21,
+          9.57,
+          13.32,
+          31.18,
+          0.0
+        ],
+        "slope_bins": [
+          {
+            "bin": "0\u20131\u00b0",
+            "n": 13927,
+            "share_pct": 53.8,
+            "h_m": 7.73,
+            "bcr_pct": 26.5,
+            "tai": 28.7
+          },
+          {
+            "bin": "1\u20132.5\u00b0",
+            "n": 5661,
+            "share_pct": 21.87,
+            "h_m": 8.83,
+            "bcr_pct": 25.34,
+            "tai": 13.8
+          },
+          {
+            "bin": "2.5\u20135\u00b0",
+            "n": 3565,
+            "share_pct": 13.77,
+            "h_m": 8.42,
+            "bcr_pct": 23.11,
+            "tai": 3.7
+          },
+          {
+            "bin": "5\u201310\u00b0",
+            "n": 2041,
+            "share_pct": 7.88,
+            "h_m": 7.95,
+            "bcr_pct": 17.45,
+            "tai": 2.0
+          },
+          {
+            "bin": "10\u00b0+",
+            "n": 694,
+            "share_pct": 2.68,
+            "h_m": 7.96,
+            "bcr_pct": 14.8,
+            "tai": 1.1
+          }
+        ]
+      },
+      "Johor (MY)": {
+        "n_total": 50427,
+        "n_built": 29653,
+        "mean_slope": 2.3,
+        "median_slope": 1.46,
+        "mean_step90_m": 3.25,
+        "mean_tai": 11.7,
+        "pct_flat_1deg": 37.9,
+        "pct_reclaimed_gsw5": 4.0,
+        "pct_eng_0_1_2": 43.3,
+        "pct_natural_4": 33.6,
+        "mean_height_m": 3.53,
+        "mean_bcr_pct": 21.92,
+        "pre75_flat_pct": 53.7,
+        "post75_flat_pct": 50.3,
+        "pre75_tai": 11.9,
+        "post75_tai": 11.7,
+        "pre75_gsw5_pct": 2.8,
+        "post75_gsw5_pct": 4.2,
+        "regime_pct": [
+          3.98,
+          9.26,
+          30.03,
+          9.84,
+          33.64,
+          13.24,
+          0.0
+        ],
+        "slope_bins": [
+          {
+            "bin": "0\u20131\u00b0",
+            "n": 11252,
+            "share_pct": 37.95,
+            "h_m": 3.5,
+            "bcr_pct": 24.26,
+            "tai": 22.6
+          },
+          {
+            "bin": "1\u20132.5\u00b0",
+            "n": 8979,
+            "share_pct": 30.28,
+            "h_m": 3.85,
+            "bcr_pct": 25.55,
+            "tai": 9.3
+          },
+          {
+            "bin": "2.5\u20135\u00b0",
+            "n": 5973,
+            "share_pct": 20.14,
+            "h_m": 3.46,
+            "bcr_pct": 18.33,
+            "tai": 1.1
+          },
+          {
+            "bin": "5\u201310\u00b0",
+            "n": 2845,
+            "share_pct": 9.59,
+            "h_m": 2.91,
+            "bcr_pct": 11.3,
+            "tai": 0.8
+          },
+          {
+            "bin": "10\u00b0+",
+            "n": 604,
+            "share_pct": 2.04,
+            "h_m": 2.67,
+            "bcr_pct": 9.58,
+            "tai": 0.4
+          }
+        ]
+      },
+      "Batam/Riau (ID)": {
+        "n_total": 24408,
+        "n_built": 14227,
+        "mean_slope": 3.17,
+        "median_slope": 1.58,
+        "mean_step90_m": 4.49,
+        "mean_tai": 12.7,
+        "pct_flat_1deg": 39.0,
+        "pct_reclaimed_gsw5": 10.3,
+        "pct_eng_0_1_2": 48.2,
+        "pct_natural_4": 26.5,
+        "mean_height_m": 3.36,
+        "mean_bcr_pct": 21.58,
+        "pre75_flat_pct": 40.4,
+        "post75_flat_pct": 50.0,
+        "pre75_tai": 11.3,
+        "post75_tai": 12.8,
+        "pre75_gsw5_pct": 7.0,
+        "post75_gsw5_pct": 10.2,
+        "regime_pct": [
+          10.26,
+          20.71,
+          17.27,
+          20.52,
+          26.55,
+          4.7,
+          0.0
+        ],
+        "slope_bins": [
+          {
+            "bin": "0\u20131\u00b0",
+            "n": 5551,
+            "share_pct": 39.02,
+            "h_m": 3.37,
+            "bcr_pct": 26.06,
+            "tai": 25.5
+          },
+          {
+            "bin": "1\u20132.5\u00b0",
+            "n": 3184,
+            "share_pct": 22.38,
+            "h_m": 3.53,
+            "bcr_pct": 25.5,
+            "tai": 10.8
+          },
+          {
+            "bin": "2.5\u20135\u00b0",
+            "n": 2395,
+            "share_pct": 16.83,
+            "h_m": 3.41,
+            "bcr_pct": 18.96,
+            "tai": 1.5
+          },
+          {
+            "bin": "5\u201310\u00b0",
+            "n": 2078,
+            "share_pct": 14.61,
+            "h_m": 3.15,
+            "bcr_pct": 13.73,
+            "tai": 0.5
+          },
+          {
+            "bin": "10\u00b0+",
+            "n": 1019,
+            "share_pct": 7.16,
+            "h_m": 3.08,
+            "bcr_pct": 7.09,
+            "tai": 0.6
+          }
+        ]
+      }
+    },
+    "res11": {
+      "Singapore": {
+        "n_total": 277568,
+        "n_built": 174446,
+        "mean_slope": 1.74,
+        "median_slope": 0.85,
+        "mean_step90_m": 2.58,
+        "mean_tai": 15.8,
+        "pct_flat_1deg": 54.3,
+        "pct_reclaimed_gsw5": 6.4,
+        "pct_eng_0_1_2": 38.8,
+        "pct_natural_4": 14.5,
+        "mean_height_m": 8.77,
+        "mean_bcr_pct": 37.36,
+        "pre75_flat_pct": 67.9,
+        "post75_flat_pct": 57.4,
+        "pre75_tai": 16.4,
+        "post75_tai": 14.1,
+        "pre75_gsw5_pct": 4.8,
+        "post75_gsw5_pct": 10.7,
+        "regime_pct": [
+          6.41,
+          21.43,
+          10.95,
+          7.36,
+          14.54,
+          39.31,
+          0.0
+        ],
+        "slope_bins": [
+          {
+            "bin": "0\u20131\u00b0",
+            "n": 94673,
+            "share_pct": 54.27,
+            "h_m": 8.6,
+            "bcr_pct": 38.37,
+            "tai": 23.4
+          },
+          {
+            "bin": "1\u20132.5\u00b0",
+            "n": 41518,
+            "share_pct": 23.8,
+            "h_m": 9.3,
+            "bcr_pct": 38.42,
+            "tai": 11.3
+          },
+          {
+            "bin": "2.5\u20135\u00b0",
+            "n": 24299,
+            "share_pct": 13.93,
+            "h_m": 8.72,
+            "bcr_pct": 35.46,
+            "tai": 2.3
+          },
+          {
+            "bin": "5\u201310\u00b0",
+            "n": 11149,
+            "share_pct": 6.39,
+            "h_m": 8.58,
+            "bcr_pct": 30.78,
+            "tai": 1.1
+          },
+          {
+            "bin": "10\u00b0+",
+            "n": 2807,
+            "share_pct": 1.61,
+            "h_m": 7.87,
+            "bcr_pct": 29.72,
+            "tai": 1.0
+          }
+        ]
+      },
+      "Johor (MY)": {
+        "n_total": 177120,
+        "n_built": 118970,
+        "mean_slope": 1.89,
+        "median_slope": 1.23,
+        "mean_step90_m": 2.66,
+        "mean_tai": 11.2,
+        "pct_flat_1deg": 42.8,
+        "pct_reclaimed_gsw5": 1.7,
+        "pct_eng_0_1_2": 44.7,
+        "pct_natural_4": 31.5,
+        "mean_height_m": 3.79,
+        "mean_bcr_pct": 34.37,
+        "pre75_flat_pct": 58.7,
+        "post75_flat_pct": 56.3,
+        "pre75_tai": 11.1,
+        "post75_tai": 11.2,
+        "pre75_gsw5_pct": 2.5,
+        "post75_gsw5_pct": 1.2,
+        "regime_pct": [
+          1.69,
+          11.37,
+          31.65,
+          6.07,
+          31.52,
+          17.71,
+          0.0
+        ],
+        "slope_bins": [
+          {
+            "bin": "0\u20131\u00b0",
+            "n": 50889,
+            "share_pct": 42.77,
+            "h_m": 3.5,
+            "bcr_pct": 35.05,
+            "tai": 19.5
+          },
+          {
+            "bin": "1\u20132.5\u00b0",
+            "n": 38723,
+            "share_pct": 32.55,
+            "h_m": 4.16,
+            "bcr_pct": 37.29,
+            "tai": 8.3
+          },
+          {
+            "bin": "2.5\u20135\u00b0",
+            "n": 20909,
+            "share_pct": 17.58,
+            "h_m": 4.02,
+            "bcr_pct": 31.62,
+            "tai": 0.8
+          },
+          {
+            "bin": "5\u201310\u00b0",
+            "n": 7204,
+            "share_pct": 6.06,
+            "h_m": 3.34,
+            "bcr_pct": 23.74,
+            "tai": 0.4
+          },
+          {
+            "bin": "10\u00b0+",
+            "n": 1245,
+            "share_pct": 1.05,
+            "h_m": 2.91,
+            "bcr_pct": 24.01,
+            "tai": 0.3
+          }
+        ]
+      },
+      "Batam/Riau (ID)": {
+        "n_total": 104750,
+        "n_built": 57782,
+        "mean_slope": 2.55,
+        "median_slope": 1.31,
+        "mean_step90_m": 3.64,
+        "mean_tai": 12.1,
+        "pct_flat_1deg": 42.5,
+        "pct_reclaimed_gsw5": 6.6,
+        "pct_eng_0_1_2": 51.6,
+        "pct_natural_4": 27.2,
+        "mean_height_m": 3.74,
+        "mean_bcr_pct": 33.08,
+        "pre75_flat_pct": 43.6,
+        "post75_flat_pct": 55.3,
+        "pre75_tai": 10.9,
+        "post75_tai": 12.2,
+        "pre75_gsw5_pct": 3.4,
+        "post75_gsw5_pct": 6.9,
+        "regime_pct": [
+          6.57,
+          23.14,
+          21.85,
+          15.12,
+          27.18,
+          6.15,
+          0.0
+        ],
+        "slope_bins": [
+          {
+            "bin": "0\u20131\u00b0",
+            "n": 24586,
+            "share_pct": 42.55,
+            "h_m": 3.72,
+            "bcr_pct": 36.16,
+            "tai": 22.3
+          },
+          {
+            "bin": "1\u20132.5\u00b0",
+            "n": 14445,
+            "share_pct": 25.0,
+            "h_m": 3.87,
+            "bcr_pct": 35.76,
+            "tai": 9.6
+          },
+          {
+            "bin": "2.5\u20135\u00b0",
+            "n": 9389,
+            "share_pct": 16.25,
+            "h_m": 3.77,
+            "bcr_pct": 30.9,
+            "tai": 0.9
+          },
+          {
+            "bin": "5\u201310\u00b0",
+            "n": 7084,
+            "share_pct": 12.26,
+            "h_m": 3.61,
+            "bcr_pct": 25.01,
+            "tai": 0.3
+          },
+          {
+            "bin": "10\u00b0+",
+            "n": 2278,
+            "share_pct": 3.94,
+            "h_m": 3.37,
+            "bcr_pct": 16.89,
+            "tai": 0.3
+          }
+        ]
+      }
+    }
+  }
+}
