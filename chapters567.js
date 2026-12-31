@@ -1174,7 +1174,7 @@
         return `<div class="space-y-1">
           <div class="flex items-center justify-between text-[11px]">
             <span class="font-bold text-[var(--foreground)]">${esc(r.name)} <span class="text-[10px] font-normal text-[var(--muted-foreground)]">(N=${r.n})</span></span>
-            <span class="font-mono text-[10px] text-rose-400 font-bold">Vertical Core M0–M2: ${vShare}%</span>
+            <span class="font-mono text-[10px] text-rose-400 font-bold">High-Intensity Core M0–M2: ${vShare}%</span>
           </div>
           <div class="w-full h-5 rounded-lg overflow-hidden flex border border-[var(--border)] bg-[var(--muted-bg)]">${segs}</div>
         </div>`;

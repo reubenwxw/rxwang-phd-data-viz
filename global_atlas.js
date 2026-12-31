@@ -102,8 +102,8 @@
       unit: "Categorical (M0–M11)",
       source: "Frozen 80→335-City Terrain-Controlled MultiScaleUrbanGNN",
       formula: "m = argmin_k || z_ortho(v) − μ_k ||²  (K = 12, Ward-seeded)",
-      whatItShows: "Partitions all 6.99M built neighbourhoods worldwide into 12 shared morphological types—ranging from hyper-vertical CBD cores (M0) and dense gridded inner cities (M1) to low-coverage roadside ribbons (M8) and sparse agricultural fringes (M11)—after removing bare-earth terrain leakage.",
-      howToRead: "Click any leaf or branch dot in the Morphotype Dendrogram below to isolate specific fabrics on the map. Compare how European hubs anchor on M1/M4 while Mainland Chinese cities concentrate in M2/M5 superblocks.",
+      whatItShows: "Partitions all 6.99M built neighbourhoods worldwide into 12 shared morphological types—ranging from dense fine-grid urban cores (M0, 9.8 km/km² streets, ~5.0 m mean height) and tall open-ground tower superblocks (M2, 8.1 m mean / P99 26.2 m) to ultra-sparse exurban (M8) and lowest-height agricultural fringes (M11, 2.6 m)—after removing bare-earth terrain leakage.",
+      howToRead: "Click any leaf or branch dot in the Morphotype Dendrogram below to isolate specific fabrics on the map. Compare how gridded inner-city fabrics anchor on M0/M4 while wide-mesh high-FAR superblocks concentrate in M1 and tallest open-ground tower districts appear in M2.",
       scaleNote: "Each Uber H3 Res 8 hexagon spans ~0.737 km² with 6 uniform 1-ring neighbours, eliminating the 19.8×–78.0× rural Voronoi plot ballooning observed in Chapter 4."
     },
     submorph: {
@@ -144,7 +144,7 @@
       formula: "BCR_i = 100 × Σ(footprint_area) / H3_area",
       whatItShows: "Share of ground land physically occupied by building roofs. High BCR (>25–45%) reflects tight historic courtyard/rowhouse packing or dense informal settlements, even when heights are modest.",
       howToRead: "Notice how ground coverage collapses universally on steep slopes (−94.6% above 25° globally across 8.06M unique hexagons) regardless of national wealth.",
-      scaleNote: "Separates compact low-rise fabrics (M3, high BCR + low H) from tower-in-park superblocks (M0/M2, moderate BCR + high H)."
+      scaleNote: "Separates dense fine-grid & low-rise fabrics (M0 13.6% BCR, M3 10.3% BCR) from tall open-ground tower superblocks (M2, 2.9% BCR at 8.1 m mean height)."
     },
     slope: {
       title: "Bare-Earth Terrain Slope (FABDEM v1-2)",
@@ -194,7 +194,7 @@
       formula: "street_len_i = total vehicular centreline length / H3_area",
       whatItShows: "Captures fine-grained gridded block permeability versus wide-mesh superblocks or highway-dominated fringes.",
       howToRead: "Bright yellow/green corridors trace dense walkable street grids (e.g., Tokyo, Paris, Barcelona), whereas dark purple cells indicate mega-plots, campuses, or unmapped informal lanes (Ch. 4 §4.4.1).",
-      scaleNote: "High street density distinguishes M1 (9.57 km/km²) from superblock M2 (1.21 km/km²) at similar FAR."
+      scaleNote: "High street density distinguishes fine-grid M0 (9.81 km/km²) from wide-mesh superblocks M1 (1.52 km/km²) and M2 (1.22 km/km²)."
     },
     orient: {
       title: "Street Orientation Entropy",
