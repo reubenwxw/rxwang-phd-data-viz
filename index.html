@@ -113,7 +113,7 @@
     #workspaceAtlas[data-tier="guided"] .tier-analyst,
     #workspaceAtlas[data-tier="guided"] .tier-researcher { display: none !important; }
     #workspaceAtlas[data-tier="analyst"] .tier-researcher { display: none !important; }
-    .tier-btn.active, .preset-btn.active, .layer-btn.active, .anom-btn.active, .base-btn.active, .dendro-tab.active, .mdtab-btn.active, #btnToggle3D.active {
+    .tier-btn.active, .preset-btn.active, .layer-btn.active, .anom-btn.active, .base-btn.active, .dendro-tab.active, .mdtab-btn.active, #btnToggle3D.active, #btnToggleGrid.active, #hudBtnToggleGrid.active {
       background-color: #2563eb;
       color: #ffffff;
       border-color: #3b82f6;
@@ -2414,10 +2414,7 @@
           <div id="layerControlBox" class="space-y-1.5 pt-2 border-t border-[var(--border)]">
             <div class="flex items-center justify-between gap-1.5">
               <span class="text-[10px] font-semibold uppercase tracking-wider text-[var(--muted-foreground)]">Map Layer</span>
-              <div class="flex items-center gap-1.5">
-                <button id="btnToggle3D" type="button" aria-pressed="false" onclick="window.toggle3DExtrusion()" title="Extrude each H3 hexagon vertically by measured mean building height (m)" class="px-2 py-0.5 rounded border border-[var(--border)] bg-[var(--muted-bg)] text-[10px] font-semibold text-[var(--muted-foreground)] hover:border-blue-500 cursor-pointer transition">3D Height</button>
-                <button id="btnClearBrush" type="button" onclick="window.clearActiveFilters()" class="hidden text-[10px] font-mono text-rose-400 hover:underline cursor-pointer">Reset</button>
-              </div>
+              <button id="btnClearBrush" type="button" onclick="window.clearActiveFilters()" class="hidden text-[10px] font-mono text-rose-400 hover:underline cursor-pointer">Reset</button>
             </div>
             <select id="layerSelect" onchange="window.setHexLayer(this.value)" class="w-full px-2.5 py-1.5 rounded-md bg-[var(--muted-bg)] border border-[var(--border)] text-xs font-semibold">
               <option value="ease" selected>4-Zone City Anatomy</option>
@@ -2434,6 +2431,10 @@
               <option value="orient" class="tier-analyst">Street Orientation Entropy</option>
               <option value="contrast" class="tier-analyst">1-Ring Latent Boundary Contrast</option>
             </select>
+            <div class="grid grid-cols-2 gap-1.5">
+              <button id="btnToggleGrid" type="button" aria-pressed="true" onclick="window.toggleHexGrid()" title="Show or hide the H3 hexagon grid overlay to inspect the basemap underneath" class="active px-2.5 py-1.5 rounded-md border border-[var(--border)] bg-[var(--muted-bg)] text-[11px] font-bold text-[var(--muted-foreground)] hover:border-blue-500 cursor-pointer transition">Hex Grid: ON</button>
+              <button id="btnToggle3D" type="button" aria-pressed="false" onclick="window.toggle3DExtrusion()" title="Extrude each H3 hexagon vertically by measured mean building height (m)" class="px-2.5 py-1.5 rounded-md border border-[var(--border)] bg-[var(--muted-bg)] text-[11px] font-bold text-[var(--muted-foreground)] hover:border-blue-500 cursor-pointer transition">3D Height: OFF</button>
+            </div>
             <div id="extrudeScaleRow" class="hidden px-2 py-1.5 rounded-md bg-[var(--muted-bg)] border border-[var(--border)] space-y-1 text-[10px]">
               <div class="flex items-center justify-between">
                 <label for="rngExtrudeScale" class="font-semibold text-[var(--foreground)]">3D Height Scale</label>
@@ -2554,6 +2555,7 @@
                 <span id="hudTitle" class="font-black text-[var(--foreground)]">Global Overview (335 GaWC Cities)</span>
                 <span id="hudStats" class="font-mono text-[11px] text-[var(--muted-foreground)]">Click any city dot to stream its H3 hexagons</span>
                 <span id="hudLoading" class="hidden text-[11px] font-mono text-blue-400 animate-pulse">⏳ Streaming H3…</span>
+                <button id="hudBtnToggleGrid" type="button" aria-pressed="true" onclick="window.toggleHexGrid()" title="Toggle H3 hexagon grid visibility" class="hidden active px-2.5 py-0.5 rounded-md border border-[var(--border)] bg-[var(--muted-bg)] text-[11px] font-bold cursor-pointer transition">Grid: ON</button>
               </div>
             </div>
           </div>

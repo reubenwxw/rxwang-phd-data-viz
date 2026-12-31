@@ -53,6 +53,7 @@
     compareMode: false,
     compareCity: null, // decoded city object for Map B
     layer: "ease",
+    showGrid: true,
     extrude3D: false,
     extrudeScale: 1.4,
     extrude3DManualOff: false,
@@ -720,7 +721,7 @@
       ctx.clearRect(0, 0, size.x, size.y);
 
       const c = this._cityObj;
-      if (!c) return;
+      if (!c || !STATE.showGrid) return;
 
       const zoom = this._map.getZoom();
       const scale = 256.0 * Math.pow(2.0, zoom);
@@ -1190,13 +1191,16 @@
   function updateHud() {
     const titleEl = document.getElementById("hudTitle");
     const statsEl = document.getElementById("hudStats");
+    const gridBtn = document.getElementById("hudBtnToggleGrid");
     if (!titleEl || !statsEl) return;
 
     if (STATE.viewMode === "world" || !STATE.activeCity) {
+      if (gridBtn) gridBtn.classList.add("hidden");
       titleEl.textContent = "Global Overview (335 GaWC Cities)";
       statsEl.textContent = `${INDEX ? INDEX.meta.total_hexes.toLocaleString() : "6,987,779"} built H3 Res 8 hexes • Click any dot or pick from sidebar`;
       return;
     }
+    if (gridBtn) gridBtn.classList.remove("hidden");
 
     const c = STATE.activeCity;
     const m = c.meta;
@@ -1503,6 +1507,28 @@
     renderMorphDendrogram();
   };
 
+  window.toggleHexGrid = function (forceVal) {
+    STATE.showGrid = (typeof forceVal === "boolean") ? forceVal : !STATE.showGrid;
+    if (!STATE.showGrid) {
+      STATE.hoverIdxA = -1;
+      if (mapA) mapA.getContainer().style.cursor = "";
+    }
+    const btnSide = document.getElementById("btnToggleGrid");
+    if (btnSide) {
+      btnSide.classList.toggle("active", STATE.showGrid);
+      btnSide.setAttribute("aria-pressed", STATE.showGrid ? "true" : "false");
+      btnSide.textContent = STATE.showGrid ? "Hex Grid: ON" : "Hex Grid: OFF";
+    }
+    const btnHud = document.getElementById("hudBtnToggleGrid");
+    if (btnHud) {
+      btnHud.classList.toggle("active", STATE.showGrid);
+      btnHud.setAttribute("aria-pressed", STATE.showGrid ? "true" : "false");
+      btnHud.textContent = STATE.showGrid ? "Grid: ON" : "Grid: OFF";
+    }
+    if (hexLayerA) hexLayerA.redraw();
+    if (hexLayerB) hexLayerB.redraw();
+  };
+
   window.toggle3DExtrusion = function (forceVal) {
     if (typeof forceVal === "boolean") {
       STATE.extrude3D = forceVal;
@@ -1510,10 +1536,14 @@
       STATE.extrude3D = !STATE.extrude3D;
       STATE.extrude3DManualOff = !STATE.extrude3D;
     }
+    if (STATE.extrude3D && !STATE.showGrid) {
+      window.toggleHexGrid(true);
+    }
     const btn = document.getElementById("btnToggle3D");
     if (btn) {
       btn.classList.toggle("active", STATE.extrude3D);
       btn.setAttribute("aria-pressed", STATE.extrude3D ? "true" : "false");
+      btn.textContent = STATE.extrude3D ? "3D Height: ON" : "3D Height: OFF";
     }
     const row = document.getElementById("extrudeScaleRow");
     if (row) row.classList.toggle("hidden", !STATE.extrude3D);
@@ -1534,6 +1564,7 @@
 
   window.setHexLayer = function (layer) {
     STATE.layer = layer;
+    if (!STATE.showGrid) window.toggleHexGrid(true);
     const sel = document.getElementById("layerSelect");
     if (sel && sel.value !== layer) sel.value = layer;
     if (layer === "height" && !STATE.extrude3D && !STATE.extrude3DManualOff) {
@@ -2773,7 +2804,7 @@
     window.dispatchEvent(new CustomEvent("atlas:ready", { detail: { city: STATE.activeCity ? STATE.activeCity.key : null } }));
 
     mapA.on("mousemove", e => {
-      if (STATE.viewMode !== "city" || !STATE.activeCity) return;
+      if (STATE.viewMode !== "city" || !STATE.activeCity || !STATE.showGrid) return;
       const idx = hitTestHex3D(mapA, STATE.activeCity, e.containerPoint, e.latlng);
       if (idx !== STATE.hoverIdxA) {
         STATE.hoverIdxA = idx;
@@ -2783,7 +2814,7 @@
       }
     });
     mapA.on("click", e => {
-      if (STATE.viewMode !== "city" || !STATE.activeCity) return;
+      if (STATE.viewMode !== "city" || !STATE.activeCity || !STATE.showGrid) return;
       const idx = hitTestHex3D(mapA, STATE.activeCity, e.containerPoint, e.latlng);
       if (idx >= 0) openHexPortal(STATE.activeCity, idx);
     });
