@@ -12,10 +12,10 @@
   const DATA_DIR = "global_atlas_data";
   const NOTES_KEY = "gua4_field_notes_v1";
   const EASE_META = [
-    { id: 0, label: "Converging Global Core", short: "Global Core", color: "#f43f5e", desc: "High-intensity downtowns & tall superblocks where Alpha hubs converge (−53.4%)." },
-    { id: 1, label: "Regional Inner Urban Fabric", short: "Inner Urban", color: "#f59e0b", desc: "Compact inner residential blocks shaped by macro-regional design (28.65%)." },
-    { id: 2, label: "Everyday Suburbs & Edge", short: "Suburbs & Edge", color: "#38bdf8", desc: "Suburban & corridor belts where global GaWC rank fades to zero (p = 0.671)." },
-    { id: 3, label: "Hillsides & Rural Fringe", short: "Slope & Rural", color: "#10b981", desc: "Steep terrain (≥10°) & low-density rural fringe (−94.6% coverage >25°)." }
+    { id: 0, label: "Converging Global Core", short: "Global Core", color: "#1e3a8a", desc: "High-intensity downtowns & tall superblocks where Alpha hubs converge (−53.4%)." },
+    { id: 1, label: "Regional Inner Urban Fabric", short: "Inner Urban", color: "#f97316", desc: "Compact inner residential blocks shaped by macro-regional design (28.65%)." },
+    { id: 2, label: "Everyday Suburbs & Edge", short: "Suburbs & Edge", color: "#d6b98c", desc: "Suburban & corridor belts where global GaWC rank fades to zero (p = 0.671)." },
+    { id: 3, label: "Hillsides & Rural Fringe", short: "Slope & Rural", color: "#22c55e", desc: "Steep terrain (≥10°) & low-density rural fringe (−94.6% coverage >25°)." }
   ];
   const EPOCH_META = [
     { id: 0, label: "Pre-1975 Historic", color: "#f59e0b" },
@@ -92,7 +92,7 @@
       unit: "4 Intuitive Zones",
       source: "Distilled from M0–M11, 0–5 km CBD distance, FABDEM slope & GHS-SMOD",
       formula: "Zone ∈ {0: Global Core, 1: Inner Urban, 2: Suburbs & Edge, 3: Slope/Rural}",
-      whatItShows: "Groups all 12 complex neural-network clusters and UN settlement tiers into 4 crystal-clear zones that directly mirror the dissertation's central finding: skyscrapers converge in global cores (Red), inner neighbourhoods preserve regional form (Amber), suburbs decouple from global status (Blue), and hillsides/rural land follow physical limits (Green).",
+      whatItShows: "Groups all 12 complex neural-network clusters and UN settlement tiers into 4 crystal-clear zones that directly mirror the dissertation's central finding: skyscrapers converge in global cores (Dark Blue), inner neighbourhoods preserve regional form (Orange), suburbs decouple from global status (Beige), and hillsides/rural land follow physical limits (Green).",
       howToRead: "Click any of the 4 Zone cards on the left legend to isolate just Downtown Cores, Suburbs, or Hillsides. Ready for full scientific granularity? Step up to '2. 12 Fabrics (M0–M11)' on the Depth Ladder above.",
       scaleNote: "Computed client-side in O(N) over existing H3 Res 8 attributes (~0.74 km² per hexagon) with zero extra download overhead."
     },
@@ -103,7 +103,7 @@
       source: "Frozen 80→335-City Terrain-Controlled MultiScaleUrbanGNN",
       formula: "m = argmin_k || z_ortho(v) − μ_k ||²  (K = 12, Ward-seeded)",
       whatItShows: "Partitions all 6.99M built neighbourhoods worldwide into 12 shared morphological types—ranging from dense fine-grid urban cores (M0, 9.8 km/km² streets, ~5.0 m mean height) and tall open-ground tower superblocks (M2, 8.1 m mean / P99 26.2 m) to ultra-sparse exurban (M8) and lowest-height agricultural fringes (M11, 2.6 m)—after removing bare-earth terrain leakage.",
-      howToRead: "Click any leaf or branch dot in the Morphotype Dendrogram below to isolate specific fabrics on the map. Compare how gridded inner-city fabrics anchor on M0/M4 while wide-mesh high-FAR superblocks concentrate in M1 and tallest open-ground tower districts appear in M2.",
+      howToRead: "Click any leaf or branch dot in the Morphotype Dendrogram below to isolate specific fabrics on the map. Colours follow a Singapore URA Master Plan-inspired cartographic grammar (Blues = urban/vertical cores, Orange–Peach–Beige = residential density gradient, Lilac = aligned corridors, Grey = ultra-sparse utility/transport fringe, Yellow = village reserves, Olive/Green = open-space periphery) as a visual analogue—not a statutory land-use claim.",
       scaleNote: "Each Uber H3 Res 8 hexagon spans ~0.737 km² with 6 uniform 1-ring neighbours, eliminating the 19.8×–78.0× rural Voronoi plot ballooning observed in Chapter 4."
     },
     submorph: {
