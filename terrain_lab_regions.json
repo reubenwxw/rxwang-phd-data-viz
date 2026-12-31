@@ -1,0 +1,148 @@
+{
+  "regions": [
+    {
+      "id": "Singapore",
+      "name": "Singapore \u2013 SIJORI (Full 150 km)",
+      "tagline": "Cross-border reclamation, cut-and-fill & Johor/Riau natural terrain control",
+      "data_dir": "sijori_fine_data",
+      "summary_file": "sijori_fine_summary.json",
+      "zone_names": [
+        "Singapore",
+        "Johor / Malaysia",
+        "Riau / Indonesia",
+        "Other"
+      ],
+      "default_view": [
+        1.33,
+        103.82,
+        10
+      ],
+      "fit_bounds": [
+        [
+          -0.04,
+          102.47
+        ],
+        [
+          2.64,
+          104.94
+        ]
+      ],
+      "n_buildings": 2295627,
+      "total_mb": 15.14,
+      "landmarks": [
+        {
+          "name": "Marina Bay",
+          "lat": 1.283,
+          "lon": 103.862,
+          "zoom": 14,
+          "tile": "res11_sg_central_south",
+          "hint": "Post-1984 Reclaimed"
+        },
+        {
+          "name": "Marine Parade",
+          "lat": 1.302,
+          "lon": 103.908,
+          "zoom": 14,
+          "tile": "res11_sg_central_south",
+          "hint": "1966\u201380 Coastal Pad"
+        },
+        {
+          "name": "Mount Faber",
+          "lat": 1.272,
+          "lon": 103.819,
+          "zoom": 14,
+          "tile": "res11_sg_central_south",
+          "hint": "Steep Ridge"
+        },
+        {
+          "name": "Bukit Timah",
+          "lat": 1.351,
+          "lon": 103.776,
+          "zoom": 14,
+          "tile": "res11_sg_west_bukit_tuas",
+          "hint": "Highest SG Hill"
+        },
+        {
+          "name": "Kent Ridge / NUS",
+          "lat": 1.294,
+          "lon": 103.776,
+          "zoom": 14,
+          "tile": "res11_sg_west_bukit_tuas",
+          "hint": "20\u201330 m Cut-Slope"
+        },
+        {
+          "name": "Tuas / Jurong Isl.",
+          "lat": 1.268,
+          "lon": 103.675,
+          "zoom": 13,
+          "tile": "res11_sg_west_bukit_tuas",
+          "hint": "Post-1990 Reclaimed"
+        },
+        {
+          "name": "Tampines HDB",
+          "lat": 1.354,
+          "lon": 103.944,
+          "zoom": 14,
+          "tile": "res11_sg_north_east",
+          "hint": "Levelled Cut-&-Fill"
+        },
+        {
+          "name": "Punggol / Changi",
+          "lat": 1.406,
+          "lon": 103.905,
+          "zoom": 14,
+          "tile": "res11_sg_north_east",
+          "hint": "Post-1995 Flat/Recl."
+        },
+        {
+          "name": "Johor Bahru",
+          "lat": 1.49,
+          "lon": 103.748,
+          "zoom": 13,
+          "tile": "res11_johor_jb_iskandar",
+          "hint": "Natural Hills (MY)"
+        },
+        {
+          "name": "Batu Pahat (MY)",
+          "lat": 1.855,
+          "lon": 102.933,
+          "zoom": 13,
+          "tile": "res11_johor_west_bp_muar",
+          "hint": "West Johor Plain"
+        },
+        {
+          "name": "Kluang (MY)",
+          "lat": 2.03,
+          "lon": 103.318,
+          "zoom": 13,
+          "tile": "res11_johor_north_kluang",
+          "hint": "Inland Johor Hills"
+        },
+        {
+          "name": "Batam Centre (ID)",
+          "lat": 1.132,
+          "lon": 104.03,
+          "zoom": 13,
+          "tile": "res11_batam_core",
+          "hint": "Natural Hills (ID)"
+        },
+        {
+          "name": "Tanjung Pinang",
+          "lat": 0.918,
+          "lon": 104.455,
+          "zoom": 13,
+          "tile": "res11_bintan_tanjungpinang",
+          "hint": "Bintan Island (ID)"
+        },
+        {
+          "name": "Karimun (ID)",
+          "lat": 1.005,
+          "lon": 103.428,
+          "zoom": 13,
+          "tile": "res11_karimun_riau_west",
+          "hint": "Riau Strait (ID)"
+        }
+      ]
+    }
+  ]
+}

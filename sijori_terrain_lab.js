@@ -8,22 +8,12 @@
 (function () {
   "use strict";
 
-  const DATA_DIR = "sijori_fine_data";
-  const ZONE_NAMES = ["Singapore", "Johor (MY)", "Batam/Riau (ID)", "Other"];
+  let DATA_DIR = "sijori_fine_data";
+  let ZONE_NAMES = ["Singapore", "Johor / Malaysia", "Riau / Indonesia", "Other"];
   const EPOCH_NAMES = { 0: "Pre-1975 Historic", 1: "1975–1995 Expansion", 2: "Post-1995 Recent", 255: "Unbuilt / No Epoch" };
-
-  const LANDMARKS = [
-    { name: "Marina Bay", lat: 1.283, lon: 103.862, zoom: 14, tile: "res11_sg_central_south", hint: "Post-1984 Reclaimed" },
-    { name: "Marine Parade", lat: 1.302, lon: 103.908, zoom: 14, tile: "res11_sg_central_south", hint: "1966–80 Coastal Pad" },
-    { name: "Mount Faber", lat: 1.272, lon: 103.819, zoom: 14, tile: "res11_sg_central_south", hint: "Steep Ridge" },
-    { name: "Bukit Timah", lat: 1.351, lon: 103.776, zoom: 14, tile: "res11_sg_west_bukit_tuas", hint: "Highest SG Hill" },
-    { name: "Kent Ridge / NUS", lat: 1.294, lon: 103.776, zoom: 14, tile: "res11_sg_west_bukit_tuas", hint: "20–30 m Cut-Slope" },
-    { name: "Tuas / Jurong Isl.", lat: 1.268, lon: 103.675, zoom: 13, tile: "res11_sg_west_bukit_tuas", hint: "Post-1990 Reclaimed" },
-    { name: "Tampines HDB", lat: 1.354, lon: 103.944, zoom: 14, tile: "res11_sg_north_east", hint: "Levelled Cut-&-Fill" },
-    { name: "Punggol / Changi", lat: 1.406, lon: 103.905, zoom: 14, tile: "res11_sg_north_east", hint: "Post-1995 Flat/Recl." },
-    { name: "Johor Bahru", lat: 1.490, lon: 103.748, zoom: 13, tile: "res11_johor_core", hint: "Natural Hills (MY)" },
-    { name: "Batam Centre", lat: 1.132, lon: 104.030, zoom: 13, tile: "res11_batam_core", hint: "Natural Hills (ID)" }
-  ];
+  let REGIONS = [];
+  let ACTIVE_REGION = null;
+  let LANDMARKS = [];
 
   function getTileConfig(mode) {
     if (mode === "satellite") {
@@ -561,7 +551,10 @@
     if (!SUMMARY) return;
     const key = `res${STATE.res}`;
     const st = SUMMARY.stats[key] || SUMMARY.stats.res10 || SUMMARY.stats.res9;
-    const zones = ["Singapore", "Johor (MY)", "Batam/Riau (ID)"].filter(z => st[z]);
+    const zoneCandidates = (ACTIVE_REGION && ACTIVE_REGION.zone_names)
+      ? ACTIVE_REGION.zone_names.slice(0, 3)
+      : ["Singapore", "Johor / Malaysia", "Riau / Indonesia"];
+    const zones = zoneCandidates.filter(z => st[z]);
     const box = document.getElementById("crossBorderBox");
     let html = `<div class="text-[10px] text-[var(--muted)]">Active scale: <b class="text-[var(--fg)]">H3 Res-${STATE.res}</b> (built cells)</div>`;
     html += `<div class="space-y-2">`;
@@ -597,7 +590,9 @@
 
     // Slope -> Urban Form Response SVG (Mean Height vs Slope Bin)
     const sBox = document.getElementById("slopeChartBox");
-    const zCols = { "Singapore": "#06b6d4", "Johor (MY)": "#f59e0b", "Batam/Riau (ID)": "#22c55e" };
+    const palette = ["#06b6d4", "#f59e0b", "#22c55e"];
+    const zCols = {};
+    zoneCandidates.forEach((zn, idx) => { zCols[zn] = palette[idx % palette.length]; });
     const W = 264, H = 128, padL = 28, padB = 20, padT = 10, padR = 8;
     const iw = W - padL - padR, ih = H - padT - padB;
     const maxH = Math.max(10, ...zones.flatMap(zn => st[zn].slope_bins.map(b => b.h_m || 0))) * 1.1;
@@ -622,7 +617,7 @@
       lines += `<path d="${dStr}" fill="none" stroke="${zCols[zn]}" stroke-width="2"/>`;
       pts.forEach(p => { lines += `<circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="2.8" fill="${zCols[zn]}"><title>${zn}: ${p[2]} m</title></circle>`; });
     }
-    sBox.innerHTML = `<div class="text-[9.5px] text-[var(--muted)] mb-1">Mean building height (m) by 30 m slope band — Singapore holds verticality on hills; Johor/Batam stay low-rise.</div>
+    sBox.innerHTML = `<div class="text-[9.5px] text-[var(--muted)] mb-1">Mean building height (m) by 30 m slope band across sub-zones — compares verticality on flat vs. steep terrain.</div>
       <svg viewBox="0 0 ${W} ${H}" class="w-full h-auto">${axes}${lines}</svg>
       <div class="flex flex-wrap gap-x-3 gap-y-1 text-[9.5px] mt-1">${zones.map(zn => `<span><span class="inline-block w-2 h-2 rounded-full mr-1" style="background:${zCols[zn]}"></span>${zn}</span>`).join("")}</div>`;
   }
@@ -706,8 +701,61 @@
     });
   }
 
+  function renderLandmarks() {
+    const lBox = document.getElementById("landmarkBox");
+    if (!lBox) return;
+    lBox.innerHTML = LANDMARKS.map((lm, i) => `<button type="button" data-lm="${i}" title="${lm.hint}" class="text-left px-2 py-1 rounded border border-[var(--border)] bg-[var(--muted-bg)] hover:border-sky-400 cursor-pointer leading-tight">
+      <div class="text-[10px] font-bold text-[var(--fg)] truncate">${lm.name}</div>
+      <div class="text-[8.5px] text-[var(--muted)] truncate">${lm.hint}</div>
+    </button>`).join("");
+    lBox.querySelectorAll("button[data-lm]").forEach(b => {
+      b.addEventListener("click", async () => {
+        const lm = LANDMARKS[parseInt(b.dataset.lm, 10)];
+        map.setView([lm.lat, lm.lon], lm.zoom);
+        await setResolution(11, lm.tile);
+      });
+    });
+  }
+
+  async function switchRegion(regionId) {
+    const reg = REGIONS.find(r => r.id === regionId) || REGIONS[0];
+    if (!reg) return;
+    ACTIVE_REGION = reg;
+    DATA_DIR = reg.data_dir;
+    ZONE_NAMES = reg.zone_names || ["Zone 0", "Zone 1", "Zone 2", "Other"];
+    LANDMARKS = reg.landmarks || [];
+    TILE_CACHE.clear();
+    STATE.activeTiles = [];
+    STATE.loadedR11Keys = new Set();
+    STATE.regimeFilter = null;
+    STATE.hover = null;
+    STATE.selected = null;
+
+    const sel = document.getElementById("regionSelect");
+    if (sel && sel.value !== reg.id) sel.value = reg.id;
+    const ttl = document.getElementById("labTitle");
+    if (ttl) ttl.textContent = `${reg.tagline} (${(reg.n_buildings / 1e6).toFixed(2)}M bldgs)`;
+    const insp = document.getElementById("inspectorBody");
+    if (insp) insp.textContent = `Move across ${reg.name} to inspect reclaimed coastal platforms, steep 20–30 m cut-slopes, levelled post-1975 plateaus, and terrain-following fabric.`;
+    document.getElementById("inspRes").textContent = "Hover or click map";
+    document.getElementById("hudStats").textContent = `Loading ${reg.name}…`;
+
+    const url = new URL(window.location.href);
+    url.searchParams.set("region", reg.id);
+    window.history.replaceState({}, "", url.toString());
+
+    const resp = await fetch(`${DATA_DIR}/${reg.summary_file}`);
+    SUMMARY = await resp.json();
+    REGIMES = SUMMARY.regimes.map(r => ({ ...r, rgb: hexToRgb(r.color) }));
+    renderLegend();
+    renderLandmarks();
+    const [la, lo, zm] = reg.default_view || [1.33, 103.82, 10];
+    map.setView([la, lo], zm);
+    await setResolution(9);
+  }
+
   async function init() {
-    map = L.map("sijoriMap", { zoomControl: true, preferCanvas: true }).setView([1.33, 103.85], 11);
+    map = L.map("sijoriMap", { zoomControl: true, preferCanvas: true }).setView([1.33, 103.82], 10);
     applyBasemap(STATE.basemap);
     hexLayer = new FineH3Layer().addTo(map);
 
@@ -727,24 +775,28 @@
       hexLayer.redraw();
     });
 
-    // Load summary manifest
-    const resp = await fetch(`${DATA_DIR}/sijori_fine_summary.json`);
-    SUMMARY = await resp.json();
-    REGIMES = SUMMARY.regimes.map(r => ({ ...r, rgb: hexToRgb(r.color) }));
+    // Load multi-region manifest (fallback gracefully to Singapore-only)
+    try {
+      const mResp = await fetch("terrain_lab_regions.json");
+      if (!mResp.ok) throw new Error(`HTTP ${mResp.status}`);
+      const mJson = await mResp.json();
+      REGIONS = mJson.regions || [];
+    } catch (_) {
+      REGIONS = [{
+        id: "Singapore", name: "Singapore – SIJORI (Full 150 km)",
+        tagline: "Cross-border reclamation & cut-and-fill",
+        data_dir: "sijori_fine_data", summary_file: "sijori_fine_summary.json",
+        zone_names: ["Singapore", "Johor / Malaysia", "Riau / Indonesia", "Other"],
+        default_view: [1.33, 103.82, 10], fit_bounds: [[-0.04, 102.47], [2.64, 104.94]],
+        n_buildings: 2295627, landmarks: []
+      }];
+    }
 
-    // Render Landmark Fly-To Chips
-    const lBox = document.getElementById("landmarkBox");
-    lBox.innerHTML = LANDMARKS.map((lm, i) => `<button type="button" data-lm="${i}" title="${lm.hint}" class="text-left px-2 py-1 rounded border border-[var(--border)] bg-[var(--muted-bg)] hover:border-sky-400 cursor-pointer leading-tight">
-      <div class="text-[10px] font-bold text-[var(--fg)] truncate">${lm.name}</div>
-      <div class="text-[8.5px] text-[var(--muted)] truncate">${lm.hint}</div>
-    </button>`).join("");
-    lBox.querySelectorAll("button[data-lm]").forEach(b => {
-      b.addEventListener("click", async () => {
-        const lm = LANDMARKS[parseInt(b.dataset.lm, 10)];
-        map.setView([lm.lat, lm.lon], lm.zoom);
-        await setResolution(11, lm.tile);
-      });
-    });
+    const rSel = document.getElementById("regionSelect");
+    if (rSel) {
+      rSel.innerHTML = REGIONS.map(r => `<option value="${r.id}">${r.name}</option>`).join("");
+      rSel.addEventListener("change", e => switchRegion(e.target.value));
+    }
 
     // Wire UI controls
     document.querySelectorAll("#resToolbar button[data-res]").forEach(b => {
@@ -787,6 +839,13 @@
       renderLegend();
       hexLayer.redraw();
     });
+    const btnFit = document.getElementById("btnFitRegion");
+    if (btnFit) {
+      btnFit.addEventListener("click", () => {
+        const fb = (ACTIVE_REGION && ACTIVE_REGION.fit_bounds) || [[-0.04, 102.47], [2.64, 104.94]];
+        map.fitBounds(fb, { padding: [18, 18] });
+      });
+    }
     document.getElementById("btnLoadAllR11").addEventListener("click", async () => {
       const vb = map.getBounds();
       for (const [k, m] of Object.entries(SUMMARY.tiles)) {
@@ -816,8 +875,9 @@
     });
 
     wireToolbarFocusGroup();
-    renderLegend();
-    await setResolution(9);
+    const urlReg = new URL(window.location.href).searchParams.get("region");
+    const initId = (urlReg && REGIONS.some(r => r.id === urlReg)) ? urlReg : (REGIONS[0]?.id || "Singapore");
+    await switchRegion(initId);
   }
 
   document.addEventListener("DOMContentLoaded", init);
