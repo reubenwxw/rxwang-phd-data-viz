@@ -1,6 +1,6 @@
 /* global L, h3 */
 /**
- * 335-City Global Urban Morphometrics H3 Atlas — Visual Analytics Engine (v4.4)
+ * 335-City Global Urban Morphometrics H3 Atlas — Visual Analytics Engine (v4.5)
  * Operationalises: Cook & Thomas (Analytical Reasoning), Cui (6-Stage Loop),
  * Keim (Pipeline Transparency), Feng (Intuitiveness/Interpretability/Interactivity),
  * Popelka (Asymmetric Anchor, Coordinated Cross-Filtering, Granular Portals),
