@@ -53,6 +53,9 @@
     compareMode: false,
     compareCity: null, // decoded city object for Map B
     layer: "ease",
+    extrude3D: false,
+    extrudeScale: 1.4,
+    extrude3DManualOff: false,
     subCutK: 24,
     morphDendroTab: "m12", // "m12" | "sub60"
     preset: "all",
@@ -133,7 +136,7 @@
       source: "OpenBuildingMap building-level height aggregation",
       formula: "H_mean(i) = mean(building_height_m) inside H3 cell i",
       whatItShows: "Average rooftop height of structures within each ~0.74 km² hexagon, separating low-rise historical/informal fabrics (2–5 m) from modernist slab estates and skyscraper cores (15–70+ m).",
-      howToRead: "Warm ivory/peach cells denote high-rise clusters. Switch to the Steep Slopes preset (≥10°) to test whether wealthy Global North cities substitute height on hillsides (+0.11 m/°).",
+      howToRead: "Warm ivory/peach cells denote high-rise clusters. Click '3D Height' above the layer legend to extrude every H3 cell by measured mean building height (and tune height with the 3D Height Scale slider) — it also works over URA fabrics and K = 12–60 subtypes. Switch to Steep Slopes (≥10°) to test whether wealthy cities substitute height on hillsides (+0.11 m/°).",
       scaleNote: "Because H3 cells aggregate ~300–3,000 buildings, single landmark skyscrapers are smoothed relative to plot-level Stage 6 audits (Ch. 4 §4.6)."
     },
     bcr: {
@@ -421,13 +424,18 @@
       }
     }
 
+    // Precompute static north-to-south draw order (painter's algorithm for 3D prisms)
+    const drawOrder = new Int32Array(n);
+    for (let i = 0; i < n; i++) drawOrder[i] = i;
+    drawOrder.sort((a, b) => cenLat[b] - cenLat[a]);
+
     const obj = {
       meta, raw: rawName, n, flags, cbdLat, cbdLon,
       hasGhsl: (flags & 1) === 1,
       version,
       h3Strings, morph, submorph, epoch, smod, easeZone,
       dist10, far100, bcr1000, height10, dfar100, slope10, street10, orient1000, contrast100, bcount,
-      polyMX, polyMY, polyLen, cenLat, cenLon,
+      polyMX, polyMY, polyLen, cenLat, cenLon, drawOrder,
       bounds: [[minLat, minLon], [maxLat, maxLon]],
       gridMeta: { GS, minLat, minLon, latSpan, lonSpan },
       grid,
@@ -636,6 +644,37 @@
   }
 
   // ---------------------------------------------------------------------------
+  // 3D Hexagonal Prism Shading & Extrusion Helpers (Zero-Alloc Buffers)
+  // ---------------------------------------------------------------------------
+  const COLOR_SHADE_CACHE = new Map();
+  const TMP_VX = new Float32Array(6);
+  const TMP_VY = new Float32Array(6);
+
+  function getColorShades(cssColor) {
+    const cached = COLOR_SHADE_CACHE.get(cssColor);
+    if (cached) return cached;
+    let r = 100, g = 116, b = 139;
+    if (cssColor && cssColor[0] === "#" && cssColor.length === 7) {
+      r = parseInt(cssColor.slice(1, 3), 16);
+      g = parseInt(cssColor.slice(3, 5), 16);
+      b = parseInt(cssColor.slice(5, 7), 16);
+    } else if (cssColor && cssColor.startsWith("rgb(")) {
+      const m = cssColor.match(/\d+/g);
+      if (m && m.length >= 3) { r = +m[0]; g = +m[1]; b = +m[2]; }
+    }
+    const mult = f => `rgb(${Math.round(r * f)},${Math.round(g * f)},${Math.round(b * f)})`;
+    const out = { top: cssColor, wallL: mult(0.78), wallM: mult(0.65), wallR: mult(0.52) };
+    COLOR_SHADE_CACHE.set(cssColor, out);
+    return out;
+  }
+
+  function getExtrudePx(cityObj, i, zoom) {
+    const h = cityObj.height10[i] / 10.0;
+    const zoomFactor = Math.pow(2.0, (zoom - 10) * 0.55);
+    return Math.min(180, h * 1.15 * STATE.extrudeScale * zoomFactor);
+  }
+
+  // ---------------------------------------------------------------------------
   // Custom Retina HTML5 Canvas Layer for 60 FPS Multi-City H3 Rendering
   // ---------------------------------------------------------------------------
   const H3CanvasLayer = L.Layer.extend({
@@ -718,34 +757,99 @@
         ctx.restore();
       }
 
-      // Active visible hexagons
+      // Active visible hexagons (flat 2D OR 3D extruded prisms back-to-front)
+      const is3D = !!STATE.extrude3D;
       ctx.save();
-      ctx.globalAlpha = alpha;
+      ctx.globalAlpha = is3D ? Math.max(0.84, alpha) : alpha;
       const showStroke = zoom >= 11;
       ctx.lineWidth = zoom >= 13 ? 0.9 : 0.45;
       ctx.strokeStyle = "rgba(15,23,42,0.38)";
 
-      for (let i = 0; i < n; i++) {
-        if (mask && !mask[i]) continue;
-        const b = i * 6;
-        const x0 = polyMX[b] * scale - ox;
-        const y0 = polyMY[b] * scale - oy;
-        if (x0 < -pad || x0 > size.x + pad || y0 < -pad || y0 > size.y + pad) continue;
-        const vc = polyLen[i];
-        ctx.beginPath();
-        ctx.moveTo(x0, y0);
-        for (let v = 1; v < vc; v++) {
-          ctx.lineTo(polyMX[b + v] * scale - ox, polyMY[b + v] * scale - oy);
+      if (is3D) {
+        const padBottom = 200;
+        const order = c.drawOrder;
+        const showRim = zoom >= 10;
+        const rimLw = zoom >= 12 ? 0.7 : 0.4;
+        for (let k = 0; k < n; k++) {
+          const i = order[k];
+          if (mask && !mask[i]) continue;
+          const b = i * 6;
+          const x0 = polyMX[b] * scale - ox;
+          const y0 = polyMY[b] * scale - oy;
+          if (x0 < -pad || x0 > size.x + pad || y0 < -pad || y0 > size.y + padBottom) continue;
+          const vc = polyLen[i];
+          let cx = 0, cy = 0;
+          for (let v = 0; v < vc; v++) {
+            const vx = polyMX[b + v] * scale - ox;
+            const vy = polyMY[b + v] * scale - oy;
+            TMP_VX[v] = vx;
+            TMP_VY[v] = vy;
+            cx += vx;
+            cy += vy;
+          }
+          cx /= vc;
+          cy /= vc;
+          const dz = getExtrudePx(c, i, zoom);
+          const sh = getColorShades(getHexFillColor(c, i, layer));
+
+          if (dz >= 0.8) {
+            for (let v = 0; v < vc; v++) {
+              const vn = (v + 1) % vc;
+              const ax = TMP_VX[v], ay = TMP_VY[v];
+              const bx = TMP_VX[vn], by = TMP_VY[vn];
+              const edx = bx - ax, edy = by - ay;
+              let nx = -edy, ny = edx;
+              const mx = 0.5 * (ax + bx) - cx, my = 0.5 * (ay + by) - cy;
+              if (nx * mx + ny * my < 0) { nx = -nx; ny = -ny; }
+              if (ny <= 0) continue; // back-facing north wall culled
+              const nxu = nx / (Math.hypot(nx, ny) || 1);
+              ctx.fillStyle = nxu < -0.25 ? sh.wallL : (nxu > 0.25 ? sh.wallR : sh.wallM);
+              ctx.beginPath();
+              ctx.moveTo(ax, ay);
+              ctx.lineTo(bx, by);
+              ctx.lineTo(bx, by - dz);
+              ctx.lineTo(ax, ay - dz);
+              ctx.closePath();
+              ctx.fill();
+            }
+          }
+
+          ctx.beginPath();
+          ctx.moveTo(TMP_VX[0], TMP_VY[0] - dz);
+          for (let v = 1; v < vc; v++) ctx.lineTo(TMP_VX[v], TMP_VY[v] - dz);
+          ctx.closePath();
+          ctx.fillStyle = sh.top;
+          ctx.fill();
+          if (showRim) {
+            ctx.strokeStyle = "rgba(255,255,255,0.22)";
+            ctx.lineWidth = rimLw;
+            ctx.stroke();
+          }
         }
-        ctx.closePath();
-        ctx.fillStyle = getHexFillColor(c, i, layer);
-        ctx.fill();
-        if (showStroke) ctx.stroke();
+      } else {
+        for (let i = 0; i < n; i++) {
+          if (mask && !mask[i]) continue;
+          const b = i * 6;
+          const x0 = polyMX[b] * scale - ox;
+          const y0 = polyMY[b] * scale - oy;
+          if (x0 < -pad || x0 > size.x + pad || y0 < -pad || y0 > size.y + pad) continue;
+          const vc = polyLen[i];
+          ctx.beginPath();
+          ctx.moveTo(x0, y0);
+          for (let v = 1; v < vc; v++) {
+            ctx.lineTo(polyMX[b + v] * scale - ox, polyMY[b + v] * scale - oy);
+          }
+          ctx.closePath();
+          ctx.fillStyle = getHexFillColor(c, i, layer);
+          ctx.fill();
+          if (showStroke) ctx.stroke();
+        }
       }
       ctx.restore();
 
       // Anomaly "Metal Detector" highlight rings
       if (anom) {
+        const padBotA = is3D ? 200 : pad;
         ctx.save();
         ctx.strokeStyle = "#fbbf24";
         ctx.lineWidth = zoom >= 12 ? 2.0 : 1.4;
@@ -755,11 +859,12 @@
           const b = i * 6;
           const x0 = polyMX[b] * scale - ox;
           const y0 = polyMY[b] * scale - oy;
-          if (x0 < -pad || x0 > size.x + pad || y0 < -pad || y0 > size.y + pad) continue;
+          if (x0 < -pad || x0 > size.x + pad || y0 < -pad || y0 > size.y + padBotA) continue;
+          const dz = is3D ? getExtrudePx(c, i, zoom) : 0;
           const vc = polyLen[i];
-          ctx.moveTo(x0, y0);
+          ctx.moveTo(x0, y0 - dz);
           for (let v = 1; v < vc; v++) {
-            ctx.lineTo(polyMX[b + v] * scale - ox, polyMY[b + v] * scale - oy);
+            ctx.lineTo(polyMX[b + v] * scale - ox, polyMY[b + v] * scale - oy - dz);
           }
           ctx.closePath();
         }
@@ -769,18 +874,20 @@
 
       // Participatory Field Notes pins (white/cyan diamond rings)
       if (this._isPrimary) {
+        const padBotN = is3D ? 200 : pad;
         const notes = STATE.notes;
         for (let i = 0; i < n; i++) {
           if (!notes[c.h3Strings[i]]) continue;
           const b = i * 6;
           const x0 = polyMX[b] * scale - ox;
           const y0 = polyMY[b] * scale - oy;
-          if (x0 < -pad || x0 > size.x + pad || y0 < -pad || y0 > size.y + pad) continue;
+          if (x0 < -pad || x0 > size.x + pad || y0 < -pad || y0 > size.y + padBotN) continue;
+          const dz = is3D ? getExtrudePx(c, i, zoom) : 0;
           const vc = polyLen[i];
           ctx.save();
           ctx.beginPath();
-          ctx.moveTo(x0, y0);
-          for (let v = 1; v < vc; v++) ctx.lineTo(polyMX[b + v] * scale - ox, polyMY[b + v] * scale - oy);
+          ctx.moveTo(x0, y0 - dz);
+          for (let v = 1; v < vc; v++) ctx.lineTo(polyMX[b + v] * scale - ox, polyMY[b + v] * scale - oy - dz);
           ctx.closePath();
           ctx.strokeStyle = "#22d3ee";
           ctx.lineWidth = 2.4;
@@ -789,16 +896,31 @@
         }
       }
 
-      // Hover & Selected hexagon highlights
+      // Hover & Selected hexagon highlights (lifted with subtle vertical pillar edges in 3D)
       if (this._isPrimary) {
-        const drawHighlight = (idx, col, lw) => {
+        const drawHighlight = (idx, col, lw, withPillars) => {
           if (idx < 0 || idx >= n) return;
           const b = idx * 6, vc = polyLen[idx];
+          const dz = is3D ? getExtrudePx(c, idx, zoom) : 0;
           ctx.save();
+          if (withPillars && dz >= 1.5) {
+            ctx.strokeStyle = col;
+            ctx.globalAlpha = 0.55;
+            ctx.lineWidth = 1.2;
+            ctx.beginPath();
+            for (let v = 0; v < vc; v++) {
+              const vx = polyMX[b + v] * scale - ox;
+              const vy = polyMY[b + v] * scale - oy;
+              ctx.moveTo(vx, vy);
+              ctx.lineTo(vx, vy - dz);
+            }
+            ctx.stroke();
+            ctx.globalAlpha = 1.0;
+          }
           ctx.beginPath();
-          ctx.moveTo(polyMX[b] * scale - ox, polyMY[b] * scale - oy);
+          ctx.moveTo(polyMX[b] * scale - ox, polyMY[b] * scale - oy - dz);
           for (let v = 1; v < vc; v++) {
-            ctx.lineTo(polyMX[b + v] * scale - ox, polyMY[b + v] * scale - oy);
+            ctx.lineTo(polyMX[b + v] * scale - ox, polyMY[b + v] * scale - oy - dz);
           }
           ctx.closePath();
           ctx.strokeStyle = col;
@@ -806,8 +928,8 @@
           ctx.stroke();
           ctx.restore();
         };
-        if (STATE.hoverIdxA >= 0) drawHighlight(STATE.hoverIdxA, "#ffffff", 2.0);
-        if (STATE.selectedIdxA >= 0) drawHighlight(STATE.selectedIdxA, "#facc15", 3.0);
+        if (STATE.hoverIdxA >= 0) drawHighlight(STATE.hoverIdxA, "#ffffff", 2.0, false);
+        if (STATE.selectedIdxA >= 0) drawHighlight(STATE.selectedIdxA, "#facc15", 3.0, true);
       }
     }
   });
@@ -843,6 +965,59 @@
     }
     // ~0.7 km H3 Res 8 outer radius threshold (~0.008 deg)
     return bestD2 < 0.00009 ? best : -1;
+  }
+
+  function pointInPoly(px, py, vx, vy, vc) {
+    let inside = false;
+    for (let i = 0, j = vc - 1; i < vc; j = i++) {
+      const xi = vx[i], yi = vy[i], xj = vx[j], yj = vy[j];
+      const intersect = ((yi > py) !== (yj > py)) &&
+        (px < ((xj - xi) * (py - yi)) / ((yj - yi) || 1e-9) + xi);
+      if (intersect) inside = !inside;
+    }
+    return inside;
+  }
+
+  function hitTestHex3D(mapObj, cityObj, containerPt, latlng) {
+    if (!STATE.extrude3D || !mapObj || !cityObj) return hitTestHex(cityObj, latlng.lat, latlng.lng);
+    const gm = cityObj.gridMeta;
+    const zoom = mapObj.getZoom();
+    const scale = 256.0 * Math.pow(2.0, zoom);
+    const tlWorld = mapObj.project(mapObj.containerPointToLatLng([0, 0]), zoom);
+    const ox = tlWorld.x, oy = tlWorld.y;
+    const px = containerPt.x, py = containerPt.y;
+    const southLL = mapObj.containerPointToLatLng([px, py + 190]);
+    const gx0 = Math.floor(((latlng.lng - gm.minLon) / gm.lonSpan) * gm.GS);
+    const gyTop = Math.floor(((latlng.lat - gm.minLat) / gm.latSpan) * gm.GS);
+    const gyBot = Math.floor(((southLL.lat - gm.minLat) / gm.latSpan) * gm.GS);
+    const gyMin = Math.max(0, Math.min(gyTop, gyBot) - 1);
+    const gyMax = Math.min(gm.GS - 1, Math.max(gyTop, gyBot) + 1);
+
+    const cands = [];
+    for (let gy = gyMin; gy <= gyMax; gy++) {
+      for (let dx = -1; dx <= 1; dx++) {
+        const gx = gx0 + dx;
+        if (gx < 0 || gx >= gm.GS) continue;
+        const bucket = cityObj.grid[gy * gm.GS + gx];
+        if (!bucket) continue;
+        for (let k = 0; k < bucket.length; k++) cands.push(bucket[k]);
+      }
+    }
+    // Check front-to-back (south-to-north = ascending cenLat)
+    cands.sort((a, b) => cityObj.cenLat[a] - cityObj.cenLat[b]);
+    const mask = STATE.filteredMaskA;
+    for (let ci = 0; ci < cands.length; ci++) {
+      const i = cands[ci];
+      if (mask && !mask[i]) continue;
+      const b = i * 6, vc = cityObj.polyLen[i];
+      const dz = getExtrudePx(cityObj, i, zoom);
+      for (let v = 0; v < vc; v++) {
+        TMP_VX[v] = cityObj.polyMX[b + v] * scale - ox;
+        TMP_VY[v] = cityObj.polyMY[b + v] * scale - oy - dz;
+      }
+      if (pointInPoly(px, py, TMP_VX, TMP_VY, vc)) return i;
+    }
+    return hitTestHex(cityObj, latlng.lat, latlng.lng);
   }
 
   // ---------------------------------------------------------------------------
@@ -1328,10 +1503,42 @@
     renderMorphDendrogram();
   };
 
+  window.toggle3DExtrusion = function (forceVal) {
+    if (typeof forceVal === "boolean") {
+      STATE.extrude3D = forceVal;
+    } else {
+      STATE.extrude3D = !STATE.extrude3D;
+      STATE.extrude3DManualOff = !STATE.extrude3D;
+    }
+    const btn = document.getElementById("btnToggle3D");
+    if (btn) {
+      btn.classList.toggle("active", STATE.extrude3D);
+      btn.setAttribute("aria-pressed", STATE.extrude3D ? "true" : "false");
+    }
+    const row = document.getElementById("extrudeScaleRow");
+    if (row) row.classList.toggle("hidden", !STATE.extrude3D);
+    if (hexLayerA) hexLayerA.redraw();
+    if (hexLayerB) hexLayerB.redraw();
+  };
+
+  window.onExtrudeScaleChange = function () {
+    const rng = document.getElementById("rngExtrudeScale");
+    const v = Math.max(0.5, Math.min(3.0, Number(rng?.value || 1.4)));
+    STATE.extrudeScale = v;
+    const lbl = document.getElementById("lblExtrudeScale");
+    if (lbl) lbl.textContent = `${v.toFixed(1)}×`;
+    if (rng) rng.setAttribute("aria-valuetext", `${v.toFixed(1)} times height exaggeration`);
+    if (hexLayerA) hexLayerA.redraw();
+    if (hexLayerB) hexLayerB.redraw();
+  };
+
   window.setHexLayer = function (layer) {
     STATE.layer = layer;
     const sel = document.getElementById("layerSelect");
     if (sel && sel.value !== layer) sel.value = layer;
+    if (layer === "height" && !STATE.extrude3D && !STATE.extrude3DManualOff) {
+      window.toggle3DExtrusion(true);
+    }
     if (layer === "submorph" && STATE.morphDendroTab !== "sub60") {
       STATE.morphDendroTab = "sub60";
     } else if (layer === "morph" && STATE.morphDendroTab !== "m12") {
@@ -2567,7 +2774,7 @@
 
     mapA.on("mousemove", e => {
       if (STATE.viewMode !== "city" || !STATE.activeCity) return;
-      const idx = hitTestHex(STATE.activeCity, e.latlng.lat, e.latlng.lng);
+      const idx = hitTestHex3D(mapA, STATE.activeCity, e.containerPoint, e.latlng);
       if (idx !== STATE.hoverIdxA) {
         STATE.hoverIdxA = idx;
         mapA.getContainer().style.cursor = idx >= 0 ? "pointer" : "";
@@ -2577,7 +2784,7 @@
     });
     mapA.on("click", e => {
       if (STATE.viewMode !== "city" || !STATE.activeCity) return;
-      const idx = hitTestHex(STATE.activeCity, e.latlng.lat, e.latlng.lng);
+      const idx = hitTestHex3D(mapA, STATE.activeCity, e.containerPoint, e.latlng);
       if (idx >= 0) openHexPortal(STATE.activeCity, idx);
     });
 

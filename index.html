@@ -113,7 +113,7 @@
     #workspaceAtlas[data-tier="guided"] .tier-analyst,
     #workspaceAtlas[data-tier="guided"] .tier-researcher { display: none !important; }
     #workspaceAtlas[data-tier="analyst"] .tier-researcher { display: none !important; }
-    .tier-btn.active, .preset-btn.active, .layer-btn.active, .anom-btn.active, .base-btn.active, .dendro-tab.active, .mdtab-btn.active {
+    .tier-btn.active, .preset-btn.active, .layer-btn.active, .anom-btn.active, .base-btn.active, .dendro-tab.active, .mdtab-btn.active, #btnToggle3D.active {
       background-color: #2563eb;
       color: #ffffff;
       border-color: #3b82f6;
@@ -2412,9 +2412,12 @@
 
           <!-- 3. Active Map Layer & Interactive Cross-Filter Legend -->
           <div id="layerControlBox" class="space-y-1.5 pt-2 border-t border-[var(--border)]">
-            <div class="flex items-center justify-between">
+            <div class="flex items-center justify-between gap-1.5">
               <span class="text-[10px] font-semibold uppercase tracking-wider text-[var(--muted-foreground)]">Map Layer</span>
-              <button id="btnClearBrush" type="button" onclick="window.clearActiveFilters()" class="hidden text-[10px] font-mono text-rose-400 hover:underline cursor-pointer">Reset</button>
+              <div class="flex items-center gap-1.5">
+                <button id="btnToggle3D" type="button" aria-pressed="false" onclick="window.toggle3DExtrusion()" title="Extrude each H3 hexagon vertically by measured mean building height (m)" class="px-2 py-0.5 rounded border border-[var(--border)] bg-[var(--muted-bg)] text-[10px] font-semibold text-[var(--muted-foreground)] hover:border-blue-500 cursor-pointer transition">3D Height</button>
+                <button id="btnClearBrush" type="button" onclick="window.clearActiveFilters()" class="hidden text-[10px] font-mono text-rose-400 hover:underline cursor-pointer">Reset</button>
+              </div>
             </div>
             <select id="layerSelect" onchange="window.setHexLayer(this.value)" class="w-full px-2.5 py-1.5 rounded-md bg-[var(--muted-bg)] border border-[var(--border)] text-xs font-semibold">
               <option value="ease" selected>4-Zone City Anatomy</option>
@@ -2431,6 +2434,13 @@
               <option value="orient" class="tier-analyst">Street Orientation Entropy</option>
               <option value="contrast" class="tier-analyst">1-Ring Latent Boundary Contrast</option>
             </select>
+            <div id="extrudeScaleRow" class="hidden px-2 py-1.5 rounded-md bg-[var(--muted-bg)] border border-[var(--border)] space-y-1 text-[10px]">
+              <div class="flex items-center justify-between">
+                <label for="rngExtrudeScale" class="font-semibold text-[var(--foreground)]">3D Height Scale</label>
+                <span id="lblExtrudeScale" class="font-mono font-bold text-cyan-400">1.4×</span>
+              </div>
+              <input id="rngExtrudeScale" type="range" min="0.5" max="3.0" step="0.1" value="1.4" aria-valuetext="1.4 times height exaggeration" oninput="window.onExtrudeScaleChange()" class="w-full accent-blue-500" />
+            </div>
             <div id="layerLegendBox" class="space-y-1"></div>
           </div>
 
