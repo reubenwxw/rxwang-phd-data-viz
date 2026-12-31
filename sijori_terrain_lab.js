@@ -25,11 +25,46 @@
     { name: "Batam Centre", lat: 1.132, lon: 104.030, zoom: 13, tile: "res11_batam_core", hint: "Natural Hills (ID)" }
   ];
 
-  const TILE_BASE = {
-    dark: "https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png",
-    light: "https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png",
-    satellite: "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}"
-  };
+  function getTileConfig(mode) {
+    if (mode === "satellite") {
+      return {
+        base: "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",
+        labels: "https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}",
+        maxNativeZoom: 18,
+        attr: "Imagery &copy; Esri, Maxar, Earthstar Geographics"
+      };
+    }
+    if (mode === "topo") {
+      return {
+        base: "https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}",
+        labels: null,
+        maxNativeZoom: 18,
+        attr: "Tiles &copy; Esri — World Topo Map"
+      };
+    }
+    if (mode === "light") {
+      return {
+        base: "https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}",
+        labels: "https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Reference/MapServer/tile/{z}/{y}/{x}",
+        maxNativeZoom: 16,
+        attr: "Tiles &copy; Esri"
+      };
+    }
+    if (mode === "street") {
+      return {
+        base: "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+        labels: null,
+        maxNativeZoom: 19,
+        attr: "&copy; OpenStreetMap contributors"
+      };
+    }
+    return {
+      base: "https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}",
+      labels: "https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Reference/MapServer/tile/{z}/{y}/{x}",
+      maxNativeZoom: 16,
+      attr: "Tiles &copy; Esri"
+    };
+  }
 
   let SUMMARY = null;
   let REGIMES = [];
@@ -37,7 +72,44 @@
 
   let map = null;
   let baseTile = null;
+  let labelTile = null;
   let hexLayer = null;
+
+  function applyBasemap(mode) {
+    if (!map) return;
+    if (baseTile) { try { map.removeLayer(baseTile); } catch (_) {} baseTile = null; }
+    if (labelTile) { try { map.removeLayer(labelTile); } catch (_) {} labelTile = null; }
+    const cfg = getTileConfig(mode);
+    const t = L.tileLayer(cfg.base, {
+      attribution: cfg.attr,
+      maxNativeZoom: cfg.maxNativeZoom,
+      maxZoom: 19
+    }).addTo(map);
+    let l = null;
+    if (cfg.labels) {
+      l = L.tileLayer(cfg.labels, {
+        attribution: "",
+        maxNativeZoom: Math.min(cfg.maxNativeZoom, 16),
+        maxZoom: 19,
+        opacity: 0.85
+      }).addTo(map);
+      t.bringToBack();
+    }
+    if (mode !== "street") {
+      let errs = 0, loads = 0, fell = false;
+      t.on("tileload", () => { loads++; });
+      t.on("tileerror", () => {
+        errs++;
+        if (!fell && errs >= 4 && loads === 0) {
+          fell = true;
+          t.setUrl("https://tile.openstreetmap.org/{z}/{x}/{y}.png");
+          if (l) { try { map.removeLayer(l); } catch (_) {} l = null; labelTile = null; }
+        }
+      });
+    }
+    baseTile = t;
+    labelTile = l;
+  }
 
   const STATE = {
     res: 9,
@@ -636,7 +708,7 @@
 
   async function init() {
     map = L.map("sijoriMap", { zoomControl: true, preferCanvas: true }).setView([1.33, 103.85], 11);
-    baseTile = L.tileLayer(TILE_BASE.dark, { maxZoom: 19, attribution: "&copy; OpenStreetMap &copy; CARTO / Esri" }).addTo(map);
+    applyBasemap(STATE.basemap);
     hexLayer = new FineH3Layer().addTo(map);
 
     map.on("mousemove", e => {
@@ -708,9 +780,7 @@
     document.getElementById("basemapSelect").addEventListener("change", e => {
       STATE.basemap = e.target.value;
       document.documentElement.classList.toggle("light", STATE.basemap === "light");
-      map.removeLayer(baseTile);
-      baseTile = L.tileLayer(TILE_BASE[STATE.basemap], { maxZoom: 19 }).addTo(map);
-      baseTile.bringToBack();
+      applyBasemap(STATE.basemap);
     });
     document.getElementById("btnResetFilter").addEventListener("click", () => {
       STATE.regimeFilter = null;
