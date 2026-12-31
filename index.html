@@ -2420,6 +2420,7 @@
               <option value="ease" selected>4-Zone City Anatomy</option>
               <option value="morph">12 Universal Fabrics (M0–M11)</option>
               <option value="submorph">Hierarchical Subtypes (K = 12–60 Texture)</option>
+              <option value="sparse_height">Sparseness × Height (3×3 Bivariate)</option>
               <option value="far">Floor Area Ratio (FAR)</option>
               <option value="height">Mean Building Height (m)</option>
               <option value="bcr">Building Coverage Ratio (BCR %)</option>
@@ -2646,6 +2647,7 @@
               <div class="flex gap-1 text-[10px]">
                 <button type="button" onclick="window.setMorphDendroTab('m12')" data-mdtab="m12" class="mdtab-btn active px-2 py-1 rounded-md border border-[var(--border)] font-bold cursor-pointer">12 Canonical</button>
                 <button type="button" onclick="window.setMorphDendroTab('sub60')" data-mdtab="sub60" class="mdtab-btn px-2 py-1 rounded-md border border-[var(--border)] text-[var(--muted-foreground)] font-semibold cursor-pointer">60 Texture</button>
+                <button type="button" onclick="window.setMorphDendroTab('sh_scatter')" data-mdtab="sh_scatter" class="mdtab-btn px-2 py-1 rounded-md border border-[var(--border)] text-[var(--muted-foreground)] font-semibold cursor-pointer">H × Sparse</button>
                 <button type="button" onclick="window.clearActiveFilters()" class="px-2 py-1 rounded-md bg-[var(--card)] hover:border-blue-500 border border-[var(--border)] font-semibold cursor-pointer" title="Clear active branch filter">↺</button>
               </div>
             </div>

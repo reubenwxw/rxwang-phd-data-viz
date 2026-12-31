@@ -27,6 +27,25 @@
     { id: 1, label: "Suburban / Cluster (21–23)", color: "#f59e0b" },
     { id: 0, label: "Rural Fringe (11–13)", color: "#10b981" }
   ];
+  // 3x3 Sparseness (100% - BCR) x Mean Height Bivariate Regimes
+  const SH_META = [
+    { id: 0, h: 0, s: 0, short: "Low & Compact", color: "#eab308", desc: "H < 4.5 m, BCR ≥ 12% (< 88% open)" },
+    { id: 1, h: 0, s: 1, short: "Low Suburb", color: "#d6b98c", desc: "H < 4.5 m, BCR 3–12% (88–97% open)" },
+    { id: 2, h: 0, s: 2, short: "Low & Sparse", color: "#22c55e", desc: "H < 4.5 m, BCR < 3% (> 97% open)" },
+    { id: 3, h: 1, s: 0, short: "Mid Compact", color: "#d9480f", desc: "H 4.5–9 m, BCR ≥ 12% (< 88% open)" },
+    { id: 4, h: 1, s: 1, short: "Mid Suburb", color: "#f97316", desc: "H 4.5–9 m, BCR 3–12% (88–97% open)" },
+    { id: 5, h: 1, s: 2, short: "Mid & Sparse", color: "#a78bfa", desc: "H 4.5–9 m, BCR < 3% (> 97% open)" },
+    { id: 6, h: 2, s: 0, short: "Tall & Compact", color: "#1e3a8a", desc: "H ≥ 9 m, BCR ≥ 12% (< 88% open)" },
+    { id: 7, h: 2, s: 1, short: "Tall Superblock", color: "#0284c7", desc: "H ≥ 9 m, BCR 3–12% (88–97% open)" },
+    { id: 8, h: 2, s: 2, short: "Tall & Sparse", color: "#7c3aed", desc: "H ≥ 9 m, BCR < 3% (> 97% open)" }
+  ];
+  function getShClass(cityObj, i) {
+    const h = cityObj.height10[i] / 10.0;
+    const bcr = cityObj.bcr1000[i] / 10.0; // percentage
+    const hBin = h >= 9.0 ? 2 : (h >= 4.5 ? 1 : 0);
+    const sBin = bcr < 3.0 ? 2 : (bcr < 12.0 ? 1 : 0);
+    return hBin * 3 + sBin;
+  }
   const TIER_COLORS = {
     "Alpha++": "#dc2626", "Alpha+": "#ea580c", "Alpha": "#f59e0b", "Alpha-": "#eab308",
     "Beta+": "#84cc16", "Beta": "#10b981", "Beta-": "#14b8a6",
@@ -66,6 +85,7 @@
       easeSet: null,  // Set<number> or null
       morphSet: null, // Set<number> or null
       subSet: null,   // Set<number> (0..59) or null
+      shSet: null,    // Set<number> (0..8) or null
       epochSet: null, // Set<number> or null
       smodSet: null,  // Set<number> or null
       minDist: 0,
@@ -111,14 +131,24 @@
       scaleNote: "Each Uber H3 Res 8 hexagon spans ~0.737 km² with 6 uniform 1-ring neighbours, eliminating the 19.8×–78.0× rural Voronoi plot ballooning observed in Chapter 4."
     },
     submorph: {
-      title: "Hierarchical Subtypes — Nested Texture Explorer (K = 12–60)",
-      badge: "Strictly Nested Ward Sub-Clustering • Exploratory Layer",
+      title: "Hierarchical Subtypes — Nested Sparseness & Height Texture (K = 12–60)",
+      badge: "34-D Joint Ward Sub-Clustering • Exploratory Layer",
       unit: "K = 12 to 60 Subtypes",
-      source: "Exact within-parent Ward clustering on 32-D Z_ortho (5.25M Rule-B hexes)",
-      formula: "s = argmin_{j ∈ children(m)} || z_ortho(v) − μ_j ||²  (K* = 12 frozen)",
-      whatItShows: "Slices downward inside each canonical M0–M11 morphotype using weighted Ward linkage to uncover internal texture inside large homogeneous blobs—recovering up to 41.2% of remaining within-M12 variance at K = 60 without altering the published K* = 12 typology.",
-      howToRead: "Drag the Dendrogram Cut Slider (K = 12 → 60) on the left legend or click any variance-gain bar in the Typology Studio's '60 Texture' tab. Sibling subtypes share their parent M0–M11 hue family so dense vs. sparse texture breaks stand out immediately.",
-      scaleNote: "Strictly nested: cutting at K = 12 reproduces the exact canonical M0–M11 map. Subtypes are designed for descriptive exploration and texture inspection."
+      source: "Within-parent Ward clustering on 32-D Z_ortho + weighted log₁ₚ(H) & log₁ₚ(BCR%) (W_HS = 1.50)",
+      formula: "s = argmin_{j ∈ children(m)} || [Z_norm, w·H_std, w·B_std] − μ_j ||²",
+      whatItShows: "Slices downward inside each frozen canonical M0–M11 morphotype with explicit emphasis on building height and ground sparseness (open unbuilt share = 100% − BCR), recovering ~72% of within-M12 height variance and ~74% of sparseness variance at K = 60 without altering K* = 12.",
+      howToRead: "Drag the Dendrogram Cut Slider (K = 12 → 60) on the left legend, click scree bars in '60 Texture', or switch to 'H × Sparse' to see all 60 subtypes plotted directly by height vs. open-ground sparseness. Pair with '3D Height: ON' to read both dimensions simultaneously.",
+      scaleNote: "Strictly nested: cutting at K = 12 reproduces the exact canonical M0–M11 map. Darkest shades inside each URA parent hue represent the tallest/densest subtypes."
+    },
+    sparse_height: {
+      title: "Sparseness × Mean Height (3×3 Bivariate Regimes)",
+      badge: "Direct Morphological Structure • Auto-3D Lens",
+      unit: "9 Regimes (H × Open %)",
+      source: "Measured H3 Res 8 mean building height (m) & ground coverage (BCR %)",
+      formula: "H ∈ {<4.5, 4.5–9, ≥9 m} × Open ∈ {<88%, 88–97%, >97%}",
+      whatItShows: "Directly contrasts vertical massing against horizontal sparseness (unbuilt open ground = 100% − BCR). Separates compact low-rise quarters (Yellow), tall & compact cores (Dark Blue), tower-in-park superblocks (Cerulean/Violet), and ultra-sparse rural fringes (Green).",
+      howToRead: "Click any cell in the 3×3 matrix legend on the left to isolate that exact Height × Sparseness regime. Switch to the 'H × Sparse' tab on the right to see where all 60 subtypes and your clicked hexagon sit.",
+      scaleNote: "Automatically engages 3D Height prism extrusion so both dimensions read effortlessly at once."
     },
     far: {
       title: "Floor Area Ratio (FAR)",
@@ -594,6 +624,9 @@
       }
       return INDEX.meta.morphotypes[cityObj.morph[i]]?.color || "#64748b";
     }
+    if (layer === "sparse_height") {
+      return SH_META[getShClass(cityObj, i)]?.color || "#64748b";
+    }
     if (layer === "epoch") {
       const ep = cityObj.epoch[i];
       if (ep === 0) return "#f59e0b";
@@ -1043,6 +1076,7 @@
       if (f.easeSet && (!c.easeZone || !f.easeSet.has(c.easeZone[i]))) ok = false;
       if (ok && f.morphSet && !f.morphSet.has(c.morph[i])) ok = false;
       if (ok && f.subSet && (!c.submorph || !f.subSet.has(c.submorph[i]))) ok = false;
+      if (ok && f.shSet && !f.shSet.has(getShClass(c, i))) ok = false;
       if (ok && f.epochSet && !f.epochSet.has(c.epoch[i])) ok = false;
       if (ok && f.smodSet && !f.smodSet.has(c.smod[i])) ok = false;
       if (ok && f.minDist > 0 && (c.dist10[i] / 10) < f.minDist) ok = false;
@@ -1067,7 +1101,7 @@
     }
 
     const anyFilter = !!(
-      f.easeSet || f.morphSet || f.subSet || f.epochSet || f.smodSet || f.minDist > 0 || f.maxDist < 106 ||
+      f.easeSet || f.morphSet || f.subSet || f.shSet || f.epochSet || f.smodSet || f.minDist > 0 || f.maxDist < 106 ||
       f.minFar > 0 || f.maxFar != null || f.minH > 0 || f.maxH != null ||
       f.minSlope > 0 || f.maxSlope != null || f.minContrast > 0
     );
@@ -1345,11 +1379,16 @@
       const byParent = Array.from({ length: 12 }, () => []);
       cut.groups.forEach(g => byParent[g.parent].push(g));
 
+      const sd = INDEX?.meta?.sub_dendrogram;
+      const r2Badge = (sd && sd.r2_logh_pct != null)
+        ? `<div class="flex items-center justify-between text-[9px] font-mono text-[var(--muted-foreground)]"><span>Within-M12 Variance (K=60):</span><span><strong class="text-amber-400">H ${sd.r2_logh_pct}%</strong> • <strong class="text-emerald-400">Open ${sd.r2_logbcr_pct}%</strong></span></div>`
+        : "";
       const ctrlHtml = `<div class="p-2 rounded-lg bg-[var(--muted-bg)] border border-[var(--border)] space-y-1.5">
         <div class="flex items-center justify-between gap-1.5 text-[10px]">
           <label for="rngDendroK" class="font-bold text-[var(--foreground)]">Dendrogram Cut</label>
           <span class="font-mono font-bold text-cyan-400">K = ${cut.k}/60 <span class="text-[var(--muted-foreground)]">(+${cut.cumR2.toFixed(1)}% ΔR²)</span></span>
         </div>
+        ${r2Badge}
         <input id="rngDendroK" type="range" min="12" max="60" step="1" value="${cut.k}" aria-valuetext="K equals ${cut.k} subtypes, ${cut.cumR2.toFixed(1)} percent within-M12 variance explained" oninput="window.setSubCutK(Number(this.value))" class="w-full accent-blue-500" />
         <div class="grid grid-cols-4 gap-1 text-[9.5px]">
           ${[[12,"12 Base"],[24,"24 Major"],[36,"36 Mid"],[60,"60 Full"]].map(([kv,lbl]) => `<button type="button" onclick="window.setSubCutK(${kv})" class="px-1 py-0.5 rounded border text-center cursor-pointer ${cut.k===kv ? "bg-blue-600 text-white border-blue-500 font-bold" : "bg-[var(--card)] border-[var(--border)] text-[var(--muted-foreground)] hover:border-blue-500"}">${lbl}</button>`).join("")}
@@ -1384,6 +1423,44 @@
       }).join("");
 
       box.innerHTML = ctrlHtml + `<div class="max-h-64 overflow-y-auto pr-0.5 space-y-0.5">${groupsHtml}</div>`;
+      return;
+    }
+
+    if (layer === "sparse_height") {
+      const counts = new Int32Array(9);
+      if (c) {
+        for (let i = 0; i < c.n; i++) counts[getShClass(c, i)]++;
+      }
+      const rows = [
+        { lbl: "Tall ≥9m", ids: [6, 7, 8] },
+        { lbl: "Mid 4.5–9", ids: [3, 4, 5] },
+        { lbl: "Low <4.5m", ids: [0, 1, 2] }
+      ];
+      box.innerHTML = `<div class="p-2 rounded-lg bg-[var(--muted-bg)] border border-[var(--border)] space-y-1.5">
+        <div class="flex items-center justify-between text-[9.5px] font-mono text-[var(--muted-foreground)]">
+          <span>↑ Height</span>
+          <span>Sparseness (Open %) →</span>
+        </div>
+        <div class="grid grid-cols-[54px_1fr_1fr_1fr] gap-1 items-center text-[9px]">
+          <span></span>
+          <span class="text-center font-mono text-[var(--muted-foreground)]">Compact<br/>≥12% BCR</span>
+          <span class="text-center font-mono text-[var(--muted-foreground)]">Mod<br/>3–12%</span>
+          <span class="text-center font-mono text-[var(--muted-foreground)]">Sparse<br/>&lt;3% BCR</span>
+          ${rows.map(r => `<span class="font-mono text-[var(--muted-foreground)] leading-tight">${r.lbl}</span>` +
+            r.ids.map(id => {
+              const sm = SH_META[id];
+              const act = !STATE.filters.shSet || STATE.filters.shSet.has(id);
+              const pct = c ? `${((counts[id] / c.n) * 100).toFixed(1)}%` : sm.short.split(" ")[0];
+              const darkText = id === 0 || id === 1 || id === 2 || id === 5;
+              return `<button type="button" onclick="window.toggleCatFilter('shSet', ${id})" title="${esc(sm.short)}: ${esc(sm.desc)}" class="p-1.5 rounded border text-center cursor-pointer transition ${act ? "border-white/30 hover:scale-[1.03]" : "opacity-25 border-transparent"}" style="background:${sm.color};color:${darkText ? "#0f172a" : "#ffffff"}">
+                <div class="font-bold leading-none truncate">${esc(sm.short.split(" ")[0])}</div>
+                <div class="font-mono text-[8.5px] mt-0.5 leading-none opacity-90">${pct}</div>
+              </button>`;
+            }).join("")
+          ).join("")}
+        </div>
+        <div class="text-[9.5px] text-[var(--muted-foreground)] leading-snug">Click any cell to isolate that Height × Sparseness regime on the map.</div>
+      </div>`;
       return;
     }
 
@@ -1570,7 +1647,10 @@
     if (layer === "height" && !STATE.extrude3D && !STATE.extrude3DManualOff) {
       window.toggle3DExtrusion(true);
     }
-    if (layer === "submorph" && STATE.morphDendroTab !== "sub60") {
+    if (layer === "sparse_height") {
+      if (!STATE.extrude3D && !STATE.extrude3DManualOff) window.toggle3DExtrusion(true);
+      STATE.morphDendroTab = "sh_scatter";
+    } else if (layer === "submorph" && STATE.morphDendroTab !== "sub60") {
       STATE.morphDendroTab = "sub60";
     } else if (layer === "morph" && STATE.morphDendroTab !== "m12") {
       STATE.morphDendroTab = "m12";
@@ -1619,7 +1699,7 @@
     STATE.anomalyMode = "none";
     STATE.cladeFilter = null;
     STATE.filters = {
-      easeSet: null, morphSet: null, subSet: null, epochSet: null, smodSet: null,
+      easeSet: null, morphSet: null, subSet: null, shSet: null, epochSet: null, smodSet: null,
       minDist: 0, maxDist: 106, minFar: 0, maxFar: null,
       minH: 0, maxH: null, minSlope: 0, maxSlope: null, minContrast: 0
     };
@@ -1754,6 +1834,8 @@
     const existingNote = STATE.notes[h3Id] || { tag: "Local Context", text: "" };
 
     const ez = cityObj.easeZone ? EASE_META[cityObj.easeZone[idx]] : null;
+    const shMeta = SH_META[getShClass(cityObj, idx)];
+    const openPct = Math.max(0, 100 - bcr);
     const subId = (cityObj.submorph && INDEX.meta.submorphotypes) ? cityObj.submorph[idx] : -1;
     const subMeta = subId >= 0 ? INDEX.meta.submorphotypes[subId] : null;
     document.getElementById("hpH3Id").textContent = `H3 Res 8: ${h3Id} (${dist.toFixed(1)} km from CBD)`;
@@ -1761,6 +1843,7 @@
 
     document.getElementById("hpBody").innerHTML = `
       <div class="flex flex-wrap gap-1.5">
+        ${shMeta ? `<div class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[10px] font-bold border border-[var(--border)] bg-[var(--card)]"><span class="w-2 h-2 rounded-sm" style="background:${shMeta.color}"></span>${esc(shMeta.short)}</div>` : ""}
         ${ez ? `<div class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[10px] font-bold border border-[var(--border)] bg-[var(--card)]"><span class="w-2 h-2 rounded-full" style="background:${ez.color}"></span>${esc(ez.label)}</div>` : ""}
         ${subMeta ? `<div class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[10px] font-bold border border-cyan-500/40 bg-[var(--card)]"><span class="w-2 h-2 rounded-sm" style="background:${subMeta.color}"></span>${esc(subMeta.code)}: ${esc(subMeta.label)} <span class="font-mono text-[9px] text-[var(--muted-foreground)]">(${subMeta.parent_share}% of ${esc(mMeta.id)})</span></div>` : ""}
       </div>
@@ -1778,7 +1861,7 @@
 
       <div class="grid grid-cols-3 gap-1.5 font-mono text-[11px]">
         <div class="p-1.5 rounded-lg bg-[var(--muted-bg)] border border-[var(--border)]"><div class="text-[9px] text-[var(--muted-foreground)]">Mean Height</div><div class="font-bold">${h.toFixed(1)} m</div></div>
-        <div class="p-1.5 rounded-lg bg-[var(--muted-bg)] border border-[var(--border)]"><div class="text-[9px] text-[var(--muted-foreground)]">Coverage</div><div class="font-bold">${bcr.toFixed(1)}%</div></div>
+        <div class="p-1.5 rounded-lg bg-[var(--muted-bg)] border border-[var(--border)]"><div class="text-[9px] text-[var(--muted-foreground)]">Open / Sparseness</div><div class="font-bold">${openPct.toFixed(1)}% <span class="text-[8.5px] font-normal text-[var(--muted-foreground)]">(${bcr.toFixed(1)}%)</span></div></div>
         <div class="p-1.5 rounded-lg bg-[var(--muted-bg)] border border-[var(--border)]"><div class="text-[9px] text-[var(--muted-foreground)]">Buildings</div><div class="font-bold">${bldgs.toLocaleString()}</div></div>
         <div class="p-1.5 rounded-lg bg-[var(--muted-bg)] border border-[var(--border)]"><div class="text-[9px] text-[var(--muted-foreground)]">Slope</div><div class="font-bold">${slope.toFixed(1)}°</div></div>
         <div class="p-1.5 rounded-lg bg-[var(--muted-bg)] border border-[var(--border)]"><div class="text-[9px] text-[var(--muted-foreground)]">Streets</div><div class="font-bold">${st.toFixed(1)} km/km²</div></div>
@@ -2255,7 +2338,7 @@
       telemetryHtml = `<div class="p-2 rounded-xl bg-[var(--card)] border border-[var(--border)] text-[10px] text-[var(--muted-foreground)]">
         <strong>World Mode:</strong> Click any of the 335 city markers to stream its H3 Res 8 hexagons and compute live layer percentiles.
       </div>`;
-    } else if (STATE.layer === "ease" || STATE.layer === "morph" || STATE.layer === "submorph" || STATE.layer === "epoch" || STATE.layer === "smod") {
+    } else if (STATE.layer === "ease" || STATE.layer === "morph" || STATE.layer === "submorph" || STATE.layer === "sparse_height" || STATE.layer === "epoch" || STATE.layer === "smod") {
       const cut = STATE.layer === "submorph" ? getSubCutState(STATE.subCutK) : null;
       const counts = new Map();
       let total = 0;
@@ -2264,7 +2347,8 @@
         const k = STATE.layer === "ease" ? (c.easeZone ? c.easeZone[i] : 2)
           : (STATE.layer === "morph" ? c.morph[i]
           : (STATE.layer === "submorph" ? ((c.submorph && cut) ? cut.leafToGroup[c.submorph[i]] : c.morph[i])
-          : (STATE.layer === "epoch" ? c.epoch[i] : c.smod[i])));
+          : (STATE.layer === "sparse_height" ? getShClass(c, i)
+          : (STATE.layer === "epoch" ? c.epoch[i] : c.smod[i]))));
         counts.set(k, (counts.get(k) || 0) + 1);
         total++;
       }
@@ -2273,6 +2357,7 @@
         if (STATE.layer === "ease") return EASE_META[k]?.short || "Zone";
         if (STATE.layer === "morph") return `M${k}: ${INDEX?.meta?.morphotypes?.[k]?.label?.split(" ").slice(0, 3).join(" ") || ""}`;
         if (STATE.layer === "submorph") return cut?.groups?.[k] ? `${cut.groups[k].code}: ${cut.groups[k].label}` : `M${k}`;
+        if (STATE.layer === "sparse_height") return SH_META[k]?.short || "Regime";
         if (STATE.layer === "epoch") return EPOCH_META.find(e => e.id === k)?.label || "N/A";
         return SMOD_META.find(s => s.id === k)?.label || "N/A";
       };
@@ -2280,6 +2365,7 @@
         if (STATE.layer === "ease") return EASE_META[k]?.color || "#64748b";
         if (STATE.layer === "morph") return INDEX?.meta?.morphotypes?.[k]?.color || "#64748b";
         if (STATE.layer === "submorph") return cut?.groups?.[k]?.color || "#64748b";
+        if (STATE.layer === "sparse_height") return SH_META[k]?.color || "#64748b";
         if (STATE.layer === "epoch") return EPOCH_META.find(e => e.id === k)?.color || "#64748b";
         return SMOD_META.find(s => s.id === k)?.color || "#64748b";
       };
@@ -2331,6 +2417,87 @@
       b.classList.toggle("active", act);
       b.classList.toggle("text-[var(--muted-foreground)]", !act);
     });
+
+    if (STATE.morphDendroTab === "sh_scatter" && INDEX.meta.submorphotypes) {
+      const subs = INDEX.meta.submorphotypes;
+      const m12 = INDEX.meta.morphotypes;
+      const sd = INDEX.meta.sub_dendrogram;
+      const c = STATE.activeCity;
+      if (noteEl) {
+        const statsStr = (sd && sd.r2_logh_pct != null)
+          ? ` (K=60 recovers <strong>${sd.r2_logh_pct}%</strong> of H variance &amp; <strong>${sd.r2_logbcr_pct}%</strong> of sparseness variance)`
+          : "";
+        noteEl.innerHTML = `<strong>Height × Sparseness</strong> morphospace across all 60 nested subtypes (dots) and 12 canonical parents (rings)${statsStr}. Click any dot to isolate it.`;
+      }
+      const W = 430, H = 278, pL = 38, pR = 14, pT = 18, pB = 34;
+      const bMax = Math.log1p(25), bMin = Math.log1p(0.15);
+      const hMin = Math.log1p(0.6), hMax = Math.log1p(24);
+      // X inverted: Compact (high BCR) left -> Ultra-Sparse (low BCR) right
+      const xOfBcr = bcr => pL + ((bMax - Math.max(bMin, Math.min(bMax, Math.log1p(Math.max(0.05, bcr))))) / (bMax - bMin)) * (W - pL - pR);
+      const yOfH = h => (H - pB) - ((Math.max(hMin, Math.min(hMax, Math.log1p(Math.max(0.2, h)))) - hMin) / (hMax - hMin)) * (H - pT - pB);
+
+      const x12 = xOfBcr(12), x3 = xOfBcr(3);
+      const y9 = yOfH(9), y45 = yOfH(4.5);
+
+      let bgSvg = `<line x1="${x12.toFixed(1)}" y1="${pT}" x2="${x12.toFixed(1)}" y2="${H - pB}" stroke="#475569" stroke-dasharray="3,2" stroke-width="0.9"/>
+        <line x1="${x3.toFixed(1)}" y1="${pT}" x2="${x3.toFixed(1)}" y2="${H - pB}" stroke="#475569" stroke-dasharray="3,2" stroke-width="0.9"/>
+        <line x1="${pL}" y1="${y9.toFixed(1)}" x2="${W - pR}" y2="${y9.toFixed(1)}" stroke="#475569" stroke-dasharray="3,2" stroke-width="0.9"/>
+        <line x1="${pL}" y1="${y45.toFixed(1)}" x2="${W - pR}" y2="${y45.toFixed(1)}" stroke="#475569" stroke-dasharray="3,2" stroke-width="0.9"/>
+        <text x="${pL + 4}" y="${pT + 9}" fill="#64748b" font-size="7.5" font-weight="bold">Tall &amp; Compact</text>
+        <text x="${W - pR - 4}" y="${pT + 9}" text-anchor="end" fill="#64748b" font-size="7.5" font-weight="bold">Tall &amp; Sparse</text>
+        <text x="${pL + 4}" y="${H - pB - 4}" fill="#64748b" font-size="7.5" font-weight="bold">Low &amp; Compact</text>
+        <text x="${W - pR - 4}" y="${H - pB - 4}" text-anchor="end" fill="#64748b" font-size="7.5" font-weight="bold">Low &amp; Sparse</text>`;
+
+      let axesSvg = [2, 5, 10, 20].map(hv => {
+        const y = yOfH(hv);
+        return `<text x="${pL - 5}" y="${(y + 3).toFixed(1)}" text-anchor="end" fill="#94a3b8" font-size="8" font-family="monospace">${hv}m</text>`;
+      }).join("") + [[20, "20%"], [12, "12%"], [3, "3%"], [1, "1%"], [0.3, "0.3%"]].map(([bv, lbl]) => {
+        const x = xOfBcr(bv);
+        return `<text x="${x.toFixed(1)}" y="${H - pB + 11}" text-anchor="middle" fill="#94a3b8" font-size="7.8" font-family="monospace">${lbl}</text>`;
+      }).join("") +
+      `<text x="${((pL + W - pR) / 2).toFixed(1)}" y="${H - 5}" text-anchor="middle" fill="#cbd5e1" font-size="8.5" font-weight="bold">Compact (High BCR)  ←  Ground Sparseness  →  Ultra-Sparse (Open Ground)</text>` +
+      `<text x="10" y="${((pT + H - pB) / 2).toFixed(1)}" text-anchor="middle" fill="#cbd5e1" font-size="8.5" font-weight="bold" transform="rotate(-90 10 ${((pT + H - pB) / 2).toFixed(1)})">Mean Height (m)</text>`;
+
+      const activeIdx = STATE.selectedIdxA >= 0 ? STATE.selectedIdxA : STATE.hoverIdxA;
+      const activeSub = (c && c.submorph && activeIdx >= 0) ? c.submorph[activeIdx] : -1;
+
+      const subDots = subs.map(s => {
+        const cx = xOfBcr(s.bcr), cy = yOfH(s.h);
+        const r = Math.max(3.2, Math.min(8.2, 2.5 + Math.sqrt(Math.max(0.2, s.share)) * 1.9));
+        const inF = !STATE.filters.subSet || STATE.filters.subSet.has(s.idx);
+        const isPin = s.idx === activeSub;
+        const openP = s.sparseness ?? (100 - s.bcr).toFixed(1);
+        return `<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="${r.toFixed(1)}" fill="${s.color}" opacity="${inF ? 0.88 : 0.18}" stroke="${isPin ? "#facc15" : "rgba(15,23,42,0.7)"}" stroke-width="${isPin ? 2.2 : 0.8}" class="cursor-pointer" onclick="window.toggleSubGroupFilter('${s.idx}')">
+          <title>${esc(s.code)}: ${esc(s.label)} — H ${s.h}m • Open ${openP}% (BCR ${s.bcr}%) • FAR ${s.far}</title>
+        </circle>`;
+      }).join("");
+
+      const parRings = m12.map(m => {
+        const cx = xOfBcr(m.bcr), cy = yOfH(m.h);
+        const inF = !STATE.filters.morphSet || STATE.filters.morphSet.has(m.idx);
+        return `<g opacity="${inF ? 1 : 0.25}" class="cursor-pointer" onclick="window.toggleMorphFilter(${m.idx})">
+          <title>${esc(m.id)}: ${esc(m.label)} — H ${m.h}m • BCR ${m.bcr}%</title>
+          <circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="7.5" fill="none" stroke="${m.color}" stroke-width="1.8"/>
+          <text x="${(cx + 8.5).toFixed(1)}" y="${(cy + 3).toFixed(1)}" fill="#e2e8f0" font-size="8" font-weight="900" font-family="monospace">${esc(m.id)}</text>
+        </g>`;
+      }).join("");
+
+      let pinSvg = "";
+      if (c && activeIdx >= 0) {
+        const hx = xOfBcr(c.bcr1000[activeIdx] / 10.0);
+        const hy = yOfH(c.height10[activeIdx] / 10.0);
+        pinSvg = `<g pointer-events="none">
+          <line x1="${hx.toFixed(1)}" y1="${pT}" x2="${hx.toFixed(1)}" y2="${H - pB}" stroke="#facc15" stroke-width="0.9" stroke-dasharray="2,2" opacity="0.8"/>
+          <line x1="${pL}" y1="${hy.toFixed(1)}" x2="${W - pR}" y2="${hy.toFixed(1)}" stroke="#facc15" stroke-width="0.9" stroke-dasharray="2,2" opacity="0.8"/>
+          <circle cx="${hx.toFixed(1)}" cy="${hy.toFixed(1)}" r="5.5" fill="#facc15" stroke="#0f172a" stroke-width="1.5"/>
+        </g>`;
+      }
+
+      box.innerHTML = `<svg viewBox="0 0 ${W} ${H}" class="w-full h-auto select-none rounded bg-[var(--card)] border border-[var(--border)]">
+        ${bgSvg}${subDots}${parRings}${pinSvg}${axesSvg}
+      </svg>`;
+      return;
+    }
 
     if (STATE.morphDendroTab === "sub60" && INDEX.meta.sub_dendrogram && INDEX.meta.submorphotypes) {
       const sd = INDEX.meta.sub_dendrogram;
