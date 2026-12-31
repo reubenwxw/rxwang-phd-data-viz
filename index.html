@@ -113,7 +113,7 @@
     #workspaceAtlas[data-tier="guided"] .tier-analyst,
     #workspaceAtlas[data-tier="guided"] .tier-researcher { display: none !important; }
     #workspaceAtlas[data-tier="analyst"] .tier-researcher { display: none !important; }
-    .tier-btn.active, .preset-btn.active, .layer-btn.active, .anom-btn.active, .base-btn.active, .dendro-tab.active {
+    .tier-btn.active, .preset-btn.active, .layer-btn.active, .anom-btn.active, .base-btn.active, .dendro-tab.active, .mdtab-btn.active {
       background-color: #2563eb;
       color: #ffffff;
       border-color: #3b82f6;
@@ -2419,6 +2419,7 @@
             <select id="layerSelect" onchange="window.setHexLayer(this.value)" class="w-full px-2.5 py-1.5 rounded-md bg-[var(--muted-bg)] border border-[var(--border)] text-xs font-semibold">
               <option value="ease" selected>4-Zone City Anatomy</option>
               <option value="morph">12 Universal Fabrics (M0–M11)</option>
+              <option value="submorph">Hierarchical Subtypes (K = 12–60 Texture)</option>
               <option value="far">Floor Area Ratio (FAR)</option>
               <option value="height">Mean Building Height (m)</option>
               <option value="bcr">Building Coverage Ratio (BCR %)</option>
@@ -2586,7 +2587,7 @@
         <div class="px-3.5 py-2.5 border-b border-[var(--border)] bg-[var(--muted-bg)] flex items-center justify-between gap-2 shrink-0">
           <div class="min-w-0">
             <div class="text-[10px] font-mono font-bold uppercase tracking-wider text-emerald-400">H3 Explainer &amp; Typology Studio</div>
-            <div id="rightStudioSubtitle" class="text-xs font-black text-[var(--foreground)] truncate">335 Global Cities • K=12 Fabrics • C1–C6 Ward Trees</div>
+            <div id="rightStudioSubtitle" class="text-xs font-black text-[var(--foreground)] truncate">335 Global Cities • K=12 Fabrics • K=60 Subtypes • C1–C6 Trees</div>
           </div>
           <button type="button" onclick="window.toggleRightStudio()" aria-label="Collapse Right Studio" class="px-2 py-1 rounded-lg bg-[var(--card)] hover:bg-[var(--card-hover)] border border-[var(--border)] text-[11px] font-bold cursor-pointer">✕</button>
         </div>
@@ -2623,22 +2624,26 @@
             <div class="text-[11px] text-[var(--muted-foreground)]">Loading H3 layer guide…</div>
           </section>
 
-          <!-- Module 2: Universal Morphotype Hierarchy Dendrogram (M0-M11) -->
+          <!-- Module 2: Universal Morphotype Hierarchy Dendrogram (M0-M11 & K=12-60 Subtypes) -->
           <section id="morphDendroSection" aria-label="Morphotype Hierarchy Dendrogram" class="rounded-2xl bg-[var(--muted-bg)] border border-[var(--border)] p-3.5 space-y-2.5">
-            <div class="flex items-center justify-between gap-2">
+            <div class="flex flex-wrap items-center justify-between gap-2">
               <div>
                 <span class="text-[10px] font-mono font-bold uppercase tracking-wider text-blue-400">Neighbourhood Typology • Ch. 5 §5.4</span>
-                <h2 class="text-xs sm:text-sm font-black text-[var(--foreground)]">Universal Morphotype Dendrogram (M0–M11)</h2>
+                <h2 class="text-xs sm:text-sm font-black text-[var(--foreground)]">Morphotype &amp; Subtype Dendrogram</h2>
               </div>
-              <button type="button" onclick="window.clearActiveFilters()" class="px-2 py-0.5 rounded-md bg-[var(--card)] hover:border-blue-500 border border-[var(--border)] text-[10px] font-semibold cursor-pointer">↺ All 12</button>
+              <div class="flex gap-1 text-[10px]">
+                <button type="button" onclick="window.setMorphDendroTab('m12')" data-mdtab="m12" class="mdtab-btn active px-2 py-1 rounded-md border border-[var(--border)] font-bold cursor-pointer">12 Canonical</button>
+                <button type="button" onclick="window.setMorphDendroTab('sub60')" data-mdtab="sub60" class="mdtab-btn px-2 py-1 rounded-md border border-[var(--border)] text-[var(--muted-foreground)] font-semibold cursor-pointer">60 Texture</button>
+                <button type="button" onclick="window.clearActiveFilters()" class="px-2 py-1 rounded-md bg-[var(--card)] hover:border-blue-500 border border-[var(--border)] font-semibold cursor-pointer" title="Clear active branch filter">↺</button>
+              </div>
             </div>
-            <p class="text-[10px] text-[var(--muted-foreground)] leading-snug">
+            <p id="morphDendroNote" class="text-[10px] text-[var(--muted-foreground)] leading-snug">
               Ward hierarchy across the 12 universal built fabrics (<code>r = 0.616</code>, Fig. 5.7). Click any <strong>leaf</strong> or <strong>internal merge dot</strong> to isolate that morphological branch on the H3 map.
             </p>
             <div id="rightMorphDendro" class="w-full overflow-x-auto"></div>
           </section>
 
-          <!-- Module 3: Whole-City Urban Typology Dendrogram (C1-C8 / 12-City Siblings) -->
+          <!-- Module 3: Whole-City Urban Typology Dendrogram (C1-C6 / 12-City Siblings) -->
           <section id="cityDendroSection" aria-label="Whole-City Urban Typology Dendrogram" class="rounded-2xl bg-[var(--muted-bg)] border border-[var(--border)] p-3.5 space-y-2.5">
             <div class="flex flex-wrap items-center justify-between gap-2">
               <div>

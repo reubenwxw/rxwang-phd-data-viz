@@ -53,12 +53,15 @@
     compareMode: false,
     compareCity: null, // decoded city object for Map B
     layer: "ease",
+    subCutK: 24,
+    morphDendroTab: "m12", // "m12" | "sub60"
     preset: "all",
     opacity: 0.78,
     anomalyMode: "none",
     filters: {
       easeSet: null,  // Set<number> or null
       morphSet: null, // Set<number> or null
+      subSet: null,   // Set<number> (0..59) or null
       epochSet: null, // Set<number> or null
       smodSet: null,  // Set<number> or null
       minDist: 0,
@@ -102,6 +105,16 @@
       whatItShows: "Partitions all 6.99M built neighbourhoods worldwide into 12 shared morphological types—ranging from hyper-vertical CBD cores (M0) and dense gridded inner cities (M1) to low-coverage roadside ribbons (M8) and sparse agricultural fringes (M11)—after removing bare-earth terrain leakage.",
       howToRead: "Click any leaf or branch dot in the Morphotype Dendrogram below to isolate specific fabrics on the map. Compare how European hubs anchor on M1/M4 while Mainland Chinese cities concentrate in M2/M5 superblocks.",
       scaleNote: "Each Uber H3 Res 8 hexagon spans ~0.737 km² with 6 uniform 1-ring neighbours, eliminating the 19.8×–78.0× rural Voronoi plot ballooning observed in Chapter 4."
+    },
+    submorph: {
+      title: "Hierarchical Subtypes — Nested Texture Explorer (K = 12–60)",
+      badge: "Strictly Nested Ward Sub-Clustering • Exploratory Layer",
+      unit: "K = 12 to 60 Subtypes",
+      source: "Exact within-parent Ward clustering on 32-D Z_ortho (5.25M Rule-B hexes)",
+      formula: "s = argmin_{j ∈ children(m)} || z_ortho(v) − μ_j ||²  (K* = 12 frozen)",
+      whatItShows: "Slices downward inside each canonical M0–M11 morphotype using weighted Ward linkage to uncover internal texture inside large homogeneous blobs—recovering up to 41.2% of remaining within-M12 variance at K = 60 without altering the published K* = 12 typology.",
+      howToRead: "Drag the Dendrogram Cut Slider (K = 12 → 60) on the left legend or click any variance-gain bar in the Typology Studio's '60 Texture' tab. Sibling subtypes share their parent M0–M11 hue family so dense vs. sparse texture breaks stand out immediately.",
+      scaleNote: "Strictly nested: cutting at K = 12 reproduces the exact canonical M0–M11 map. Subtypes are designed for descriptive exploration and texture inspection."
     },
     far: {
       title: "Floor Area Ratio (FAR)",
@@ -308,6 +321,7 @@
     const magic = String.fromCharCode(dv.getUint8(0), dv.getUint8(1), dv.getUint8(2), dv.getUint8(3));
     if (magic !== "GUA4") throw new Error(`Invalid binary magic ${magic} for ${rawName}`);
 
+    const version = dv.getUint16(4, true);
     const flags = dv.getUint16(6, true);
     const n = dv.getUint32(8, true);
     const cbdLat = dv.getFloat32(12, true);
@@ -334,6 +348,7 @@
     const orient1000 = takeU16();
     const contrast100 = takeU16();
     const bcount = takeU16();
+    const submorph = (version >= 2 && off + n <= buf.byteLength) ? takeU8() : null;
 
     // Build H3 boundaries -> WebMercator normalized coords + spatial lookup grid
     const polyMX = new Float32Array(n * 6);
@@ -409,7 +424,8 @@
     const obj = {
       meta, raw: rawName, n, flags, cbdLat, cbdLon,
       hasGhsl: (flags & 1) === 1,
-      h3Strings, morph, epoch, smod, easeZone,
+      version,
+      h3Strings, morph, submorph, epoch, smod, easeZone,
       dist10, far100, bcr1000, height10, dfar100, slope10, street10, orient1000, contrast100, bcount,
       polyMX, polyMY, polyLen, cenLat, cenLon,
       bounds: [[minLat, minLon], [maxLat, maxLon]],
@@ -455,6 +471,102 @@
   const LUT_TERRAIN = buildLut(RAMPS.terrain);
   const LUT_DIV = buildLut(RAMPS.diverging);
 
+  // ---------------------------------------------------------------------------
+  // Nested K = 12..60 Hierarchical Subtype Cut Cache (Strictly Inside M0–M11)
+  // ---------------------------------------------------------------------------
+  const SUB_CUT_CACHE = new Map();
+  let SUB_PARENT_COUNTS = null;
+
+  function getSubCutState(kRaw) {
+    const sd = INDEX?.meta?.sub_dendrogram;
+    const subs = INDEX?.meta?.submorphotypes;
+    if (!sd || !subs || !subs.length) return null;
+    const k = Math.max(12, Math.min(sd.n_leaves || 60, Math.round(kRaw || 24)));
+    if (SUB_CUT_CACHE.has(k)) return SUB_CUT_CACHE.get(k);
+
+    const nLeaves = sd.n_leaves || subs.length;
+    if (!SUB_PARENT_COUNTS) {
+      SUB_PARENT_COUNTS = new Int32Array(12);
+      subs.forEach(s => { SUB_PARENT_COUNTS[s.parent]++; });
+    }
+
+    // Start with singleton leaf clusters 0..59; apply the first (60 - k) within-parent merges
+    const clusters = new Map();
+    const activeIds = new Set();
+    for (let i = 0; i < nLeaves; i++) {
+      clusters.set(i, [i]);
+      activeIds.add(i);
+    }
+    const nMerges = nLeaves - k;
+    for (let step = 0; step < nMerges; step++) {
+      const row = sd.linkage[step];
+      const a = row[0], b = row[1];
+      const merged = (clusters.get(a) || []).concat(clusters.get(b) || []);
+      clusters.set(nLeaves + step, merged);
+      activeIds.delete(a);
+      activeIds.delete(b);
+      activeIds.add(nLeaves + step);
+    }
+
+    const leafToGroup = new Int16Array(nLeaves);
+    const groups = [];
+    let gid = 0;
+    const sortedClusters = Array.from(activeIds)
+      .map(id => clusters.get(id).slice().sort((a, b) => a - b))
+      .sort((a, b) => a[0] - b[0]);
+
+    sortedClusters.forEach(leaves => {
+      const pId = subs[leaves[0]].parent;
+      const pMeta = INDEX.meta.morphotypes[pId];
+      const isWholeParent = leaves.length === SUB_PARENT_COUNTS[pId];
+      let totShare = 0, wFar = 0, wH = 0, wStr = 0;
+      let domLeaf = subs[leaves[0]];
+      leaves.forEach(l => {
+        const s = subs[l];
+        const w = Math.max(0.001, s.share);
+        totShare += s.share;
+        wFar += s.far * w;
+        wH += s.h * w;
+        wStr += s.str * w;
+        if (s.share > domLeaf.share) domLeaf = s;
+        leafToGroup[l] = gid;
+      });
+      const wSum = Math.max(0.001, leaves.reduce((acc, l) => acc + Math.max(0.001, subs[l].share), 0));
+      let code, label, color, note;
+      if (isWholeParent) {
+        code = pMeta.id;
+        label = pMeta.label.split(" ").slice(0, 4).join(" ");
+        color = pMeta.color;
+        note = pMeta.note;
+      } else if (leaves.length === 1) {
+        code = subs[leaves[0]].code;
+        label = subs[leaves[0]].label;
+        color = subs[leaves[0]].color;
+        note = subs[leaves[0]].note;
+      } else {
+        const letters = leaves.map(l => subs[l].code.slice(String(pId).length + 1)).join("");
+        code = `M${pId}${letters}`;
+        label = `${domLeaf.label} (${leaves.length} merged)`;
+        color = domLeaf.color;
+        note = `Merged ${leaves.map(l => subs[l].code).join("+")} • Avg FAR ${(wFar / wSum).toFixed(3)} • H ${(wH / wSum).toFixed(1)}m • Streets ${(wStr / wSum).toFixed(2)}`;
+      }
+      groups.push({
+        id: gid, parent: pId, leaves, isWholeParent, code, label, color,
+        share: totShare, far: wFar / wSum, h: wH / wSum, str: wStr / wSum, note
+      });
+      gid++;
+    });
+
+    const dLow = nMerges > 0 ? sd.linkage[nMerges - 1][2] : 0;
+    const dHigh = nMerges < sd.linkage.length ? sd.linkage[nMerges][2] : sd.within_max_dist;
+    const cutDist = 0.5 * (dLow + dHigh);
+    const activeBreak = (k > 12 && sd.breaks) ? (sd.breaks.find(b => b.k === k) || null) : null;
+    const cumR2 = activeBreak ? activeBreak.cum_r2_pct : 0;
+    const out = { k, leafToGroup, groups, cutDist, activeBreak, cumR2 };
+    SUB_CUT_CACHE.set(k, out);
+    return out;
+  }
+
   function getHexFillColor(cityObj, i, layer) {
     if (layer === "ease") {
       const z = cityObj.easeZone ? cityObj.easeZone[i] : 2;
@@ -463,6 +575,15 @@
     if (layer === "morph") {
       const m = cityObj.morph[i];
       return INDEX.meta.morphotypes[m]?.color || "#64748b";
+    }
+    if (layer === "submorph") {
+      const sub = cityObj.submorph ? cityObj.submorph[i] : -1;
+      const cut = getSubCutState(STATE.subCutK);
+      if (sub >= 0 && cut) {
+        const g = cut.groups[cut.leafToGroup[sub]];
+        if (g) return g.color;
+      }
+      return INDEX.meta.morphotypes[cityObj.morph[i]]?.color || "#64748b";
     }
     if (layer === "epoch") {
       const ep = cityObj.epoch[i];
@@ -745,6 +866,7 @@
       let ok = true;
       if (f.easeSet && (!c.easeZone || !f.easeSet.has(c.easeZone[i]))) ok = false;
       if (ok && f.morphSet && !f.morphSet.has(c.morph[i])) ok = false;
+      if (ok && f.subSet && (!c.submorph || !f.subSet.has(c.submorph[i]))) ok = false;
       if (ok && f.epochSet && !f.epochSet.has(c.epoch[i])) ok = false;
       if (ok && f.smodSet && !f.smodSet.has(c.smod[i])) ok = false;
       if (ok && f.minDist > 0 && (c.dist10[i] / 10) < f.minDist) ok = false;
@@ -769,7 +891,7 @@
     }
 
     const anyFilter = !!(
-      f.easeSet || f.morphSet || f.epochSet || f.smodSet || f.minDist > 0 || f.maxDist < 106 ||
+      f.easeSet || f.morphSet || f.subSet || f.epochSet || f.smodSet || f.minDist > 0 || f.maxDist < 106 ||
       f.minFar > 0 || f.maxFar != null || f.minH > 0 || f.maxH != null ||
       f.minSlope > 0 || f.maxSlope != null || f.minContrast > 0
     );
@@ -1033,6 +1155,59 @@
       return;
     }
 
+    if (layer === "submorph") {
+      const cut = getSubCutState(STATE.subCutK);
+      if (!cut) { box.innerHTML = `<div class="text-[10px] text-[var(--muted-foreground)]">Subtype metadata unavailable.</div>`; return; }
+      const gCounts = new Int32Array(cut.groups.length);
+      if (c && c.submorph) {
+        for (let i = 0; i < c.n; i++) gCounts[cut.leafToGroup[c.submorph[i]]]++;
+      }
+      const brk = cut.activeBreak;
+      const byParent = Array.from({ length: 12 }, () => []);
+      cut.groups.forEach(g => byParent[g.parent].push(g));
+
+      const ctrlHtml = `<div class="p-2 rounded-lg bg-[var(--muted-bg)] border border-[var(--border)] space-y-1.5">
+        <div class="flex items-center justify-between gap-1.5 text-[10px]">
+          <label for="rngDendroK" class="font-bold text-[var(--foreground)]">Dendrogram Cut</label>
+          <span class="font-mono font-bold text-cyan-400">K = ${cut.k}/60 <span class="text-[var(--muted-foreground)]">(+${cut.cumR2.toFixed(1)}% ΔR²)</span></span>
+        </div>
+        <input id="rngDendroK" type="range" min="12" max="60" step="1" value="${cut.k}" aria-valuetext="K equals ${cut.k} subtypes, ${cut.cumR2.toFixed(1)} percent within-M12 variance explained" oninput="window.setSubCutK(Number(this.value))" class="w-full accent-blue-500" />
+        <div class="grid grid-cols-4 gap-1 text-[9.5px]">
+          ${[[12,"12 Base"],[24,"24 Major"],[36,"36 Mid"],[60,"60 Full"]].map(([kv,lbl]) => `<button type="button" onclick="window.setSubCutK(${kv})" class="px-1 py-0.5 rounded border text-center cursor-pointer ${cut.k===kv ? "bg-blue-600 text-white border-blue-500 font-bold" : "bg-[var(--card)] border-[var(--border)] text-[var(--muted-foreground)] hover:border-blue-500"}">${lbl}</button>`).join("")}
+        </div>
+        ${brk ? `<div class="p-1.5 rounded bg-[var(--card)] border border-[var(--border)] text-[9.5px] leading-snug">
+          <span class="font-bold text-amber-400">K=${brk.k} split:</span> <strong>${esc(brk.parent_code)}</strong> (+${brk.delta_r2_pct.toFixed(2)}% ΔR²) — <span class="font-mono">${esc(brk.contrast)}</span>
+        </div>` : `<div class="text-[9.5px] text-[var(--muted-foreground)]">Canonical K*=12 baseline. Slide right to break large blobs into nested texture subtypes.</div>`}
+      </div>`;
+
+      const groupsHtml = byParent.map((gs, pId) => {
+        const pMeta = INDEX.meta.morphotypes[pId];
+        const pCnt = c ? gs.reduce((a, g) => a + gCounts[g.id], 0) : 0;
+        if (c && pCnt === 0) return "";
+        const isSplit = gs.length > 1;
+        return `<div class="space-y-0.5 pt-1">
+          <button type="button" onclick="window.toggleMorphFilter(${pId})" class="w-full flex items-center justify-between text-[9.5px] px-1 text-[var(--muted-foreground)] hover:text-[var(--foreground)] cursor-pointer">
+            <span class="font-bold truncate"><span class="inline-block w-2 h-2 rounded-sm mr-1 align-middle" style="background:${pMeta.color}"></span>${esc(pMeta.id)}${isSplit ? ` (${gs.length} subtypes)` : `: ${esc(pMeta.label.split(" ").slice(0,3).join(" "))}`}</span>
+            <span class="font-mono shrink-0">${c ? `${((pCnt / c.n) * 100).toFixed(1)}%` : `${pMeta.share}%`}</span>
+          </button>
+          ${isSplit ? gs.map(g => {
+            const active = !STATE.filters.subSet || g.leaves.every(l => STATE.filters.subSet.has(l));
+            const pct = c ? `${((gCounts[g.id] / c.n) * 100).toFixed(1)}%` : `${g.share.toFixed(1)}%`;
+            return `<button type="button" onclick="window.toggleSubGroupFilter('${g.leaves.join(",")}')" title="${esc(g.note)}" class="w-full pl-3 pr-2 py-0.5 rounded border text-left flex items-center justify-between gap-1 text-[9.5px] cursor-pointer transition ${active ? "bg-[var(--muted-bg)] border-[var(--border)] hover:border-cyan-500" : "opacity-35 bg-[var(--muted-bg)] border-transparent"}">
+              <span class="flex items-center gap-1.5 min-w-0">
+                <span class="w-2.5 h-2.5 rounded-sm shrink-0 border border-black/20" style="background:${g.color}"></span>
+                <span class="truncate"><strong class="font-mono">${esc(g.code)}</strong> ${esc(g.label)}</span>
+              </span>
+              <span class="font-mono shrink-0 text-[var(--muted-foreground)]">${pct}</span>
+            </button>`;
+          }).join("") : ""}
+        </div>`;
+      }).join("");
+
+      box.innerHTML = ctrlHtml + `<div class="max-h-64 overflow-y-auto pr-0.5 space-y-0.5">${groupsHtml}</div>`;
+      return;
+    }
+
     if (layer === "epoch") {
       box.innerHTML = (!c || c.hasGhsl ? "" : `<div class="p-1.5 rounded bg-amber-500/10 border border-amber-500/30 text-[10px] text-amber-300">Merged corridor city: epoch data stored for 267 Rule B anchors.</div>`) +
         EPOCH_META.map(e => {
@@ -1112,20 +1287,72 @@
     if (mapA) mapA.invalidateSize();
   };
 
+  window.setSubCutK = function (k, switchLayer) {
+    const maxK = INDEX?.meta?.sub_dendrogram?.n_leaves || 60;
+    const clamped = Math.max(12, Math.min(maxK, Math.round(Number(k) || 24)));
+    STATE.subCutK = clamped;
+    if (switchLayer && STATE.layer !== "submorph") {
+      STATE.layer = "submorph";
+      const sel = document.getElementById("layerSelect");
+      if (sel) sel.value = "submorph";
+      updateDepthLadderButtons();
+    }
+    const rng = document.getElementById("rngDendroK");
+    if (rng && Number(rng.value) !== clamped) rng.value = String(clamped);
+    if (rng) {
+      const cut = getSubCutState(clamped);
+      rng.setAttribute("aria-valuetext", `K equals ${clamped} subtypes, ${cut ? cut.cumR2.toFixed(1) : 0} percent within-M12 variance explained`);
+    }
+    if (STATE.layer === "submorph") renderLayerLegend();
+    renderLayerExplainer();
+    renderMorphDendrogram();
+    if (hexLayerA) hexLayerA.redraw();
+    if (hexLayerB) hexLayerB.redraw();
+  };
+
+  window.toggleSubGroupFilter = function (leavesCsv) {
+    const ids = leavesCsv.split(",").map(Number);
+    const f = STATE.filters.subSet;
+    const exactSame = f && f.size === ids.length && ids.every(x => f.has(x));
+    STATE.filters.subSet = exactSame ? null : new Set(ids);
+    recomputeFilters();
+  };
+
+  window.setMorphDendroTab = function (tab) {
+    STATE.morphDendroTab = tab;
+    document.querySelectorAll(".mdtab-btn").forEach(b => {
+      const act = b.getAttribute("data-mdtab") === tab;
+      b.classList.toggle("active", act);
+      b.classList.toggle("text-[var(--muted-foreground)]", !act);
+    });
+    renderMorphDendrogram();
+  };
+
   window.setHexLayer = function (layer) {
     STATE.layer = layer;
     const sel = document.getElementById("layerSelect");
     if (sel && sel.value !== layer) sel.value = layer;
+    if (layer === "submorph" && STATE.morphDendroTab !== "sub60") {
+      STATE.morphDendroTab = "sub60";
+    } else if (layer === "morph" && STATE.morphDendroTab !== "m12") {
+      STATE.morphDendroTab = "m12";
+    }
+    document.querySelectorAll(".mdtab-btn").forEach(b => {
+      const act = b.getAttribute("data-mdtab") === STATE.morphDendroTab;
+      b.classList.toggle("active", act);
+      b.classList.toggle("text-[var(--muted-foreground)]", !act);
+    });
     updateDepthLadderButtons();
     renderLayerLegend();
     renderLayerExplainer();
+    renderMorphDendrogram();
     if (STATE.distOpen) renderLinkedDistributions();
     if (hexLayerA) hexLayerA.redraw();
     if (hexLayerB) hexLayerB.redraw();
   };
 
   function updateDepthLadderButtons() {
-    const activeStage = STATE.layer === "ease" ? 1 : (STATE.layer === "morph" ? 2 : 3);
+    const activeStage = STATE.layer === "ease" ? 1 : ((STATE.layer === "morph" || STATE.layer === "submorph") ? 2 : 3);
     document.querySelectorAll(".depth-btn").forEach(b => {
       const st = Number(b.getAttribute("data-depth-btn"));
       const on = st === activeStage;
@@ -1154,7 +1381,7 @@
     STATE.anomalyMode = "none";
     STATE.cladeFilter = null;
     STATE.filters = {
-      easeSet: null, morphSet: null, epochSet: null, smodSet: null,
+      easeSet: null, morphSet: null, subSet: null, epochSet: null, smodSet: null,
       minDist: 0, maxDist: 106, minFar: 0, maxFar: null,
       minH: 0, maxH: null, minSlope: 0, maxSlope: null, minContrast: 0
     };
@@ -1289,12 +1516,18 @@
     const existingNote = STATE.notes[h3Id] || { tag: "Local Context", text: "" };
 
     const ez = cityObj.easeZone ? EASE_META[cityObj.easeZone[idx]] : null;
+    const subId = (cityObj.submorph && INDEX.meta.submorphotypes) ? cityObj.submorph[idx] : -1;
+    const subMeta = subId >= 0 ? INDEX.meta.submorphotypes[subId] : null;
     document.getElementById("hpH3Id").textContent = `H3 Res 8: ${h3Id} (${dist.toFixed(1)} km from CBD)`;
     document.getElementById("hpMorphTitle").innerHTML = `<span class="inline-block w-2.5 h-2.5 rounded-sm mr-1.5" style="background:${mMeta.color}"></span>${esc(mMeta.id)}: ${esc(mMeta.label)}`;
 
     document.getElementById("hpBody").innerHTML = `
-      ${ez ? `<div class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[10px] font-bold border border-[var(--border)] bg-[var(--card)]"><span class="w-2 h-2 rounded-full" style="background:${ez.color}"></span>Easy-Start Zone: ${esc(ez.label)}</div>` : ""}
+      <div class="flex flex-wrap gap-1.5">
+        ${ez ? `<div class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[10px] font-bold border border-[var(--border)] bg-[var(--card)]"><span class="w-2 h-2 rounded-full" style="background:${ez.color}"></span>${esc(ez.label)}</div>` : ""}
+        ${subMeta ? `<div class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[10px] font-bold border border-cyan-500/40 bg-[var(--card)]"><span class="w-2 h-2 rounded-sm" style="background:${subMeta.color}"></span>${esc(subMeta.code)}: ${esc(subMeta.label)} <span class="font-mono text-[9px] text-[var(--muted-foreground)]">(${subMeta.parent_share}% of ${esc(mMeta.id)})</span></div>` : ""}
+      </div>
       <p class="text-[11px] text-[var(--muted-foreground)] leading-snug">${esc(mMeta.note)}</p>
+      ${subMeta ? `<div class="p-2 rounded-lg bg-[var(--card)] border border-[var(--border)] text-[9.5px] leading-snug"><span class="font-bold text-cyan-400">Subtype texture (${esc(subMeta.code)}):</span> ${esc(subMeta.note)}</div>` : ""}
 
       <div class="p-2.5 rounded-xl bg-[var(--muted-bg)] border border-[var(--border)] space-y-1">
         <div class="text-[10px] font-bold uppercase tracking-wider text-cyan-400">Keim Terrain Decomposition (FAR)</div>
@@ -1606,11 +1839,15 @@
     const c = STATE.activeCity;
     if (!c) { alert("Select a city first."); return; }
     const mask = STATE.filteredMaskA;
-    const rows = ["h3_index,city,morphotype,dist_cbd_km,far,delta_far,bcr,height_m,slope_deg,street_km_km2,orient_entropy,boundary_contrast,buildings,epoch,smod"];
+    const subs = INDEX?.meta?.submorphotypes || [];
+    const rows = ["h3_index,city,morphotype,submorphotype,submorph_label,dist_cbd_km,far,delta_far,bcr,height_m,slope_deg,street_km_km2,orient_entropy,boundary_contrast,buildings,epoch,smod"];
     for (let i = 0; i < c.n; i++) {
       if (mask && !mask[i]) continue;
+      const sm = (c.submorph && subs[c.submorph[i]]) ? subs[c.submorph[i]] : null;
       rows.push([
         c.h3Strings[i], c.raw, `M${c.morph[i]}`,
+        sm ? sm.code : "",
+        sm ? `"${sm.label.replace(/"/g, '""')}"` : "",
         (c.dist10[i] / 10).toFixed(1),
         (c.far100[i] / 100).toFixed(2),
         (c.dfar100[i] / 100).toFixed(2),
@@ -1632,9 +1869,11 @@
     const c = STATE.activeCity;
     if (!c) { alert("Select a city first."); return; }
     const mask = STATE.filteredMaskA;
+    const subs = INDEX?.meta?.submorphotypes || [];
     const feats = [];
     for (let i = 0; i < c.n; i++) {
       if (mask && !mask[i]) continue;
+      const sm = (c.submorph && subs[c.submorph[i]]) ? subs[c.submorph[i]] : null;
       const bnd = h3.cellToBoundary(c.h3Strings[i], true); // [lon, lat] GeoJSON order
       if (bnd.length) bnd.push(bnd[0]);
       feats.push({
@@ -1643,6 +1882,8 @@
         properties: {
           h3: c.h3Strings[i],
           morphotype: `M${c.morph[i]}`,
+          submorphotype: sm ? sm.code : null,
+          submorph_label: sm ? sm.label : null,
           far: c.far100[i] / 100,
           delta_far: c.dfar100[i] / 100,
           height_m: c.height10[i] / 10,
@@ -1776,12 +2017,16 @@
       telemetryHtml = `<div class="p-2 rounded-xl bg-[var(--card)] border border-[var(--border)] text-[10px] text-[var(--muted-foreground)]">
         <strong>World Mode:</strong> Click any of the 335 city markers to stream its H3 Res 8 hexagons and compute live layer percentiles.
       </div>`;
-    } else if (STATE.layer === "ease" || STATE.layer === "morph" || STATE.layer === "epoch" || STATE.layer === "smod") {
+    } else if (STATE.layer === "ease" || STATE.layer === "morph" || STATE.layer === "submorph" || STATE.layer === "epoch" || STATE.layer === "smod") {
+      const cut = STATE.layer === "submorph" ? getSubCutState(STATE.subCutK) : null;
       const counts = new Map();
       let total = 0;
       for (let i = 0; i < c.n; i++) {
         if (mask && !mask[i]) continue;
-        const k = STATE.layer === "ease" ? (c.easeZone ? c.easeZone[i] : 2) : (STATE.layer === "morph" ? c.morph[i] : (STATE.layer === "epoch" ? c.epoch[i] : c.smod[i]));
+        const k = STATE.layer === "ease" ? (c.easeZone ? c.easeZone[i] : 2)
+          : (STATE.layer === "morph" ? c.morph[i]
+          : (STATE.layer === "submorph" ? ((c.submorph && cut) ? cut.leafToGroup[c.submorph[i]] : c.morph[i])
+          : (STATE.layer === "epoch" ? c.epoch[i] : c.smod[i])));
         counts.set(k, (counts.get(k) || 0) + 1);
         total++;
       }
@@ -1789,12 +2034,14 @@
       const labelOf = k => {
         if (STATE.layer === "ease") return EASE_META[k]?.short || "Zone";
         if (STATE.layer === "morph") return `M${k}: ${INDEX?.meta?.morphotypes?.[k]?.label?.split(" ").slice(0, 3).join(" ") || ""}`;
+        if (STATE.layer === "submorph") return cut?.groups?.[k] ? `${cut.groups[k].code}: ${cut.groups[k].label}` : `M${k}`;
         if (STATE.layer === "epoch") return EPOCH_META.find(e => e.id === k)?.label || "N/A";
         return SMOD_META.find(s => s.id === k)?.label || "N/A";
       };
       const colorOf = k => {
         if (STATE.layer === "ease") return EASE_META[k]?.color || "#64748b";
         if (STATE.layer === "morph") return INDEX?.meta?.morphotypes?.[k]?.color || "#64748b";
+        if (STATE.layer === "submorph") return cut?.groups?.[k]?.color || "#64748b";
         if (STATE.layer === "epoch") return EPOCH_META.find(e => e.id === k)?.color || "#64748b";
         return SMOD_META.find(s => s.id === k)?.color || "#64748b";
       };
@@ -1838,7 +2085,138 @@
 
   function renderMorphDendrogram() {
     const box = document.getElementById("rightMorphDendro");
+    const noteEl = document.getElementById("morphDendroNote");
     if (!box || !INDEX?.meta?.m12_dendrogram) return;
+
+    document.querySelectorAll(".mdtab-btn").forEach(b => {
+      const act = b.getAttribute("data-mdtab") === STATE.morphDendroTab;
+      b.classList.toggle("active", act);
+      b.classList.toggle("text-[var(--muted-foreground)]", !act);
+    });
+
+    if (STATE.morphDendroTab === "sub60" && INDEX.meta.sub_dendrogram && INDEX.meta.submorphotypes) {
+      const sd = INDEX.meta.sub_dendrogram;
+      const subs = INDEX.meta.submorphotypes;
+      const cut = getSubCutState(STATE.subCutK);
+      const layout = buildHorizontalDendrogramLayout(sd.linkage, sd.n_leaves);
+      const c = STATE.activeCity;
+      const mask = STATE.filteredMaskA;
+
+      if (noteEl) {
+        noteEl.innerHTML = `Nested <strong>K = ${cut.k}/60</strong> texture tree inside frozen <code>M0–M11</code> (+<strong>${cut.cumR2.toFixed(1)}%</strong> of remaining within-M12 variance). Click any <strong>scree bar</strong> to jump the cut, or any <strong>leaf/branch</strong> to isolate.`;
+      }
+
+      // 1. Compact clickable variance-gain scree (K = 13 -> 60)
+      const sW = 430, sH = 54, sL = 26, sR = 422, sT = 10, sB = 38;
+      const brks = sd.breaks || [];
+      const maxDr2 = Math.max(0.5, ...brks.map(b => b.delta_r2_pct));
+      const barStep = (sR - sL) / Math.max(1, brks.length);
+      let screeBars = "";
+      brks.forEach((b, bi) => {
+        const bx = sL + bi * barStep;
+        const bh = Math.max(1.5, (b.delta_r2_pct / maxDr2) * (sB - sT));
+        const isOn = b.k <= cut.k;
+        const isCur = b.k === cut.k;
+        const pCol = INDEX.meta.morphotypes[b.parent]?.color || "#3b82f6";
+        screeBars += `<rect x="${bx.toFixed(1)}" y="${(sB - bh).toFixed(1)}" width="${Math.max(2, barStep - 1.1).toFixed(1)}" height="${bh.toFixed(1)}" rx="1" fill="${isOn ? pCol : "#475569"}" opacity="${isCur ? 1 : (isOn ? 0.85 : 0.35)}" stroke="${isCur ? "#facc15" : "none"}" stroke-width="${isCur ? 1.2 : 0}" class="cursor-pointer" onclick="window.setSubCutK(${b.k}, true)">
+          <title>K=${b.k}: ${esc(b.parent_code)} splits (+${b.delta_r2_pct.toFixed(2)}% ΔR², cum ${b.cum_r2_pct.toFixed(1)}%) — ${esc(b.contrast)}</title>
+        </rect>`;
+      });
+      const cutXScree = sL + Math.max(0, cut.k - 12) * barStep;
+      const screeSvg = `<svg viewBox="0 0 ${sW} ${sH}" class="w-full h-auto select-none mb-1.5 rounded bg-[var(--card)] border border-[var(--border)]">
+        ${screeBars}
+        <line x1="${cutXScree.toFixed(1)}" y1="${sT - 4}" x2="${cutXScree.toFixed(1)}" y2="${sB + 1}" stroke="#22d3ee" stroke-width="1.3" stroke-dasharray="2.5,2"/>
+        <text x="${sL}" y="${sH - 4}" fill="#94a3b8" font-size="7.8" font-family="monospace">K=13</text>
+        <text x="${sR}" y="${sH - 4}" text-anchor="end" fill="#94a3b8" font-size="7.8" font-family="monospace">K=60 (+${sd.cum_r2_k60_pct}% ΔR²)</text>
+        <text x="${((sL+sR)/2).toFixed(1)}" y="${sH - 4}" text-anchor="middle" fill="#22d3ee" font-size="7.8" font-family="monospace">ΔR² by dendrogram break (click bar)</text>
+      </svg>`;
+
+      // 2. 60-leaf horizontal nested Ward dendrogram with active cut line & M12 boundary line
+      const shares = new Float64Array(sd.n_leaves);
+      if (c && c.submorph) {
+        let tot = 0;
+        const cnt = new Int32Array(sd.n_leaves);
+        for (let i = 0; i < c.n; i++) {
+          if (mask && !mask[i]) continue;
+          cnt[c.submorph[i]]++;
+          tot++;
+        }
+        for (let s = 0; s < sd.n_leaves; s++) shares[s] = tot ? (cnt[s] / tot) * 100.0 : 0.0;
+      } else {
+        for (let s = 0; s < sd.n_leaves; s++) shares[s] = Number(subs[s].share || 0);
+      }
+      const maxShare = Math.max(4, ...shares);
+
+      const W = 430, rowH = 13.5, padT = 14, padB = 20;
+      const H = padT + sd.n_leaves * rowH + padB;
+      const treeL = 8, treeR = 136, labelX = 142, barX = 342, barW = 52;
+      const xOfD = d => treeR - (d / layout.maxDist) * (treeR - treeL);
+      const yOfIdx = yIdx => padT + yIdx * rowH + rowH / 2;
+      const cutX = xOfD(cut.cutDist);
+      const m12LineD = sd.within_max_dist * 1.06;
+      const m12X = xOfD(m12LineD);
+
+      let lines = "";
+      let dots = "";
+      layout.internals.forEach(node => {
+        const x = xOfD(node.dist), xa = xOfD(node.da), xb = xOfD(node.db);
+        const ya = yOfIdx(node.ya), yb = yOfIdx(node.yb), ym = yOfIdx(node.y);
+        const isWithin = node.dist <= sd.within_max_dist + 0.01;
+        const bCsv = node.leaves.join(",");
+        const isBranchActive = STATE.filters.subSet &&
+          node.leaves.every(l => STATE.filters.subSet.has(l)) &&
+          STATE.filters.subSet.size === node.leaves.length;
+        const parentCol = isWithin ? (INDEX.meta.morphotypes[subs[node.leaves[0]].parent]?.color || "#64748b") : "#64748b";
+        const isSplitAboveCut = node.dist > cut.cutDist;
+        lines += `<path d="M${xa.toFixed(1)},${ya.toFixed(1)} H${x.toFixed(1)} V${yb.toFixed(1)} H${xb.toFixed(1)}" fill="none" stroke="${isBranchActive ? "#3b82f6" : (isSplitAboveCut ? parentCol : "#64748b")}" stroke-width="${isBranchActive ? 1.9 : (isSplitAboveCut ? 1.15 : 0.85)}" stroke-opacity="${isBranchActive ? 1 : (isSplitAboveCut ? 0.9 : 0.45)}"/>`;
+        if (isWithin) {
+          dots += `<circle cx="${x.toFixed(1)}" cy="${ym.toFixed(1)}" r="${isBranchActive ? 3.5 : 2.1}" fill="${isBranchActive ? "#3b82f6" : (isSplitAboveCut ? "#22d3ee" : "#94a3b8")}" class="cursor-pointer" onclick="window.toggleSubGroupFilter('${bCsv}')">
+            <title>Branch (${node.leaves.length} leaves): ${node.leaves.slice(0,6).map(l=>subs[l].code).join(", ")}${node.leaves.length>6?"…":""} — click to filter</title>
+          </circle>`;
+        }
+      });
+
+      const activeIdx = STATE.selectedIdxA >= 0 ? STATE.selectedIdxA : STATE.hoverIdxA;
+      const activeSub = (c && c.submorph && activeIdx >= 0) ? c.submorph[activeIdx] : -1;
+
+      let leavesSvg = "";
+      layout.orderedLeaves.forEach((sIdx, pos) => {
+        const s = subs[sIdx];
+        const g = cut.groups[cut.leafToGroup[sIdx]];
+        const pCol = INDEX.meta.morphotypes[s.parent]?.color || "#64748b";
+        const y = yOfIdx(pos);
+        const isInFilter = !STATE.filters.subSet || STATE.filters.subSet.has(sIdx);
+        const isPin = activeSub === sIdx;
+        const sh = shares[sIdx];
+        const bw = Math.max(1, (sh / maxShare) * barW);
+        leavesSvg += `<g data-sub-leaf="${sIdx}" class="cursor-pointer" opacity="${isInFilter ? 1 : 0.28}" onclick="window.toggleSubGroupFilter('${sIdx}')">
+          <title>${esc(s.code)}: ${esc(s.label)} (${sh.toFixed(1)}%) — ${esc(s.note)}</title>
+          <rect x="${labelX - 2}" y="${(y - rowH / 2 + 0.5).toFixed(1)}" width="${W - labelX}" height="${rowH - 1}" rx="2.5" fill="${isPin ? "rgba(250,204,21,0.22)" : "transparent"}" stroke="${isPin ? "#facc15" : "none"}" stroke-width="1"/>
+          <rect x="${labelX - 1}" y="${(y - 5).toFixed(1)}" width="2.6" height="10" rx="1" fill="${pCol}"/>
+          <rect x="${labelX + 3.5}" y="${(y - 4.2).toFixed(1)}" width="8" height="8.4" rx="1.5" fill="${g ? g.color : s.color}"/>
+          <text x="${labelX + 14.5}" y="${(y + 3).toFixed(1)}" fill="currentColor" font-size="8.3" font-weight="${isPin ? "900" : "600"}">${esc(s.code)} ${esc(s.label.slice(0, 22))}</text>
+          <rect x="${barX}" y="${(y - 3.5).toFixed(1)}" width="${barW}" height="7" rx="1.5" fill="rgba(148,163,184,0.14)"/>
+          <rect x="${barX}" y="${(y - 3.5).toFixed(1)}" width="${bw.toFixed(1)}" height="7" rx="1.5" fill="${g ? g.color : s.color}"/>
+          <text x="${W - 3}" y="${(y + 3).toFixed(1)}" text-anchor="end" fill="currentColor" font-size="7.8" font-family="monospace">${sh.toFixed(1)}%</text>
+        </g>`;
+      });
+
+      box.innerHTML = `${screeSvg}<div class="max-h-[420px] overflow-y-auto pr-0.5"><svg viewBox="0 0 ${W} ${H}" class="w-full h-auto select-none">
+        <line x1="${m12X.toFixed(1)}" y1="${padT - 8}" x2="${m12X.toFixed(1)}" y2="${H - padB + 2}" stroke="#f59e0b" stroke-width="1" stroke-dasharray="2,2" opacity="0.8"/>
+        <text x="${m12X.toFixed(1)}" y="${padT - 10}" text-anchor="middle" fill="#f59e0b" font-size="7" font-family="monospace">M12</text>
+        <line x1="${cutX.toFixed(1)}" y1="${padT - 8}" x2="${cutX.toFixed(1)}" y2="${H - padB + 2}" stroke="#22d3ee" stroke-width="1.4" stroke-dasharray="3,2"/>
+        <text x="${cutX.toFixed(1)}" y="${padT - 10}" text-anchor="middle" fill="#22d3ee" font-size="7.2" font-weight="bold" font-family="monospace">K=${cut.k}</text>
+        ${lines}${dots}${leavesSvg}
+        <text x="${treeL}" y="${H - 4}" fill="#94a3b8" font-size="7.8" font-family="monospace">Canonical</text>
+        <text x="${treeR}" y="${H - 4}" text-anchor="end" fill="#94a3b8" font-size="7.8" font-family="monospace">60 leaves</text>
+        <text x="${barX}" y="${H - 4}" fill="#94a3b8" font-size="7.8" font-family="monospace">${c ? "City %" : "Global %"}</text>
+      </svg></div>`;
+      return;
+    }
+
+    if (noteEl) {
+      noteEl.innerHTML = `Ward hierarchy across the 12 universal built fabrics (<code>r = 0.616</code>, Fig. 5.7). Click any <strong>leaf</strong> or <strong>internal merge dot</strong> to isolate that morphological branch on the H3 map.`;
+    }
     const md = INDEX.meta.m12_dendrogram;
     const layout = buildHorizontalDendrogramLayout(md.linkage, 12);
     const c = STATE.activeCity;
@@ -1921,12 +2299,21 @@
     const c = STATE.activeCity;
     const activeIdx = STATE.selectedIdxA >= 0 ? STATE.selectedIdxA : STATE.hoverIdxA;
     const activeMorph = (c && activeIdx >= 0) ? c.morph[activeIdx] : -1;
+    const activeSub = (c && c.submorph && activeIdx >= 0) ? c.submorph[activeIdx] : -1;
     document.querySelectorAll("[data-morph-leaf]").forEach(g => {
       const mIdx = Number(g.getAttribute("data-morph-leaf"));
       const rect = g.querySelector("rect");
       if (!rect) return;
       const isPin = mIdx === activeMorph;
       rect.setAttribute("fill", isPin ? "rgba(250,204,21,0.18)" : "transparent");
+      rect.setAttribute("stroke", isPin ? "#facc15" : "none");
+    });
+    document.querySelectorAll("[data-sub-leaf]").forEach(g => {
+      const sIdx = Number(g.getAttribute("data-sub-leaf"));
+      const rect = g.querySelector("rect");
+      if (!rect) return;
+      const isPin = sIdx === activeSub;
+      rect.setAttribute("fill", isPin ? "rgba(250,204,21,0.22)" : "transparent");
       rect.setAttribute("stroke", isPin ? "#facc15" : "none");
     });
   }
@@ -1936,13 +2323,14 @@
     if (!box || !INDEX) return;
 
     if (STATE.cityDendroTab === "clades") {
-      const cd = INDEX.meta.clade8_dendrogram;
+      const cd = INDEX.meta.clade6_dendrogram || INDEX.meta.clade8_dendrogram;
       if (!cd) return;
-      const layout = buildHorizontalDendrogramLayout(cd.linkage, 8);
+      const nClades = cd.clades.length;
+      const layout = buildHorizontalDendrogramLayout(cd.linkage, nClades);
       const activeClade = STATE.activeCity ? (STATE.activeCity.meta.clade ?? STATE.activeCity.meta.near_clade) : null;
 
       const W = 430, rowH = 28, padT = 10, padB = 22;
-      const H = padT + 8 * rowH + padB;
+      const H = padT + nClades * rowH + padB;
       const treeL = 8, treeR = 128, labelX = 134;
       const xOfD = d => treeR - (d / layout.maxDist) * (treeR - treeL);
       const yOfIdx = yIdx => padT + yIdx * rowH + rowH / 2;
@@ -2042,7 +2430,7 @@
     const sub = document.getElementById("rightStudioSubtitle");
     if (!box || !INDEX) return;
     if (!STATE.activeCity) {
-      if (sub) sub.textContent = "335 Global Cities • K=12 Fabrics • C1–C6 Ward Trees";
+      if (sub) sub.textContent = "335 Global Cities • K=12 Fabrics • K=60 Subtypes • C1–C6 Trees";
       box.innerHTML = `<div class="text-[11px] text-[var(--muted-foreground)] leading-relaxed">
         <strong>Whole-City Typology Overview:</strong> Across 267 independent city-regions, Ward hierarchical clustering isolates <strong>6 endogenous families (C1–C6)</strong> from built form alone—aligning 18× better with world regions than GaWC rank. Select any city to inspect its full-city fingerprint and sibling dendrogram.
       </div>`;
