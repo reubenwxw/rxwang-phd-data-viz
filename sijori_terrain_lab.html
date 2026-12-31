@@ -38,6 +38,11 @@
     button:focus-visible, select:focus-visible, input:focus-visible, a:focus-visible { outline: 2px solid #38bdf8; outline-offset: 2px; }
     .leg-item.dim { opacity: 0.35; }
     .leg-item.active { border-color: #38bdf8; background: rgba(56,189,248,0.12); }
+    dialog:modal { overscroll-behavior: contain; }
+    dialog::backdrop { overflow: hidden; overscroll-behavior: contain; background: rgba(2, 6, 23, 0.72); backdrop-filter: blur(3px); }
+    .table-wrapper { overflow: auto; max-inline-size: 100%; container-type: inline-size; }
+    .table-wrapper table { border-collapse: separate; border-spacing: 0; width: 100%; }
+    .table-wrapper thead { position: sticky; inset-block-start: 0; z-index: 1; }
     @media (max-width: 960px) {
       #leftDrawer, #rightDrawer { position: fixed; top: 48px; bottom: 0; z-index: 40; max-width: 88vw; }
       #leftDrawer { left: 0; }
@@ -62,6 +67,7 @@
         <button id="btnRes10" type="button" class="tb-btn px-2 py-1 rounded-md border border-[var(--border)] bg-[var(--muted-bg)] text-[11px] font-semibold text-[var(--muted)] cursor-pointer" aria-pressed="false" data-res="10" title="H3 Resolution 10 (~66 m edge, full 150 km region)">Res 10 <span class="hidden sm:inline opacity-75">66m</span></button>
         <button id="btnRes11" type="button" class="tb-btn px-2 py-1 rounded-md border border-[var(--border)] bg-[var(--muted-bg)] text-[11px] font-semibold text-[var(--muted)] cursor-pointer" aria-pressed="false" data-res="11" title="H3 Resolution 11 (~25 m edge, native 20–30 m terrain tiles)">Res 11 <span class="hidden sm:inline opacity-75">25m</span></button>
       </div>
+      <button id="btnOpenProvenance" type="button" command="show-modal" commandfor="provenanceDialog" class="tb-btn px-2 py-1 rounded-md border border-cyan-500/40 bg-cyan-500/10 text-[11px] font-semibold text-cyan-300 hover:bg-cyan-500/20 cursor-pointer" title="View full data sources, processing steps, classification rules, and symbology">Sources &amp; Symbology</button>
       <span role="separator" aria-orientation="vertical" class="h-5 border-l border-[var(--border)] mx-0.5"></span>
       <button id="btnToggleLeft" type="button" class="tb-btn px-2 py-1 rounded-md border border-[var(--border)] bg-[var(--muted-bg)] text-[11px] font-semibold text-[var(--muted)] cursor-pointer" aria-pressed="true" title="Toggle controls sidebar">Controls</button>
       <button id="btnToggleRight" type="button" class="tb-btn px-2 py-1 rounded-md border border-[var(--border)] bg-[var(--muted-bg)] text-[11px] font-semibold text-[var(--muted)] cursor-pointer" aria-pressed="true" title="Toggle analytics sidebar">Analytics</button>
@@ -127,6 +133,7 @@
           <button id="btnResetFilter" type="button" class="hidden text-[10px] font-mono text-rose-400 hover:underline cursor-pointer">Reset</button>
         </div>
         <div id="legendBox" class="space-y-1"></div>
+        <div id="layerProvenance" class="rounded-md bg-[var(--muted-bg)] border border-[var(--border)] p-2 text-[9.5px] text-[var(--muted)] leading-snug"></div>
       </div>
 
       <!-- Landmark Fly-To Chips -->
@@ -167,7 +174,7 @@
 
       <!-- Cross-Border Regime Comparison -->
       <details open class="rounded-lg bg-[var(--muted-bg)] border border-[var(--border)] p-2.5">
-        <summary class="text-[11px] font-semibold text-[var(--fg)] cursor-pointer select-none">Singapore vs. Johor vs. Batam</summary>
+        <summary id="crossBorderTitle" class="text-[11px] font-semibold text-[var(--fg)] cursor-pointer select-none">Singapore vs. Johor vs. Batam</summary>
         <div id="crossBorderBox" class="mt-2 space-y-2"></div>
       </details>
 
@@ -178,19 +185,259 @@
       </details>
 
       <!-- Methodology & Formula Disclosure -->
-      <details class="rounded-lg bg-[var(--muted-bg)] border border-[var(--border)] p-2.5 text-[10.5px] text-[var(--muted)] leading-relaxed">
-        <summary class="font-semibold text-[var(--fg)] cursor-pointer select-none">Indicators, Formulas &amp; Open Data</summary>
+      <details open class="rounded-lg bg-[var(--muted-bg)] border border-[var(--border)] p-2.5 text-[10.5px] text-[var(--muted)] leading-relaxed">
+        <summary class="font-semibold text-[var(--fg)] cursor-pointer select-none">Data Lineage &amp; Symbology Summary</summary>
         <ul class="mt-2 space-y-1 list-disc pl-4">
-          <li><b>FABDEM v1-2 (30 m):</b> bare-earth DTM (forest/buildings stripped) → slope°, 90 m relief (ΔZ), and 1 km macro-slope.</li>
-          <li><b>JRC GSW v1.4 (30 m):</b> 1984–2021 water occurrence%. Built/dry land with ≥5% historical water = direct satellite reclamation proof.</li>
-          <li><b>GHSL R2023A:</b> 1975–2025 built-up epoch joined via H3 Res-8 parent.</li>
-          <li><b>Topographic Artificiality Index (TAI, 0–100):</b> Reclamation (0–35) + Flatness-in-Hills Anomaly (0–25) + Vertical-on-Flat Decoupling (0–25) + Orthogonal Grid Rigidity (0–15).</li>
-          <li><b>Note:</b> Strictly exploratory visual analytics; does not alter Release v4.5 GNN weights or dissertation model tables.</li>
+          <li><b>FABDEM v1-2 (30 m):</b> Forest/building-removed bare-earth DTM → lat-corrected slope°, 90 m relief (ΔZ), 1 km macro-slope.</li>
+          <li><b>JRC GSW v1.4 (30 m):</b> 1984–2021 water occurrence%. Built/dry land with ≥5% water = satellite reclamation proof.</li>
+          <li><b>GlobalBuildingAtlas LoD1:</b> Footprints + morphometric imputed heights (3.2 m fallback) → count, mean H, BCR, 4-fold orient entropy.</li>
+          <li><b>GHSL GHS-BUILT-S R2023A:</b> 1975–2025 built-up epochs joined via H3 Res-8 parent (`Pre-75`, `75–95`, `Post-95`).</li>
+          <li><b>Exploratory Zero-ML:</b> Deterministic precedence rules + additive TAI (0–100); independent of frozen Release v4.5 GNN.</li>
         </ul>
+        <button type="button" command="show-modal" commandfor="provenanceDialog" class="mt-2 w-full px-2.5 py-1.5 rounded-md border border-cyan-500/40 bg-cyan-500/10 text-cyan-300 text-[10.5px] font-semibold hover:bg-cyan-500/20 cursor-pointer">Open Full Lineage &amp; Symbology Spec →</button>
       </details>
     </aside>
   </div>
 
+  <!-- Native Modal Dialog: Full Data Sources, Processing Pipeline, Classification Rules & Symbology -->
+  <dialog id="provenanceDialog" closedby="any" aria-labelledby="provDialogTitle" class="m-auto w-[min(96vw,1080px)] max-h-[90vh] rounded-xl border border-[var(--border)] bg-[var(--card)] text-[var(--fg)] shadow-2xl p-0 overflow-hidden">
+    <div class="sticky top-0 z-10 flex items-center justify-between gap-3 px-5 py-3.5 bg-[var(--card)] border-b border-[var(--border)]">
+      <div>
+        <h1 id="provDialogTitle" class="text-sm sm:text-base font-bold text-[var(--fg)]">Data Sources, Processing Pipeline &amp; Symbology Specification</h1>
+        <p class="text-[11px] text-[var(--muted)]">End-to-end lineage from raw open-data rasters and building footprints to presentation categories, color ramps, and 3D prism rendering (zero ML).</p>
+      </div>
+      <button type="button" command="close" commandfor="provenanceDialog" autofocus class="shrink-0 px-3 py-1.5 rounded-md border border-[var(--border)] bg-[var(--muted-bg)] hover:border-sky-400 text-xs font-semibold text-[var(--fg)] cursor-pointer">Close</button>
+    </div>
+
+    <div class="overflow-y-auto max-h-[calc(90vh-66px)] p-5 space-y-6 text-[11.5px] leading-relaxed">
+      <!-- Section 1: Primary Data Sources -->
+      <section class="space-y-2">
+        <h2 id="sec-sources-title" class="text-xs font-bold uppercase tracking-wider text-cyan-400">1. Primary Data Sources</h2>
+        <div tabindex="0" role="region" aria-labelledby="sec-sources-title" class="table-wrapper rounded-lg border border-[var(--border)]">
+          <table class="text-left text-[11px]">
+            <thead class="bg-[var(--muted-bg)] text-[var(--muted)] uppercase text-[10px]">
+              <tr>
+                <th class="px-3 py-2 border-b border-[var(--border)]">Dataset</th>
+                <th class="px-3 py-2 border-b border-[var(--border)]">Provider / Version</th>
+                <th class="px-3 py-2 border-b border-[var(--border)]">Native Scale</th>
+                <th class="px-3 py-2 border-b border-[var(--border)]">Extracted Variables</th>
+                <th class="px-3 py-2 border-b border-[var(--border)]">Role in Lab</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-[var(--border)]/60">
+              <tr>
+                <th class="px-3 py-2 font-semibold text-[var(--fg)] whitespace-nowrap">FABDEM v1-2</th>
+                <td class="px-3 py-2 text-[var(--muted)]">Univ. of Bristol / Fathom (COG mirror)</td>
+                <td class="px-3 py-2 font-mono">1 arc-sec (~30 m)</td>
+                <td class="px-3 py-2">Bare-earth elevation (`elev_m`, forest &amp; buildings stripped)</td>
+                <td class="px-3 py-2">Slope°, 90 m ΔZ relief, 1 km macro-slope, cut-and-fill detection</td>
+              </tr>
+              <tr>
+                <th class="px-3 py-2 font-semibold text-[var(--fg)] whitespace-nowrap">JRC GSW v1.4</th>
+                <td class="px-3 py-2 text-[var(--muted)]">EC JRC via Planetary Computer STAC</td>
+                <td class="px-3 py-2 font-mono">30 m · 1984–2021</td>
+                <td class="px-3 py-2">Water occurrence frequency (`gsw_occ`, 0–100%)</td>
+                <td class="px-3 py-2">Satellite reclamation proof (`≥5%` on built/dry land) &amp; sea mask (`≥80%`)</td>
+              </tr>
+              <tr>
+                <th class="px-3 py-2 font-semibold text-[var(--fg)] whitespace-nowrap">GlobalBuildingAtlas</th>
+                <td class="px-3 py-2 text-[var(--muted)]">Project `momepy_building_local.pq`</td>
+                <td class="px-3 py-2 font-mono">LoD1 polygons</td>
+                <td class="px-3 py-2">Centroid lat/lon, footprint area, orientation, height (imputed; 3.2 m fallback)</td>
+                <td class="px-3 py-2">Building count, mean H, BCR, 4-fold axial orientation entropy, 3D prisms</td>
+              </tr>
+              <tr>
+                <th class="px-3 py-2 font-semibold text-[var(--fg)] whitespace-nowrap">GHSL GHS-BUILT-S</th>
+                <td class="px-3 py-2 text-[var(--muted)]">EC JRC R2023A (`ghsl_hex_epochs_ruleB.parquet`)</td>
+                <td class="px-3 py-2 font-mono">H3 Res-8 · 1975–2025</td>
+                <td class="px-3 py-2">`hex_build_epoch` (`0`=Pre-75, `1`=75–95, `2`=Post-95), `built_1975/2025_m2`</td>
+                <td class="px-3 py-2">Pre- vs. post-1975 epoch tag &amp; `post75` built share (joined via parent Res-8)</td>
+              </tr>
+              <tr>
+                <th class="px-3 py-2 font-semibold text-[var(--fg)] whitespace-nowrap">Reference Basemaps</th>
+                <td class="px-3 py-2 text-[var(--muted)]">Esri ArcGIS Online / OpenStreetMap</td>
+                <td class="px-3 py-2 font-mono">Keyless z0–z19</td>
+                <td class="px-3 py-2">Dark/Light Gray Canvas, World Imagery, Topo Terrain, OSM streets</td>
+                <td class="px-3 py-2">Visual geographic context only (no analytical inputs; auto OSM fallback)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Section 2: Processing Pipeline -->
+      <section class="space-y-2">
+        <h2 id="sec-pipe-title" class="text-xs font-bold uppercase tracking-wider text-cyan-400">2. Processing Pipeline (Raw Data → `FHA1` Binary Tiles)</h2>
+        <div class="grid md:grid-cols-3 gap-3">
+          <div class="rounded-lg border border-[var(--border)] bg-[var(--muted-bg)] p-3 space-y-1">
+            <div class="text-[10.5px] font-bold text-cyan-400 uppercase">Stage A · 30 m Geomorphometrics</div>
+            <p class="text-[10.5px] text-[var(--muted)]">Mosaic 1°×1° FABDEM + JRC GSW onto unified grid (`int16` decimetre &amp; `uint8` % cache). Latitude-corrected pixel spacing: <code>dy = 30.87 m</code>, <code>dx = 30.87·cos(lat)</code>. Compute central-difference <code>slope_deg</code>, 3×3 range <code>ΔZ 90 m</code>, 33×33 mean <code>macro_slope_1km</code>, anomaly <code>flat_anom = macro_slope − slope</code>, and anisotropic Euclidean <code>dist_coast_km</code> to <code>gsw ≥ 80%</code>.</p>
+          </div>
+          <div class="rounded-lg border border-[var(--border)] bg-[var(--muted-bg)] p-3 space-y-1">
+            <div class="text-[10.5px] font-bold text-purple-400 uppercase">Stage B · Multi-Scale H3 Pooling</div>
+            <p class="text-[10.5px] text-[var(--muted)]">Assign every building centroid to exact H3 Res 9 (~174 m), Res 10 (~66 m), and Res 11 (~25 m). Pool <code>bcount</code>, mean <code>height_m</code>, <code>bcr = Σarea / avg_hex_area</code>, and 4-fold axial orientation entropy <code>1 − hypot(mean(cos 4θ), mean(sin 4θ))</code> (0=rigid grid, 1=random). Add unbuilt steep/reclaimed context pixels strictly scoped to each city's project <code>allowed_r8</code> footprint. Sample 30 m rasters at hex centroids, join GHSL parent Res-8 epoch, and tag maritime/administrative sub-zones (0/1/2).</p>
+          </div>
+          <div class="rounded-lg border border-[var(--border)] bg-[var(--muted-bg)] p-3 space-y-1">
+            <div class="text-[10.5px] font-bold text-amber-400 uppercase">Stage C · `FHA1` Binary Quantization</div>
+            <p class="text-[10.5px] text-[var(--muted)]">Classify each cell with deterministic zero-ML precedence rules &amp; TAI (0–100), then pack into gzipped columnar <code>FHA1</code> v1 tiles (32-byte header + 30 bytes/cell): <code>h3_hi/lo</code> (u32), <code>regime/tai/epoch/zone</code> (u8), <code>elev10</code> (i16, 0.1 m), <code>slope10/step90_10/macro10/gsw10/height10</code> (u16, 0.1), <code>bcr1000</code> (u16, 0.1%), <code>bcount</code> (u16), <code>orient100</code> (u8, 0.01), <code>post75_100</code> (u8, 1%, 255=NA).</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 3: Presentation Categories & TAI Formula -->
+      <section class="space-y-2">
+        <h2 id="sec-rules-title" class="text-xs font-bold uppercase tracking-wider text-cyan-400">3. Presentation Categories (Exact Precedence Order, Zero ML) &amp; TAI Formula</h2>
+        <p class="text-[10.5px] text-[var(--muted)]">Each hexagon is evaluated top-to-bottom; the <b>highest-priority matching rule wins</b>. Let <code>is_built = bcount ≥ 1</code>, <code>is_post75 = (post75 ≥ 0.35) ∨ (epoch ≥ 1)</code>, and <code>flat_anom = macro_slope_1km − slope_deg</code>.</p>
+        <div tabindex="0" role="region" aria-labelledby="sec-rules-title" class="table-wrapper rounded-lg border border-[var(--border)]">
+          <table class="text-left text-[11px]">
+            <thead class="bg-[var(--muted-bg)] text-[var(--muted)] uppercase text-[10px]">
+              <tr>
+                <th class="px-3 py-2 border-b border-[var(--border)]">Priority</th>
+                <th class="px-3 py-2 border-b border-[var(--border)]">Category &amp; Swatch</th>
+                <th class="px-3 py-2 border-b border-[var(--border)]">Hex</th>
+                <th class="px-3 py-2 border-b border-[var(--border)]">Exact Boolean Rule</th>
+                <th class="px-3 py-2 border-b border-[var(--border)]">Geomorphological Meaning</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-[var(--border)]/60">
+              <tr>
+                <td class="px-3 py-1.5 font-mono">1 (Top)</td>
+                <th class="px-3 py-1.5 whitespace-nowrap"><span class="inline-block w-3 h-3 rounded-sm align-middle mr-1.5" style="background:#06b6d4"></span>Post-1984 Reclaimed</th>
+                <td class="px-3 py-1.5 font-mono text-[10px]">#06b6d4</td>
+                <td class="px-3 py-1.5 font-mono text-[10px]">(built ∧ gsw ≥ 5%) ∨ (¬built ∧ elev &gt; 0.5 m ∧ 5% ≤ gsw &lt; 85%)</td>
+                <td class="px-3 py-1.5">Land still seen as water in 1984–2021 satellite record</td>
+              </tr>
+              <tr>
+                <td class="px-3 py-1.5 font-mono">2</td>
+                <th class="px-3 py-1.5 whitespace-nowrap"><span class="inline-block w-3 h-3 rounded-sm align-middle mr-1.5" style="background:#2563eb"></span>Coastal Platform</th>
+                <td class="px-3 py-1.5 font-mono text-[10px]">#2563eb</td>
+                <td class="px-3 py-1.5 font-mono text-[10px]">built ∧ slope &lt; 1.5° ∧ elev ≤ 7.5 m ∧ dist_coast &lt; 2.2 km</td>
+                <td class="px-3 py-1.5">1970s–80s flat engineered coastal strips &amp; port pads</td>
+              </tr>
+              <tr>
+                <td class="px-3 py-1.5 font-mono">3</td>
+                <th class="px-3 py-1.5 whitespace-nowrap"><span class="inline-block w-3 h-3 rounded-sm align-middle mr-1.5" style="background:#a855f7"></span>Levelled Plateau</th>
+                <td class="px-3 py-1.5 font-mono text-[10px]">#a855f7</td>
+                <td class="px-3 py-1.5 font-mono text-[10px]">built ∧ post75 ∧ slope &lt; 1.6° ∧ ΔZ90 &lt; 2.5 m ∧ (flat_anom ≥ 0.5° ∨ H ≥ 8.5 m ∨ (BCR ≥ 18% ∧ ent ≤ 0.42))</td>
+                <td class="px-3 py-1.5">Post-1975 cut-and-fill flat pad inside hillier terrain or rigid grid</td>
+              </tr>
+              <tr>
+                <td class="px-3 py-1.5 font-mono">4</td>
+                <th class="px-3 py-1.5 whitespace-nowrap"><span class="inline-block w-3 h-3 rounded-sm align-middle mr-1.5" style="background:#ef4444"></span>20–30 m Cut-Slope</th>
+                <td class="px-3 py-1.5 font-mono text-[10px]">#ef4444</td>
+                <td class="px-3 py-1.5 font-mono text-[10px]">built ∧ (slope ≥ 5.5° ∨ ΔZ90 ≥ 8.0 m) ∧ (H ≥ 7.5 m ∨ post75 ∨ flat_anom &lt; −2.0°)</td>
+                <td class="px-3 py-1.5">Sharp terrace edge, cut-slope tower, or steep engineered scarp</td>
+              </tr>
+              <tr>
+                <td class="px-3 py-1.5 font-mono">5</td>
+                <th class="px-3 py-1.5 whitespace-nowrap"><span class="inline-block w-3 h-3 rounded-sm align-middle mr-1.5" style="background:#f59e0b"></span>Natural Undulating</th>
+                <td class="px-3 py-1.5 font-mono text-[10px]">#f59e0b</td>
+                <td class="px-3 py-1.5 font-mono text-[10px]">built ∧ slope ≥ 1.6° ∧ H &lt; 8.5 m</td>
+                <td class="px-3 py-1.5">Low-to-mid-rise fabric draped across natural slopes</td>
+              </tr>
+              <tr>
+                <td class="px-3 py-1.5 font-mono">6</td>
+                <th class="px-3 py-1.5 whitespace-nowrap"><span class="inline-block w-3 h-3 rounded-sm align-middle mr-1.5" style="background:#d6b98c"></span>Pre-1975 Lowland</th>
+                <td class="px-3 py-1.5 font-mono text-[10px]">#d6b98c</td>
+                <td class="px-3 py-1.5 font-mono text-[10px]">built ∧ ¬post75 ∧ slope &lt; 3.5° (also default fallback for built cells)</td>
+                <td class="px-3 py-1.5">Historic pre-1975 lowland fabric predating heavy grading</td>
+              </tr>
+              <tr>
+                <td class="px-3 py-1.5 font-mono">7 (Context)</td>
+                <th class="px-3 py-1.5 whitespace-nowrap"><span class="inline-block w-3 h-3 rounded-sm align-middle mr-1.5" style="background:#16a34a"></span>Steep Ridge Context</th>
+                <td class="px-3 py-1.5 font-mono text-[10px]">#16a34a</td>
+                <td class="px-3 py-1.5 font-mono text-[10px]">(¬built ∨ BCR &lt; 12%) ∧ (slope ≥ 5.5° ∨ ΔZ90 ≥ 9.0 m)</td>
+                <td class="px-3 py-1.5">Unbuilt / sparse steep hill enclave anchoring relief context</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="rounded-lg border border-[var(--border)] bg-[var(--muted-bg)] p-3 text-[10.5px] font-mono">
+          <b class="font-sans text-cyan-400">Topographic Artificiality Index (TAI, integer 0–100) = round(clamp(S_recl + S_flat + S_vert + S_grid, 0, 100)):</b><br/>
+          • <b>S_recl (0–35):</b> built → <code>clamp(gsw / 40, 0, 1) × 35</code>; unbuilt dry reclaimed (<code>elev &gt; 0.5, 5 ≤ gsw &lt; 85</code>) → <code>clamp(gsw / 50, 0, 1) × 35</code><br/>
+          • <b>S_flat (0–25):</b> <code>clamp((flat_anom + 0.2) / 3.0, 0, 1) × clamp((2.5 − slope) / 2.5, 0, 1) × 25</code><br/>
+          • <b>S_vert (0–25):</b> <code>clamp((H − 3.5) / 14.0, 0, 1) × clamp((4.0 − slope) / 4.0, 0, 1) × 25</code><br/>
+          • <b>S_grid (0–15):</b> (when <code>bcount ≥ 2</code>) <code>clamp((0.55 − ent) / 0.35, 0, 1) × clamp((2.5 − slope) / 2.5, 0, 1) × 15</code>
+        </div>
+      </section>
+
+      <!-- Section 4: Cartographic Symbology -->
+      <section class="space-y-2">
+        <h2 id="sec-sym-title" class="text-xs font-bold uppercase tracking-wider text-cyan-400">4. Cartographic Symbology (All 8 Layers, Strokes &amp; 3D Extrusion)</h2>
+        <div tabindex="0" role="region" aria-labelledby="sec-sym-title" class="table-wrapper rounded-lg border border-[var(--border)]">
+          <table class="text-left text-[11px]">
+            <thead class="bg-[var(--muted-bg)] text-[var(--muted)] uppercase text-[10px]">
+              <tr>
+                <th class="px-3 py-2 border-b border-[var(--border)]">Layer</th>
+                <th class="px-3 py-2 border-b border-[var(--border)]">Color Ramp / Swatches</th>
+                <th class="px-3 py-2 border-b border-[var(--border)]">Domain / Clamping</th>
+                <th class="px-3 py-2 border-b border-[var(--border)]">Exact Stops (Hex)</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-[var(--border)]/60">
+              <tr>
+                <th class="px-3 py-1.5 whitespace-nowrap">Geomorphology (7-Class)</th>
+                <td class="px-3 py-1.5"><span class="inline-flex gap-0.5"><span class="w-4 h-3 rounded-xs" style="background:#06b6d4"></span><span class="w-4 h-3 rounded-xs" style="background:#2563eb"></span><span class="w-4 h-3 rounded-xs" style="background:#a855f7"></span><span class="w-4 h-3 rounded-xs" style="background:#ef4444"></span><span class="w-4 h-3 rounded-xs" style="background:#f59e0b"></span><span class="w-4 h-3 rounded-xs" style="background:#d6b98c"></span><span class="w-4 h-3 rounded-xs" style="background:#16a34a"></span></span></td>
+                <td class="px-3 py-1.5 font-mono text-[10px]">Categorical 0..6</td>
+                <td class="px-3 py-1.5 font-mono text-[10px]">#06b6d4 · #2563eb · #a855f7 · #ef4444 · #f59e0b · #d6b98c · #16a34a</td>
+              </tr>
+              <tr>
+                <th class="px-3 py-1.5 whitespace-nowrap">Artificiality Index (TAI)</th>
+                <td class="px-3 py-1.5"><div class="h-3 w-36 rounded" style="background:linear-gradient(90deg,#1e3a8a,#38bdf8,#facc15,#f97316,#dc2626)"></div></td>
+                <td class="px-3 py-1.5 font-mono text-[10px]">0 → 100</td>
+                <td class="px-3 py-1.5 font-mono text-[10px]">0:#1e3a8a · 30:#38bdf8 · 55:#facc15 · 80:#f97316 · 100:#dc2626</td>
+              </tr>
+              <tr>
+                <th class="px-3 py-1.5 whitespace-nowrap">Bare-Earth Slope (°)</th>
+                <td class="px-3 py-1.5"><div class="h-3 w-36 rounded" style="background:linear-gradient(90deg,#0f172a,#38bdf8,#22c55e,#facc15,#f97316,#dc2626)"></div></td>
+                <td class="px-3 py-1.5 font-mono text-[10px]">0° → 14° (clamped)</td>
+                <td class="px-3 py-1.5 font-mono text-[10px]">0:#0f172a · 1.7:#38bdf8 · 4.2:#22c55e · 7.7:#facc15 · 11.2:#f97316 · 14:#dc2626</td>
+              </tr>
+              <tr>
+                <th class="px-3 py-1.5 whitespace-nowrap">90 m Relief Step (ΔZ)</th>
+                <td class="px-3 py-1.5"><div class="h-3 w-36 rounded" style="background:linear-gradient(90deg,#1e293b,#38bdf8,#facc15,#ef4444,#fff1f2)"></div></td>
+                <td class="px-3 py-1.5 font-mono text-[10px]">0 m → 22 m (clamped)</td>
+                <td class="px-3 py-1.5 font-mono text-[10px]">0:#1e293b · 4.4:#38bdf8 · 9.9:#facc15 · 16.5:#ef4444 · 22:#fff1f2</td>
+              </tr>
+              <tr>
+                <th class="px-3 py-1.5 whitespace-nowrap">Bare-Earth Elevation</th>
+                <td class="px-3 py-1.5"><div class="h-3 w-36 rounded" style="background:linear-gradient(90deg,#06b6d4,#22c55e,#facc15,#d97706,#7c2d12)"></div></td>
+                <td class="px-3 py-1.5 font-mono text-[10px]">0 m → 65 m (clamped)</td>
+                <td class="px-3 py-1.5 font-mono text-[10px]">0:#06b6d4 · 9.8:#22c55e · 26:#facc15 · 45.5:#d97706 · 65:#7c2d12</td>
+              </tr>
+              <tr>
+                <th class="px-3 py-1.5 whitespace-nowrap">JRC GSW Water %</th>
+                <td class="px-3 py-1.5"><div class="h-3 w-36 rounded" style="background:linear-gradient(90deg,#1e293b,#0e7490,#06b6d4,#38bdf8,#e0f2fe)"></div></td>
+                <td class="px-3 py-1.5 font-mono text-[10px]">0% → 80% (clamped)</td>
+                <td class="px-3 py-1.5 font-mono text-[10px]">0:#1e293b · 4.8:#0e7490 · 20:#06b6d4 · 48:#38bdf8 · 80:#e0f2fe</td>
+              </tr>
+              <tr>
+                <th class="px-3 py-1.5 whitespace-nowrap">Epoch × Flatness</th>
+                <td class="px-3 py-1.5"><span class="inline-flex gap-0.5"><span class="w-4 h-3 rounded-xs" style="background:#06b6d4"></span><span class="w-4 h-3 rounded-xs" style="background:#a855f7"></span><span class="w-4 h-3 rounded-xs" style="background:#f97316"></span><span class="w-4 h-3 rounded-xs" style="background:#facc15"></span><span class="w-4 h-3 rounded-xs" style="background:#b45309"></span><span class="w-4 h-3 rounded-xs" style="background:#16a34a"></span></span></td>
+                <td class="px-3 py-1.5 font-mono text-[10px]">GHSL × slope &lt; 1.5°</td>
+                <td class="px-3 py-1.5 font-mono text-[10px]">#06b6d4 Recl · #a855f7 PostFlat · #f97316 PostHill · #facc15 PreFlat · #b45309 PreHill · #16a34a Ridge</td>
+              </tr>
+              <tr>
+                <th class="px-3 py-1.5 whitespace-nowrap">Mean Building Height</th>
+                <td class="px-3 py-1.5"><div class="h-3 w-36 rounded" style="background:linear-gradient(90deg,#334155,#0ea5e9,#facc15,#f97316,#fff7ed)"></div></td>
+                <td class="px-3 py-1.5 font-mono text-[10px]">0 m → 35 m (clamped)</td>
+                <td class="px-3 py-1.5 font-mono text-[10px]">0:#334155 · 5.3:#0ea5e9 · 12.3:#facc15 · 22.8:#f97316 · 35:#fff7ed</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="text-[10.5px] text-[var(--muted)]">
+          <b>Canvas Geometry &amp; 3D Extrusion:</b> Default opacity <code>α = 0.82</code>. Cell outlines use <code>0.6 px</code> <code>#0f172a</code> with zoom-adaptive alpha (<code>0</code> at <code>z &lt; 11</code>, <code>0.18</code> at <code>z 11–12</code>, <code>0.35</code> at <code>z ≥ 13</code>). When <b>3D Height</b> is enabled, hexes draw north-to-south (painter's order) extruded vertically by <code>lift = min(180 px, H × clamp(2^(z−12.2), 0.25, 3.5) × scale)</code>; roofs brighten <code>×1.08</code>, south-east walls shade <code>×0.62</code>, and south-west walls shade <code>×0.78</code>.
+        </p>
+      </section>
+    </div>
+  </dialog>
+
+  <script type="module">
+    if (!("commandForElement" in HTMLButtonElement.prototype)) {
+      import("https://esm.run/invokers-polyfill");
+    }
+  </script>
   <script src="sijori_terrain_lab.js"></script>
 </body>
 </html>

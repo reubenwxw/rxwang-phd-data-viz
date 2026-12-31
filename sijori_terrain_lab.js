@@ -432,6 +432,88 @@
     return best;
   }
 
+  const LAYER_PROVENANCE = {
+    regime: {
+      source: "FABDEM 30 m + JRC GSW 30 m + GBA footprints + GHSL R2023A",
+      transform: "Deterministic 7-tier precedence rule (zero ML); see Sources & Symbology.",
+      symbology: "Discrete 7-class palette; click legend items to cross-filter."
+    },
+    tai: {
+      source: "All 4 open datasets (composite index, 0–100 integer)",
+      transform: "Recl (0–35) + Flat-in-Hills (0–25) + Vert-on-Flat (0–25) + Grid (0–15).",
+      symbology: "Linear ramp: 0 #1e3a8a → 30 #38bdf8 → 55 #facc15 → 80 #f97316 → 100 #dc2626."
+    },
+    slope: {
+      source: "FABDEM v1-2 30 m bare-earth DTM",
+      transform: "Central-difference gradient with lat-corrected dx = 30.87·cos(lat) m.",
+      symbology: "Clamped 0°–14°: #0f172a → #38bdf8 → #22c55e → #facc15 → #f97316 → #dc2626."
+    },
+    step90: {
+      source: "FABDEM v1-2 30 m bare-earth DTM",
+      transform: "3×3 pixel max−min elevation range (~90 m breakline / scarp relief).",
+      symbology: "Clamped 0–22 m: #1e293b → #38bdf8 → #facc15 → #ef4444 → #fff1f2."
+    },
+    elev: {
+      source: "FABDEM v1-2 30 m bare-earth DTM",
+      transform: "Nearest-pixel centroid elevation quantized to 0.1 m (int16).",
+      symbology: "Clamped 0–65 m: #06b6d4 → #22c55e → #facc15 → #d97706 → #7c2d12."
+    },
+    gsw: {
+      source: "JRC Global Surface Water v1.4 (30 m, 1984–2021)",
+      transform: "Historical surface-water occurrence%; ≥5% on dry/built = reclamation.",
+      symbology: "Clamped 0%–80%: #1e293b → #0e7490 → #06b6d4 → #38bdf8 → #e0f2fe."
+    },
+    epoch_flat: {
+      source: "GHSL R2023A (Res-8 parent) × FABDEM 30 m slope × JRC GSW",
+      transform: "Splits Pre-1975 vs. Post-1975 built fabric at 1.5° slope (GSW ≥5% overrides).",
+      symbology: "Categorical 6-state matrix: Cyan Recl, Purple/Orange Post, Yellow/Brown Pre."
+    },
+    height: {
+      source: "GlobalBuildingAtlas LoD1 (imputed; 3.2 m fallback)",
+      transform: "Unweighted mean building height per H3 cell quantized to 0.1 m.",
+      symbology: "Clamped 0–35 m: #334155 → #0ea5e9 → #facc15 → #f97316 → #fff7ed."
+    }
+  };
+
+  function explainCellClassification(t, i) {
+    const regId = t.regime[i];
+    const elev = t.elev10[i] / 10.0;
+    const slp = t.slope10[i] / 10.0;
+    const step = t.step90_10[i] / 10.0;
+    const mac = t.macroSlope10[i] / 10.0;
+    const fanom = mac - slp;
+    const gsw = t.gsw10[i] / 10.0;
+    const h = t.height10[i] / 10.0;
+    const bcr = t.bcr1000[i] / 1000.0;
+    const ent = t.orient100[i] / 100.0;
+    const bc = t.bcount[i];
+    const isBuilt = bc >= 1;
+    const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
+
+    const sRecl = isBuilt
+      ? clamp(gsw / 40.0, 0, 1) * 35.0
+      : (elev > 0.5 && gsw >= 5.0 && gsw < 85.0 ? clamp(gsw / 50.0, 0, 1) * 35.0 : 0);
+    const sFlat = clamp((fanom + 0.2) / 3.0, 0, 1) * clamp((2.5 - slp) / 2.5, 0, 1) * 25.0;
+    const sVert = clamp((h - 3.5) / 14.0, 0, 1) * clamp((4.0 - slp) / 4.0, 0, 1) * 25.0;
+    const sGrid = (isBuilt && bc >= 2)
+      ? clamp((0.55 - ent) / 0.35, 0, 1) * clamp((2.5 - slp) / 2.5, 0, 1) * 15.0
+      : 0;
+
+    const reasons = {
+      0: `P1: GSW ${gsw.toFixed(1)}% ≥ 5% on ${isBuilt ? "built" : `dry (${elev.toFixed(1)} m)`} cell`,
+      1: `P2: Slope ${slp.toFixed(1)}° < 1.5°, Elev ${elev.toFixed(1)} m ≤ 7.5 m (<2.2 km coast)`,
+      2: `P3: Post-75 flat (${slp.toFixed(1)}°, ΔZ90 ${step.toFixed(1)} m, Δ ${fanom >= 0 ? "+" : ""}${fanom.toFixed(1)}°)`,
+      3: `P4: Steep/terrace (${slp.toFixed(1)}°, ΔZ90 ${step.toFixed(1)} m, H ${h.toFixed(1)} m)`,
+      4: `P5: Built on ${slp.toFixed(1)}° ≥ 1.6° with low H ${h.toFixed(1)} m < 8.5 m`,
+      5: `P6: Pre-75 / fallback lowland (${slp.toFixed(1)}°)`,
+      6: `P7: Sparse/unbuilt steep ridge (${slp.toFixed(1)}°, BCR ${(bcr * 100).toFixed(1)}%)`
+    };
+    return {
+      reason: reasons[regId] || "Classified by deterministic rule",
+      parts: { recl: sRecl.toFixed(1), flat: sFlat.toFixed(1), vert: sVert.toFixed(1), grid: sGrid.toFixed(1) }
+    };
+  }
+
   function updateInspector(pick, isClick) {
     const box = document.getElementById("inspectorBody");
     const rLbl = document.getElementById("inspRes");
@@ -459,10 +541,12 @@
     tip.innerHTML = `<span style="color:${reg.color}">●</span> <b>${reg.short}</b> · ${zname}<br/>Elev ${elev}m · Slope ${slp}° · ΔZ90 ${step}m · GSW ${gsw}% · TAI ${t.tai[i]}`;
 
     if (isClick || !STATE.selected) {
+      const trace = explainCellClassification(t, i);
       rLbl.textContent = `H3 Res-${t.res} · ${t.h3Str[i].slice(0, 10)}…`;
       box.innerHTML = `
         <div class="flex items-center gap-1.5 font-bold text-[var(--fg)]"><span class="inline-block w-2.5 h-2.5 rounded-sm" style="background:${reg.color}"></span>${reg.short}</div>
         <div class="text-[10px] text-[var(--muted)]">${zname} · ${epname}</div>
+        <div class="mt-1 px-1.5 py-1 rounded bg-[var(--card)] border border-[var(--border)] text-[9.5px] font-mono text-cyan-300 leading-snug">${trace.reason}</div>
         <div class="grid grid-cols-2 gap-x-2 gap-y-1 mt-1.5 font-mono text-[10.5px]">
           <div>Elev: <b class="text-[var(--fg)]">${elev} m</b></div>
           <div>TAI: <b class="text-cyan-400">${t.tai[i]}/100</b></div>
@@ -476,7 +560,8 @@
           <div>BCR: <b class="text-[var(--fg)]">${bcr}%</b></div>
           <div>Bldgs: <b class="text-[var(--fg)]">${t.bcount[i]}</b></div>
           <div>Orient Ent: <b class="text-[var(--fg)]">${ent}</b></div>
-        </div>`;
+        </div>
+        <div class="mt-1.5 pt-1 border-t border-[var(--border)]/60 text-[9px] font-mono text-[var(--muted)]">TAI parts: Recl <b class="text-cyan-300">${trace.parts.recl}</b> + Flat <b class="text-purple-300">${trace.parts.flat}</b> + Vert <b class="text-amber-300">${trace.parts.vert}</b> + Grid <b class="text-emerald-300">${trace.parts.grid}</b></div>`;
     }
   }
 
@@ -544,6 +629,12 @@
       }[STATE.layer];
       title.textContent = meta[0];
       box.innerHTML = `<div class="h-3 rounded" style="background:${meta[1]}"></div><div class="flex justify-between text-[10px] font-mono text-[var(--muted)]"><span>${meta[2]}</span><span>${meta[3]}</span></div>`;
+    }
+
+    const provBox = document.getElementById("layerProvenance");
+    const pv = LAYER_PROVENANCE[STATE.layer];
+    if (provBox && pv) {
+      provBox.innerHTML = `<div><b class="text-[var(--fg)]">Source:</b> ${pv.source}</div><div><b class="text-[var(--fg)]">Derivation:</b> ${pv.transform}</div><div><b class="text-[var(--fg)]">Symbology:</b> ${pv.symbology}</div>`;
     }
   }
 
@@ -733,6 +824,8 @@
 
     const sel = document.getElementById("regionSelect");
     if (sel && sel.value !== reg.id) sel.value = reg.id;
+    const cbTitle = document.getElementById("crossBorderTitle");
+    if (cbTitle) cbTitle.textContent = ZONE_NAMES.slice(0, 3).join(" vs. ");
     const ttl = document.getElementById("labTitle");
     if (ttl) ttl.textContent = `${reg.tagline} (${(reg.n_buildings / 1e6).toFixed(2)}M bldgs)`;
     const insp = document.getElementById("inspectorBody");
@@ -875,6 +968,30 @@
     });
 
     wireToolbarFocusGroup();
+
+    // Progressive enhancement fallbacks for <dialog closedby="any"> and commandfor
+    if (!("closedBy" in HTMLDialogElement.prototype)) {
+      for (const dialog of document.querySelectorAll('dialog[closedby="any"]')) {
+        let pressedOutside = false;
+        const outside = e => {
+          const r = dialog.getBoundingClientRect();
+          return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+        };
+        dialog.addEventListener("pointerdown", e => { pressedOutside = outside(e); });
+        dialog.addEventListener("pointerup", e => { if (pressedOutside && outside(e)) dialog.close(); });
+      }
+    }
+    if (!("commandForElement" in HTMLButtonElement.prototype)) {
+      document.querySelectorAll('button[commandfor="provenanceDialog"]').forEach(btn => {
+        btn.addEventListener("click", () => {
+          const dlg = document.getElementById("provenanceDialog");
+          if (!dlg) return;
+          if (btn.getAttribute("command") === "show-modal" && !dlg.open) dlg.showModal();
+          else if (btn.getAttribute("command") === "close" && dlg.open) dlg.close();
+        });
+      });
+    }
+
     const urlReg = new URL(window.location.href).searchParams.get("region");
     const initId = (urlReg && REGIONS.some(r => r.id === urlReg)) ? urlReg : (REGIONS[0]?.id || "Singapore");
     await switchRegion(initId);
