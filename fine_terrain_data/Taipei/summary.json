@@ -1,0 +1,796 @@
+{
+  "title": "Taipei \u2013 Keelung \u2013 Taoyuan \u2014 Fine-Scale H3 Terrain Lab",
+  "city_id": "Taipei",
+  "disclaimer": "Exploratory zero-ML open-data analytics (FABDEM 30 m + JRC GSW 30 m + GHSL 1975\u20132025 + GBA footprints). Independent of frozen Dissertation Model v4.5.",
+  "bbox": [
+    120.48711059570313,
+    23.79429672241211,
+    122.1034732055664,
+    25.6498828125
+  ],
+  "n_buildings": 668499,
+  "n_parent_r8": 7723,
+  "zone_names": [
+    "Taipei\u2013New Taipei Basin",
+    "Keelung\u2013Tamsui\u2013Taoyuan Coast",
+    "Outer Mountains / Yilan"
+  ],
+  "regimes": [
+    {
+      "id": 0,
+      "short": "Post-1984 Reclaimed",
+      "label": "Post-1984 Satellite-Verified Reclamation",
+      "color": "#06b6d4",
+      "desc": "Built or dry ground where JRC GSW (1984\u20132021) still records >=5% historical water occurrence (reclaimed bays, artificial islands, ports)."
+    },
+    {
+      "id": 1,
+      "short": "Coastal Platform",
+      "label": "1970s\u201380s Engineered Coastal Platform",
+      "color": "#2563eb",
+      "desc": "Low, ultra-flat built land (<1.5 deg slope, <=7.5 m elev, <2.2 km from sea) \u2014 engineered coastal strips and port pads."
+    },
+    {
+      "id": 2,
+      "short": "Levelled Plateau",
+      "label": "Post-1975 Cut-and-Fill / Levelled Plateau",
+      "color": "#a855f7",
+      "desc": "Post-1975 graded flat pad (<1.6 deg slope, <2.5 m 90 m relief) sitting inside hillier terrain, supporting tall estates, or rigidly gridded."
+    },
+    {
+      "id": 3,
+      "short": "20\u201330 m Cut-Slope",
+      "label": "20\u201330 m Cut-Slope / Terrace Breakline",
+      "color": "#ef4444",
+      "desc": "Steep micro-relief (slope >=5.5 deg or 90 m dZ >=8 m) combined with tall buildings, post-1975 construction, or sharp terrace breaklines."
+    },
+    {
+      "id": 4,
+      "short": "Natural Undulating",
+      "label": "Naturally Undulating / Terrain-Following Fabric",
+      "color": "#f59e0b",
+      "desc": "Low-to-mid-rise fabric (H <8.5 m) draped across >=1.6 deg natural slopes \u2014 terrain-following urban morphology."
+    },
+    {
+      "id": 5,
+      "short": "Pre-1975 Lowland",
+      "label": "Pre-1975 Historic Lowland Fabric",
+      "color": "#d6b98c",
+      "desc": "Pre-1975 built lowland neighbourhoods (<3.5 deg slope) predating modern cut-and-fill superblocks."
+    },
+    {
+      "id": 6,
+      "short": "Steep Ridge Context",
+      "label": "Steep Natural Ridge / Hillside Enclave",
+      "color": "#16a34a",
+      "desc": "Unbuilt or sparse steep slopes (>=5.5 deg, BCR <12%) anchoring topographic context."
+    }
+  ],
+  "tiles": {
+    "res9": {
+      "file": "res9.bin.gz",
+      "res": 9,
+      "n_cells": 58119,
+      "mb": 0.77,
+      "bounds": [
+        23.79429672241211,
+        120.48711059570313,
+        25.6498828125,
+        122.1034732055664
+      ],
+      "label": "Full Taipei \u2013 Keelung \u2013 Taoyuan Res-9"
+    },
+    "res10": {
+      "file": "res10.bin.gz",
+      "res": 10,
+      "n_cells": 321151,
+      "mb": 3.87,
+      "bounds": [
+        23.79429672241211,
+        120.48711059570313,
+        25.6498828125,
+        122.1034732055664
+      ],
+      "label": "Full Taipei \u2013 Keelung \u2013 Taoyuan Res-10"
+    },
+    "res11_taipei_basin_core": {
+      "file": "res11_taipei_basin_core.bin.gz",
+      "res": 11,
+      "n_cells": 152688,
+      "mb": 1.63,
+      "bounds": [
+        24.95,
+        121.42,
+        25.14,
+        121.66
+      ],
+      "label": "Taipei & New Taipei Basin Core"
+    },
+    "res11_tamsui_linkou_port": {
+      "file": "res11_tamsui_linkou_port.bin.gz",
+      "res": 11,
+      "n_cells": 101257,
+      "mb": 1.07,
+      "bounds": [
+        25.02,
+        121.24,
+        25.24,
+        121.48
+      ],
+      "label": "Tamsui, Bali Port & Linkou Terrace"
+    },
+    "res11_keelung_ne_coast": {
+      "file": "res11_keelung_ne_coast.bin.gz",
+      "res": 11,
+      "n_cells": 65132,
+      "mb": 0.67,
+      "bounds": [
+        25.05,
+        121.64,
+        25.22,
+        121.84
+      ],
+      "label": "Keelung Harbour & NE Coast Hills"
+    },
+    "res11_taoyuan_plain": {
+      "file": "res11_taoyuan_plain.bin.gz",
+      "res": 11,
+      "n_cells": 136715,
+      "mb": 1.45,
+      "bounds": [
+        24.88,
+        121.14,
+        25.12,
+        121.4
+      ],
+      "label": "Taoyuan Airport & Tableland"
+    }
+  },
+  "stats": {
+    "res9": {
+      "Taipei\u2013New Taipei Basin": {
+        "n_total": 6364,
+        "n_built": 5522,
+        "mean_slope": 8.68,
+        "median_slope": 4.04,
+        "mean_step90_m": 12.14,
+        "mean_tai": 12.1,
+        "pct_flat_1deg": 33.8,
+        "pct_reclaimed_gsw5": 2.3,
+        "pct_eng_0_1_2": 20.5,
+        "pct_natural_4": 8.6,
+        "mean_height_m": 8.42,
+        "mean_bcr_pct": 12.43,
+        "pre75_flat_pct": 70.4,
+        "post75_flat_pct": 12.7,
+        "pre75_tai": 21.0,
+        "post75_tai": 4.4,
+        "pre75_gsw5_pct": 3.8,
+        "post75_gsw5_pct": 0.9,
+        "regime_pct": [
+          2.26,
+          11.9,
+          6.37,
+          44.8,
+          8.58,
+          26.08,
+          0.0
+        ],
+        "slope_bins": [
+          {
+            "bin": "0\u20131\u00b0",
+            "n": 1865,
+            "share_pct": 33.77,
+            "h_m": 10.98,
+            "bcr_pct": 21.29,
+            "tai": 29.8
+          },
+          {
+            "bin": "1\u20132.5\u00b0",
+            "n": 629,
+            "share_pct": 11.39,
+            "h_m": 10.98,
+            "bcr_pct": 19.49,
+            "tai": 16.2
+          },
+          {
+            "bin": "2.5\u20135\u00b0",
+            "n": 396,
+            "share_pct": 7.17,
+            "h_m": 9.18,
+            "bcr_pct": 12.98,
+            "tai": 2.2
+          },
+          {
+            "bin": "5\u201310\u00b0",
+            "n": 573,
+            "share_pct": 10.38,
+            "h_m": 7.49,
+            "bcr_pct": 8.42,
+            "tai": 0.2
+          },
+          {
+            "bin": "10\u00b0+",
+            "n": 2059,
+            "share_pct": 37.29,
+            "h_m": 5.44,
+            "bcr_pct": 3.26,
+            "tai": 0.1
+          }
+        ]
+      },
+      "Keelung\u2013Tamsui\u2013Taoyuan Coast": {
+        "n_total": 13541,
+        "n_built": 12281,
+        "mean_slope": 4.16,
+        "median_slope": 1.1,
+        "mean_step90_m": 5.73,
+        "mean_tai": 10.7,
+        "pct_flat_1deg": 47.1,
+        "pct_reclaimed_gsw5": 2.4,
+        "pct_eng_0_1_2": 27.2,
+        "pct_natural_4": 13.9,
+        "mean_height_m": 6.14,
+        "mean_bcr_pct": 8.23,
+        "pre75_flat_pct": 69.1,
+        "post75_flat_pct": 58.5,
+        "pre75_tai": 16.1,
+        "post75_tai": 10.3,
+        "pre75_gsw5_pct": 0.7,
+        "post75_gsw5_pct": 2.4,
+        "regime_pct": [
+          2.36,
+          3.24,
+          21.62,
+          22.67,
+          13.93,
+          36.18,
+          0.0
+        ],
+        "slope_bins": [
+          {
+            "bin": "0\u20131\u00b0",
+            "n": 5786,
+            "share_pct": 47.11,
+            "h_m": 6.12,
+            "bcr_pct": 9.73,
+            "tai": 18.1
+          },
+          {
+            "bin": "1\u20132.5\u00b0",
+            "n": 2429,
+            "share_pct": 19.78,
+            "h_m": 6.76,
+            "bcr_pct": 10.47,
+            "tai": 10.3
+          },
+          {
+            "bin": "2.5\u20135\u00b0",
+            "n": 1078,
+            "share_pct": 8.78,
+            "h_m": 6.54,
+            "bcr_pct": 8.57,
+            "tai": 1.2
+          },
+          {
+            "bin": "5\u201310\u00b0",
+            "n": 1166,
+            "share_pct": 9.49,
+            "h_m": 5.92,
+            "bcr_pct": 4.86,
+            "tai": 0.2
+          },
+          {
+            "bin": "10\u00b0+",
+            "n": 1822,
+            "share_pct": 14.84,
+            "h_m": 5.25,
+            "bcr_pct": 2.46,
+            "tai": 0.1
+          }
+        ]
+      },
+      "Outer Mountains / Yilan": {
+        "n_total": 38214,
+        "n_built": 31313,
+        "mean_slope": 8.31,
+        "median_slope": 2.96,
+        "mean_step90_m": 11.71,
+        "mean_tai": 8.4,
+        "pct_flat_1deg": 34.0,
+        "pct_reclaimed_gsw5": 3.6,
+        "pct_eng_0_1_2": 24.3,
+        "pct_natural_4": 18.7,
+        "mean_height_m": 5.11,
+        "mean_bcr_pct": 6.07,
+        "pre75_flat_pct": 63.1,
+        "post75_flat_pct": 44.4,
+        "pre75_tai": 14.6,
+        "post75_tai": 8.8,
+        "pre75_gsw5_pct": 3.6,
+        "post75_gsw5_pct": 3.8,
+        "regime_pct": [
+          3.63,
+          5.09,
+          15.58,
+          37.02,
+          18.7,
+          19.98,
+          0.0
+        ],
+        "slope_bins": [
+          {
+            "bin": "0\u20131\u00b0",
+            "n": 10646,
+            "share_pct": 34.0,
+            "h_m": 5.31,
+            "bcr_pct": 9.9,
+            "tai": 19.8
+          },
+          {
+            "bin": "1\u20132.5\u00b0",
+            "n": 4367,
+            "share_pct": 13.95,
+            "h_m": 5.92,
+            "bcr_pct": 9.02,
+            "tai": 11.3
+          },
+          {
+            "bin": "2.5\u20135\u00b0",
+            "n": 2629,
+            "share_pct": 8.4,
+            "h_m": 5.5,
+            "bcr_pct": 6.26,
+            "tai": 1.0
+          },
+          {
+            "bin": "5\u201310\u00b0",
+            "n": 3436,
+            "share_pct": 10.97,
+            "h_m": 5.01,
+            "bcr_pct": 3.86,
+            "tai": 0.2
+          },
+          {
+            "bin": "10\u00b0+",
+            "n": 10235,
+            "share_pct": 32.69,
+            "h_m": 4.5,
+            "bcr_pct": 1.54,
+            "tai": 0.1
+          }
+        ]
+      }
+    },
+    "res10": {
+      "Taipei\u2013New Taipei Basin": {
+        "n_total": 40141,
+        "n_built": 25671,
+        "mean_slope": 5.54,
+        "median_slope": 1.41,
+        "mean_step90_m": 7.7,
+        "mean_tai": 14.7,
+        "pct_flat_1deg": 43.3,
+        "pct_reclaimed_gsw5": 1.2,
+        "pct_eng_0_1_2": 23.3,
+        "pct_natural_4": 8.5,
+        "mean_height_m": 9.72,
+        "mean_bcr_pct": 18.35,
+        "pre75_flat_pct": 73.7,
+        "post75_flat_pct": 18.9,
+        "pre75_tai": 21.0,
+        "post75_tai": 5.8,
+        "pre75_gsw5_pct": 1.8,
+        "post75_gsw5_pct": 0.4,
+        "regime_pct": [
+          1.19,
+          13.94,
+          8.17,
+          31.93,
+          8.46,
+          36.31,
+          0.0
+        ],
+        "slope_bins": [
+          {
+            "bin": "0\u20131\u00b0",
+            "n": 11103,
+            "share_pct": 43.25,
+            "h_m": 11.73,
+            "bcr_pct": 24.58,
+            "tai": 28.2
+          },
+          {
+            "bin": "1\u20132.5\u00b0",
+            "n": 3947,
+            "share_pct": 15.38,
+            "h_m": 11.58,
+            "bcr_pct": 22.97,
+            "tai": 15.2
+          },
+          {
+            "bin": "2.5\u20135\u00b0",
+            "n": 2096,
+            "share_pct": 8.16,
+            "h_m": 9.59,
+            "bcr_pct": 17.79,
+            "tai": 1.7
+          },
+          {
+            "bin": "5\u201310\u00b0",
+            "n": 2698,
+            "share_pct": 10.51,
+            "h_m": 7.59,
+            "bcr_pct": 12.4,
+            "tai": 0.1
+          },
+          {
+            "bin": "10\u00b0+",
+            "n": 5827,
+            "share_pct": 22.7,
+            "h_m": 5.66,
+            "bcr_pct": 6.29,
+            "tai": 0.0
+          }
+        ]
+      },
+      "Keelung\u2013Tamsui\u2013Taoyuan Coast": {
+        "n_total": 72744,
+        "n_built": 50803,
+        "mean_slope": 2.82,
+        "median_slope": 0.93,
+        "mean_step90_m": 3.89,
+        "mean_tai": 10.9,
+        "pct_flat_1deg": 52.7,
+        "pct_reclaimed_gsw5": 0.8,
+        "pct_eng_0_1_2": 30.6,
+        "pct_natural_4": 13.1,
+        "mean_height_m": 6.72,
+        "mean_bcr_pct": 13.34,
+        "pre75_flat_pct": 71.6,
+        "post75_flat_pct": 64.7,
+        "pre75_tai": 15.6,
+        "post75_tai": 10.2,
+        "pre75_gsw5_pct": 0.6,
+        "post75_gsw5_pct": 0.8,
+        "regime_pct": [
+          0.77,
+          3.03,
+          26.85,
+          15.04,
+          13.14,
+          41.18,
+          0.0
+        ],
+        "slope_bins": [
+          {
+            "bin": "0\u20131\u00b0",
+            "n": 26772,
+            "share_pct": 52.7,
+            "h_m": 6.65,
+            "bcr_pct": 14.12,
+            "tai": 16.4
+          },
+          {
+            "bin": "1\u20132.5\u00b0",
+            "n": 11338,
+            "share_pct": 22.32,
+            "h_m": 7.27,
+            "bcr_pct": 15.57,
+            "tai": 9.6
+          },
+          {
+            "bin": "2.5\u20135\u00b0",
+            "n": 4623,
+            "share_pct": 9.1,
+            "h_m": 7.41,
+            "bcr_pct": 13.85,
+            "tai": 1.1
+          },
+          {
+            "bin": "5\u201310\u00b0",
+            "n": 3935,
+            "share_pct": 7.75,
+            "h_m": 6.31,
+            "bcr_pct": 9.45,
+            "tai": 0.1
+          },
+          {
+            "bin": "10\u00b0+",
+            "n": 4135,
+            "share_pct": 8.14,
+            "h_m": 5.32,
+            "bcr_pct": 5.34,
+            "tai": 0.1
+          }
+        ]
+      },
+      "Outer Mountains / Yilan": {
+        "n_total": 208266,
+        "n_built": 112899,
+        "mean_slope": 5.08,
+        "median_slope": 1.32,
+        "mean_step90_m": 7.07,
+        "mean_tai": 9.6,
+        "pct_flat_1deg": 43.2,
+        "pct_reclaimed_gsw5": 2.8,
+        "pct_eng_0_1_2": 30.7,
+        "pct_natural_4": 16.6,
+        "mean_height_m": 5.64,
+        "mean_bcr_pct": 11.18,
+        "pre75_flat_pct": 69.7,
+        "post75_flat_pct": 53.1,
+        "pre75_tai": 15.2,
+        "post75_tai": 9.3,
+        "pre75_gsw5_pct": 2.2,
+        "post75_gsw5_pct": 3.0,
+        "regime_pct": [
+          2.8,
+          6.19,
+          21.68,
+          26.43,
+          16.63,
+          26.26,
+          0.0
+        ],
+        "slope_bins": [
+          {
+            "bin": "0\u20131\u00b0",
+            "n": 48742,
+            "share_pct": 43.17,
+            "h_m": 5.74,
+            "bcr_pct": 14.02,
+            "tai": 17.7
+          },
+          {
+            "bin": "1\u20132.5\u00b0",
+            "n": 20150,
+            "share_pct": 17.85,
+            "h_m": 6.55,
+            "bcr_pct": 14.1,
+            "tai": 10.6
+          },
+          {
+            "bin": "2.5\u20135\u00b0",
+            "n": 10547,
+            "share_pct": 9.34,
+            "h_m": 6.1,
+            "bcr_pct": 10.83,
+            "tai": 0.9
+          },
+          {
+            "bin": "5\u201310\u00b0",
+            "n": 11965,
+            "share_pct": 10.6,
+            "h_m": 5.26,
+            "bcr_pct": 7.74,
+            "tai": 0.1
+          },
+          {
+            "bin": "10\u00b0+",
+            "n": 21495,
+            "share_pct": 19.04,
+            "h_m": 4.56,
+            "bcr_pct": 4.08,
+            "tai": 0.0
+          }
+        ]
+      }
+    },
+    "res11": {
+      "Taipei\u2013New Taipei Basin": {
+        "n_total": 176157,
+        "n_built": 70324,
+        "mean_slope": 3.76,
+        "median_slope": 0.99,
+        "mean_step90_m": 5.24,
+        "mean_tai": 14.1,
+        "pct_flat_1deg": 50.2,
+        "pct_reclaimed_gsw5": 1.1,
+        "pct_eng_0_1_2": 23.9,
+        "pct_natural_4": 7.7,
+        "mean_height_m": 10.89,
+        "mean_bcr_pct": 34.85,
+        "pre75_flat_pct": 76.3,
+        "post75_flat_pct": 22.0,
+        "pre75_tai": 17.9,
+        "post75_tai": 6.0,
+        "pre75_gsw5_pct": 1.6,
+        "post75_gsw5_pct": 0.2,
+        "regime_pct": [
+          1.14,
+          14.77,
+          8.0,
+          22.73,
+          7.75,
+          45.59,
+          0.0
+        ],
+        "slope_bins": [
+          {
+            "bin": "0\u20131\u00b0",
+            "n": 35293,
+            "share_pct": 50.19,
+            "h_m": 12.39,
+            "bcr_pct": 39.8,
+            "tai": 23.2
+          },
+          {
+            "bin": "1\u20132.5\u00b0",
+            "n": 12470,
+            "share_pct": 17.73,
+            "h_m": 12.24,
+            "bcr_pct": 38.62,
+            "tai": 13.3
+          },
+          {
+            "bin": "2.5\u20135\u00b0",
+            "n": 5955,
+            "share_pct": 8.47,
+            "h_m": 10.56,
+            "bcr_pct": 34.05,
+            "tai": 1.7
+          },
+          {
+            "bin": "5\u201310\u00b0",
+            "n": 6837,
+            "share_pct": 9.72,
+            "h_m": 8.25,
+            "bcr_pct": 26.4,
+            "tai": 0.1
+          },
+          {
+            "bin": "10\u00b0+",
+            "n": 9769,
+            "share_pct": 13.89,
+            "h_m": 5.83,
+            "bcr_pct": 18.55,
+            "tai": 0.0
+          }
+        ]
+      },
+      "Keelung\u2013Tamsui\u2013Taoyuan Coast": {
+        "n_total": 159427,
+        "n_built": 73125,
+        "mean_slope": 2.24,
+        "median_slope": 0.87,
+        "mean_step90_m": 3.09,
+        "mean_tai": 9.4,
+        "pct_flat_1deg": 55.1,
+        "pct_reclaimed_gsw5": 0.4,
+        "pct_eng_0_1_2": 32.1,
+        "pct_natural_4": 11.8,
+        "mean_height_m": 8.1,
+        "mean_bcr_pct": 33.16,
+        "pre75_flat_pct": 71.2,
+        "post75_flat_pct": 67.0,
+        "pre75_tai": 11.7,
+        "post75_tai": 8.8,
+        "pre75_gsw5_pct": 0.4,
+        "post75_gsw5_pct": 0.4,
+        "regime_pct": [
+          0.41,
+          1.95,
+          29.75,
+          11.4,
+          11.84,
+          44.65,
+          0.0
+        ],
+        "slope_bins": [
+          {
+            "bin": "0\u20131\u00b0",
+            "n": 40293,
+            "share_pct": 55.1,
+            "h_m": 7.9,
+            "bcr_pct": 33.55,
+            "tai": 13.2
+          },
+          {
+            "bin": "1\u20132.5\u00b0",
+            "n": 17146,
+            "share_pct": 23.45,
+            "h_m": 8.97,
+            "bcr_pct": 36.35,
+            "tai": 8.5
+          },
+          {
+            "bin": "2.5\u20135\u00b0",
+            "n": 6953,
+            "share_pct": 9.51,
+            "h_m": 8.87,
+            "bcr_pct": 34.35,
+            "tai": 1.3
+          },
+          {
+            "bin": "5\u201310\u00b0",
+            "n": 5018,
+            "share_pct": 6.86,
+            "h_m": 7.47,
+            "bcr_pct": 28.01,
+            "tai": 0.1
+          },
+          {
+            "bin": "10\u00b0+",
+            "n": 3715,
+            "share_pct": 5.08,
+            "h_m": 5.7,
+            "bcr_pct": 18.86,
+            "tai": 0.0
+          }
+        ]
+      },
+      "Outer Mountains / Yilan": {
+        "n_total": 47430,
+        "n_built": 9877,
+        "mean_slope": 8.01,
+        "median_slope": 6.7,
+        "mean_step90_m": 11.19,
+        "mean_tai": 5.8,
+        "pct_flat_1deg": 12.2,
+        "pct_reclaimed_gsw5": 1.7,
+        "pct_eng_0_1_2": 14.1,
+        "pct_natural_4": 15.6,
+        "mean_height_m": 8.29,
+        "mean_bcr_pct": 27.83,
+        "pre75_flat_pct": 24.7,
+        "post75_flat_pct": 12.1,
+        "pre75_tai": 8.5,
+        "post75_tai": 4.2,
+        "pre75_gsw5_pct": 3.0,
+        "post75_gsw5_pct": 0.7,
+        "regime_pct": [
+          1.71,
+          3.0,
+          9.36,
+          56.39,
+          15.62,
+          13.92,
+          0.0
+        ],
+        "slope_bins": [
+          {
+            "bin": "0\u20131\u00b0",
+            "n": 1208,
+            "share_pct": 12.23,
+            "h_m": 8.64,
+            "bcr_pct": 34.89,
+            "tai": 30.0
+          },
+          {
+            "bin": "1\u20132.5\u00b0",
+            "n": 1264,
+            "share_pct": 12.8,
+            "h_m": 9.53,
+            "bcr_pct": 32.55,
+            "tai": 14.6
+          },
+          {
+            "bin": "2.5\u20135\u00b0",
+            "n": 1537,
+            "share_pct": 15.56,
+            "h_m": 10.2,
+            "bcr_pct": 34.08,
+            "tai": 1.7
+          },
+          {
+            "bin": "5\u201310\u00b0",
+            "n": 2575,
+            "share_pct": 26.07,
+            "h_m": 9.03,
+            "bcr_pct": 28.37,
+            "tai": 0.1
+          },
+          {
+            "bin": "10\u00b0+",
+            "n": 3293,
+            "share_pct": 33.34,
+            "h_m": 6.2,
+            "bcr_pct": 20.08,
+            "tai": 0.1
+          }
+        ]
+      }
+    }
+  }
+}

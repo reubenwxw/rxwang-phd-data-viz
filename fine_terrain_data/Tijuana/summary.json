@@ -1,0 +1,796 @@
+{
+  "title": "Tijuana \u2013 San Diego Border \u2014 Fine-Scale H3 Terrain Lab",
+  "city_id": "Tijuana",
+  "disclaimer": "Exploratory zero-ML open-data analytics (FABDEM 30 m + JRC GSW 30 m + GHSL 1975\u20132025 + GBA footprints). Independent of frozen Dissertation Model v4.5.",
+  "bbox": [
+    -117.75403167724609,
+    31.44554756164551,
+    -115.67142150878907,
+    33.669936676025394
+  ],
+  "n_buildings": 3116523,
+  "n_parent_r8": 7560,
+  "zone_names": [
+    "San Diego / US Side",
+    "Tijuana\u2013Tecate (MX)",
+    "Rosarito Coast (MX)"
+  ],
+  "regimes": [
+    {
+      "id": 0,
+      "short": "Post-1984 Reclaimed",
+      "label": "Post-1984 Satellite-Verified Reclamation",
+      "color": "#06b6d4",
+      "desc": "Built or dry ground where JRC GSW (1984\u20132021) still records >=5% historical water occurrence (reclaimed bays, artificial islands, ports)."
+    },
+    {
+      "id": 1,
+      "short": "Coastal Platform",
+      "label": "1970s\u201380s Engineered Coastal Platform",
+      "color": "#2563eb",
+      "desc": "Low, ultra-flat built land (<1.5 deg slope, <=7.5 m elev, <2.2 km from sea) \u2014 engineered coastal strips and port pads."
+    },
+    {
+      "id": 2,
+      "short": "Levelled Plateau",
+      "label": "Post-1975 Cut-and-Fill / Levelled Plateau",
+      "color": "#a855f7",
+      "desc": "Post-1975 graded flat pad (<1.6 deg slope, <2.5 m 90 m relief) sitting inside hillier terrain, supporting tall estates, or rigidly gridded."
+    },
+    {
+      "id": 3,
+      "short": "20\u201330 m Cut-Slope",
+      "label": "20\u201330 m Cut-Slope / Terrace Breakline",
+      "color": "#ef4444",
+      "desc": "Steep micro-relief (slope >=5.5 deg or 90 m dZ >=8 m) combined with tall buildings, post-1975 construction, or sharp terrace breaklines."
+    },
+    {
+      "id": 4,
+      "short": "Natural Undulating",
+      "label": "Naturally Undulating / Terrain-Following Fabric",
+      "color": "#f59e0b",
+      "desc": "Low-to-mid-rise fabric (H <8.5 m) draped across >=1.6 deg natural slopes \u2014 terrain-following urban morphology."
+    },
+    {
+      "id": 5,
+      "short": "Pre-1975 Lowland",
+      "label": "Pre-1975 Historic Lowland Fabric",
+      "color": "#d6b98c",
+      "desc": "Pre-1975 built lowland neighbourhoods (<3.5 deg slope) predating modern cut-and-fill superblocks."
+    },
+    {
+      "id": 6,
+      "short": "Steep Ridge Context",
+      "label": "Steep Natural Ridge / Hillside Enclave",
+      "color": "#16a34a",
+      "desc": "Unbuilt or sparse steep slopes (>=5.5 deg, BCR <12%) anchoring topographic context."
+    }
+  ],
+  "tiles": {
+    "res9": {
+      "file": "res9.bin.gz",
+      "res": 9,
+      "n_cells": 60508,
+      "mb": 0.76,
+      "bounds": [
+        31.44554756164551,
+        -117.75403167724609,
+        33.669936676025394,
+        -115.67142150878907
+      ],
+      "label": "Full Tijuana \u2013 San Diego Border Res-9"
+    },
+    "res10": {
+      "file": "res10.bin.gz",
+      "res": 10,
+      "n_cells": 328962,
+      "mb": 3.84,
+      "bounds": [
+        31.44554756164551,
+        -117.75403167724609,
+        33.669936676025394,
+        -115.67142150878907
+      ],
+      "label": "Full Tijuana \u2013 San Diego Border Res-10"
+    },
+    "res11_tijuana_border_core": {
+      "file": "res11_tijuana_border_core.bin.gz",
+      "res": 11,
+      "n_cells": 147360,
+      "mb": 1.63,
+      "bounds": [
+        32.42,
+        -117.14,
+        32.58,
+        -116.82
+      ],
+      "label": "Tijuana Border & Canyon Slopes"
+    },
+    "res11_sandiego_bay_mesa": {
+      "file": "res11_sandiego_bay_mesa.bin.gz",
+      "res": 11,
+      "n_cells": 182730,
+      "mb": 2.05,
+      "bounds": [
+        32.54,
+        -117.26,
+        32.82,
+        -116.92
+      ],
+      "label": "San Diego Bay, Coronado & Mesas"
+    },
+    "res11_sandiego_north_canyons": {
+      "file": "res11_sandiego_north_canyons.bin.gz",
+      "res": 11,
+      "n_cells": 156727,
+      "mb": 1.73,
+      "bounds": [
+        32.8,
+        -117.28,
+        33.04,
+        -116.98
+      ],
+      "label": "La Jolla, UTC & North Canyons"
+    },
+    "res11_rosarito_coast": {
+      "file": "res11_rosarito_coast.bin.gz",
+      "res": 11,
+      "n_cells": 67420,
+      "mb": 0.67,
+      "bounds": [
+        32.26,
+        -117.12,
+        32.44,
+        -116.92
+      ],
+      "label": "Playas de Rosarito Coast (MX)"
+    }
+  },
+  "stats": {
+    "res9": {
+      "San Diego / US Side": {
+        "n_total": 41468,
+        "n_built": 35818,
+        "mean_slope": 6.37,
+        "median_slope": 4.31,
+        "mean_step90_m": 8.71,
+        "mean_tai": 5.5,
+        "pct_flat_1deg": 15.9,
+        "pct_reclaimed_gsw5": 0.8,
+        "pct_eng_0_1_2": 11.2,
+        "pct_natural_4": 39.0,
+        "mean_height_m": 4.25,
+        "mean_bcr_pct": 8.29,
+        "pre75_flat_pct": 28.6,
+        "post75_flat_pct": 18.3,
+        "pre75_tai": 6.7,
+        "post75_tai": 4.9,
+        "pre75_gsw5_pct": 1.1,
+        "post75_gsw5_pct": 0.4,
+        "regime_pct": [
+          0.78,
+          1.5,
+          8.9,
+          36.5,
+          39.03,
+          13.29,
+          0.0
+        ],
+        "slope_bins": [
+          {
+            "bin": "0\u20131\u00b0",
+            "n": 5707,
+            "share_pct": 15.93,
+            "h_m": 4.53,
+            "bcr_pct": 13.89,
+            "tai": 22.7
+          },
+          {
+            "bin": "1\u20132.5\u00b0",
+            "n": 6466,
+            "share_pct": 18.05,
+            "h_m": 4.43,
+            "bcr_pct": 11.47,
+            "tai": 9.8
+          },
+          {
+            "bin": "2.5\u20135\u00b0",
+            "n": 7609,
+            "share_pct": 21.24,
+            "h_m": 4.32,
+            "bcr_pct": 9.28,
+            "tai": 0.3
+          },
+          {
+            "bin": "5\u201310\u00b0",
+            "n": 8518,
+            "share_pct": 23.78,
+            "h_m": 4.16,
+            "bcr_pct": 6.15,
+            "tai": 0.0
+          },
+          {
+            "bin": "10\u00b0+",
+            "n": 7518,
+            "share_pct": 20.99,
+            "h_m": 3.89,
+            "bcr_pct": 2.71,
+            "tai": 0.1
+          }
+        ]
+      },
+      "Tijuana\u2013Tecate (MX)": {
+        "n_total": 7592,
+        "n_built": 6431,
+        "mean_slope": 6.45,
+        "median_slope": 4.31,
+        "mean_step90_m": 8.46,
+        "mean_tai": 4.1,
+        "pct_flat_1deg": 10.4,
+        "pct_reclaimed_gsw5": 0.2,
+        "pct_eng_0_1_2": 11.3,
+        "pct_natural_4": 42.6,
+        "mean_height_m": 2.58,
+        "mean_bcr_pct": 11.25,
+        "pre75_flat_pct": 22.5,
+        "post75_flat_pct": 13.6,
+        "pre75_tai": 5.2,
+        "post75_tai": 3.6,
+        "pre75_gsw5_pct": 0.2,
+        "post75_gsw5_pct": 0.3,
+        "regime_pct": [
+          0.25,
+          0.0,
+          11.06,
+          38.84,
+          42.64,
+          7.22,
+          0.0
+        ],
+        "slope_bins": [
+          {
+            "bin": "0\u20131\u00b0",
+            "n": 667,
+            "share_pct": 10.37,
+            "h_m": 3.05,
+            "bcr_pct": 15.63,
+            "tai": 23.3
+          },
+          {
+            "bin": "1\u20132.5\u00b0",
+            "n": 1325,
+            "share_pct": 20.6,
+            "h_m": 2.55,
+            "bcr_pct": 10.98,
+            "tai": 8.0
+          },
+          {
+            "bin": "2.5\u20135\u00b0",
+            "n": 1552,
+            "share_pct": 24.13,
+            "h_m": 2.54,
+            "bcr_pct": 11.25,
+            "tai": 0.1
+          },
+          {
+            "bin": "5\u201310\u00b0",
+            "n": 1521,
+            "share_pct": 23.65,
+            "h_m": 2.76,
+            "bcr_pct": 13.39,
+            "tai": 0.0
+          },
+          {
+            "bin": "10\u00b0+",
+            "n": 1366,
+            "share_pct": 21.24,
+            "h_m": 2.23,
+            "bcr_pct": 6.97,
+            "tai": 0.1
+          }
+        ]
+      },
+      "Rosarito Coast (MX)": {
+        "n_total": 11448,
+        "n_built": 9071,
+        "mean_slope": 7.25,
+        "median_slope": 4.85,
+        "mean_step90_m": 9.54,
+        "mean_tai": 5.5,
+        "pct_flat_1deg": 19.8,
+        "pct_reclaimed_gsw5": 1.8,
+        "pct_eng_0_1_2": 14.3,
+        "pct_natural_4": 35.7,
+        "mean_height_m": 1.99,
+        "mean_bcr_pct": 4.63,
+        "pre75_flat_pct": 31.2,
+        "post75_flat_pct": 27.1,
+        "pre75_tai": 6.3,
+        "post75_tai": 6.4,
+        "pre75_gsw5_pct": 1.4,
+        "post75_gsw5_pct": 2.6,
+        "regime_pct": [
+          1.79,
+          1.98,
+          10.54,
+          37.01,
+          35.67,
+          13.01,
+          0.0
+        ],
+        "slope_bins": [
+          {
+            "bin": "0\u20131\u00b0",
+            "n": 1795,
+            "share_pct": 19.79,
+            "h_m": 2.26,
+            "bcr_pct": 8.04,
+            "tai": 20.7
+          },
+          {
+            "bin": "1\u20132.5\u00b0",
+            "n": 1343,
+            "share_pct": 14.81,
+            "h_m": 2.16,
+            "bcr_pct": 6.35,
+            "tai": 8.6
+          },
+          {
+            "bin": "2.5\u20135\u00b0",
+            "n": 1488,
+            "share_pct": 16.4,
+            "h_m": 2.03,
+            "bcr_pct": 5.07,
+            "tai": 0.4
+          },
+          {
+            "bin": "5\u201310\u00b0",
+            "n": 2019,
+            "share_pct": 22.26,
+            "h_m": 1.87,
+            "bcr_pct": 3.85,
+            "tai": 0.2
+          },
+          {
+            "bin": "10\u00b0+",
+            "n": 2426,
+            "share_pct": 26.74,
+            "h_m": 1.76,
+            "bcr_pct": 1.54,
+            "tai": 0.1
+          }
+        ]
+      }
+    },
+    "res10": {
+      "San Diego / US Side": {
+        "n_total": 232060,
+        "n_built": 151298,
+        "mean_slope": 5.01,
+        "median_slope": 3.47,
+        "mean_step90_m": 6.81,
+        "mean_tai": 6.1,
+        "pct_flat_1deg": 18.2,
+        "pct_reclaimed_gsw5": 0.2,
+        "pct_eng_0_1_2": 12.8,
+        "pct_natural_4": 40.3,
+        "mean_height_m": 4.62,
+        "mean_bcr_pct": 13.59,
+        "pre75_flat_pct": 33.8,
+        "post75_flat_pct": 19.8,
+        "pre75_tai": 7.4,
+        "post75_tai": 5.2,
+        "pre75_gsw5_pct": 0.3,
+        "post75_gsw5_pct": 0.1,
+        "regime_pct": [
+          0.21,
+          1.69,
+          10.86,
+          30.75,
+          40.29,
+          16.19,
+          0.0
+        ],
+        "slope_bins": [
+          {
+            "bin": "0\u20131\u00b0",
+            "n": 27479,
+            "share_pct": 18.16,
+            "h_m": 4.83,
+            "bcr_pct": 19.77,
+            "tai": 21.5
+          },
+          {
+            "bin": "1\u20132.5\u00b0",
+            "n": 32313,
+            "share_pct": 21.36,
+            "h_m": 4.78,
+            "bcr_pct": 16.7,
+            "tai": 10.0
+          },
+          {
+            "bin": "2.5\u20135\u00b0",
+            "n": 36043,
+            "share_pct": 23.82,
+            "h_m": 4.69,
+            "bcr_pct": 13.9,
+            "tai": 0.3
+          },
+          {
+            "bin": "5\u201310\u00b0",
+            "n": 36064,
+            "share_pct": 23.84,
+            "h_m": 4.57,
+            "bcr_pct": 10.26,
+            "tai": 0.0
+          },
+          {
+            "bin": "10\u00b0+",
+            "n": 19399,
+            "share_pct": 12.82,
+            "h_m": 4.04,
+            "bcr_pct": 5.25,
+            "tai": 0.0
+          }
+        ]
+      },
+      "Tijuana\u2013Tecate (MX)": {
+        "n_total": 42193,
+        "n_built": 28893,
+        "mean_slope": 5.84,
+        "median_slope": 4.19,
+        "mean_step90_m": 7.62,
+        "mean_tai": 4.3,
+        "pct_flat_1deg": 10.8,
+        "pct_reclaimed_gsw5": 0.1,
+        "pct_eng_0_1_2": 12.4,
+        "pct_natural_4": 42.2,
+        "mean_height_m": 2.93,
+        "mean_bcr_pct": 17.16,
+        "pre75_flat_pct": 25.1,
+        "post75_flat_pct": 14.0,
+        "pre75_tai": 5.5,
+        "post75_tai": 3.7,
+        "pre75_gsw5_pct": 0.1,
+        "post75_gsw5_pct": 0.1,
+        "regime_pct": [
+          0.09,
+          0.0,
+          12.29,
+          38.06,
+          42.24,
+          7.32,
+          0.0
+        ],
+        "slope_bins": [
+          {
+            "bin": "0\u20131\u00b0",
+            "n": 3124,
+            "share_pct": 10.81,
+            "h_m": 3.48,
+            "bcr_pct": 20.84,
+            "tai": 23.0
+          },
+          {
+            "bin": "1\u20132.5\u00b0",
+            "n": 6023,
+            "share_pct": 20.85,
+            "h_m": 2.98,
+            "bcr_pct": 17.72,
+            "tai": 8.8
+          },
+          {
+            "bin": "2.5\u20135\u00b0",
+            "n": 7226,
+            "share_pct": 25.01,
+            "h_m": 2.92,
+            "bcr_pct": 17.89,
+            "tai": 0.1
+          },
+          {
+            "bin": "5\u201310\u00b0",
+            "n": 7360,
+            "share_pct": 25.47,
+            "h_m": 3.0,
+            "bcr_pct": 18.35,
+            "tai": 0.0
+          },
+          {
+            "bin": "10\u00b0+",
+            "n": 5160,
+            "share_pct": 17.86,
+            "h_m": 2.46,
+            "bcr_pct": 11.54,
+            "tai": 0.0
+          }
+        ]
+      },
+      "Rosarito Coast (MX)": {
+        "n_total": 54709,
+        "n_built": 28166,
+        "mean_slope": 5.9,
+        "median_slope": 4.01,
+        "mean_step90_m": 7.7,
+        "mean_tai": 5.3,
+        "pct_flat_1deg": 21.2,
+        "pct_reclaimed_gsw5": 0.7,
+        "pct_eng_0_1_2": 17.3,
+        "pct_natural_4": 33.9,
+        "mean_height_m": 2.21,
+        "mean_bcr_pct": 10.09,
+        "pre75_flat_pct": 32.6,
+        "post75_flat_pct": 27.4,
+        "pre75_tai": 5.9,
+        "post75_tai": 5.5,
+        "pre75_gsw5_pct": 0.5,
+        "post75_gsw5_pct": 0.8,
+        "regime_pct": [
+          0.68,
+          3.26,
+          13.38,
+          36.32,
+          33.92,
+          12.44,
+          0.0
+        ],
+        "slope_bins": [
+          {
+            "bin": "0\u20131\u00b0",
+            "n": 5964,
+            "share_pct": 21.17,
+            "h_m": 2.47,
+            "bcr_pct": 15.23,
+            "tai": 17.6
+          },
+          {
+            "bin": "1\u20132.5\u00b0",
+            "n": 4831,
+            "share_pct": 17.15,
+            "h_m": 2.45,
+            "bcr_pct": 12.96,
+            "tai": 8.7
+          },
+          {
+            "bin": "2.5\u20135\u00b0",
+            "n": 5174,
+            "share_pct": 18.37,
+            "h_m": 2.25,
+            "bcr_pct": 10.03,
+            "tai": 0.2
+          },
+          {
+            "bin": "5\u201310\u00b0",
+            "n": 6747,
+            "share_pct": 23.95,
+            "h_m": 2.06,
+            "bcr_pct": 8.26,
+            "tai": 0.2
+          },
+          {
+            "bin": "10\u00b0+",
+            "n": 5450,
+            "share_pct": 19.35,
+            "h_m": 1.85,
+            "bcr_pct": 4.27,
+            "tai": 0.2
+          }
+        ]
+      }
+    },
+    "res11": {
+      "San Diego / US Side": {
+        "n_total": 326544,
+        "n_built": 223502,
+        "mean_slope": 3.48,
+        "median_slope": 2.5,
+        "mean_step90_m": 4.69,
+        "mean_tai": 7.3,
+        "pct_flat_1deg": 24.6,
+        "pct_reclaimed_gsw5": 0.1,
+        "pct_eng_0_1_2": 12.0,
+        "pct_natural_4": 43.0,
+        "mean_height_m": 5.2,
+        "mean_bcr_pct": 29.57,
+        "pre75_flat_pct": 40.8,
+        "post75_flat_pct": 19.8,
+        "pre75_tai": 8.1,
+        "post75_tai": 5.5,
+        "pre75_gsw5_pct": 0.1,
+        "post75_gsw5_pct": 0.1,
+        "regime_pct": [
+          0.07,
+          4.0,
+          7.97,
+          18.73,
+          43.01,
+          26.23,
+          0.0
+        ],
+        "slope_bins": [
+          {
+            "bin": "0\u20131\u00b0",
+            "n": 54983,
+            "share_pct": 24.6,
+            "h_m": 4.94,
+            "bcr_pct": 33.32,
+            "tai": 19.3
+          },
+          {
+            "bin": "1\u20132.5\u00b0",
+            "n": 56765,
+            "share_pct": 25.4,
+            "h_m": 5.2,
+            "bcr_pct": 30.77,
+            "tai": 9.6
+          },
+          {
+            "bin": "2.5\u20135\u00b0",
+            "n": 57409,
+            "share_pct": 25.69,
+            "h_m": 5.35,
+            "bcr_pct": 28.52,
+            "tai": 0.4
+          },
+          {
+            "bin": "5\u201310\u00b0",
+            "n": 44253,
+            "share_pct": 19.8,
+            "h_m": 5.38,
+            "bcr_pct": 26.35,
+            "tai": 0.0
+          },
+          {
+            "bin": "10\u00b0+",
+            "n": 10092,
+            "share_pct": 4.52,
+            "h_m": 5.05,
+            "bcr_pct": 22.63,
+            "tai": 0.0
+          }
+        ]
+      },
+      "Tijuana\u2013Tecate (MX)": {
+        "n_total": 132553,
+        "n_built": 95636,
+        "mean_slope": 5.85,
+        "median_slope": 4.75,
+        "mean_step90_m": 7.64,
+        "mean_tai": 4.3,
+        "pct_flat_1deg": 10.6,
+        "pct_reclaimed_gsw5": 0.0,
+        "pct_eng_0_1_2": 10.2,
+        "pct_natural_4": 40.4,
+        "mean_height_m": 3.66,
+        "mean_bcr_pct": 28.7,
+        "pre75_flat_pct": 26.1,
+        "post75_flat_pct": 12.4,
+        "pre75_tai": 6.2,
+        "post75_tai": 3.3,
+        "pre75_gsw5_pct": 0.0,
+        "post75_gsw5_pct": 0.0,
+        "regime_pct": [
+          0.03,
+          0.0,
+          10.14,
+          40.74,
+          40.4,
+          8.7,
+          0.0
+        ],
+        "slope_bins": [
+          {
+            "bin": "0\u20131\u00b0",
+            "n": 10151,
+            "share_pct": 10.61,
+            "h_m": 4.37,
+            "bcr_pct": 32.37,
+            "tai": 23.3
+          },
+          {
+            "bin": "1\u20132.5\u00b0",
+            "n": 16867,
+            "share_pct": 17.64,
+            "h_m": 4.15,
+            "bcr_pct": 33.12,
+            "tai": 10.0
+          },
+          {
+            "bin": "2.5\u20135\u00b0",
+            "n": 22982,
+            "share_pct": 24.03,
+            "h_m": 3.75,
+            "bcr_pct": 31.21,
+            "tai": 0.1
+          },
+          {
+            "bin": "5\u201310\u00b0",
+            "n": 29168,
+            "share_pct": 30.5,
+            "h_m": 3.51,
+            "bcr_pct": 27.48,
+            "tai": 0.0
+          },
+          {
+            "bin": "10\u00b0+",
+            "n": 16468,
+            "share_pct": 17.22,
+            "h_m": 2.88,
+            "bcr_pct": 20.58,
+            "tai": 0.0
+          }
+        ]
+      },
+      "Rosarito Coast (MX)": {
+        "n_total": 54092,
+        "n_built": 20979,
+        "mean_slope": 5.37,
+        "median_slope": 4.3,
+        "mean_step90_m": 7.0,
+        "mean_tai": 3.4,
+        "pct_flat_1deg": 8.9,
+        "pct_reclaimed_gsw5": 0.2,
+        "pct_eng_0_1_2": 11.7,
+        "pct_natural_4": 43.8,
+        "mean_height_m": 2.43,
+        "mean_bcr_pct": 18.46,
+        "pre75_flat_pct": 23.0,
+        "post75_flat_pct": 11.3,
+        "pre75_tai": 4.2,
+        "post75_tai": 2.9,
+        "pre75_gsw5_pct": 0.2,
+        "post75_gsw5_pct": 0.2,
+        "regime_pct": [
+          0.2,
+          1.33,
+          10.19,
+          38.29,
+          43.76,
+          6.23,
+          0.0
+        ],
+        "slope_bins": [
+          {
+            "bin": "0\u20131\u00b0",
+            "n": 1861,
+            "share_pct": 8.87,
+            "h_m": 3.07,
+            "bcr_pct": 24.89,
+            "tai": 18.7
+          },
+          {
+            "bin": "1\u20132.5\u00b0",
+            "n": 4271,
+            "share_pct": 20.36,
+            "h_m": 2.87,
+            "bcr_pct": 24.7,
+            "tai": 8.5
+          },
+          {
+            "bin": "2.5\u20135\u00b0",
+            "n": 5832,
+            "share_pct": 27.8,
+            "h_m": 2.57,
+            "bcr_pct": 20.72,
+            "tai": 0.1
+          },
+          {
+            "bin": "5\u201310\u00b0",
+            "n": 6308,
+            "share_pct": 30.07,
+            "h_m": 2.13,
+            "bcr_pct": 14.36,
+            "tai": 0.1
+          },
+          {
+            "bin": "10\u00b0+",
+            "n": 2707,
+            "share_pct": 12.9,
+            "h_m": 1.74,
+            "bcr_pct": 8.85,
+            "tai": 0.1
+          }
+        ]
+      }
+    }
+  }
+}

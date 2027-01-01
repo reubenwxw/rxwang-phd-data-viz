@@ -1238,8 +1238,17 @@
     }
     if (gridBtn) gridBtn.classList.remove("hidden");
     if (sijoriBtn) {
-      const isSg = STATE.activeCity.raw === "Singapore" || (STATE.activeCity.meta && String(STATE.activeCity.meta.raw || STATE.activeCity.meta.city || "").includes("Singapore"));
-      sijoriBtn.classList.toggle("hidden", !isSg);
+      const TERRAIN_LAB_REGIONS = new Set([
+        "Singapore", "Hong_Kong", "Taipei", "Kuala_Lumpur", "Dubai",
+        "Xiamen", "Seoul", "Istanbul", "Chongqing", "Tijuana", "Rio_de_Janeiro"
+      ]);
+      const rawName = STATE.activeCity.raw || "";
+      const hasLab = TERRAIN_LAB_REGIONS.has(rawName);
+      sijoriBtn.classList.toggle("hidden", !hasLab);
+      if (hasLab) {
+        sijoriBtn.href = `sijori_terrain_lab.html?region=${encodeURIComponent(rawName)}`;
+        sijoriBtn.textContent = "25 m Terrain Lab →";
+      }
     }
 
     const c = STATE.activeCity;

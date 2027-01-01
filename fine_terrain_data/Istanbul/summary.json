@@ -1,0 +1,725 @@
+{
+  "title": "Istanbul \u2013 Bosphorus \u2013 Marmara \u2014 Fine-Scale H3 Terrain Lab",
+  "city_id": "Istanbul",
+  "disclaimer": "Exploratory zero-ML open-data analytics (FABDEM 30 m + JRC GSW 30 m + GHSL 1975\u20132025 + GBA footprints). Independent of frozen Dissertation Model v4.5.",
+  "bbox": [
+    27.58927391052246,
+    39.97337768554687,
+    30.32148124694824,
+    41.75966217041016
+  ],
+  "n_buildings": 2100446,
+  "n_parent_r8": 11599,
+  "zone_names": [
+    "European Side (West)",
+    "Anatolian Side (East)",
+    "Outer Marmara / Kocaeli"
+  ],
+  "regimes": [
+    {
+      "id": 0,
+      "short": "Post-1984 Reclaimed",
+      "label": "Post-1984 Satellite-Verified Reclamation",
+      "color": "#06b6d4",
+      "desc": "Built or dry ground where JRC GSW (1984\u20132021) still records >=5% historical water occurrence (reclaimed bays, artificial islands, ports)."
+    },
+    {
+      "id": 1,
+      "short": "Coastal Platform",
+      "label": "1970s\u201380s Engineered Coastal Platform",
+      "color": "#2563eb",
+      "desc": "Low, ultra-flat built land (<1.5 deg slope, <=7.5 m elev, <2.2 km from sea) \u2014 engineered coastal strips and port pads."
+    },
+    {
+      "id": 2,
+      "short": "Levelled Plateau",
+      "label": "Post-1975 Cut-and-Fill / Levelled Plateau",
+      "color": "#a855f7",
+      "desc": "Post-1975 graded flat pad (<1.6 deg slope, <2.5 m 90 m relief) sitting inside hillier terrain, supporting tall estates, or rigidly gridded."
+    },
+    {
+      "id": 3,
+      "short": "20\u201330 m Cut-Slope",
+      "label": "20\u201330 m Cut-Slope / Terrace Breakline",
+      "color": "#ef4444",
+      "desc": "Steep micro-relief (slope >=5.5 deg or 90 m dZ >=8 m) combined with tall buildings, post-1975 construction, or sharp terrace breaklines."
+    },
+    {
+      "id": 4,
+      "short": "Natural Undulating",
+      "label": "Naturally Undulating / Terrain-Following Fabric",
+      "color": "#f59e0b",
+      "desc": "Low-to-mid-rise fabric (H <8.5 m) draped across >=1.6 deg natural slopes \u2014 terrain-following urban morphology."
+    },
+    {
+      "id": 5,
+      "short": "Pre-1975 Lowland",
+      "label": "Pre-1975 Historic Lowland Fabric",
+      "color": "#d6b98c",
+      "desc": "Pre-1975 built lowland neighbourhoods (<3.5 deg slope) predating modern cut-and-fill superblocks."
+    },
+    {
+      "id": 6,
+      "short": "Steep Ridge Context",
+      "label": "Steep Natural Ridge / Hillside Enclave",
+      "color": "#16a34a",
+      "desc": "Unbuilt or sparse steep slopes (>=5.5 deg, BCR <12%) anchoring topographic context."
+    }
+  ],
+  "tiles": {
+    "res9": {
+      "file": "res9.bin.gz",
+      "res": 9,
+      "n_cells": 88084,
+      "mb": 1.1,
+      "bounds": [
+        39.97337768554687,
+        27.58927391052246,
+        41.75966217041016,
+        30.32148124694824
+      ],
+      "label": "Full Istanbul \u2013 Bosphorus \u2013 Marmara Res-9"
+    },
+    "res10": {
+      "file": "res10.bin.gz",
+      "res": 10,
+      "n_cells": 461588,
+      "mb": 5.41,
+      "bounds": [
+        39.97337768554687,
+        27.58927391052246,
+        41.75966217041016,
+        30.32148124694824
+      ],
+      "label": "Full Istanbul \u2013 Bosphorus \u2013 Marmara Res-10"
+    },
+    "res11_istanbul_bosphorus_eu": {
+      "file": "res11_istanbul_bosphorus_eu.bin.gz",
+      "res": 11,
+      "n_cells": 97458,
+      "mb": 1.09,
+      "bounds": [
+        40.97,
+        28.9,
+        41.18,
+        29.1
+      ],
+      "label": "Bosphorus West (Be\u015fikta\u015f / Maslak / Fatih)"
+    },
+    "res11_istanbul_bosphorus_an": {
+      "file": "res11_istanbul_bosphorus_an.bin.gz",
+      "res": 11,
+      "n_cells": 129431,
+      "mb": 1.43,
+      "bounds": [
+        40.94,
+        29.0,
+        41.18,
+        29.22
+      ],
+      "label": "Bosphorus East (\u00dcsk\u00fcdar / Kad\u0131k\u00f6y)"
+    },
+    "res11_istanbul_marmara_west": {
+      "file": "res11_istanbul_marmara_west.bin.gz",
+      "res": 11,
+      "n_cells": 102747,
+      "mb": 1.12,
+      "bounds": [
+        40.95,
+        28.64,
+        41.12,
+        28.94
+      ],
+      "label": "Yenikap\u0131, Zeytinburnu & Marmara W"
+    },
+    "res11_istanbul_maltepe_kartal": {
+      "file": "res11_istanbul_maltepe_kartal.bin.gz",
+      "res": 11,
+      "n_cells": 70388,
+      "mb": 0.78,
+      "bounds": [
+        40.84,
+        29.06,
+        40.98,
+        29.34
+      ],
+      "label": "Maltepe, Kartal & Coastal Fill (AN)"
+    }
+  },
+  "stats": {
+    "res9": {
+      "European Side (West)": {
+        "n_total": 23836,
+        "n_built": 20279,
+        "mean_slope": 4.46,
+        "median_slope": 3.11,
+        "mean_step90_m": 5.54,
+        "mean_tai": 6.7,
+        "pct_flat_1deg": 16.6,
+        "pct_reclaimed_gsw5": 2.5,
+        "pct_eng_0_1_2": 17.0,
+        "pct_natural_4": 41.6,
+        "mean_height_m": 4.02,
+        "mean_bcr_pct": 8.78,
+        "pre75_flat_pct": 25.6,
+        "post75_flat_pct": 25.2,
+        "pre75_tai": 7.9,
+        "post75_tai": 6.3,
+        "pre75_gsw5_pct": 2.8,
+        "post75_gsw5_pct": 2.1,
+        "regime_pct": [
+          2.46,
+          1.98,
+          12.53,
+          25.59,
+          41.55,
+          15.9,
+          0.0
+        ],
+        "slope_bins": [
+          {
+            "bin": "0\u20131\u00b0",
+            "n": 3358,
+            "share_pct": 16.56,
+            "h_m": 3.92,
+            "bcr_pct": 7.97,
+            "tai": 25.8
+          },
+          {
+            "bin": "1\u20132.5\u00b0",
+            "n": 5137,
+            "share_pct": 25.33,
+            "h_m": 3.93,
+            "bcr_pct": 8.92,
+            "tai": 8.7
+          },
+          {
+            "bin": "2.5\u20135\u00b0",
+            "n": 5390,
+            "share_pct": 26.58,
+            "h_m": 4.14,
+            "bcr_pct": 9.74,
+            "tai": 0.4
+          },
+          {
+            "bin": "5\u201310\u00b0",
+            "n": 4473,
+            "share_pct": 22.06,
+            "h_m": 4.2,
+            "bcr_pct": 9.21,
+            "tai": 0.1
+          },
+          {
+            "bin": "10\u00b0+",
+            "n": 1921,
+            "share_pct": 9.47,
+            "h_m": 3.72,
+            "bcr_pct": 6.15,
+            "tai": 0.3
+          }
+        ]
+      },
+      "Anatolian Side (East)": {
+        "n_total": 20354,
+        "n_built": 15583,
+        "mean_slope": 7.09,
+        "median_slope": 5.98,
+        "mean_step90_m": 8.94,
+        "mean_tai": 4.4,
+        "pct_flat_1deg": 9.5,
+        "pct_reclaimed_gsw5": 1.5,
+        "pct_eng_0_1_2": 10.2,
+        "pct_natural_4": 37.9,
+        "mean_height_m": 3.69,
+        "mean_bcr_pct": 7.22,
+        "pre75_flat_pct": 13.5,
+        "post75_flat_pct": 15.6,
+        "pre75_tai": 4.5,
+        "post75_tai": 4.7,
+        "pre75_gsw5_pct": 1.4,
+        "post75_gsw5_pct": 1.4,
+        "regime_pct": [
+          1.5,
+          1.62,
+          7.05,
+          43.68,
+          37.95,
+          8.21,
+          0.0
+        ],
+        "slope_bins": [
+          {
+            "bin": "0\u20131\u00b0",
+            "n": 1475,
+            "share_pct": 9.47,
+            "h_m": 4.4,
+            "bcr_pct": 10.13,
+            "tai": 29.6
+          },
+          {
+            "bin": "1\u20132.5\u00b0",
+            "n": 2044,
+            "share_pct": 13.12,
+            "h_m": 4.87,
+            "bcr_pct": 13.25,
+            "tai": 10.6
+          },
+          {
+            "bin": "2.5\u20135\u00b0",
+            "n": 3233,
+            "share_pct": 20.75,
+            "h_m": 4.28,
+            "bcr_pct": 10.58,
+            "tai": 0.5
+          },
+          {
+            "bin": "5\u201310\u00b0",
+            "n": 4858,
+            "share_pct": 31.17,
+            "h_m": 3.24,
+            "bcr_pct": 5.21,
+            "tai": 0.1
+          },
+          {
+            "bin": "10\u00b0+",
+            "n": 3973,
+            "share_pct": 25.5,
+            "h_m": 2.89,
+            "bcr_pct": 2.77,
+            "tai": 0.1
+          }
+        ]
+      },
+      "Outer Marmara / Kocaeli": {
+        "n_total": 43894,
+        "n_built": 36219,
+        "mean_slope": 8.31,
+        "median_slope": 6.26,
+        "mean_step90_m": 10.46,
+        "mean_tai": 5.0,
+        "pct_flat_1deg": 20.3,
+        "pct_reclaimed_gsw5": 1.9,
+        "pct_eng_0_1_2": 12.9,
+        "pct_natural_4": 28.8,
+        "mean_height_m": 2.87,
+        "mean_bcr_pct": 4.87,
+        "pre75_flat_pct": 21.3,
+        "post75_flat_pct": 29.2,
+        "pre75_tai": 4.7,
+        "post75_tai": 5.9,
+        "pre75_gsw5_pct": 1.7,
+        "post75_gsw5_pct": 1.8,
+        "regime_pct": [
+          1.86,
+          2.35,
+          8.65,
+          44.7,
+          28.76,
+          13.68,
+          0.0
+        ],
+        "slope_bins": [
+          {
+            "bin": "0\u20131\u00b0",
+            "n": 7364,
+            "share_pct": 20.33,
+            "h_m": 3.01,
+            "bcr_pct": 8.23,
+            "tai": 19.1
+          },
+          {
+            "bin": "1\u20132.5\u00b0",
+            "n": 3979,
+            "share_pct": 10.99,
+            "h_m": 3.25,
+            "bcr_pct": 9.23,
+            "tai": 9.3
+          },
+          {
+            "bin": "2.5\u20135\u00b0",
+            "n": 4713,
+            "share_pct": 13.01,
+            "h_m": 3.06,
+            "bcr_pct": 6.78,
+            "tai": 0.4
+          },
+          {
+            "bin": "5\u201310\u00b0",
+            "n": 7794,
+            "share_pct": 21.52,
+            "h_m": 2.76,
+            "bcr_pct": 3.92,
+            "tai": 0.1
+          },
+          {
+            "bin": "10\u00b0+",
+            "n": 12369,
+            "share_pct": 34.15,
+            "h_m": 2.65,
+            "bcr_pct": 1.34,
+            "tai": 0.1
+          }
+        ]
+      }
+    },
+    "res10": {
+      "European Side (West)": {
+        "n_total": 116042,
+        "n_built": 78928,
+        "mean_slope": 4.24,
+        "median_slope": 3.1,
+        "mean_step90_m": 5.27,
+        "mean_tai": 6.3,
+        "pct_flat_1deg": 15.4,
+        "pct_reclaimed_gsw5": 0.9,
+        "pct_eng_0_1_2": 17.3,
+        "pct_natural_4": 39.9,
+        "mean_height_m": 5.01,
+        "mean_bcr_pct": 15.42,
+        "pre75_flat_pct": 23.3,
+        "post75_flat_pct": 25.5,
+        "pre75_tai": 7.2,
+        "post75_tai": 5.9,
+        "pre75_gsw5_pct": 0.9,
+        "post75_gsw5_pct": 0.8,
+        "regime_pct": [
+          0.93,
+          2.49,
+          13.87,
+          24.82,
+          39.86,
+          18.03,
+          0.0
+        ],
+        "slope_bins": [
+          {
+            "bin": "0\u20131\u00b0",
+            "n": 12184,
+            "share_pct": 15.44,
+            "h_m": 4.78,
+            "bcr_pct": 14.38,
+            "tai": 23.5
+          },
+          {
+            "bin": "1\u20132.5\u00b0",
+            "n": 20794,
+            "share_pct": 26.35,
+            "h_m": 4.84,
+            "bcr_pct": 15.07,
+            "tai": 9.3
+          },
+          {
+            "bin": "2.5\u20135\u00b0",
+            "n": 22410,
+            "share_pct": 28.39,
+            "h_m": 5.18,
+            "bcr_pct": 16.31,
+            "tai": 0.6
+          },
+          {
+            "bin": "5\u201310\u00b0",
+            "n": 17481,
+            "share_pct": 22.15,
+            "h_m": 5.23,
+            "bcr_pct": 16.3,
+            "tai": 0.1
+          },
+          {
+            "bin": "10\u00b0+",
+            "n": 6059,
+            "share_pct": 7.68,
+            "h_m": 4.83,
+            "bcr_pct": 12.82,
+            "tai": 0.2
+          }
+        ]
+      },
+      "Anatolian Side (East)": {
+        "n_total": 118310,
+        "n_built": 57373,
+        "mean_slope": 5.91,
+        "median_slope": 4.67,
+        "mean_step90_m": 7.48,
+        "mean_tai": 5.0,
+        "pct_flat_1deg": 10.7,
+        "pct_reclaimed_gsw5": 0.6,
+        "pct_eng_0_1_2": 11.8,
+        "pct_natural_4": 38.0,
+        "mean_height_m": 4.61,
+        "mean_bcr_pct": 13.53,
+        "pre75_flat_pct": 15.8,
+        "post75_flat_pct": 18.1,
+        "pre75_tai": 5.2,
+        "post75_tai": 5.1,
+        "pre75_gsw5_pct": 0.6,
+        "post75_gsw5_pct": 0.6,
+        "regime_pct": [
+          0.6,
+          2.35,
+          8.87,
+          37.64,
+          38.0,
+          12.55,
+          0.0
+        ],
+        "slope_bins": [
+          {
+            "bin": "0\u20131\u00b0",
+            "n": 6138,
+            "share_pct": 10.7,
+            "h_m": 5.14,
+            "bcr_pct": 16.2,
+            "tai": 27.0
+          },
+          {
+            "bin": "1\u20132.5\u00b0",
+            "n": 10086,
+            "share_pct": 17.58,
+            "h_m": 5.74,
+            "bcr_pct": 18.96,
+            "tai": 11.2
+          },
+          {
+            "bin": "2.5\u20135\u00b0",
+            "n": 14135,
+            "share_pct": 24.64,
+            "h_m": 5.16,
+            "bcr_pct": 16.72,
+            "tai": 0.6
+          },
+          {
+            "bin": "5\u201310\u00b0",
+            "n": 17148,
+            "share_pct": 29.89,
+            "h_m": 4.0,
+            "bcr_pct": 10.64,
+            "tai": 0.1
+          },
+          {
+            "bin": "10\u00b0+",
+            "n": 9866,
+            "share_pct": 17.2,
+            "h_m": 3.37,
+            "bcr_pct": 6.77,
+            "tai": 0.1
+          }
+        ]
+      },
+      "Outer Marmara / Kocaeli": {
+        "n_total": 227236,
+        "n_built": 113348,
+        "mean_slope": 6.52,
+        "median_slope": 4.47,
+        "mean_step90_m": 8.17,
+        "mean_tai": 5.4,
+        "pct_flat_1deg": 23.0,
+        "pct_reclaimed_gsw5": 0.8,
+        "pct_eng_0_1_2": 17.5,
+        "pct_natural_4": 28.2,
+        "mean_height_m": 3.41,
+        "mean_bcr_pct": 10.5,
+        "pre75_flat_pct": 24.3,
+        "post75_flat_pct": 32.4,
+        "pre75_tai": 4.9,
+        "post75_tai": 6.0,
+        "pre75_gsw5_pct": 0.7,
+        "post75_gsw5_pct": 0.7,
+        "regime_pct": [
+          0.76,
+          3.63,
+          13.14,
+          39.97,
+          28.16,
+          14.33,
+          0.0
+        ],
+        "slope_bins": [
+          {
+            "bin": "0\u20131\u00b0",
+            "n": 26065,
+            "share_pct": 23.0,
+            "h_m": 3.64,
+            "bcr_pct": 15.02,
+            "tai": 17.2
+          },
+          {
+            "bin": "1\u20132.5\u00b0",
+            "n": 16280,
+            "share_pct": 14.36,
+            "h_m": 3.91,
+            "bcr_pct": 15.67,
+            "tai": 9.4
+          },
+          {
+            "bin": "2.5\u20135\u00b0",
+            "n": 17609,
+            "share_pct": 15.54,
+            "h_m": 3.75,
+            "bcr_pct": 13.04,
+            "tai": 0.4
+          },
+          {
+            "bin": "5\u201310\u00b0",
+            "n": 25591,
+            "share_pct": 22.58,
+            "h_m": 3.23,
+            "bcr_pct": 8.3,
+            "tai": 0.1
+          },
+          {
+            "bin": "10\u00b0+",
+            "n": 27803,
+            "share_pct": 24.53,
+            "h_m": 2.85,
+            "bcr_pct": 3.65,
+            "tai": 0.1
+          }
+        ]
+      }
+    },
+    "res11": {
+      "European Side (West)": {
+        "n_total": 155413,
+        "n_built": 115971,
+        "mean_slope": 5.11,
+        "median_slope": 4.13,
+        "mean_step90_m": 6.36,
+        "mean_tai": 6.2,
+        "pct_flat_1deg": 10.4,
+        "pct_reclaimed_gsw5": 0.4,
+        "pct_eng_0_1_2": 6.5,
+        "pct_natural_4": 23.6,
+        "mean_height_m": 8.99,
+        "mean_bcr_pct": 39.2,
+        "pre75_flat_pct": 18.0,
+        "post75_flat_pct": 14.2,
+        "pre75_tai": 6.8,
+        "post75_tai": 4.5,
+        "pre75_gsw5_pct": 0.3,
+        "post75_gsw5_pct": 0.5,
+        "regime_pct": [
+          0.36,
+          2.23,
+          3.92,
+          33.45,
+          23.62,
+          36.42,
+          0.0
+        ],
+        "slope_bins": [
+          {
+            "bin": "0\u20131\u00b0",
+            "n": 12060,
+            "share_pct": 10.4,
+            "h_m": 9.24,
+            "bcr_pct": 37.14,
+            "tai": 29.8
+          },
+          {
+            "bin": "1\u20132.5\u00b0",
+            "n": 22743,
+            "share_pct": 19.61,
+            "h_m": 9.79,
+            "bcr_pct": 40.74,
+            "tai": 14.0
+          },
+          {
+            "bin": "2.5\u20135\u00b0",
+            "n": 34188,
+            "share_pct": 29.48,
+            "h_m": 9.38,
+            "bcr_pct": 41.86,
+            "tai": 1.3
+          },
+          {
+            "bin": "5\u201310\u00b0",
+            "n": 34533,
+            "share_pct": 29.78,
+            "h_m": 8.64,
+            "bcr_pct": 38.87,
+            "tai": 0.0
+          },
+          {
+            "bin": "10\u00b0+",
+            "n": 12447,
+            "share_pct": 10.73,
+            "h_m": 7.18,
+            "bcr_pct": 31.98,
+            "tai": 0.0
+          }
+        ]
+      },
+      "Anatolian Side (East)": {
+        "n_total": 158310,
+        "n_built": 104871,
+        "mean_slope": 5.15,
+        "median_slope": 3.79,
+        "mean_step90_m": 6.58,
+        "mean_tai": 5.7,
+        "pct_flat_1deg": 10.3,
+        "pct_reclaimed_gsw5": 0.3,
+        "pct_eng_0_1_2": 7.6,
+        "pct_natural_4": 32.9,
+        "mean_height_m": 7.51,
+        "mean_bcr_pct": 30.88,
+        "pre75_flat_pct": 20.3,
+        "post75_flat_pct": 13.0,
+        "pre75_tai": 6.8,
+        "post75_tai": 3.7,
+        "pre75_gsw5_pct": 0.3,
+        "post75_gsw5_pct": 0.3,
+        "regime_pct": [
+          0.27,
+          2.18,
+          5.18,
+          30.7,
+          32.89,
+          28.78,
+          0.0
+        ],
+        "slope_bins": [
+          {
+            "bin": "0\u20131\u00b0",
+            "n": 10777,
+            "share_pct": 10.28,
+            "h_m": 8.45,
+            "bcr_pct": 32.69,
+            "tai": 26.5
+          },
+          {
+            "bin": "1\u20132.5\u00b0",
+            "n": 23893,
+            "share_pct": 22.78,
+            "h_m": 8.71,
+            "bcr_pct": 33.74,
+            "tai": 11.8
+          },
+          {
+            "bin": "2.5\u20135\u00b0",
+            "n": 30531,
+            "share_pct": 29.11,
+            "h_m": 8.01,
+            "bcr_pct": 32.97,
+            "tai": 1.0
+          },
+          {
+            "bin": "5\u201310\u00b0",
+            "n": 26271,
+            "share_pct": 25.05,
+            "h_m": 6.71,
+            "bcr_pct": 29.2,
+            "tai": 0.0
+          },
+          {
+            "bin": "10\u00b0+",
+            "n": 13399,
+            "share_pct": 12.78,
+            "h_m": 5.07,
+            "bcr_pct": 22.87,
+            "tai": 0.0
+          }
+        ]
+      }
+    }
+  }
+}

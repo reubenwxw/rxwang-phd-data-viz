@@ -1,0 +1,796 @@
+{
+  "title": "Kuala Lumpur \u2013 Klang Valley \u2014 Fine-Scale H3 Terrain Lab",
+  "city_id": "Kuala_Lumpur",
+  "disclaimer": "Exploratory zero-ML open-data analytics (FABDEM 30 m + JRC GSW 30 m + GHSL 1975\u20132025 + GBA footprints). Independent of frozen Dissertation Model v4.5.",
+  "bbox": [
+    100.53455780029297,
+    1.7844891357421875,
+    103.05902435302734,
+    4.4990554046630855
+  ],
+  "n_buildings": 3556078,
+  "n_parent_r8": 16268,
+  "zone_names": [
+    "KL Core & Ampang Hills",
+    "Petaling / Shah Alam / Putrajaya",
+    "Port Klang & Outer Selangor"
+  ],
+  "regimes": [
+    {
+      "id": 0,
+      "short": "Post-1984 Reclaimed",
+      "label": "Post-1984 Satellite-Verified Reclamation",
+      "color": "#06b6d4",
+      "desc": "Built or dry ground where JRC GSW (1984\u20132021) still records >=5% historical water occurrence (reclaimed bays, artificial islands, ports)."
+    },
+    {
+      "id": 1,
+      "short": "Coastal Platform",
+      "label": "1970s\u201380s Engineered Coastal Platform",
+      "color": "#2563eb",
+      "desc": "Low, ultra-flat built land (<1.5 deg slope, <=7.5 m elev, <2.2 km from sea) \u2014 engineered coastal strips and port pads."
+    },
+    {
+      "id": 2,
+      "short": "Levelled Plateau",
+      "label": "Post-1975 Cut-and-Fill / Levelled Plateau",
+      "color": "#a855f7",
+      "desc": "Post-1975 graded flat pad (<1.6 deg slope, <2.5 m 90 m relief) sitting inside hillier terrain, supporting tall estates, or rigidly gridded."
+    },
+    {
+      "id": 3,
+      "short": "20\u201330 m Cut-Slope",
+      "label": "20\u201330 m Cut-Slope / Terrace Breakline",
+      "color": "#ef4444",
+      "desc": "Steep micro-relief (slope >=5.5 deg or 90 m dZ >=8 m) combined with tall buildings, post-1975 construction, or sharp terrace breaklines."
+    },
+    {
+      "id": 4,
+      "short": "Natural Undulating",
+      "label": "Naturally Undulating / Terrain-Following Fabric",
+      "color": "#f59e0b",
+      "desc": "Low-to-mid-rise fabric (H <8.5 m) draped across >=1.6 deg natural slopes \u2014 terrain-following urban morphology."
+    },
+    {
+      "id": 5,
+      "short": "Pre-1975 Lowland",
+      "label": "Pre-1975 Historic Lowland Fabric",
+      "color": "#d6b98c",
+      "desc": "Pre-1975 built lowland neighbourhoods (<3.5 deg slope) predating modern cut-and-fill superblocks."
+    },
+    {
+      "id": 6,
+      "short": "Steep Ridge Context",
+      "label": "Steep Natural Ridge / Hillside Enclave",
+      "color": "#16a34a",
+      "desc": "Unbuilt or sparse steep slopes (>=5.5 deg, BCR <12%) anchoring topographic context."
+    }
+  ],
+  "tiles": {
+    "res9": {
+      "file": "res9.bin.gz",
+      "res": 9,
+      "n_cells": 119752,
+      "mb": 1.39,
+      "bounds": [
+        1.7844891357421875,
+        100.53455780029297,
+        4.4990554046630855,
+        103.05902435302734
+      ],
+      "label": "Full Kuala Lumpur \u2013 Klang Valley Res-9"
+    },
+    "res10": {
+      "file": "res10.bin.gz",
+      "res": 10,
+      "n_cells": 546181,
+      "mb": 5.91,
+      "bounds": [
+        1.7844891357421875,
+        100.53455780029297,
+        4.4990554046630855,
+        103.05902435302734
+      ],
+      "label": "Full Kuala Lumpur \u2013 Klang Valley Res-10"
+    },
+    "res11_kl_core_ampang": {
+      "file": "res11_kl_core_ampang.bin.gz",
+      "res": 11,
+      "n_cells": 116615,
+      "mb": 1.23,
+      "bounds": [
+        3.05,
+        101.63,
+        3.25,
+        101.82
+      ],
+      "label": "KL Core, KLCC & Ampang Hills"
+    },
+    "res11_pj_subang_shahalam": {
+      "file": "res11_pj_subang_shahalam.bin.gz",
+      "res": 11,
+      "n_cells": 107915,
+      "mb": 1.06,
+      "bounds": [
+        2.98,
+        101.46,
+        3.18,
+        101.65
+      ],
+      "label": "PJ, Subang & Shah Alam"
+    },
+    "res11_port_klang_coast": {
+      "file": "res11_port_klang_coast.bin.gz",
+      "res": 11,
+      "n_cells": 63340,
+      "mb": 0.52,
+      "bounds": [
+        2.9,
+        101.28,
+        3.12,
+        101.48
+      ],
+      "label": "Port Klang & Pulau Indah Coast"
+    },
+    "res11_putrajaya_cyberjaya": {
+      "file": "res11_putrajaya_cyberjaya.bin.gz",
+      "res": 11,
+      "n_cells": 89129,
+      "mb": 0.89,
+      "bounds": [
+        2.86,
+        101.58,
+        3.04,
+        101.78
+      ],
+      "label": "Putrajaya & Cyberjaya"
+    }
+  },
+  "stats": {
+    "res9": {
+      "KL Core & Ampang Hills": {
+        "n_total": 3898,
+        "n_built": 3661,
+        "mean_slope": 4.37,
+        "median_slope": 1.87,
+        "mean_step90_m": 6.27,
+        "mean_tai": 12.9,
+        "pct_flat_1deg": 36.5,
+        "pct_reclaimed_gsw5": 1.0,
+        "pct_eng_0_1_2": 21.0,
+        "pct_natural_4": 15.8,
+        "mean_height_m": 8.48,
+        "mean_bcr_pct": 25.07,
+        "pre75_flat_pct": 56.6,
+        "post75_flat_pct": 31.9,
+        "pre75_tai": 15.8,
+        "post75_tai": 9.8,
+        "pre75_gsw5_pct": 0.9,
+        "post75_gsw5_pct": 1.1,
+        "regime_pct": [
+          1.01,
+          0.0,
+          19.99,
+          25.54,
+          15.84,
+          37.61,
+          0.0
+        ],
+        "slope_bins": [
+          {
+            "bin": "0\u20131\u00b0",
+            "n": 1336,
+            "share_pct": 36.49,
+            "h_m": 8.4,
+            "bcr_pct": 31.08,
+            "tai": 27.1
+          },
+          {
+            "bin": "1\u20132.5\u00b0",
+            "n": 709,
+            "share_pct": 19.37,
+            "h_m": 9.22,
+            "bcr_pct": 29.1,
+            "tai": 14.3
+          },
+          {
+            "bin": "2.5\u20135\u00b0",
+            "n": 638,
+            "share_pct": 17.43,
+            "h_m": 9.03,
+            "bcr_pct": 25.39,
+            "tai": 1.6
+          },
+          {
+            "bin": "5\u201310\u00b0",
+            "n": 487,
+            "share_pct": 13.3,
+            "h_m": 8.71,
+            "bcr_pct": 18.74,
+            "tai": 0.1
+          },
+          {
+            "bin": "10\u00b0+",
+            "n": 491,
+            "share_pct": 13.41,
+            "h_m": 6.68,
+            "bcr_pct": 8.77,
+            "tai": 0.0
+          }
+        ]
+      },
+      "Petaling / Shah Alam / Putrajaya": {
+        "n_total": 7077,
+        "n_built": 6636,
+        "mean_slope": 2.14,
+        "median_slope": 0.75,
+        "mean_step90_m": 3.03,
+        "mean_tai": 14.3,
+        "pct_flat_1deg": 55.8,
+        "pct_reclaimed_gsw5": 3.2,
+        "pct_eng_0_1_2": 45.9,
+        "pct_natural_4": 19.5,
+        "mean_height_m": 5.37,
+        "mean_bcr_pct": 17.9,
+        "pre75_flat_pct": 74.8,
+        "post75_flat_pct": 62.4,
+        "pre75_tai": 17.0,
+        "post75_tai": 14.1,
+        "pre75_gsw5_pct": 2.6,
+        "post75_gsw5_pct": 3.2,
+        "regime_pct": [
+          3.18,
+          10.97,
+          31.71,
+          11.35,
+          19.53,
+          23.27,
+          0.0
+        ],
+        "slope_bins": [
+          {
+            "bin": "0\u20131\u00b0",
+            "n": 3702,
+            "share_pct": 55.79,
+            "h_m": 5.11,
+            "bcr_pct": 19.36,
+            "tai": 21.6
+          },
+          {
+            "bin": "1\u20132.5\u00b0",
+            "n": 1264,
+            "share_pct": 19.05,
+            "h_m": 5.92,
+            "bcr_pct": 19.95,
+            "tai": 10.9
+          },
+          {
+            "bin": "2.5\u20135\u00b0",
+            "n": 836,
+            "share_pct": 12.6,
+            "h_m": 5.64,
+            "bcr_pct": 16.04,
+            "tai": 1.3
+          },
+          {
+            "bin": "5\u201310\u00b0",
+            "n": 547,
+            "share_pct": 8.24,
+            "h_m": 5.3,
+            "bcr_pct": 11.68,
+            "tai": 0.3
+          },
+          {
+            "bin": "10\u00b0+",
+            "n": 287,
+            "share_pct": 4.32,
+            "h_m": 5.62,
+            "bcr_pct": 7.24,
+            "tai": 0.1
+          }
+        ]
+      },
+      "Port Klang & Outer Selangor": {
+        "n_total": 108777,
+        "n_built": 87770,
+        "mean_slope": 3.87,
+        "median_slope": 1.39,
+        "mean_step90_m": 5.54,
+        "mean_tai": 10.6,
+        "pct_flat_1deg": 44.5,
+        "pct_reclaimed_gsw5": 1.9,
+        "pct_eng_0_1_2": 30.4,
+        "pct_natural_4": 25.5,
+        "mean_height_m": 3.49,
+        "mean_bcr_pct": 5.3,
+        "pre75_flat_pct": 53.8,
+        "post75_flat_pct": 53.6,
+        "pre75_tai": 12.1,
+        "post75_tai": 11.4,
+        "pre75_gsw5_pct": 2.8,
+        "post75_gsw5_pct": 1.8,
+        "regime_pct": [
+          1.91,
+          8.72,
+          19.77,
+          21.37,
+          25.5,
+          22.74,
+          0.0
+        ],
+        "slope_bins": [
+          {
+            "bin": "0\u20131\u00b0",
+            "n": 39042,
+            "share_pct": 44.48,
+            "h_m": 3.41,
+            "bcr_pct": 6.42,
+            "tai": 20.3
+          },
+          {
+            "bin": "1\u20132.5\u00b0",
+            "n": 14437,
+            "share_pct": 16.45,
+            "h_m": 3.57,
+            "bcr_pct": 6.66,
+            "tai": 9.2
+          },
+          {
+            "bin": "2.5\u20135\u00b0",
+            "n": 12468,
+            "share_pct": 14.21,
+            "h_m": 3.51,
+            "bcr_pct": 5.01,
+            "tai": 0.5
+          },
+          {
+            "bin": "5\u201310\u00b0",
+            "n": 11394,
+            "share_pct": 12.98,
+            "h_m": 3.43,
+            "bcr_pct": 3.25,
+            "tai": 0.2
+          },
+          {
+            "bin": "10\u00b0+",
+            "n": 10429,
+            "share_pct": 11.88,
+            "h_m": 3.69,
+            "bcr_pct": 1.82,
+            "tai": 0.1
+          }
+        ]
+      }
+    },
+    "res10": {
+      "KL Core & Ampang Hills": {
+        "n_total": 26120,
+        "n_built": 21865,
+        "mean_slope": 3.37,
+        "median_slope": 1.57,
+        "mean_step90_m": 4.78,
+        "mean_tai": 13.9,
+        "pct_flat_1deg": 40.1,
+        "pct_reclaimed_gsw5": 0.4,
+        "pct_eng_0_1_2": 21.9,
+        "pct_natural_4": 17.3,
+        "mean_height_m": 9.18,
+        "mean_bcr_pct": 29.05,
+        "pre75_flat_pct": 58.0,
+        "post75_flat_pct": 36.6,
+        "pre75_tai": 15.9,
+        "post75_tai": 11.0,
+        "pre75_gsw5_pct": 0.5,
+        "post75_gsw5_pct": 0.3,
+        "regime_pct": [
+          0.42,
+          0.0,
+          21.52,
+          19.48,
+          17.31,
+          41.28,
+          0.0
+        ],
+        "slope_bins": [
+          {
+            "bin": "0\u20131\u00b0",
+            "n": 8758,
+            "share_pct": 40.05,
+            "h_m": 8.92,
+            "bcr_pct": 33.34,
+            "tai": 26.7
+          },
+          {
+            "bin": "1\u20132.5\u00b0",
+            "n": 4630,
+            "share_pct": 21.18,
+            "h_m": 9.47,
+            "bcr_pct": 31.62,
+            "tai": 13.7
+          },
+          {
+            "bin": "2.5\u20135\u00b0",
+            "n": 3857,
+            "share_pct": 17.64,
+            "h_m": 9.53,
+            "bcr_pct": 28.98,
+            "tai": 1.4
+          },
+          {
+            "bin": "5\u201310\u00b0",
+            "n": 2841,
+            "share_pct": 12.99,
+            "h_m": 10.08,
+            "bcr_pct": 22.22,
+            "tai": 0.1
+          },
+          {
+            "bin": "10\u00b0+",
+            "n": 1779,
+            "share_pct": 8.14,
+            "h_m": 7.54,
+            "bcr_pct": 12.29,
+            "tai": 0.0
+          }
+        ]
+      },
+      "Petaling / Shah Alam / Putrajaya": {
+        "n_total": 40672,
+        "n_built": 34263,
+        "mean_slope": 1.84,
+        "median_slope": 0.7,
+        "mean_step90_m": 2.59,
+        "mean_tai": 14.7,
+        "pct_flat_1deg": 57.8,
+        "pct_reclaimed_gsw5": 1.6,
+        "pct_eng_0_1_2": 48.8,
+        "pct_natural_4": 18.6,
+        "mean_height_m": 5.82,
+        "mean_bcr_pct": 23.69,
+        "pre75_flat_pct": 73.2,
+        "post75_flat_pct": 65.7,
+        "pre75_tai": 16.4,
+        "post75_tai": 14.5,
+        "pre75_gsw5_pct": 0.8,
+        "post75_gsw5_pct": 1.7,
+        "regime_pct": [
+          1.6,
+          11.51,
+          35.68,
+          8.88,
+          18.61,
+          23.73,
+          0.0
+        ],
+        "slope_bins": [
+          {
+            "bin": "0\u20131\u00b0",
+            "n": 19798,
+            "share_pct": 57.78,
+            "h_m": 5.57,
+            "bcr_pct": 24.95,
+            "tai": 21.4
+          },
+          {
+            "bin": "1\u20132.5\u00b0",
+            "n": 6799,
+            "share_pct": 19.84,
+            "h_m": 6.34,
+            "bcr_pct": 26.0,
+            "tai": 11.1
+          },
+          {
+            "bin": "2.5\u20135\u00b0",
+            "n": 4297,
+            "share_pct": 12.54,
+            "h_m": 6.1,
+            "bcr_pct": 21.76,
+            "tai": 1.0
+          },
+          {
+            "bin": "5\u201310\u00b0",
+            "n": 2408,
+            "share_pct": 7.03,
+            "h_m": 5.88,
+            "bcr_pct": 15.51,
+            "tai": 0.2
+          },
+          {
+            "bin": "10\u00b0+",
+            "n": 961,
+            "share_pct": 2.8,
+            "h_m": 5.77,
+            "bcr_pct": 10.71,
+            "tai": 0.1
+          }
+        ]
+      },
+      "Port Klang & Outer Selangor": {
+        "n_total": 479389,
+        "n_built": 282680,
+        "mean_slope": 2.91,
+        "median_slope": 1.07,
+        "mean_step90_m": 4.14,
+        "mean_tai": 11.4,
+        "pct_flat_1deg": 48.7,
+        "pct_reclaimed_gsw5": 1.0,
+        "pct_eng_0_1_2": 38.5,
+        "pct_natural_4": 24.9,
+        "mean_height_m": 3.82,
+        "mean_bcr_pct": 11.34,
+        "pre75_flat_pct": 60.2,
+        "post75_flat_pct": 57.5,
+        "pre75_tai": 13.0,
+        "post75_tai": 11.7,
+        "pre75_gsw5_pct": 1.5,
+        "post75_gsw5_pct": 0.9,
+        "regime_pct": [
+          0.96,
+          10.89,
+          26.62,
+          16.34,
+          24.91,
+          20.28,
+          0.0
+        ],
+        "slope_bins": [
+          {
+            "bin": "0\u20131\u00b0",
+            "n": 137592,
+            "share_pct": 48.67,
+            "h_m": 3.79,
+            "bcr_pct": 12.85,
+            "tai": 19.6
+          },
+          {
+            "bin": "1\u20132.5\u00b0",
+            "n": 52088,
+            "share_pct": 18.43,
+            "h_m": 3.94,
+            "bcr_pct": 13.05,
+            "tai": 9.4
+          },
+          {
+            "bin": "2.5\u20135\u00b0",
+            "n": 41114,
+            "share_pct": 14.54,
+            "h_m": 3.87,
+            "bcr_pct": 10.53,
+            "tai": 0.5
+          },
+          {
+            "bin": "5\u201310\u00b0",
+            "n": 31763,
+            "share_pct": 11.24,
+            "h_m": 3.72,
+            "bcr_pct": 7.25,
+            "tai": 0.2
+          },
+          {
+            "bin": "10\u00b0+",
+            "n": 20123,
+            "share_pct": 7.12,
+            "h_m": 3.77,
+            "bcr_pct": 4.67,
+            "tai": 0.1
+          }
+        ]
+      }
+    },
+    "res11": {
+      "KL Core & Ampang Hills": {
+        "n_total": 122259,
+        "n_built": 88857,
+        "mean_slope": 2.68,
+        "median_slope": 1.29,
+        "mean_step90_m": 3.79,
+        "mean_tai": 13.1,
+        "pct_flat_1deg": 43.9,
+        "pct_reclaimed_gsw5": 0.2,
+        "pct_eng_0_1_2": 21.5,
+        "pct_natural_4": 17.9,
+        "mean_height_m": 9.12,
+        "mean_bcr_pct": 41.02,
+        "pre75_flat_pct": 60.2,
+        "post75_flat_pct": 41.3,
+        "pre75_tai": 14.2,
+        "post75_tai": 11.1,
+        "pre75_gsw5_pct": 0.2,
+        "post75_gsw5_pct": 0.2,
+        "regime_pct": [
+          0.24,
+          0.0,
+          21.28,
+          14.47,
+          17.88,
+          46.12,
+          0.0
+        ],
+        "slope_bins": [
+          {
+            "bin": "0\u20131\u00b0",
+            "n": 38998,
+            "share_pct": 43.89,
+            "h_m": 8.7,
+            "bcr_pct": 43.14,
+            "tai": 23.0
+          },
+          {
+            "bin": "1\u20132.5\u00b0",
+            "n": 19693,
+            "share_pct": 22.16,
+            "h_m": 9.26,
+            "bcr_pct": 43.46,
+            "tai": 12.3
+          },
+          {
+            "bin": "2.5\u20135\u00b0",
+            "n": 15735,
+            "share_pct": 17.71,
+            "h_m": 9.55,
+            "bcr_pct": 40.4,
+            "tai": 1.3
+          },
+          {
+            "bin": "5\u201310\u00b0",
+            "n": 10189,
+            "share_pct": 11.47,
+            "h_m": 10.04,
+            "bcr_pct": 35.25,
+            "tai": 0.0
+          },
+          {
+            "bin": "10\u00b0+",
+            "n": 4242,
+            "share_pct": 4.77,
+            "h_m": 8.44,
+            "bcr_pct": 26.41,
+            "tai": 0.0
+          }
+        ]
+      },
+      "Petaling / Shah Alam / Putrajaya": {
+        "n_total": 146831,
+        "n_built": 111984,
+        "mean_slope": 1.6,
+        "median_slope": 0.73,
+        "mean_step90_m": 2.25,
+        "mean_tai": 14.0,
+        "pct_flat_1deg": 57.7,
+        "pct_reclaimed_gsw5": 1.0,
+        "pct_eng_0_1_2": 50.5,
+        "pct_natural_4": 18.3,
+        "mean_height_m": 6.59,
+        "mean_bcr_pct": 36.56,
+        "pre75_flat_pct": 73.7,
+        "post75_flat_pct": 66.4,
+        "pre75_tai": 14.6,
+        "post75_tai": 13.8,
+        "pre75_gsw5_pct": 0.5,
+        "post75_gsw5_pct": 1.2,
+        "regime_pct": [
+          1.03,
+          11.87,
+          37.63,
+          6.17,
+          18.32,
+          24.98,
+          0.0
+        ],
+        "slope_bins": [
+          {
+            "bin": "0\u20131\u00b0",
+            "n": 64668,
+            "share_pct": 57.75,
+            "h_m": 6.36,
+            "bcr_pct": 37.23,
+            "tai": 19.9
+          },
+          {
+            "bin": "1\u20132.5\u00b0",
+            "n": 25061,
+            "share_pct": 22.38,
+            "h_m": 7.03,
+            "bcr_pct": 38.51,
+            "tai": 10.5
+          },
+          {
+            "bin": "2.5\u20135\u00b0",
+            "n": 14371,
+            "share_pct": 12.83,
+            "h_m": 6.92,
+            "bcr_pct": 35.08,
+            "tai": 1.1
+          },
+          {
+            "bin": "5\u201310\u00b0",
+            "n": 6175,
+            "share_pct": 5.51,
+            "h_m": 6.47,
+            "bcr_pct": 28.14,
+            "tai": 0.2
+          },
+          {
+            "bin": "10\u00b0+",
+            "n": 1709,
+            "share_pct": 1.53,
+            "h_m": 6.39,
+            "bcr_pct": 25.46,
+            "tai": 0.2
+          }
+        ]
+      },
+      "Port Klang & Outer Selangor": {
+        "n_total": 77959,
+        "n_built": 63934,
+        "mean_slope": 1.06,
+        "median_slope": 0.21,
+        "mean_step90_m": 1.49,
+        "mean_tai": 14.9,
+        "pct_flat_1deg": 75.6,
+        "pct_reclaimed_gsw5": 0.7,
+        "pct_eng_0_1_2": 70.3,
+        "pct_natural_4": 11.4,
+        "mean_height_m": 5.78,
+        "mean_bcr_pct": 33.31,
+        "pre75_flat_pct": 84.8,
+        "post75_flat_pct": 79.9,
+        "pre75_tai": 17.1,
+        "post75_tai": 14.4,
+        "pre75_gsw5_pct": 1.3,
+        "post75_gsw5_pct": 0.6,
+        "regime_pct": [
+          0.74,
+          45.02,
+          24.56,
+          4.74,
+          11.44,
+          13.5,
+          0.0
+        ],
+        "slope_bins": [
+          {
+            "bin": "0\u20131\u00b0",
+            "n": 48363,
+            "share_pct": 75.65,
+            "h_m": 5.69,
+            "bcr_pct": 34.26,
+            "tai": 18.1
+          },
+          {
+            "bin": "1\u20132.5\u00b0",
+            "n": 7379,
+            "share_pct": 11.54,
+            "h_m": 6.07,
+            "bcr_pct": 33.62,
+            "tai": 9.6
+          },
+          {
+            "bin": "2.5\u20135\u00b0",
+            "n": 4793,
+            "share_pct": 7.5,
+            "h_m": 6.24,
+            "bcr_pct": 30.76,
+            "tai": 1.0
+          },
+          {
+            "bin": "5\u201310\u00b0",
+            "n": 2647,
+            "share_pct": 4.14,
+            "h_m": 5.9,
+            "bcr_pct": 23.92,
+            "tai": 0.1
+          },
+          {
+            "bin": "10\u00b0+",
+            "n": 752,
+            "share_pct": 1.18,
+            "h_m": 5.5,
+            "bcr_pct": 18.86,
+            "tai": 0.0
+          }
+        ]
+      }
+    }
+  }
+}

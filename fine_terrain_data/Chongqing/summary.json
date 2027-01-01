@@ -1,0 +1,725 @@
+{
+  "title": "Chongqing \u2013 Two-Rivers Gorge \u2014 Fine-Scale H3 Terrain Lab",
+  "city_id": "Chongqing",
+  "disclaimer": "Exploratory zero-ML open-data analytics (FABDEM 30 m + JRC GSW 30 m + GHSL 1975\u20132025 + GBA footprints). Independent of frozen Dissertation Model v4.5.",
+  "bbox": [
+    105.1829037475586,
+    28.368429641723633,
+    107.91695739746093,
+    30.748168487548828
+  ],
+  "n_buildings": 3050262,
+  "n_parent_r8": 52411,
+  "zone_names": [
+    "Two-Rivers Core (<=15 km)",
+    "Liangjiang Terraces (15\u201345 km)",
+    "Outer Karst Ridges"
+  ],
+  "regimes": [
+    {
+      "id": 0,
+      "short": "Post-1984 Reclaimed",
+      "label": "Post-1984 Satellite-Verified Reclamation",
+      "color": "#06b6d4",
+      "desc": "Built or dry ground where JRC GSW (1984\u20132021) still records >=5% historical water occurrence (reclaimed bays, artificial islands, ports)."
+    },
+    {
+      "id": 1,
+      "short": "Coastal Platform",
+      "label": "1970s\u201380s Engineered Coastal Platform",
+      "color": "#2563eb",
+      "desc": "Low, ultra-flat built land (<1.5 deg slope, <=7.5 m elev, <2.2 km from sea) \u2014 engineered coastal strips and port pads."
+    },
+    {
+      "id": 2,
+      "short": "Levelled Plateau",
+      "label": "Post-1975 Cut-and-Fill / Levelled Plateau",
+      "color": "#a855f7",
+      "desc": "Post-1975 graded flat pad (<1.6 deg slope, <2.5 m 90 m relief) sitting inside hillier terrain, supporting tall estates, or rigidly gridded."
+    },
+    {
+      "id": 3,
+      "short": "20\u201330 m Cut-Slope",
+      "label": "20\u201330 m Cut-Slope / Terrace Breakline",
+      "color": "#ef4444",
+      "desc": "Steep micro-relief (slope >=5.5 deg or 90 m dZ >=8 m) combined with tall buildings, post-1975 construction, or sharp terrace breaklines."
+    },
+    {
+      "id": 4,
+      "short": "Natural Undulating",
+      "label": "Naturally Undulating / Terrain-Following Fabric",
+      "color": "#f59e0b",
+      "desc": "Low-to-mid-rise fabric (H <8.5 m) draped across >=1.6 deg natural slopes \u2014 terrain-following urban morphology."
+    },
+    {
+      "id": 5,
+      "short": "Pre-1975 Lowland",
+      "label": "Pre-1975 Historic Lowland Fabric",
+      "color": "#d6b98c",
+      "desc": "Pre-1975 built lowland neighbourhoods (<3.5 deg slope) predating modern cut-and-fill superblocks."
+    },
+    {
+      "id": 6,
+      "short": "Steep Ridge Context",
+      "label": "Steep Natural Ridge / Hillside Enclave",
+      "color": "#16a34a",
+      "desc": "Unbuilt or sparse steep slopes (>=5.5 deg, BCR <12%) anchoring topographic context."
+    }
+  ],
+  "tiles": {
+    "res9": {
+      "file": "res9.bin.gz",
+      "res": 9,
+      "n_cells": 386130,
+      "mb": 4.76,
+      "bounds": [
+        28.368429641723633,
+        105.1829037475586,
+        30.748168487548828,
+        107.91695739746093
+      ],
+      "label": "Full Chongqing \u2013 Two-Rivers Gorge Res-9"
+    },
+    "res10": {
+      "file": "res10.bin.gz",
+      "res": 10,
+      "n_cells": 2388442,
+      "mb": 27.22,
+      "bounds": [
+        28.368429641723633,
+        105.1829037475586,
+        30.748168487548828,
+        107.91695739746093
+      ],
+      "label": "Full Chongqing \u2013 Two-Rivers Gorge Res-10"
+    },
+    "res11_cq_yuzhong_core": {
+      "file": "res11_cq_yuzhong_core.bin.gz",
+      "res": 11,
+      "n_cells": 112086,
+      "mb": 1.19,
+      "bounds": [
+        29.48,
+        106.46,
+        29.66,
+        106.66
+      ],
+      "label": "Yuzhong Peninsula & Confluence"
+    },
+    "res11_cq_liangjiang_north": {
+      "file": "res11_cq_liangjiang_north.bin.gz",
+      "res": 11,
+      "n_cells": 130583,
+      "mb": 1.33,
+      "bounds": [
+        29.64,
+        106.44,
+        29.84,
+        106.68
+      ],
+      "label": "Liangjiang New Area & Graded Pads"
+    },
+    "res11_cq_shapingba_west": {
+      "file": "res11_cq_shapingba_west.bin.gz",
+      "res": 11,
+      "n_cells": 110854,
+      "mb": 1.15,
+      "bounds": [
+        29.46,
+        106.28,
+        29.66,
+        106.48
+      ],
+      "label": "Shapingba & Zhongliang Ridge"
+    },
+    "res11_cq_banan_south": {
+      "file": "res11_cq_banan_south.bin.gz",
+      "res": 11,
+      "n_cells": 143073,
+      "mb": 1.47,
+      "bounds": [
+        29.32,
+        106.46,
+        29.5,
+        106.68
+      ],
+      "label": "Nan'an, Nanshan & Banan South"
+    }
+  },
+  "stats": {
+    "res9": {
+      "Two-Rivers Core (<=15 km)": {
+        "n_total": 6644,
+        "n_built": 5920,
+        "mean_slope": 8.1,
+        "median_slope": 5.78,
+        "mean_step90_m": 10.83,
+        "mean_tai": 7.6,
+        "pct_flat_1deg": 9.2,
+        "pct_reclaimed_gsw5": 2.0,
+        "pct_eng_0_1_2": 12.3,
+        "pct_natural_4": 10.1,
+        "mean_height_m": 13.13,
+        "mean_bcr_pct": 12.69,
+        "pre75_flat_pct": 16.4,
+        "post75_flat_pct": 14.4,
+        "pre75_tai": 10.2,
+        "post75_tai": 6.8,
+        "pre75_gsw5_pct": 3.9,
+        "post75_gsw5_pct": 1.3,
+        "regime_pct": [
+          2.01,
+          0.0,
+          10.32,
+          52.7,
+          10.12,
+          24.85,
+          0.0
+        ],
+        "slope_bins": [
+          {
+            "bin": "0\u20131\u00b0",
+            "n": 542,
+            "share_pct": 9.16,
+            "h_m": 15.87,
+            "bcr_pct": 17.41,
+            "tai": 44.5
+          },
+          {
+            "bin": "1\u20132.5\u00b0",
+            "n": 924,
+            "share_pct": 15.61,
+            "h_m": 15.72,
+            "bcr_pct": 18.07,
+            "tai": 18.6
+          },
+          {
+            "bin": "2.5\u20135\u00b0",
+            "n": 1218,
+            "share_pct": 20.57,
+            "h_m": 15.7,
+            "bcr_pct": 15.44,
+            "tai": 2.0
+          },
+          {
+            "bin": "5\u201310\u00b0",
+            "n": 1403,
+            "share_pct": 23.7,
+            "h_m": 13.0,
+            "bcr_pct": 11.75,
+            "tai": 0.3
+          },
+          {
+            "bin": "10\u00b0+",
+            "n": 1833,
+            "share_pct": 30.96,
+            "h_m": 9.41,
+            "bcr_pct": 7.48,
+            "tai": 0.3
+          }
+        ]
+      },
+      "Liangjiang Terraces (15\u201345 km)": {
+        "n_total": 47422,
+        "n_built": 39879,
+        "mean_slope": 10.85,
+        "median_slope": 9.31,
+        "mean_step90_m": 14.56,
+        "mean_tai": 3.2,
+        "pct_flat_1deg": 6.7,
+        "pct_reclaimed_gsw5": 0.9,
+        "pct_eng_0_1_2": 8.5,
+        "pct_natural_4": 20.1,
+        "mean_height_m": 4.41,
+        "mean_bcr_pct": 3.86,
+        "pre75_flat_pct": 3.4,
+        "post75_flat_pct": 11.6,
+        "pre75_tai": 1.3,
+        "post75_tai": 3.7,
+        "pre75_gsw5_pct": 0.8,
+        "post75_gsw5_pct": 0.8,
+        "regime_pct": [
+          0.86,
+          0.0,
+          7.68,
+          66.91,
+          20.09,
+          4.46,
+          0.0
+        ],
+        "slope_bins": [
+          {
+            "bin": "0\u20131\u00b0",
+            "n": 2653,
+            "share_pct": 6.65,
+            "h_m": 5.9,
+            "bcr_pct": 10.24,
+            "tai": 30.5
+          },
+          {
+            "bin": "1\u20132.5\u00b0",
+            "n": 3852,
+            "share_pct": 9.66,
+            "h_m": 5.54,
+            "bcr_pct": 7.83,
+            "tai": 11.6
+          },
+          {
+            "bin": "2.5\u20135\u00b0",
+            "n": 5488,
+            "share_pct": 13.76,
+            "h_m": 4.89,
+            "bcr_pct": 5.45,
+            "tai": 0.5
+          },
+          {
+            "bin": "5\u201310\u00b0",
+            "n": 9125,
+            "share_pct": 22.88,
+            "h_m": 4.21,
+            "bcr_pct": 3.49,
+            "tai": 0.1
+          },
+          {
+            "bin": "10\u00b0+",
+            "n": 18761,
+            "share_pct": 47.04,
+            "h_m": 3.91,
+            "bcr_pct": 1.85,
+            "tai": 0.1
+          }
+        ]
+      },
+      "Outer Karst Ridges": {
+        "n_total": 332064,
+        "n_built": 272872,
+        "mean_slope": 10.12,
+        "median_slope": 8.18,
+        "mean_step90_m": 13.72,
+        "mean_tai": 3.0,
+        "pct_flat_1deg": 6.4,
+        "pct_reclaimed_gsw5": 0.8,
+        "pct_eng_0_1_2": 8.0,
+        "pct_natural_4": 25.9,
+        "mean_height_m": 3.87,
+        "mean_bcr_pct": 2.03,
+        "pre75_flat_pct": 4.1,
+        "post75_flat_pct": 12.3,
+        "pre75_tai": 1.4,
+        "post75_tai": 3.5,
+        "pre75_gsw5_pct": 0.6,
+        "post75_gsw5_pct": 0.9,
+        "regime_pct": [
+          0.82,
+          0.0,
+          7.22,
+          62.46,
+          25.93,
+          3.57,
+          0.0
+        ],
+        "slope_bins": [
+          {
+            "bin": "0\u20131\u00b0",
+            "n": 17598,
+            "share_pct": 6.45,
+            "h_m": 4.48,
+            "bcr_pct": 4.26,
+            "tai": 27.8
+          },
+          {
+            "bin": "1\u20132.5\u00b0",
+            "n": 29811,
+            "share_pct": 10.92,
+            "h_m": 4.18,
+            "bcr_pct": 3.19,
+            "tai": 9.8
+          },
+          {
+            "bin": "2.5\u20135\u00b0",
+            "n": 43508,
+            "share_pct": 15.94,
+            "h_m": 4.0,
+            "bcr_pct": 2.45,
+            "tai": 0.3
+          },
+          {
+            "bin": "5\u201310\u00b0",
+            "n": 67537,
+            "share_pct": 24.75,
+            "h_m": 3.86,
+            "bcr_pct": 1.93,
+            "tai": 0.1
+          },
+          {
+            "bin": "10\u00b0+",
+            "n": 114418,
+            "share_pct": 41.93,
+            "h_m": 3.65,
+            "bcr_pct": 1.29,
+            "tai": 0.1
+          }
+        ]
+      }
+    },
+    "res10": {
+      "Two-Rivers Core (<=15 km)": {
+        "n_total": 42570,
+        "n_built": 28384,
+        "mean_slope": 6.97,
+        "median_slope": 4.99,
+        "mean_step90_m": 9.27,
+        "mean_tai": 7.2,
+        "pct_flat_1deg": 9.8,
+        "pct_reclaimed_gsw5": 0.5,
+        "pct_eng_0_1_2": 12.1,
+        "pct_natural_4": 13.1,
+        "mean_height_m": 15.2,
+        "mean_bcr_pct": 17.27,
+        "pre75_flat_pct": 15.9,
+        "post75_flat_pct": 15.8,
+        "pre75_tai": 8.3,
+        "post75_tai": 6.8,
+        "pre75_gsw5_pct": 0.7,
+        "post75_gsw5_pct": 0.4,
+        "regime_pct": [
+          0.49,
+          0.0,
+          11.62,
+          47.41,
+          13.13,
+          27.34,
+          0.0
+        ],
+        "slope_bins": [
+          {
+            "bin": "0\u20131\u00b0",
+            "n": 2773,
+            "share_pct": 9.77,
+            "h_m": 17.51,
+            "bcr_pct": 22.72,
+            "tai": 37.3
+          },
+          {
+            "bin": "1\u20132.5\u00b0",
+            "n": 4873,
+            "share_pct": 17.17,
+            "h_m": 17.96,
+            "bcr_pct": 21.85,
+            "tai": 17.6
+          },
+          {
+            "bin": "2.5\u20135\u00b0",
+            "n": 6560,
+            "share_pct": 23.11,
+            "h_m": 17.24,
+            "bcr_pct": 19.41,
+            "tai": 1.9
+          },
+          {
+            "bin": "5\u201310\u00b0",
+            "n": 7203,
+            "share_pct": 25.38,
+            "h_m": 14.99,
+            "bcr_pct": 16.15,
+            "tai": 0.1
+          },
+          {
+            "bin": "10\u00b0+",
+            "n": 6975,
+            "share_pct": 24.57,
+            "h_m": 10.68,
+            "bcr_pct": 11.06,
+            "tai": 0.1
+          }
+        ]
+      },
+      "Liangjiang Terraces (15\u201345 km)": {
+        "n_total": 303162,
+        "n_built": 140638,
+        "mean_slope": 8.88,
+        "median_slope": 7.39,
+        "mean_step90_m": 11.83,
+        "mean_tai": 3.6,
+        "pct_flat_1deg": 7.9,
+        "pct_reclaimed_gsw5": 0.3,
+        "pct_eng_0_1_2": 10.2,
+        "pct_natural_4": 22.5,
+        "mean_height_m": 4.78,
+        "mean_bcr_pct": 7.05,
+        "pre75_flat_pct": 4.3,
+        "post75_flat_pct": 13.5,
+        "pre75_tai": 1.4,
+        "post75_tai": 4.0,
+        "pre75_gsw5_pct": 0.2,
+        "post75_gsw5_pct": 0.3,
+        "regime_pct": [
+          0.27,
+          0.0,
+          9.92,
+          61.28,
+          22.53,
+          6.0,
+          0.0
+        ],
+        "slope_bins": [
+          {
+            "bin": "0\u20131\u00b0",
+            "n": 11071,
+            "share_pct": 7.87,
+            "h_m": 6.65,
+            "bcr_pct": 15.64,
+            "tai": 27.4
+          },
+          {
+            "bin": "1\u20132.5\u00b0",
+            "n": 17084,
+            "share_pct": 12.15,
+            "h_m": 6.08,
+            "bcr_pct": 11.73,
+            "tai": 11.2
+          },
+          {
+            "bin": "2.5\u20135\u00b0",
+            "n": 23542,
+            "share_pct": 16.74,
+            "h_m": 5.2,
+            "bcr_pct": 8.37,
+            "tai": 0.4
+          },
+          {
+            "bin": "5\u201310\u00b0",
+            "n": 36614,
+            "share_pct": 26.03,
+            "h_m": 4.47,
+            "bcr_pct": 6.04,
+            "tai": 0.0
+          },
+          {
+            "bin": "10\u00b0+",
+            "n": 52327,
+            "share_pct": 37.21,
+            "h_m": 3.97,
+            "bcr_pct": 3.83,
+            "tai": 0.0
+          }
+        ]
+      },
+      "Outer Karst Ridges": {
+        "n_total": 2042710,
+        "n_built": 879305,
+        "mean_slope": 8.42,
+        "median_slope": 6.81,
+        "mean_step90_m": 11.3,
+        "mean_tai": 2.9,
+        "pct_flat_1deg": 6.7,
+        "pct_reclaimed_gsw5": 0.3,
+        "pct_eng_0_1_2": 8.5,
+        "pct_natural_4": 28.8,
+        "mean_height_m": 3.98,
+        "mean_bcr_pct": 4.33,
+        "pre75_flat_pct": 4.0,
+        "post75_flat_pct": 12.8,
+        "pre75_tai": 1.2,
+        "post75_tai": 3.3,
+        "pre75_gsw5_pct": 0.2,
+        "post75_gsw5_pct": 0.3,
+        "regime_pct": [
+          0.28,
+          0.0,
+          8.22,
+          58.3,
+          28.82,
+          4.38,
+          0.0
+        ],
+        "slope_bins": [
+          {
+            "bin": "0\u20131\u00b0",
+            "n": 58474,
+            "share_pct": 6.65,
+            "h_m": 4.91,
+            "bcr_pct": 7.89,
+            "tai": 24.4
+          },
+          {
+            "bin": "1\u20132.5\u00b0",
+            "n": 115264,
+            "share_pct": 13.11,
+            "h_m": 4.37,
+            "bcr_pct": 5.84,
+            "tai": 9.3
+          },
+          {
+            "bin": "2.5\u20135\u00b0",
+            "n": 166717,
+            "share_pct": 18.96,
+            "h_m": 4.06,
+            "bcr_pct": 4.66,
+            "tai": 0.2
+          },
+          {
+            "bin": "5\u201310\u00b0",
+            "n": 242039,
+            "share_pct": 27.53,
+            "h_m": 3.89,
+            "bcr_pct": 4.01,
+            "tai": 0.0
+          },
+          {
+            "bin": "10\u00b0+",
+            "n": 296811,
+            "share_pct": 33.76,
+            "h_m": 3.66,
+            "bcr_pct": 3.11,
+            "tai": 0.0
+          }
+        ]
+      }
+    },
+    "res11": {
+      "Two-Rivers Core (<=15 km)": {
+        "n_total": 189483,
+        "n_built": 70985,
+        "mean_slope": 6.55,
+        "median_slope": 4.88,
+        "mean_step90_m": 8.73,
+        "mean_tai": 5.8,
+        "pct_flat_1deg": 9.0,
+        "pct_reclaimed_gsw5": 0.2,
+        "pct_eng_0_1_2": 10.9,
+        "pct_natural_4": 15.2,
+        "mean_height_m": 15.31,
+        "mean_bcr_pct": 34.22,
+        "pre75_flat_pct": 14.8,
+        "post75_flat_pct": 15.1,
+        "pre75_tai": 6.4,
+        "post75_tai": 5.6,
+        "pre75_gsw5_pct": 0.2,
+        "post75_gsw5_pct": 0.2,
+        "regime_pct": [
+          0.19,
+          0.0,
+          10.71,
+          46.04,
+          15.19,
+          27.87,
+          0.0
+        ],
+        "slope_bins": [
+          {
+            "bin": "0\u20131\u00b0",
+            "n": 6408,
+            "share_pct": 9.03,
+            "h_m": 17.67,
+            "bcr_pct": 41.25,
+            "tai": 30.8
+          },
+          {
+            "bin": "1\u20132.5\u00b0",
+            "n": 12327,
+            "share_pct": 17.37,
+            "h_m": 17.6,
+            "bcr_pct": 40.46,
+            "tai": 14.8
+          },
+          {
+            "bin": "2.5\u20135\u00b0",
+            "n": 17477,
+            "share_pct": 24.62,
+            "h_m": 16.96,
+            "bcr_pct": 36.83,
+            "tai": 1.7
+          },
+          {
+            "bin": "5\u201310\u00b0",
+            "n": 19182,
+            "share_pct": 27.02,
+            "h_m": 14.95,
+            "bcr_pct": 32.38,
+            "tai": 0.0
+          },
+          {
+            "bin": "10\u00b0+",
+            "n": 15591,
+            "share_pct": 21.96,
+            "h_m": 11.14,
+            "bcr_pct": 25.73,
+            "tai": 0.0
+          }
+        ]
+      },
+      "Liangjiang Terraces (15\u201345 km)": {
+        "n_total": 269943,
+        "n_built": 69079,
+        "mean_slope": 6.3,
+        "median_slope": 4.37,
+        "mean_step90_m": 8.37,
+        "mean_tai": 5.8,
+        "pct_flat_1deg": 15.7,
+        "pct_reclaimed_gsw5": 0.1,
+        "pct_eng_0_1_2": 19.3,
+        "pct_natural_4": 21.9,
+        "mean_height_m": 7.69,
+        "mean_bcr_pct": 23.99,
+        "pre75_flat_pct": 14.1,
+        "post75_flat_pct": 23.6,
+        "pre75_tai": 5.0,
+        "post75_tai": 5.8,
+        "pre75_gsw5_pct": 0.1,
+        "post75_gsw5_pct": 0.1,
+        "regime_pct": [
+          0.09,
+          0.0,
+          19.25,
+          44.52,
+          21.91,
+          14.23,
+          0.0
+        ],
+        "slope_bins": [
+          {
+            "bin": "0\u20131\u00b0",
+            "n": 10835,
+            "share_pct": 15.68,
+            "h_m": 8.68,
+            "bcr_pct": 29.76,
+            "tai": 22.6
+          },
+          {
+            "bin": "1\u20132.5\u00b0",
+            "n": 12906,
+            "share_pct": 18.68,
+            "h_m": 8.9,
+            "bcr_pct": 28.71,
+            "tai": 10.8
+          },
+          {
+            "bin": "2.5\u20135\u00b0",
+            "n": 13600,
+            "share_pct": 19.69,
+            "h_m": 8.24,
+            "bcr_pct": 25.59,
+            "tai": 0.9
+          },
+          {
+            "bin": "5\u201310\u00b0",
+            "n": 15937,
+            "share_pct": 23.07,
+            "h_m": 7.15,
+            "bcr_pct": 21.56,
+            "tai": 0.0
+          },
+          {
+            "bin": "10\u00b0+",
+            "n": 15801,
+            "share_pct": 22.87,
+            "h_m": 6.07,
+            "bcr_pct": 17.26,
+            "tai": 0.0
+          }
+        ]
+      }
+    }
+  }
+}

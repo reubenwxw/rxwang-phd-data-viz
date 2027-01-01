@@ -1,0 +1,796 @@
+{
+  "title": "Dubai \u2013 Sharjah Coast \u2014 Fine-Scale H3 Terrain Lab",
+  "city_id": "Dubai",
+  "disclaimer": "Exploratory zero-ML open-data analytics (FABDEM 30 m + JRC GSW 30 m + GHSL 1975\u20132025 + GBA footprints). Independent of frozen Dissertation Model v4.5.",
+  "bbox": [
+    54.19298599243164,
+    23.979109268188477,
+    56.507049102783206,
+    26.302054901123046
+  ],
+  "n_buildings": 1050243,
+  "n_parent_r8": 7856,
+  "zone_names": [
+    "Dubai Core & Artificial Islands",
+    "Sharjah / Ajman / N. Emirates",
+    "Inland Desert & S. Fringe"
+  ],
+  "regimes": [
+    {
+      "id": 0,
+      "short": "Post-1984 Reclaimed",
+      "label": "Post-1984 Satellite-Verified Reclamation",
+      "color": "#06b6d4",
+      "desc": "Built or dry ground where JRC GSW (1984\u20132021) still records >=5% historical water occurrence (reclaimed bays, artificial islands, ports)."
+    },
+    {
+      "id": 1,
+      "short": "Coastal Platform",
+      "label": "1970s\u201380s Engineered Coastal Platform",
+      "color": "#2563eb",
+      "desc": "Low, ultra-flat built land (<1.5 deg slope, <=7.5 m elev, <2.2 km from sea) \u2014 engineered coastal strips and port pads."
+    },
+    {
+      "id": 2,
+      "short": "Levelled Plateau",
+      "label": "Post-1975 Cut-and-Fill / Levelled Plateau",
+      "color": "#a855f7",
+      "desc": "Post-1975 graded flat pad (<1.6 deg slope, <2.5 m 90 m relief) sitting inside hillier terrain, supporting tall estates, or rigidly gridded."
+    },
+    {
+      "id": 3,
+      "short": "20\u201330 m Cut-Slope",
+      "label": "20\u201330 m Cut-Slope / Terrace Breakline",
+      "color": "#ef4444",
+      "desc": "Steep micro-relief (slope >=5.5 deg or 90 m dZ >=8 m) combined with tall buildings, post-1975 construction, or sharp terrace breaklines."
+    },
+    {
+      "id": 4,
+      "short": "Natural Undulating",
+      "label": "Naturally Undulating / Terrain-Following Fabric",
+      "color": "#f59e0b",
+      "desc": "Low-to-mid-rise fabric (H <8.5 m) draped across >=1.6 deg natural slopes \u2014 terrain-following urban morphology."
+    },
+    {
+      "id": 5,
+      "short": "Pre-1975 Lowland",
+      "label": "Pre-1975 Historic Lowland Fabric",
+      "color": "#d6b98c",
+      "desc": "Pre-1975 built lowland neighbourhoods (<3.5 deg slope) predating modern cut-and-fill superblocks."
+    },
+    {
+      "id": 6,
+      "short": "Steep Ridge Context",
+      "label": "Steep Natural Ridge / Hillside Enclave",
+      "color": "#16a34a",
+      "desc": "Unbuilt or sparse steep slopes (>=5.5 deg, BCR <12%) anchoring topographic context."
+    }
+  ],
+  "tiles": {
+    "res9": {
+      "file": "res9.bin.gz",
+      "res": 9,
+      "n_cells": 51248,
+      "mb": 0.61,
+      "bounds": [
+        23.979109268188477,
+        54.19298599243164,
+        26.302054901123046,
+        56.507049102783206
+      ],
+      "label": "Full Dubai \u2013 Sharjah Coast Res-9"
+    },
+    "res10": {
+      "file": "res10.bin.gz",
+      "res": 10,
+      "n_cells": 206759,
+      "mb": 2.36,
+      "bounds": [
+        23.979109268188477,
+        54.19298599243164,
+        26.302054901123046,
+        56.507049102783206
+      ],
+      "label": "Full Dubai \u2013 Sharjah Coast Res-10"
+    },
+    "res11_dubai_palm_marina": {
+      "file": "res11_dubai_palm_marina.bin.gz",
+      "res": 11,
+      "n_cells": 54633,
+      "mb": 0.56,
+      "bounds": [
+        25.0,
+        55.08,
+        25.22,
+        55.28
+      ],
+      "label": "Palm Jumeirah & Dubai Marina"
+    },
+    "res11_dubai_creek_world": {
+      "file": "res11_dubai_creek_world.bin.gz",
+      "res": 11,
+      "n_cells": 50960,
+      "mb": 0.52,
+      "bounds": [
+        25.16,
+        55.14,
+        25.32,
+        55.42
+      ],
+      "label": "Downtown, Creek & World/Deira Islands"
+    },
+    "res11_jebel_ali_south": {
+      "file": "res11_jebel_ali_south.bin.gz",
+      "res": 11,
+      "n_cells": 22553,
+      "mb": 0.24,
+      "bounds": [
+        24.88,
+        54.96,
+        25.06,
+        55.2
+      ],
+      "label": "Jebel Ali Port & Palm Jebel Ali"
+    },
+    "res11_sharjah_ajman": {
+      "file": "res11_sharjah_ajman.bin.gz",
+      "res": 11,
+      "n_cells": 64513,
+      "mb": 0.63,
+      "bounds": [
+        25.28,
+        55.32,
+        25.46,
+        55.56
+      ],
+      "label": "Sharjah, Al Majaz & Ajman"
+    }
+  },
+  "stats": {
+    "res9": {
+      "Dubai Core & Artificial Islands": {
+        "n_total": 9186,
+        "n_built": 8892,
+        "mean_slope": 0.62,
+        "median_slope": 0.33,
+        "mean_step90_m": 0.84,
+        "mean_tai": 17.2,
+        "pct_flat_1deg": 84.8,
+        "pct_reclaimed_gsw5": 6.5,
+        "pct_eng_0_1_2": 50.5,
+        "pct_natural_4": 5.2,
+        "mean_height_m": 5.43,
+        "mean_bcr_pct": 12.47,
+        "pre75_flat_pct": 94.2,
+        "post75_flat_pct": 91.0,
+        "pre75_tai": 19.1,
+        "post75_tai": 17.1,
+        "pre75_gsw5_pct": 4.7,
+        "post75_gsw5_pct": 6.4,
+        "regime_pct": [
+          6.55,
+          21.64,
+          22.31,
+          0.55,
+          5.21,
+          43.75,
+          0.0
+        ],
+        "slope_bins": [
+          {
+            "bin": "0\u20131\u00b0",
+            "n": 7543,
+            "share_pct": 84.83,
+            "h_m": 5.45,
+            "bcr_pct": 12.92,
+            "tai": 18.7
+          },
+          {
+            "bin": "1\u20132.5\u00b0",
+            "n": 1005,
+            "share_pct": 11.3,
+            "h_m": 5.26,
+            "bcr_pct": 10.49,
+            "tai": 9.7
+          },
+          {
+            "bin": "2.5\u20135\u00b0",
+            "n": 250,
+            "share_pct": 2.81,
+            "h_m": 5.72,
+            "bcr_pct": 8.4,
+            "tai": 5.1
+          },
+          {
+            "bin": "5\u201310\u00b0",
+            "n": 81,
+            "share_pct": 0.91,
+            "h_m": 4.89,
+            "bcr_pct": 8.97,
+            "tai": 8.0
+          },
+          {
+            "bin": "10\u00b0+",
+            "n": 13,
+            "share_pct": 0.15,
+            "h_m": 6.95,
+            "bcr_pct": 4.05,
+            "tai": 12.2
+          }
+        ]
+      },
+      "Sharjah / Ajman / N. Emirates": {
+        "n_total": 13197,
+        "n_built": 11867,
+        "mean_slope": 2.13,
+        "median_slope": 0.48,
+        "mean_step90_m": 3.02,
+        "mean_tai": 13.5,
+        "pct_flat_1deg": 69.4,
+        "pct_reclaimed_gsw5": 3.1,
+        "pct_eng_0_1_2": 37.1,
+        "pct_natural_4": 14.4,
+        "mean_height_m": 3.44,
+        "mean_bcr_pct": 7.55,
+        "pre75_flat_pct": 84.3,
+        "post75_flat_pct": 77.7,
+        "pre75_tai": 15.4,
+        "post75_tai": 13.8,
+        "pre75_gsw5_pct": 3.9,
+        "post75_gsw5_pct": 2.8,
+        "regime_pct": [
+          3.13,
+          15.39,
+          18.56,
+          7.74,
+          14.43,
+          40.74,
+          0.0
+        ],
+        "slope_bins": [
+          {
+            "bin": "0\u20131\u00b0",
+            "n": 8232,
+            "share_pct": 69.37,
+            "h_m": 3.79,
+            "bcr_pct": 9.36,
+            "tai": 17.6
+          },
+          {
+            "bin": "1\u20132.5\u00b0",
+            "n": 1686,
+            "share_pct": 14.21,
+            "h_m": 3.16,
+            "bcr_pct": 5.04,
+            "tai": 8.6
+          },
+          {
+            "bin": "2.5\u20135\u00b0",
+            "n": 816,
+            "share_pct": 6.88,
+            "h_m": 2.65,
+            "bcr_pct": 3.19,
+            "tai": 0.7
+          },
+          {
+            "bin": "5\u201310\u00b0",
+            "n": 529,
+            "share_pct": 4.46,
+            "h_m": 2.26,
+            "bcr_pct": 1.87,
+            "tai": 0.1
+          },
+          {
+            "bin": "10\u00b0+",
+            "n": 604,
+            "share_pct": 5.09,
+            "h_m": 1.54,
+            "bcr_pct": 0.72,
+            "tai": 0.1
+          }
+        ]
+      },
+      "Inland Desert & S. Fringe": {
+        "n_total": 28865,
+        "n_built": 26714,
+        "mean_slope": 1.1,
+        "median_slope": 0.38,
+        "mean_step90_m": 1.5,
+        "mean_tai": 13.1,
+        "pct_flat_1deg": 78.3,
+        "pct_reclaimed_gsw5": 2.8,
+        "pct_eng_0_1_2": 29.3,
+        "pct_natural_4": 10.5,
+        "mean_height_m": 3.13,
+        "mean_bcr_pct": 5.1,
+        "pre75_flat_pct": 89.0,
+        "post75_flat_pct": 86.0,
+        "pre75_tai": 14.9,
+        "post75_tai": 13.9,
+        "pre75_gsw5_pct": 1.6,
+        "post75_gsw5_pct": 2.8,
+        "regime_pct": [
+          2.83,
+          12.33,
+          14.12,
+          3.14,
+          10.52,
+          57.06,
+          0.0
+        ],
+        "slope_bins": [
+          {
+            "bin": "0\u20131\u00b0",
+            "n": 20905,
+            "share_pct": 78.25,
+            "h_m": 3.3,
+            "bcr_pct": 5.81,
+            "tai": 15.6
+          },
+          {
+            "bin": "1\u20132.5\u00b0",
+            "n": 3408,
+            "share_pct": 12.76,
+            "h_m": 2.65,
+            "bcr_pct": 3.04,
+            "tai": 6.9
+          },
+          {
+            "bin": "2.5\u20135\u00b0",
+            "n": 1359,
+            "share_pct": 5.09,
+            "h_m": 2.49,
+            "bcr_pct": 2.48,
+            "tai": 1.6
+          },
+          {
+            "bin": "5\u201310\u00b0",
+            "n": 570,
+            "share_pct": 2.13,
+            "h_m": 2.23,
+            "bcr_pct": 1.57,
+            "tai": 0.3
+          },
+          {
+            "bin": "10\u00b0+",
+            "n": 472,
+            "share_pct": 1.77,
+            "h_m": 1.7,
+            "bcr_pct": 0.59,
+            "tai": 0.1
+          }
+        ]
+      }
+    },
+    "res10": {
+      "Dubai Core & Artificial Islands": {
+        "n_total": 39092,
+        "n_built": 37143,
+        "mean_slope": 0.56,
+        "median_slope": 0.31,
+        "mean_step90_m": 0.77,
+        "mean_tai": 16.3,
+        "pct_flat_1deg": 86.6,
+        "pct_reclaimed_gsw5": 4.2,
+        "pct_eng_0_1_2": 59.1,
+        "pct_natural_4": 4.0,
+        "mean_height_m": 6.33,
+        "mean_bcr_pct": 19.88,
+        "pre75_flat_pct": 95.6,
+        "post75_flat_pct": 92.1,
+        "pre75_tai": 17.9,
+        "post75_tai": 16.0,
+        "pre75_gsw5_pct": 2.6,
+        "post75_gsw5_pct": 4.5,
+        "regime_pct": [
+          4.23,
+          26.0,
+          28.84,
+          0.39,
+          4.01,
+          36.53,
+          0.0
+        ],
+        "slope_bins": [
+          {
+            "bin": "0\u20131\u00b0",
+            "n": 32173,
+            "share_pct": 86.62,
+            "h_m": 6.33,
+            "bcr_pct": 20.26,
+            "tai": 17.5
+          },
+          {
+            "bin": "1\u20132.5\u00b0",
+            "n": 3839,
+            "share_pct": 10.34,
+            "h_m": 6.33,
+            "bcr_pct": 17.91,
+            "tai": 9.3
+          },
+          {
+            "bin": "2.5\u20135\u00b0",
+            "n": 855,
+            "share_pct": 2.3,
+            "h_m": 6.1,
+            "bcr_pct": 15.05,
+            "tai": 6.8
+          },
+          {
+            "bin": "5\u201310\u00b0",
+            "n": 258,
+            "share_pct": 0.69,
+            "h_m": 7.42,
+            "bcr_pct": 17.77,
+            "tai": 10.3
+          },
+          {
+            "bin": "10\u00b0+",
+            "n": 18,
+            "share_pct": 0.05,
+            "h_m": 3.96,
+            "bcr_pct": 17.99,
+            "tai": 5.5
+          }
+        ]
+      },
+      "Sharjah / Ajman / N. Emirates": {
+        "n_total": 58554,
+        "n_built": 47820,
+        "mean_slope": 1.3,
+        "median_slope": 0.4,
+        "mean_step90_m": 1.8,
+        "mean_tai": 13.5,
+        "pct_flat_1deg": 75.8,
+        "pct_reclaimed_gsw5": 1.8,
+        "pct_eng_0_1_2": 46.0,
+        "pct_natural_4": 11.6,
+        "mean_height_m": 3.92,
+        "mean_bcr_pct": 12.89,
+        "pre75_flat_pct": 90.3,
+        "post75_flat_pct": 81.1,
+        "pre75_tai": 15.5,
+        "post75_tai": 13.2,
+        "pre75_gsw5_pct": 2.2,
+        "post75_gsw5_pct": 1.6,
+        "regime_pct": [
+          1.81,
+          20.33,
+          23.89,
+          4.53,
+          11.63,
+          37.81,
+          0.0
+        ],
+        "slope_bins": [
+          {
+            "bin": "0\u20131\u00b0",
+            "n": 36228,
+            "share_pct": 75.76,
+            "h_m": 4.22,
+            "bcr_pct": 14.72,
+            "tai": 16.4
+          },
+          {
+            "bin": "1\u20132.5\u00b0",
+            "n": 6187,
+            "share_pct": 12.94,
+            "h_m": 3.38,
+            "bcr_pct": 9.0,
+            "tai": 8.3
+          },
+          {
+            "bin": "2.5\u20135\u00b0",
+            "n": 2858,
+            "share_pct": 5.98,
+            "h_m": 2.89,
+            "bcr_pct": 6.5,
+            "tai": 0.6
+          },
+          {
+            "bin": "5\u201310\u00b0",
+            "n": 1485,
+            "share_pct": 3.11,
+            "h_m": 2.51,
+            "bcr_pct": 4.61,
+            "tai": 0.3
+          },
+          {
+            "bin": "10\u00b0+",
+            "n": 1062,
+            "share_pct": 2.22,
+            "h_m": 1.7,
+            "bcr_pct": 2.14,
+            "tai": 0.1
+          }
+        ]
+      },
+      "Inland Desert & S. Fringe": {
+        "n_total": 109113,
+        "n_built": 94530,
+        "mean_slope": 0.74,
+        "median_slope": 0.32,
+        "mean_step90_m": 1.01,
+        "mean_tai": 12.9,
+        "pct_flat_1deg": 83.7,
+        "pct_reclaimed_gsw5": 1.6,
+        "pct_eng_0_1_2": 37.4,
+        "pct_natural_4": 7.6,
+        "mean_height_m": 3.6,
+        "mean_bcr_pct": 9.8,
+        "pre75_flat_pct": 94.1,
+        "post75_flat_pct": 89.6,
+        "pre75_tai": 14.9,
+        "post75_tai": 13.0,
+        "pre75_gsw5_pct": 1.4,
+        "post75_gsw5_pct": 1.5,
+        "regime_pct": [
+          1.57,
+          15.08,
+          20.7,
+          1.58,
+          7.55,
+          53.52,
+          0.0
+        ],
+        "slope_bins": [
+          {
+            "bin": "0\u20131\u00b0",
+            "n": 79075,
+            "share_pct": 83.65,
+            "h_m": 3.78,
+            "bcr_pct": 10.58,
+            "tai": 14.5
+          },
+          {
+            "bin": "1\u20132.5\u00b0",
+            "n": 10251,
+            "share_pct": 10.84,
+            "h_m": 2.87,
+            "bcr_pct": 6.51,
+            "tai": 6.6
+          },
+          {
+            "bin": "2.5\u20135\u00b0",
+            "n": 3335,
+            "share_pct": 3.53,
+            "h_m": 2.61,
+            "bcr_pct": 5.02,
+            "tai": 1.4
+          },
+          {
+            "bin": "5\u201310\u00b0",
+            "n": 1291,
+            "share_pct": 1.37,
+            "h_m": 2.36,
+            "bcr_pct": 4.32,
+            "tai": 0.3
+          },
+          {
+            "bin": "10\u00b0+",
+            "n": 578,
+            "share_pct": 0.61,
+            "h_m": 1.61,
+            "bcr_pct": 2.03,
+            "tai": 0.0
+          }
+        ]
+      }
+    },
+    "res11": {
+      "Dubai Core & Artificial Islands": {
+        "n_total": 101624,
+        "n_built": 90393,
+        "mean_slope": 0.47,
+        "median_slope": 0.25,
+        "mean_step90_m": 0.64,
+        "mean_tai": 12.8,
+        "pct_flat_1deg": 90.1,
+        "pct_reclaimed_gsw5": 3.6,
+        "pct_eng_0_1_2": 63.0,
+        "pct_natural_4": 2.4,
+        "mean_height_m": 6.33,
+        "mean_bcr_pct": 36.17,
+        "pre75_flat_pct": 96.5,
+        "post75_flat_pct": 94.4,
+        "pre75_tai": 12.7,
+        "post75_tai": 12.9,
+        "pre75_gsw5_pct": 1.8,
+        "post75_gsw5_pct": 4.3,
+        "regime_pct": [
+          3.64,
+          33.46,
+          25.86,
+          0.27,
+          2.42,
+          34.37,
+          0.0
+        ],
+        "slope_bins": [
+          {
+            "bin": "0\u20131\u00b0",
+            "n": 81456,
+            "share_pct": 90.11,
+            "h_m": 6.24,
+            "bcr_pct": 36.24,
+            "tai": 13.3
+          },
+          {
+            "bin": "1\u20132.5\u00b0",
+            "n": 6976,
+            "share_pct": 7.72,
+            "h_m": 6.99,
+            "bcr_pct": 36.41,
+            "tai": 7.9
+          },
+          {
+            "bin": "2.5\u20135\u00b0",
+            "n": 1394,
+            "share_pct": 1.54,
+            "h_m": 7.69,
+            "bcr_pct": 32.53,
+            "tai": 8.8
+          },
+          {
+            "bin": "5\u201310\u00b0",
+            "n": 539,
+            "share_pct": 0.6,
+            "h_m": 7.74,
+            "bcr_pct": 32.45,
+            "tai": 12.9
+          },
+          {
+            "bin": "10\u00b0+",
+            "n": 28,
+            "share_pct": 0.03,
+            "h_m": 4.6,
+            "bcr_pct": 25.56,
+            "tai": 7.7
+          }
+        ]
+      },
+      "Sharjah / Ajman / N. Emirates": {
+        "n_total": 61045,
+        "n_built": 57940,
+        "mean_slope": 0.35,
+        "median_slope": 0.24,
+        "mean_step90_m": 0.48,
+        "mean_tai": 13.6,
+        "pct_flat_1deg": 95.0,
+        "pct_reclaimed_gsw5": 1.4,
+        "pct_eng_0_1_2": 60.1,
+        "pct_natural_4": 1.3,
+        "mean_height_m": 5.7,
+        "mean_bcr_pct": 32.18,
+        "pre75_flat_pct": 99.1,
+        "post75_flat_pct": 97.4,
+        "pre75_tai": 15.0,
+        "post75_tai": 12.5,
+        "pre75_gsw5_pct": 1.2,
+        "post75_gsw5_pct": 1.5,
+        "regime_pct": [
+          1.44,
+          33.84,
+          24.79,
+          0.03,
+          1.26,
+          38.64,
+          0.0
+        ],
+        "slope_bins": [
+          {
+            "bin": "0\u20131\u00b0",
+            "n": 55042,
+            "share_pct": 95.0,
+            "h_m": 5.74,
+            "bcr_pct": 32.55,
+            "tai": 14.0
+          },
+          {
+            "bin": "1\u20132.5\u00b0",
+            "n": 2628,
+            "share_pct": 4.54,
+            "h_m": 4.79,
+            "bcr_pct": 25.51,
+            "tai": 6.5
+          },
+          {
+            "bin": "2.5\u20135\u00b0",
+            "n": 242,
+            "share_pct": 0.42,
+            "h_m": 4.68,
+            "bcr_pct": 21.99,
+            "tai": 3.3
+          },
+          {
+            "bin": "5\u201310\u00b0",
+            "n": 28,
+            "share_pct": 0.05,
+            "h_m": 3.64,
+            "bcr_pct": 19.24,
+            "tai": 1.1
+          },
+          {
+            "bin": "10\u00b0+",
+            "n": 0,
+            "share_pct": 0.0,
+            "h_m": null,
+            "bcr_pct": null,
+            "tai": null
+          }
+        ]
+      },
+      "Inland Desert & S. Fringe": {
+        "n_total": 2672,
+        "n_built": 2527,
+        "mean_slope": 0.38,
+        "median_slope": 0.27,
+        "mean_step90_m": 0.5,
+        "mean_tai": 12.4,
+        "pct_flat_1deg": 96.2,
+        "pct_reclaimed_gsw5": 0.0,
+        "pct_eng_0_1_2": 49.0,
+        "pct_natural_4": 0.9,
+        "mean_height_m": 4.98,
+        "mean_bcr_pct": 28.21,
+        "pre75_flat_pct": 100.0,
+        "post75_flat_pct": 98.7,
+        "pre75_tai": 10.3,
+        "post75_tai": 12.4,
+        "pre75_gsw5_pct": 0.0,
+        "post75_gsw5_pct": 0.0,
+        "regime_pct": [
+          0.04,
+          0.0,
+          48.95,
+          0.24,
+          0.95,
+          49.82,
+          0.0
+        ],
+        "slope_bins": [
+          {
+            "bin": "0\u20131\u00b0",
+            "n": 2430,
+            "share_pct": 96.16,
+            "h_m": 5.05,
+            "bcr_pct": 28.6,
+            "tai": 12.7
+          },
+          {
+            "bin": "1\u20132.5\u00b0",
+            "n": 87,
+            "share_pct": 3.44,
+            "h_m": 3.45,
+            "bcr_pct": 19.32,
+            "tai": 4.7
+          },
+          {
+            "bin": "2.5\u20135\u00b0",
+            "n": 3,
+            "share_pct": 0.12,
+            "h_m": 3.13,
+            "bcr_pct": 25.45,
+            "tai": 0.0
+          },
+          {
+            "bin": "5\u201310\u00b0",
+            "n": 3,
+            "share_pct": 0.12,
+            "h_m": 2.18,
+            "bcr_pct": 3.75,
+            "tai": 0.0
+          },
+          {
+            "bin": "10\u00b0+",
+            "n": 4,
+            "share_pct": 0.16,
+            "h_m": 1.0,
+            "bcr_pct": 0.98,
+            "tai": 0.0
+          }
+        ]
+      }
+    }
+  }
+}

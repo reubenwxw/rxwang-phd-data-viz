@@ -1,0 +1,796 @@
+{
+  "title": "Seoul \u2013 Incheon \u2013 Songdo \u2014 Fine-Scale H3 Terrain Lab",
+  "city_id": "Seoul",
+  "disclaimer": "Exploratory zero-ML open-data analytics (FABDEM 30 m + JRC GSW 30 m + GHSL 1975\u20132025 + GBA footprints). Independent of frozen Dissertation Model v4.5.",
+  "bbox": [
+    125.65998504638672,
+    36.465744476318356,
+    128.35602905273439,
+    38.63488723754883
+  ],
+  "n_buildings": 1795985,
+  "n_parent_r8": 28343,
+  "zone_names": [
+    "Seoul Inner Metro",
+    "Incheon / Songdo Coast",
+    "Outer Gyeonggi Hills"
+  ],
+  "regimes": [
+    {
+      "id": 0,
+      "short": "Post-1984 Reclaimed",
+      "label": "Post-1984 Satellite-Verified Reclamation",
+      "color": "#06b6d4",
+      "desc": "Built or dry ground where JRC GSW (1984\u20132021) still records >=5% historical water occurrence (reclaimed bays, artificial islands, ports)."
+    },
+    {
+      "id": 1,
+      "short": "Coastal Platform",
+      "label": "1970s\u201380s Engineered Coastal Platform",
+      "color": "#2563eb",
+      "desc": "Low, ultra-flat built land (<1.5 deg slope, <=7.5 m elev, <2.2 km from sea) \u2014 engineered coastal strips and port pads."
+    },
+    {
+      "id": 2,
+      "short": "Levelled Plateau",
+      "label": "Post-1975 Cut-and-Fill / Levelled Plateau",
+      "color": "#a855f7",
+      "desc": "Post-1975 graded flat pad (<1.6 deg slope, <2.5 m 90 m relief) sitting inside hillier terrain, supporting tall estates, or rigidly gridded."
+    },
+    {
+      "id": 3,
+      "short": "20\u201330 m Cut-Slope",
+      "label": "20\u201330 m Cut-Slope / Terrace Breakline",
+      "color": "#ef4444",
+      "desc": "Steep micro-relief (slope >=5.5 deg or 90 m dZ >=8 m) combined with tall buildings, post-1975 construction, or sharp terrace breaklines."
+    },
+    {
+      "id": 4,
+      "short": "Natural Undulating",
+      "label": "Naturally Undulating / Terrain-Following Fabric",
+      "color": "#f59e0b",
+      "desc": "Low-to-mid-rise fabric (H <8.5 m) draped across >=1.6 deg natural slopes \u2014 terrain-following urban morphology."
+    },
+    {
+      "id": 5,
+      "short": "Pre-1975 Lowland",
+      "label": "Pre-1975 Historic Lowland Fabric",
+      "color": "#d6b98c",
+      "desc": "Pre-1975 built lowland neighbourhoods (<3.5 deg slope) predating modern cut-and-fill superblocks."
+    },
+    {
+      "id": 6,
+      "short": "Steep Ridge Context",
+      "label": "Steep Natural Ridge / Hillside Enclave",
+      "color": "#16a34a",
+      "desc": "Unbuilt or sparse steep slopes (>=5.5 deg, BCR <12%) anchoring topographic context."
+    }
+  ],
+  "tiles": {
+    "res9": {
+      "file": "res9.bin.gz",
+      "res": 9,
+      "n_cells": 212814,
+      "mb": 2.7,
+      "bounds": [
+        36.465744476318356,
+        125.65998504638672,
+        38.63488723754883,
+        128.35602905273439
+      ],
+      "label": "Full Seoul \u2013 Incheon \u2013 Songdo Res-9"
+    },
+    "res10": {
+      "file": "res10.bin.gz",
+      "res": 10,
+      "n_cells": 1143922,
+      "mb": 13.36,
+      "bounds": [
+        36.465744476318356,
+        125.65998504638672,
+        38.63488723754883,
+        128.35602905273439
+      ],
+      "label": "Full Seoul \u2013 Incheon \u2013 Songdo Res-10"
+    },
+    "res11_seoul_north_bukhansan": {
+      "file": "res11_seoul_north_bukhansan.bin.gz",
+      "res": 11,
+      "n_cells": 138658,
+      "mb": 1.45,
+      "bounds": [
+        37.54,
+        126.86,
+        37.7,
+        127.14
+      ],
+      "label": "Northern Seoul & Bukhansan Ridges"
+    },
+    "res11_seoul_gangnam_south": {
+      "file": "res11_seoul_gangnam_south.bin.gz",
+      "res": 11,
+      "n_cells": 152963,
+      "mb": 1.64,
+      "bounds": [
+        37.4,
+        126.84,
+        37.56,
+        127.16
+      ],
+      "label": "Gangnam, Han River & Gwanaksan"
+    },
+    "res11_incheon_songdo_recl": {
+      "file": "res11_incheon_songdo_recl.bin.gz",
+      "res": 11,
+      "n_cells": 96325,
+      "mb": 1.01,
+      "bounds": [
+        37.34,
+        126.52,
+        37.56,
+        126.78
+      ],
+      "label": "Songdo IBD & Incheon Coast"
+    },
+    "res11_incheon_airport_coast": {
+      "file": "res11_incheon_airport_coast.bin.gz",
+      "res": 11,
+      "n_cells": 21187,
+      "mb": 0.22,
+      "bounds": [
+        37.4,
+        126.36,
+        37.58,
+        126.58
+      ],
+      "label": "Incheon Int'l Airport & Yeongjong"
+    }
+  },
+  "stats": {
+    "res9": {
+      "Seoul Inner Metro": {
+        "n_total": 12901,
+        "n_built": 11681,
+        "mean_slope": 5.07,
+        "median_slope": 2.27,
+        "mean_step90_m": 6.46,
+        "mean_tai": 12.5,
+        "pct_flat_1deg": 33.1,
+        "pct_reclaimed_gsw5": 1.1,
+        "pct_eng_0_1_2": 18.0,
+        "pct_natural_4": 19.1,
+        "mean_height_m": 9.38,
+        "mean_bcr_pct": 11.26,
+        "pre75_flat_pct": 45.7,
+        "post75_flat_pct": 38.5,
+        "pre75_tai": 14.5,
+        "post75_tai": 10.7,
+        "pre75_gsw5_pct": 1.2,
+        "post75_gsw5_pct": 0.7,
+        "regime_pct": [
+          1.12,
+          1.34,
+          15.51,
+          28.48,
+          19.06,
+          34.49,
+          0.0
+        ],
+        "slope_bins": [
+          {
+            "bin": "0\u20131\u00b0",
+            "n": 3867,
+            "share_pct": 33.11,
+            "h_m": 10.44,
+            "bcr_pct": 13.62,
+            "tai": 28.8
+          },
+          {
+            "bin": "1\u20132.5\u00b0",
+            "n": 2196,
+            "share_pct": 18.8,
+            "h_m": 10.32,
+            "bcr_pct": 14.01,
+            "tai": 14.5
+          },
+          {
+            "bin": "2.5\u20135\u00b0",
+            "n": 1706,
+            "share_pct": 14.6,
+            "h_m": 9.4,
+            "bcr_pct": 12.73,
+            "tai": 1.5
+          },
+          {
+            "bin": "5\u201310\u00b0",
+            "n": 1785,
+            "share_pct": 15.28,
+            "h_m": 8.53,
+            "bcr_pct": 9.79,
+            "tai": 0.2
+          },
+          {
+            "bin": "10\u00b0+",
+            "n": 2127,
+            "share_pct": 18.21,
+            "h_m": 7.15,
+            "bcr_pct": 4.18,
+            "tai": 0.1
+          }
+        ]
+      },
+      "Incheon / Songdo Coast": {
+        "n_total": 9104,
+        "n_built": 7974,
+        "mean_slope": 3.72,
+        "median_slope": 0.98,
+        "mean_step90_m": 4.77,
+        "mean_tai": 17.0,
+        "pct_flat_1deg": 50.5,
+        "pct_reclaimed_gsw5": 10.2,
+        "pct_eng_0_1_2": 47.1,
+        "pct_natural_4": 13.7,
+        "mean_height_m": 8.44,
+        "mean_bcr_pct": 9.58,
+        "pre75_flat_pct": 66.9,
+        "post75_flat_pct": 53.6,
+        "pre75_tai": 18.1,
+        "post75_tai": 16.2,
+        "pre75_gsw5_pct": 4.9,
+        "post75_gsw5_pct": 9.4,
+        "regime_pct": [
+          10.2,
+          21.83,
+          15.07,
+          21.49,
+          13.67,
+          17.73,
+          0.0
+        ],
+        "slope_bins": [
+          {
+            "bin": "0\u20131\u00b0",
+            "n": 4026,
+            "share_pct": 50.49,
+            "h_m": 9.9,
+            "bcr_pct": 11.76,
+            "tai": 28.6
+          },
+          {
+            "bin": "1\u20132.5\u00b0",
+            "n": 1242,
+            "share_pct": 15.58,
+            "h_m": 8.84,
+            "bcr_pct": 11.18,
+            "tai": 14.0
+          },
+          {
+            "bin": "2.5\u20135\u00b0",
+            "n": 814,
+            "share_pct": 10.21,
+            "h_m": 7.5,
+            "bcr_pct": 9.62,
+            "tai": 2.4
+          },
+          {
+            "bin": "5\u201310\u00b0",
+            "n": 789,
+            "share_pct": 9.89,
+            "h_m": 6.07,
+            "bcr_pct": 5.72,
+            "tai": 1.4
+          },
+          {
+            "bin": "10\u00b0+",
+            "n": 1103,
+            "share_pct": 13.83,
+            "h_m": 5.06,
+            "bcr_pct": 2.59,
+            "tai": 0.2
+          }
+        ]
+      },
+      "Outer Gyeonggi Hills": {
+        "n_total": 190809,
+        "n_built": 150470,
+        "mean_slope": 7.06,
+        "median_slope": 4.5,
+        "mean_step90_m": 9.07,
+        "mean_tai": 7.0,
+        "pct_flat_1deg": 21.1,
+        "pct_reclaimed_gsw5": 1.5,
+        "pct_eng_0_1_2": 23.0,
+        "pct_natural_4": 27.6,
+        "mean_height_m": 4.47,
+        "mean_bcr_pct": 3.47,
+        "pre75_flat_pct": 38.4,
+        "post75_flat_pct": 29.2,
+        "pre75_tai": 9.7,
+        "post75_tai": 7.3,
+        "pre75_gsw5_pct": 1.5,
+        "post75_gsw5_pct": 1.3,
+        "regime_pct": [
+          1.52,
+          3.08,
+          18.39,
+          41.47,
+          27.56,
+          7.98,
+          0.0
+        ],
+        "slope_bins": [
+          {
+            "bin": "0\u20131\u00b0",
+            "n": 31695,
+            "share_pct": 21.06,
+            "h_m": 4.42,
+            "bcr_pct": 5.17,
+            "tai": 23.7
+          },
+          {
+            "bin": "1\u20132.5\u00b0",
+            "n": 24487,
+            "share_pct": 16.27,
+            "h_m": 4.72,
+            "bcr_pct": 5.07,
+            "tai": 11.1
+          },
+          {
+            "bin": "2.5\u20135\u00b0",
+            "n": 22743,
+            "share_pct": 15.11,
+            "h_m": 4.59,
+            "bcr_pct": 3.97,
+            "tai": 0.6
+          },
+          {
+            "bin": "5\u201310\u00b0",
+            "n": 28879,
+            "share_pct": 19.19,
+            "h_m": 4.39,
+            "bcr_pct": 2.61,
+            "tai": 0.2
+          },
+          {
+            "bin": "10\u00b0+",
+            "n": 42666,
+            "share_pct": 28.36,
+            "h_m": 4.37,
+            "bcr_pct": 1.61,
+            "tai": 0.1
+          }
+        ]
+      }
+    },
+    "res10": {
+      "Seoul Inner Metro": {
+        "n_total": 78051,
+        "n_built": 57371,
+        "mean_slope": 3.77,
+        "median_slope": 1.74,
+        "mean_step90_m": 4.82,
+        "mean_tai": 13.2,
+        "pct_flat_1deg": 36.5,
+        "pct_reclaimed_gsw5": 0.4,
+        "pct_eng_0_1_2": 17.6,
+        "pct_natural_4": 20.9,
+        "mean_height_m": 10.62,
+        "mean_bcr_pct": 15.49,
+        "pre75_flat_pct": 47.9,
+        "post75_flat_pct": 44.6,
+        "pre75_tai": 14.1,
+        "post75_tai": 11.8,
+        "pre75_gsw5_pct": 0.4,
+        "post75_gsw5_pct": 0.4,
+        "regime_pct": [
+          0.41,
+          1.05,
+          16.17,
+          20.56,
+          20.93,
+          40.88,
+          0.0
+        ],
+        "slope_bins": [
+          {
+            "bin": "0\u20131\u00b0",
+            "n": 20961,
+            "share_pct": 36.54,
+            "h_m": 11.79,
+            "bcr_pct": 16.98,
+            "tai": 27.2
+          },
+          {
+            "bin": "1\u20132.5\u00b0",
+            "n": 12698,
+            "share_pct": 22.13,
+            "h_m": 10.83,
+            "bcr_pct": 17.01,
+            "tai": 13.7
+          },
+          {
+            "bin": "2.5\u20135\u00b0",
+            "n": 9302,
+            "share_pct": 16.21,
+            "h_m": 10.36,
+            "bcr_pct": 16.36,
+            "tai": 1.3
+          },
+          {
+            "bin": "5\u201310\u00b0",
+            "n": 8356,
+            "share_pct": 14.56,
+            "h_m": 9.69,
+            "bcr_pct": 13.84,
+            "tai": 0.1
+          },
+          {
+            "bin": "10\u00b0+",
+            "n": 6054,
+            "share_pct": 10.55,
+            "h_m": 7.8,
+            "bcr_pct": 8.06,
+            "tai": 0.1
+          }
+        ]
+      },
+      "Incheon / Songdo Coast": {
+        "n_total": 49310,
+        "n_built": 33345,
+        "mean_slope": 2.8,
+        "median_slope": 0.9,
+        "mean_step90_m": 3.61,
+        "mean_tai": 15.6,
+        "pct_flat_1deg": 52.0,
+        "pct_reclaimed_gsw5": 5.7,
+        "pct_eng_0_1_2": 45.4,
+        "pct_natural_4": 16.1,
+        "mean_height_m": 9.41,
+        "mean_bcr_pct": 15.17,
+        "pre75_flat_pct": 67.8,
+        "post75_flat_pct": 56.2,
+        "pre75_tai": 16.0,
+        "post75_tai": 15.2,
+        "pre75_gsw5_pct": 1.9,
+        "post75_gsw5_pct": 6.7,
+        "regime_pct": [
+          5.74,
+          22.19,
+          17.48,
+          15.67,
+          16.15,
+          22.77,
+          0.0
+        ],
+        "slope_bins": [
+          {
+            "bin": "0\u20131\u00b0",
+            "n": 17354,
+            "share_pct": 52.04,
+            "h_m": 10.79,
+            "bcr_pct": 17.98,
+            "tai": 24.8
+          },
+          {
+            "bin": "1\u20132.5\u00b0",
+            "n": 6117,
+            "share_pct": 18.34,
+            "h_m": 9.87,
+            "bcr_pct": 15.59,
+            "tai": 13.0
+          },
+          {
+            "bin": "2.5\u20135\u00b0",
+            "n": 4070,
+            "share_pct": 12.21,
+            "h_m": 8.12,
+            "bcr_pct": 13.48,
+            "tai": 1.6
+          },
+          {
+            "bin": "5\u201310\u00b0",
+            "n": 3178,
+            "share_pct": 9.53,
+            "h_m": 6.21,
+            "bcr_pct": 9.38,
+            "tai": 0.5
+          },
+          {
+            "bin": "10\u00b0+",
+            "n": 2626,
+            "share_pct": 7.88,
+            "h_m": 5.05,
+            "bcr_pct": 5.24,
+            "tai": 0.1
+          }
+        ]
+      },
+      "Outer Gyeonggi Hills": {
+        "n_total": 1016561,
+        "n_built": 481326,
+        "mean_slope": 5.35,
+        "median_slope": 3.17,
+        "mean_step90_m": 6.86,
+        "mean_tai": 7.1,
+        "pct_flat_1deg": 22.1,
+        "pct_reclaimed_gsw5": 0.7,
+        "pct_eng_0_1_2": 25.4,
+        "pct_natural_4": 31.2,
+        "mean_height_m": 4.97,
+        "mean_bcr_pct": 7.38,
+        "pre75_flat_pct": 45.2,
+        "post75_flat_pct": 31.0,
+        "pre75_tai": 10.7,
+        "post75_tai": 7.2,
+        "pre75_gsw5_pct": 0.7,
+        "post75_gsw5_pct": 0.6,
+        "regime_pct": [
+          0.66,
+          2.48,
+          22.3,
+          33.47,
+          31.16,
+          9.93,
+          0.0
+        ],
+        "slope_bins": [
+          {
+            "bin": "0\u20131\u00b0",
+            "n": 106293,
+            "share_pct": 22.08,
+            "h_m": 5.24,
+            "bcr_pct": 10.34,
+            "tai": 21.5
+          },
+          {
+            "bin": "1\u20132.5\u00b0",
+            "n": 103374,
+            "share_pct": 21.48,
+            "h_m": 5.31,
+            "bcr_pct": 8.64,
+            "tai": 10.4
+          },
+          {
+            "bin": "2.5\u20135\u00b0",
+            "n": 91658,
+            "share_pct": 19.04,
+            "h_m": 5.05,
+            "bcr_pct": 7.43,
+            "tai": 0.5
+          },
+          {
+            "bin": "5\u201310\u00b0",
+            "n": 93656,
+            "share_pct": 19.46,
+            "h_m": 4.65,
+            "bcr_pct": 5.62,
+            "tai": 0.1
+          },
+          {
+            "bin": "10\u00b0+",
+            "n": 86345,
+            "share_pct": 17.94,
+            "h_m": 4.51,
+            "bcr_pct": 4.08,
+            "tai": 0.1
+          }
+        ]
+      }
+    },
+    "res11": {
+      "Seoul Inner Metro": {
+        "n_total": 253984,
+        "n_built": 129934,
+        "mean_slope": 3.56,
+        "median_slope": 1.89,
+        "mean_step90_m": 4.56,
+        "mean_tai": 10.4,
+        "pct_flat_1deg": 33.6,
+        "pct_reclaimed_gsw5": 0.2,
+        "pct_eng_0_1_2": 9.6,
+        "pct_natural_4": 25.7,
+        "mean_height_m": 10.74,
+        "mean_bcr_pct": 30.91,
+        "pre75_flat_pct": 46.1,
+        "post75_flat_pct": 36.3,
+        "pre75_tai": 10.8,
+        "post75_tai": 8.9,
+        "pre75_gsw5_pct": 0.2,
+        "post75_gsw5_pct": 0.2,
+        "regime_pct": [
+          0.23,
+          0.3,
+          9.09,
+          18.11,
+          25.66,
+          46.6,
+          0.0
+        ],
+        "slope_bins": [
+          {
+            "bin": "0\u20131\u00b0",
+            "n": 43701,
+            "share_pct": 33.63,
+            "h_m": 12.24,
+            "bcr_pct": 33.8,
+            "tai": 22.5
+          },
+          {
+            "bin": "1\u20132.5\u00b0",
+            "n": 30816,
+            "share_pct": 23.72,
+            "h_m": 10.51,
+            "bcr_pct": 31.97,
+            "tai": 11.1
+          },
+          {
+            "bin": "2.5\u20135\u00b0",
+            "n": 22781,
+            "share_pct": 17.53,
+            "h_m": 10.33,
+            "bcr_pct": 30.48,
+            "tai": 1.2
+          },
+          {
+            "bin": "5\u201310\u00b0",
+            "n": 22138,
+            "share_pct": 17.04,
+            "h_m": 9.57,
+            "bcr_pct": 27.85,
+            "tai": 0.0
+          },
+          {
+            "bin": "10\u00b0+",
+            "n": 10498,
+            "share_pct": 8.08,
+            "h_m": 8.55,
+            "bcr_pct": 23.18,
+            "tai": 0.0
+          }
+        ]
+      },
+      "Incheon / Songdo Coast": {
+        "n_total": 112335,
+        "n_built": 50134,
+        "mean_slope": 2.11,
+        "median_slope": 0.85,
+        "mean_step90_m": 2.73,
+        "mean_tai": 12.8,
+        "pct_flat_1deg": 53.8,
+        "pct_reclaimed_gsw5": 4.2,
+        "pct_eng_0_1_2": 39.7,
+        "pct_natural_4": 18.3,
+        "mean_height_m": 10.07,
+        "mean_bcr_pct": 33.72,
+        "pre75_flat_pct": 64.7,
+        "post75_flat_pct": 61.5,
+        "pre75_tai": 11.6,
+        "post75_tai": 14.1,
+        "pre75_gsw5_pct": 1.0,
+        "post75_gsw5_pct": 7.2,
+        "regime_pct": [
+          4.23,
+          19.79,
+          15.71,
+          9.68,
+          18.26,
+          32.34,
+          0.0
+        ],
+        "slope_bins": [
+          {
+            "bin": "0\u20131\u00b0",
+            "n": 26974,
+            "share_pct": 53.8,
+            "h_m": 11.52,
+            "bcr_pct": 36.13,
+            "tai": 19.5
+          },
+          {
+            "bin": "1\u20132.5\u00b0",
+            "n": 10515,
+            "share_pct": 20.97,
+            "h_m": 9.74,
+            "bcr_pct": 34.98,
+            "tai": 10.0
+          },
+          {
+            "bin": "2.5\u20135\u00b0",
+            "n": 6665,
+            "share_pct": 13.29,
+            "h_m": 8.32,
+            "bcr_pct": 30.95,
+            "tai": 1.4
+          },
+          {
+            "bin": "5\u201310\u00b0",
+            "n": 4139,
+            "share_pct": 8.26,
+            "h_m": 6.44,
+            "bcr_pct": 26.25,
+            "tai": 0.5
+          },
+          {
+            "bin": "10\u00b0+",
+            "n": 1841,
+            "share_pct": 3.67,
+            "h_m": 5.06,
+            "bcr_pct": 18.01,
+            "tai": 0.1
+          }
+        ]
+      },
+      "Outer Gyeonggi Hills": {
+        "n_total": 18442,
+        "n_built": 5420,
+        "mean_slope": 3.79,
+        "median_slope": 2.1,
+        "mean_step90_m": 4.95,
+        "mean_tai": 10.6,
+        "pct_flat_1deg": 26.0,
+        "pct_reclaimed_gsw5": 0.2,
+        "pct_eng_0_1_2": 30.5,
+        "pct_natural_4": 26.8,
+        "mean_height_m": 8.57,
+        "mean_bcr_pct": 29.98,
+        "pre75_flat_pct": 50.5,
+        "post75_flat_pct": 35.1,
+        "pre75_tai": 12.8,
+        "post75_tai": 10.0,
+        "pre75_gsw5_pct": 0.0,
+        "post75_gsw5_pct": 0.3,
+        "regime_pct": [
+          0.24,
+          0.0,
+          30.3,
+          21.72,
+          26.77,
+          20.98,
+          0.0
+        ],
+        "slope_bins": [
+          {
+            "bin": "0\u20131\u00b0",
+            "n": 1410,
+            "share_pct": 26.01,
+            "h_m": 9.89,
+            "bcr_pct": 34.4,
+            "tai": 25.6
+          },
+          {
+            "bin": "1\u20132.5\u00b0",
+            "n": 1615,
+            "share_pct": 29.8,
+            "h_m": 8.92,
+            "bcr_pct": 31.17,
+            "tai": 12.3
+          },
+          {
+            "bin": "2.5\u20135\u00b0",
+            "n": 1097,
+            "share_pct": 20.24,
+            "h_m": 8.21,
+            "bcr_pct": 28.42,
+            "tai": 1.2
+          },
+          {
+            "bin": "5\u201310\u00b0",
+            "n": 779,
+            "share_pct": 14.37,
+            "h_m": 7.16,
+            "bcr_pct": 25.98,
+            "tai": 0.0
+          },
+          {
+            "bin": "10\u00b0+",
+            "n": 519,
+            "share_pct": 9.58,
+            "h_m": 6.8,
+            "bcr_pct": 23.51,
+            "tai": 0.1
+          }
+        ]
+      }
+    }
+  }
+}

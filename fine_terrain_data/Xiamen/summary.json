@@ -1,0 +1,796 @@
+{
+  "title": "Xiamen \u2013 Quanzhou \u2013 Kinmen \u2014 Fine-Scale H3 Terrain Lab",
+  "city_id": "Xiamen",
+  "disclaimer": "Exploratory zero-ML open-data analytics (FABDEM 30 m + JRC GSW 30 m + GHSL 1975\u20132025 + GBA footprints). Independent of frozen Dissertation Model v4.5.",
+  "bbox": [
+    116.72212646484375,
+    23.54938362121582,
+    119.20886566162109,
+    25.71894027709961
+  ],
+  "n_buildings": 1380585,
+  "n_parent_r8": 18502,
+  "zone_names": [
+    "Xiamen Island & Bay",
+    "Fujian Mainland (CN)",
+    "Kinmen (TW) & Offshore"
+  ],
+  "regimes": [
+    {
+      "id": 0,
+      "short": "Post-1984 Reclaimed",
+      "label": "Post-1984 Satellite-Verified Reclamation",
+      "color": "#06b6d4",
+      "desc": "Built or dry ground where JRC GSW (1984\u20132021) still records >=5% historical water occurrence (reclaimed bays, artificial islands, ports)."
+    },
+    {
+      "id": 1,
+      "short": "Coastal Platform",
+      "label": "1970s\u201380s Engineered Coastal Platform",
+      "color": "#2563eb",
+      "desc": "Low, ultra-flat built land (<1.5 deg slope, <=7.5 m elev, <2.2 km from sea) \u2014 engineered coastal strips and port pads."
+    },
+    {
+      "id": 2,
+      "short": "Levelled Plateau",
+      "label": "Post-1975 Cut-and-Fill / Levelled Plateau",
+      "color": "#a855f7",
+      "desc": "Post-1975 graded flat pad (<1.6 deg slope, <2.5 m 90 m relief) sitting inside hillier terrain, supporting tall estates, or rigidly gridded."
+    },
+    {
+      "id": 3,
+      "short": "20\u201330 m Cut-Slope",
+      "label": "20\u201330 m Cut-Slope / Terrace Breakline",
+      "color": "#ef4444",
+      "desc": "Steep micro-relief (slope >=5.5 deg or 90 m dZ >=8 m) combined with tall buildings, post-1975 construction, or sharp terrace breaklines."
+    },
+    {
+      "id": 4,
+      "short": "Natural Undulating",
+      "label": "Naturally Undulating / Terrain-Following Fabric",
+      "color": "#f59e0b",
+      "desc": "Low-to-mid-rise fabric (H <8.5 m) draped across >=1.6 deg natural slopes \u2014 terrain-following urban morphology."
+    },
+    {
+      "id": 5,
+      "short": "Pre-1975 Lowland",
+      "label": "Pre-1975 Historic Lowland Fabric",
+      "color": "#d6b98c",
+      "desc": "Pre-1975 built lowland neighbourhoods (<3.5 deg slope) predating modern cut-and-fill superblocks."
+    },
+    {
+      "id": 6,
+      "short": "Steep Ridge Context",
+      "label": "Steep Natural Ridge / Hillside Enclave",
+      "color": "#16a34a",
+      "desc": "Unbuilt or sparse steep slopes (>=5.5 deg, BCR <12%) anchoring topographic context."
+    }
+  ],
+  "tiles": {
+    "res9": {
+      "file": "res9.bin.gz",
+      "res": 9,
+      "n_cells": 148326,
+      "mb": 1.96,
+      "bounds": [
+        23.54938362121582,
+        116.72212646484375,
+        25.71894027709961,
+        119.20886566162109
+      ],
+      "label": "Full Xiamen \u2013 Quanzhou \u2013 Kinmen Res-9"
+    },
+    "res10": {
+      "file": "res10.bin.gz",
+      "res": 10,
+      "n_cells": 806009,
+      "mb": 9.87,
+      "bounds": [
+        23.54938362121582,
+        116.72212646484375,
+        25.71894027709961,
+        119.20886566162109
+      ],
+      "label": "Full Xiamen \u2013 Quanzhou \u2013 Kinmen Res-10"
+    },
+    "res11_xiamen_island_bay": {
+      "file": "res11_xiamen_island_bay.bin.gz",
+      "res": 11,
+      "n_cells": 39358,
+      "mb": 0.43,
+      "bounds": [
+        24.42,
+        118.02,
+        24.58,
+        118.22
+      ],
+      "label": "Xiamen Island & Gulangyu"
+    },
+    "res11_haicang_jimei_tongan": {
+      "file": "res11_haicang_jimei_tongan.bin.gz",
+      "res": 11,
+      "n_cells": 105518,
+      "mb": 1.18,
+      "bounds": [
+        24.46,
+        117.92,
+        24.72,
+        118.24
+      ],
+      "label": "Haicang, Jimei & Tong'an Bay"
+    },
+    "res11_kinmen_island": {
+      "file": "res11_kinmen_island.bin.gz",
+      "res": 11,
+      "n_cells": 11405,
+      "mb": 0.13,
+      "bounds": [
+        24.38,
+        118.26,
+        24.54,
+        118.5
+      ],
+      "label": "Kinmen Island (TW)"
+    },
+    "res11_quanzhou_bay": {
+      "file": "res11_quanzhou_bay.bin.gz",
+      "res": 11,
+      "n_cells": 86315,
+      "mb": 0.94,
+      "bounds": [
+        24.78,
+        118.52,
+        24.98,
+        118.78
+      ],
+      "label": "Quanzhou Bay & Jinjiang"
+    }
+  },
+  "stats": {
+    "res9": {
+      "Xiamen Island & Bay": {
+        "n_total": 5765,
+        "n_built": 5155,
+        "mean_slope": 2.96,
+        "median_slope": 1.13,
+        "mean_step90_m": 4.09,
+        "mean_tai": 18.5,
+        "pct_flat_1deg": 46.7,
+        "pct_reclaimed_gsw5": 8.8,
+        "pct_eng_0_1_2": 51.5,
+        "pct_natural_4": 13.6,
+        "mean_height_m": 11.2,
+        "mean_bcr_pct": 14.01,
+        "pre75_flat_pct": 53.9,
+        "post75_flat_pct": 59.6,
+        "pre75_tai": 20.5,
+        "post75_tai": 18.3,
+        "pre75_gsw5_pct": 7.6,
+        "post75_gsw5_pct": 7.9,
+        "regime_pct": [
+          8.83,
+          12.76,
+          29.89,
+          13.09,
+          13.62,
+          21.8,
+          0.0
+        ],
+        "slope_bins": [
+          {
+            "bin": "0\u20131\u00b0",
+            "n": 2409,
+            "share_pct": 46.73,
+            "h_m": 12.2,
+            "bcr_pct": 15.18,
+            "tai": 31.1
+          },
+          {
+            "bin": "1\u20132.5\u00b0",
+            "n": 1290,
+            "share_pct": 25.02,
+            "h_m": 11.3,
+            "bcr_pct": 16.32,
+            "tai": 13.6
+          },
+          {
+            "bin": "2.5\u20135\u00b0",
+            "n": 679,
+            "share_pct": 13.17,
+            "h_m": 10.68,
+            "bcr_pct": 14.0,
+            "tai": 3.1
+          },
+          {
+            "bin": "5\u201310\u00b0",
+            "n": 372,
+            "share_pct": 7.22,
+            "h_m": 8.7,
+            "bcr_pct": 9.34,
+            "tai": 2.2
+          },
+          {
+            "bin": "10\u00b0+",
+            "n": 405,
+            "share_pct": 7.86,
+            "h_m": 8.13,
+            "bcr_pct": 4.02,
+            "tai": 0.2
+          }
+        ]
+      },
+      "Fujian Mainland (CN)": {
+        "n_total": 141445,
+        "n_built": 107470,
+        "mean_slope": 7.36,
+        "median_slope": 3.58,
+        "mean_step90_m": 10.2,
+        "mean_tai": 9.0,
+        "pct_flat_1deg": 26.3,
+        "pct_reclaimed_gsw5": 2.5,
+        "pct_eng_0_1_2": 26.8,
+        "pct_natural_4": 24.6,
+        "mean_height_m": 6.21,
+        "mean_bcr_pct": 7.42,
+        "pre75_flat_pct": 44.3,
+        "post75_flat_pct": 35.4,
+        "pre75_tai": 11.3,
+        "post75_tai": 9.5,
+        "pre75_gsw5_pct": 4.1,
+        "post75_gsw5_pct": 2.2,
+        "regime_pct": [
+          2.52,
+          6.43,
+          17.88,
+          36.61,
+          24.62,
+          11.95,
+          0.0
+        ],
+        "slope_bins": [
+          {
+            "bin": "0\u20131\u00b0",
+            "n": 28220,
+            "share_pct": 26.26,
+            "h_m": 7.8,
+            "bcr_pct": 11.52,
+            "tai": 25.9
+          },
+          {
+            "bin": "1\u20132.5\u00b0",
+            "n": 17978,
+            "share_pct": 16.73,
+            "h_m": 6.92,
+            "bcr_pct": 11.2,
+            "tai": 11.5
+          },
+          {
+            "bin": "2.5\u20135\u00b0",
+            "n": 14432,
+            "share_pct": 13.43,
+            "h_m": 6.19,
+            "bcr_pct": 8.37,
+            "tai": 1.2
+          },
+          {
+            "bin": "5\u201310\u00b0",
+            "n": 15182,
+            "share_pct": 14.13,
+            "h_m": 5.4,
+            "bcr_pct": 4.84,
+            "tai": 0.4
+          },
+          {
+            "bin": "10\u00b0+",
+            "n": 31658,
+            "share_pct": 29.46,
+            "h_m": 4.79,
+            "bcr_pct": 2.42,
+            "tai": 0.1
+          }
+        ]
+      },
+      "Kinmen (TW) & Offshore": {
+        "n_total": 1116,
+        "n_built": 938,
+        "mean_slope": 2.6,
+        "median_slope": 1.6,
+        "mean_step90_m": 3.63,
+        "mean_tai": 9.4,
+        "pct_flat_1deg": 34.5,
+        "pct_reclaimed_gsw5": 3.8,
+        "pct_eng_0_1_2": 35.7,
+        "pct_natural_4": 37.4,
+        "mean_height_m": 4.82,
+        "mean_bcr_pct": 2.91,
+        "pre75_flat_pct": 77.8,
+        "post75_flat_pct": 48.1,
+        "pre75_tai": 15.6,
+        "post75_tai": 8.8,
+        "pre75_gsw5_pct": 0.0,
+        "post75_gsw5_pct": 1.9,
+        "regime_pct": [
+          3.84,
+          8.21,
+          23.67,
+          10.02,
+          37.42,
+          16.84,
+          0.0
+        ],
+        "slope_bins": [
+          {
+            "bin": "0\u20131\u00b0",
+            "n": 324,
+            "share_pct": 34.54,
+            "h_m": 4.74,
+            "bcr_pct": 2.98,
+            "tai": 19.4
+          },
+          {
+            "bin": "1\u20132.5\u00b0",
+            "n": 320,
+            "share_pct": 34.12,
+            "h_m": 4.93,
+            "bcr_pct": 3.38,
+            "tai": 7.0
+          },
+          {
+            "bin": "2.5\u20135\u00b0",
+            "n": 177,
+            "share_pct": 18.87,
+            "h_m": 4.98,
+            "bcr_pct": 2.57,
+            "tai": 1.2
+          },
+          {
+            "bin": "5\u201310\u00b0",
+            "n": 85,
+            "share_pct": 9.06,
+            "h_m": 4.66,
+            "bcr_pct": 2.19,
+            "tai": 0.5
+          },
+          {
+            "bin": "10\u00b0+",
+            "n": 32,
+            "share_pct": 3.41,
+            "h_m": 4.14,
+            "bcr_pct": 1.12,
+            "tai": 0.4
+          }
+        ]
+      }
+    },
+    "res10": {
+      "Xiamen Island & Bay": {
+        "n_total": 29353,
+        "n_built": 21882,
+        "mean_slope": 2.23,
+        "median_slope": 1.11,
+        "mean_step90_m": 3.09,
+        "mean_tai": 16.4,
+        "pct_flat_1deg": 46.7,
+        "pct_reclaimed_gsw5": 4.6,
+        "pct_eng_0_1_2": 51.0,
+        "pct_natural_4": 13.9,
+        "mean_height_m": 12.38,
+        "mean_bcr_pct": 20.44,
+        "pre75_flat_pct": 56.0,
+        "post75_flat_pct": 61.3,
+        "pre75_tai": 17.7,
+        "post75_tai": 16.2,
+        "pre75_gsw5_pct": 2.6,
+        "post75_gsw5_pct": 4.6,
+        "regime_pct": [
+          4.62,
+          13.23,
+          33.11,
+          9.31,
+          13.95,
+          25.78,
+          0.0
+        ],
+        "slope_bins": [
+          {
+            "bin": "0\u20131\u00b0",
+            "n": 10226,
+            "share_pct": 46.73,
+            "h_m": 13.66,
+            "bcr_pct": 21.51,
+            "tai": 26.4
+          },
+          {
+            "bin": "1\u20132.5\u00b0",
+            "n": 6413,
+            "share_pct": 29.31,
+            "h_m": 11.99,
+            "bcr_pct": 21.95,
+            "tai": 12.5
+          },
+          {
+            "bin": "2.5\u20135\u00b0",
+            "n": 2971,
+            "share_pct": 13.58,
+            "h_m": 11.06,
+            "bcr_pct": 19.77,
+            "tai": 2.3
+          },
+          {
+            "bin": "5\u201310\u00b0",
+            "n": 1391,
+            "share_pct": 6.36,
+            "h_m": 10.14,
+            "bcr_pct": 15.03,
+            "tai": 0.9
+          },
+          {
+            "bin": "10\u00b0+",
+            "n": 881,
+            "share_pct": 4.03,
+            "h_m": 8.31,
+            "bcr_pct": 7.83,
+            "tai": 0.4
+          }
+        ]
+      },
+      "Fujian Mainland (CN)": {
+        "n_total": 772491,
+        "n_built": 389571,
+        "mean_slope": 5.13,
+        "median_slope": 2.29,
+        "mean_step90_m": 7.06,
+        "mean_tai": 9.8,
+        "pct_flat_1deg": 30.5,
+        "pct_reclaimed_gsw5": 1.1,
+        "pct_eng_0_1_2": 31.5,
+        "pct_natural_4": 25.1,
+        "mean_height_m": 6.91,
+        "mean_bcr_pct": 13.2,
+        "pre75_flat_pct": 49.5,
+        "post75_flat_pct": 40.4,
+        "pre75_tai": 11.5,
+        "post75_tai": 10.0,
+        "pre75_gsw5_pct": 1.8,
+        "post75_gsw5_pct": 1.0,
+        "regime_pct": [
+          1.15,
+          7.63,
+          22.74,
+          27.67,
+          25.09,
+          15.72,
+          0.0
+        ],
+        "slope_bins": [
+          {
+            "bin": "0\u20131\u00b0",
+            "n": 118935,
+            "share_pct": 30.53,
+            "h_m": 8.62,
+            "bcr_pct": 16.85,
+            "tai": 23.5
+          },
+          {
+            "bin": "1\u20132.5\u00b0",
+            "n": 84193,
+            "share_pct": 21.61,
+            "h_m": 7.42,
+            "bcr_pct": 16.21,
+            "tai": 11.1
+          },
+          {
+            "bin": "2.5\u20135\u00b0",
+            "n": 62546,
+            "share_pct": 16.06,
+            "h_m": 6.55,
+            "bcr_pct": 13.84,
+            "tai": 1.0
+          },
+          {
+            "bin": "5\u201310\u00b0",
+            "n": 53348,
+            "share_pct": 13.69,
+            "h_m": 5.58,
+            "bcr_pct": 9.46,
+            "tai": 0.2
+          },
+          {
+            "bin": "10\u00b0+",
+            "n": 70549,
+            "share_pct": 18.11,
+            "h_m": 4.72,
+            "bcr_pct": 5.73,
+            "tai": 0.1
+          }
+        ]
+      },
+      "Kinmen (TW) & Offshore": {
+        "n_total": 4165,
+        "n_built": 2933,
+        "mean_slope": 2.35,
+        "median_slope": 1.53,
+        "mean_step90_m": 3.22,
+        "mean_tai": 7.9,
+        "pct_flat_1deg": 33.0,
+        "pct_reclaimed_gsw5": 0.9,
+        "pct_eng_0_1_2": 37.4,
+        "pct_natural_4": 38.0,
+        "mean_height_m": 5.03,
+        "mean_bcr_pct": 6.48,
+        "pre75_flat_pct": 50.0,
+        "post75_flat_pct": 50.0,
+        "pre75_tai": 9.7,
+        "post75_tai": 7.9,
+        "pre75_gsw5_pct": 0.0,
+        "post75_gsw5_pct": 0.3,
+        "regime_pct": [
+          0.89,
+          7.67,
+          28.84,
+          7.64,
+          38.02,
+          16.95,
+          0.0
+        ],
+        "slope_bins": [
+          {
+            "bin": "0\u20131\u00b0",
+            "n": 969,
+            "share_pct": 33.04,
+            "h_m": 4.95,
+            "bcr_pct": 6.72,
+            "tai": 15.7
+          },
+          {
+            "bin": "1\u20132.5\u00b0",
+            "n": 1132,
+            "share_pct": 38.6,
+            "h_m": 5.15,
+            "bcr_pct": 7.32,
+            "tai": 6.5
+          },
+          {
+            "bin": "2.5\u20135\u00b0",
+            "n": 562,
+            "share_pct": 19.16,
+            "h_m": 5.14,
+            "bcr_pct": 5.4,
+            "tai": 0.5
+          },
+          {
+            "bin": "5\u201310\u00b0",
+            "n": 191,
+            "share_pct": 6.51,
+            "h_m": 4.8,
+            "bcr_pct": 4.66,
+            "tai": 0.9
+          },
+          {
+            "bin": "10\u00b0+",
+            "n": 79,
+            "share_pct": 2.69,
+            "h_m": 4.14,
+            "bcr_pct": 3.54,
+            "tai": 0.4
+          }
+        ]
+      }
+    },
+    "res11": {
+      "Xiamen Island & Bay": {
+        "n_total": 96858,
+        "n_built": 47900,
+        "mean_slope": 2.08,
+        "median_slope": 1.16,
+        "mean_step90_m": 2.88,
+        "mean_tai": 12.6,
+        "pct_flat_1deg": 44.9,
+        "pct_reclaimed_gsw5": 3.2,
+        "pct_eng_0_1_2": 47.9,
+        "pct_natural_4": 15.8,
+        "mean_height_m": 11.84,
+        "mean_bcr_pct": 38.76,
+        "pre75_flat_pct": 55.1,
+        "post75_flat_pct": 60.2,
+        "pre75_tai": 13.3,
+        "post75_tai": 12.4,
+        "pre75_gsw5_pct": 1.6,
+        "post75_gsw5_pct": 3.4,
+        "regime_pct": [
+          3.22,
+          12.34,
+          32.36,
+          8.01,
+          15.78,
+          28.3,
+          0.0
+        ],
+        "slope_bins": [
+          {
+            "bin": "0\u20131\u00b0",
+            "n": 21499,
+            "share_pct": 44.88,
+            "h_m": 13.15,
+            "bcr_pct": 41.49,
+            "tai": 20.5
+          },
+          {
+            "bin": "1\u20132.5\u00b0",
+            "n": 15115,
+            "share_pct": 31.56,
+            "h_m": 11.09,
+            "bcr_pct": 38.26,
+            "tai": 9.6
+          },
+          {
+            "bin": "2.5\u20135\u00b0",
+            "n": 6972,
+            "share_pct": 14.56,
+            "h_m": 10.82,
+            "bcr_pct": 36.79,
+            "tai": 2.1
+          },
+          {
+            "bin": "5\u201310\u00b0",
+            "n": 2904,
+            "share_pct": 6.06,
+            "h_m": 10.31,
+            "bcr_pct": 32.86,
+            "tai": 0.6
+          },
+          {
+            "bin": "10\u00b0+",
+            "n": 1410,
+            "share_pct": 2.94,
+            "h_m": 8.05,
+            "bcr_pct": 24.51,
+            "tai": 0.2
+          }
+        ]
+      },
+      "Fujian Mainland (CN)": {
+        "n_total": 103909,
+        "n_built": 56840,
+        "mean_slope": 2.08,
+        "median_slope": 1.21,
+        "mean_step90_m": 2.83,
+        "mean_tai": 11.8,
+        "pct_flat_1deg": 44.2,
+        "pct_reclaimed_gsw5": 1.4,
+        "pct_eng_0_1_2": 49.1,
+        "pct_natural_4": 19.7,
+        "mean_height_m": 11.85,
+        "mean_bcr_pct": 37.84,
+        "pre75_flat_pct": 64.3,
+        "post75_flat_pct": 55.3,
+        "pre75_tai": 12.6,
+        "post75_tai": 11.7,
+        "pre75_gsw5_pct": 0.9,
+        "post75_gsw5_pct": 1.4,
+        "regime_pct": [
+          1.44,
+          20.69,
+          26.99,
+          8.0,
+          19.73,
+          23.15,
+          0.0
+        ],
+        "slope_bins": [
+          {
+            "bin": "0\u20131\u00b0",
+            "n": 25126,
+            "share_pct": 44.2,
+            "h_m": 14.28,
+            "bcr_pct": 41.35,
+            "tai": 19.9
+          },
+          {
+            "bin": "1\u20132.5\u00b0",
+            "n": 16300,
+            "share_pct": 28.68,
+            "h_m": 10.81,
+            "bcr_pct": 38.41,
+            "tai": 9.4
+          },
+          {
+            "bin": "2.5\u20135\u00b0",
+            "n": 10220,
+            "share_pct": 17.98,
+            "h_m": 9.5,
+            "bcr_pct": 34.53,
+            "tai": 1.5
+          },
+          {
+            "bin": "5\u201310\u00b0",
+            "n": 3937,
+            "share_pct": 6.93,
+            "h_m": 8.4,
+            "bcr_pct": 27.0,
+            "tai": 0.1
+          },
+          {
+            "bin": "10\u00b0+",
+            "n": 1257,
+            "share_pct": 2.21,
+            "h_m": 7.01,
+            "bcr_pct": 21.09,
+            "tai": 0.0
+          }
+        ]
+      },
+      "Kinmen (TW) & Offshore": {
+        "n_total": 11400,
+        "n_built": 6202,
+        "mean_slope": 2.14,
+        "median_slope": 1.51,
+        "mean_step90_m": 2.93,
+        "mean_tai": 6.6,
+        "pct_flat_1deg": 32.1,
+        "pct_reclaimed_gsw5": 0.5,
+        "pct_eng_0_1_2": 38.5,
+        "pct_natural_4": 38.1,
+        "mean_height_m": 5.19,
+        "mean_bcr_pct": 19.23,
+        "pre75_flat_pct": 50.0,
+        "post75_flat_pct": 50.7,
+        "pre75_tai": 7.2,
+        "post75_tai": 6.6,
+        "pre75_gsw5_pct": 0.0,
+        "post75_gsw5_pct": 0.1,
+        "regime_pct": [
+          0.47,
+          7.03,
+          31.04,
+          5.53,
+          38.08,
+          17.85,
+          0.0
+        ],
+        "slope_bins": [
+          {
+            "bin": "0\u20131\u00b0",
+            "n": 1988,
+            "share_pct": 32.05,
+            "h_m": 5.21,
+            "bcr_pct": 20.36,
+            "tai": 12.9
+          },
+          {
+            "bin": "1\u20132.5\u00b0",
+            "n": 2612,
+            "share_pct": 42.12,
+            "h_m": 5.29,
+            "bcr_pct": 19.96,
+            "tai": 5.5
+          },
+          {
+            "bin": "2.5\u20135\u00b0",
+            "n": 1169,
+            "share_pct": 18.85,
+            "h_m": 5.1,
+            "bcr_pct": 16.89,
+            "tai": 0.7
+          },
+          {
+            "bin": "5\u201310\u00b0",
+            "n": 330,
+            "share_pct": 5.32,
+            "h_m": 5.04,
+            "bcr_pct": 17.1,
+            "tai": 0.3
+          },
+          {
+            "bin": "10\u00b0+",
+            "n": 103,
+            "share_pct": 1.66,
+            "h_m": 3.71,
+            "bcr_pct": 12.35,
+            "tai": 0.8
+          }
+        ]
+      }
+    }
+  }
+}

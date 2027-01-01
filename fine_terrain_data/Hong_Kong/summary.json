@@ -1,0 +1,796 @@
+{
+  "title": "Hong Kong \u2013 Shenzhen (PRD) \u2014 Fine-Scale H3 Terrain Lab",
+  "city_id": "Hong_Kong",
+  "disclaimer": "Exploratory zero-ML open-data analytics (FABDEM 30 m + JRC GSW 30 m + GHSL 1975\u20132025 + GBA footprints). Independent of frozen Dissertation Model v4.5.",
+  "bbox": [
+    112.83360717773438,
+    21.776594619750977,
+    115.50111724853515,
+    23.55872299194336
+  ],
+  "n_buildings": 2047186,
+  "n_parent_r8": 21323,
+  "zone_names": [
+    "Hong Kong SAR",
+    "Shenzhen / Dongguan (CN)",
+    "Macau / Zhuhai / PRD"
+  ],
+  "regimes": [
+    {
+      "id": 0,
+      "short": "Post-1984 Reclaimed",
+      "label": "Post-1984 Satellite-Verified Reclamation",
+      "color": "#06b6d4",
+      "desc": "Built or dry ground where JRC GSW (1984\u20132021) still records >=5% historical water occurrence (reclaimed bays, artificial islands, ports)."
+    },
+    {
+      "id": 1,
+      "short": "Coastal Platform",
+      "label": "1970s\u201380s Engineered Coastal Platform",
+      "color": "#2563eb",
+      "desc": "Low, ultra-flat built land (<1.5 deg slope, <=7.5 m elev, <2.2 km from sea) \u2014 engineered coastal strips and port pads."
+    },
+    {
+      "id": 2,
+      "short": "Levelled Plateau",
+      "label": "Post-1975 Cut-and-Fill / Levelled Plateau",
+      "color": "#a855f7",
+      "desc": "Post-1975 graded flat pad (<1.6 deg slope, <2.5 m 90 m relief) sitting inside hillier terrain, supporting tall estates, or rigidly gridded."
+    },
+    {
+      "id": 3,
+      "short": "20\u201330 m Cut-Slope",
+      "label": "20\u201330 m Cut-Slope / Terrace Breakline",
+      "color": "#ef4444",
+      "desc": "Steep micro-relief (slope >=5.5 deg or 90 m dZ >=8 m) combined with tall buildings, post-1975 construction, or sharp terrace breaklines."
+    },
+    {
+      "id": 4,
+      "short": "Natural Undulating",
+      "label": "Naturally Undulating / Terrain-Following Fabric",
+      "color": "#f59e0b",
+      "desc": "Low-to-mid-rise fabric (H <8.5 m) draped across >=1.6 deg natural slopes \u2014 terrain-following urban morphology."
+    },
+    {
+      "id": 5,
+      "short": "Pre-1975 Lowland",
+      "label": "Pre-1975 Historic Lowland Fabric",
+      "color": "#d6b98c",
+      "desc": "Pre-1975 built lowland neighbourhoods (<3.5 deg slope) predating modern cut-and-fill superblocks."
+    },
+    {
+      "id": 6,
+      "short": "Steep Ridge Context",
+      "label": "Steep Natural Ridge / Hillside Enclave",
+      "color": "#16a34a",
+      "desc": "Unbuilt or sparse steep slopes (>=5.5 deg, BCR <12%) anchoring topographic context."
+    }
+  ],
+  "tiles": {
+    "res9": {
+      "file": "res9.bin.gz",
+      "res": 9,
+      "n_cells": 153075,
+      "mb": 1.96,
+      "bounds": [
+        21.776594619750977,
+        112.83360717773438,
+        23.55872299194336,
+        115.50111724853515
+      ],
+      "label": "Full Hong Kong \u2013 Shenzhen (PRD) Res-9"
+    },
+    "res10": {
+      "file": "res10.bin.gz",
+      "res": 10,
+      "n_cells": 803006,
+      "mb": 9.62,
+      "bounds": [
+        21.776594619750977,
+        112.83360717773438,
+        23.55872299194336,
+        115.50111724853515
+      ],
+      "label": "Full Hong Kong \u2013 Shenzhen (PRD) Res-10"
+    },
+    "res11_hk_island_kowloon": {
+      "file": "res11_hk_island_kowloon.bin.gz",
+      "res": 11,
+      "n_cells": 73443,
+      "mb": 0.8,
+      "bounds": [
+        22.2,
+        114.08,
+        22.38,
+        114.28
+      ],
+      "label": "HK Island & Kowloon Harbour"
+    },
+    "res11_hk_nt_lantau": {
+      "file": "res11_hk_nt_lantau.bin.gz",
+      "res": 11,
+      "n_cells": 147592,
+      "mb": 1.61,
+      "bounds": [
+        22.22,
+        113.86,
+        22.52,
+        114.18
+      ],
+      "label": "New Territories, Chek Lap Kok & Lantau"
+    },
+    "res11_shenzhen_core_qianhai": {
+      "file": "res11_shenzhen_core_qianhai.bin.gz",
+      "res": 11,
+      "n_cells": 189998,
+      "mb": 2.07,
+      "bounds": [
+        22.46,
+        113.8,
+        22.68,
+        114.22
+      ],
+      "label": "Shenzhen Core, Futian & Qianhai Bay"
+    },
+    "res11_macau_zhuhai": {
+      "file": "res11_macau_zhuhai.bin.gz",
+      "res": 11,
+      "n_cells": 56797,
+      "mb": 0.6,
+      "bounds": [
+        22.1,
+        113.45,
+        22.32,
+        113.65
+      ],
+      "label": "Macau & Zhuhai Reclamation (Cotai)"
+    }
+  },
+  "stats": {
+    "res9": {
+      "Hong Kong SAR": {
+        "n_total": 6886,
+        "n_built": 5431,
+        "mean_slope": 8.95,
+        "median_slope": 5.32,
+        "mean_step90_m": 12.59,
+        "mean_tai": 13.6,
+        "pct_flat_1deg": 27.4,
+        "pct_reclaimed_gsw5": 12.2,
+        "pct_eng_0_1_2": 31.9,
+        "pct_natural_4": 11.0,
+        "mean_height_m": 13.5,
+        "mean_bcr_pct": 8.53,
+        "pre75_flat_pct": 40.6,
+        "post75_flat_pct": 31.0,
+        "pre75_tai": 18.9,
+        "post75_tai": 12.0,
+        "pre75_gsw5_pct": 9.5,
+        "post75_gsw5_pct": 11.5,
+        "regime_pct": [
+          12.21,
+          11.99,
+          7.68,
+          47.03,
+          11.03,
+          10.07,
+          0.0
+        ],
+        "slope_bins": [
+          {
+            "bin": "0\u20131\u00b0",
+            "n": 1486,
+            "share_pct": 27.36,
+            "h_m": 13.51,
+            "bcr_pct": 11.3,
+            "tai": 39.2
+          },
+          {
+            "bin": "1\u20132.5\u00b0",
+            "n": 596,
+            "share_pct": 10.97,
+            "h_m": 16.98,
+            "bcr_pct": 13.14,
+            "tai": 17.8
+          },
+          {
+            "bin": "2.5\u20135\u00b0",
+            "n": 569,
+            "share_pct": 10.48,
+            "h_m": 16.11,
+            "bcr_pct": 11.25,
+            "tai": 4.6
+          },
+          {
+            "bin": "5\u201310\u00b0",
+            "n": 755,
+            "share_pct": 13.9,
+            "h_m": 15.17,
+            "bcr_pct": 8.82,
+            "tai": 1.8
+          },
+          {
+            "bin": "10\u00b0+",
+            "n": 2025,
+            "share_pct": 37.29,
+            "h_m": 11.11,
+            "bcr_pct": 4.28,
+            "tai": 0.6
+          }
+        ]
+      },
+      "Shenzhen / Dongguan (CN)": {
+        "n_total": 133072,
+        "n_built": 112260,
+        "mean_slope": 3.09,
+        "median_slope": 0.69,
+        "mean_step90_m": 4.32,
+        "mean_tai": 17.8,
+        "pct_flat_1deg": 57.5,
+        "pct_reclaimed_gsw5": 9.6,
+        "pct_eng_0_1_2": 59.3,
+        "pct_natural_4": 11.7,
+        "mean_height_m": 8.41,
+        "mean_bcr_pct": 12.9,
+        "pre75_flat_pct": 63.2,
+        "post75_flat_pct": 67.8,
+        "pre75_tai": 20.1,
+        "post75_tai": 18.3,
+        "pre75_gsw5_pct": 6.3,
+        "post75_gsw5_pct": 9.4,
+        "regime_pct": [
+          9.59,
+          25.57,
+          24.15,
+          15.71,
+          11.7,
+          13.29,
+          0.0
+        ],
+        "slope_bins": [
+          {
+            "bin": "0\u20131\u00b0",
+            "n": 64583,
+            "share_pct": 57.53,
+            "h_m": 8.84,
+            "bcr_pct": 15.46,
+            "tai": 26.4
+          },
+          {
+            "bin": "1\u20132.5\u00b0",
+            "n": 17639,
+            "share_pct": 15.71,
+            "h_m": 9.21,
+            "bcr_pct": 14.38,
+            "tai": 14.2
+          },
+          {
+            "bin": "2.5\u20135\u00b0",
+            "n": 10221,
+            "share_pct": 9.1,
+            "h_m": 8.19,
+            "bcr_pct": 10.2,
+            "tai": 2.6
+          },
+          {
+            "bin": "5\u201310\u00b0",
+            "n": 8620,
+            "share_pct": 7.68,
+            "h_m": 6.88,
+            "bcr_pct": 6.16,
+            "tai": 1.1
+          },
+          {
+            "bin": "10\u00b0+",
+            "n": 11197,
+            "share_pct": 9.97,
+            "h_m": 6.02,
+            "bcr_pct": 3.44,
+            "tai": 0.3
+          }
+        ]
+      },
+      "Macau / Zhuhai / PRD": {
+        "n_total": 13117,
+        "n_built": 10632,
+        "mean_slope": 2.92,
+        "median_slope": 0.45,
+        "mean_step90_m": 4.07,
+        "mean_tai": 21.7,
+        "pct_flat_1deg": 65.0,
+        "pct_reclaimed_gsw5": 25.9,
+        "pct_eng_0_1_2": 69.8,
+        "pct_natural_4": 9.9,
+        "mean_height_m": 6.74,
+        "mean_bcr_pct": 7.94,
+        "pre75_flat_pct": 60.2,
+        "post75_flat_pct": 73.1,
+        "pre75_tai": 21.4,
+        "post75_tai": 22.0,
+        "pre75_gsw5_pct": 11.3,
+        "post75_gsw5_pct": 24.7,
+        "regime_pct": [
+          25.87,
+          35.66,
+          8.31,
+          14.18,
+          9.89,
+          6.09,
+          0.0
+        ],
+        "slope_bins": [
+          {
+            "bin": "0\u20131\u00b0",
+            "n": 6907,
+            "share_pct": 64.96,
+            "h_m": 6.96,
+            "bcr_pct": 8.81,
+            "tai": 29.8
+          },
+          {
+            "bin": "1\u20132.5\u00b0",
+            "n": 1269,
+            "share_pct": 11.94,
+            "h_m": 7.03,
+            "bcr_pct": 9.46,
+            "tai": 16.1
+          },
+          {
+            "bin": "2.5\u20135\u00b0",
+            "n": 735,
+            "share_pct": 6.91,
+            "h_m": 6.22,
+            "bcr_pct": 7.39,
+            "tai": 3.9
+          },
+          {
+            "bin": "5\u201310\u00b0",
+            "n": 643,
+            "share_pct": 6.05,
+            "h_m": 5.53,
+            "bcr_pct": 4.5,
+            "tai": 1.4
+          },
+          {
+            "bin": "10\u00b0+",
+            "n": 1078,
+            "share_pct": 10.14,
+            "h_m": 5.99,
+            "bcr_pct": 2.95,
+            "tai": 0.2
+          }
+        ]
+      }
+    },
+    "res10": {
+      "Hong Kong SAR": {
+        "n_total": 41274,
+        "n_built": 22662,
+        "mean_slope": 6.55,
+        "median_slope": 3.28,
+        "mean_step90_m": 9.22,
+        "mean_tai": 12.5,
+        "pct_flat_1deg": 30.0,
+        "pct_reclaimed_gsw5": 6.1,
+        "pct_eng_0_1_2": 34.0,
+        "pct_natural_4": 11.9,
+        "mean_height_m": 16.84,
+        "mean_bcr_pct": 13.64,
+        "pre75_flat_pct": 40.9,
+        "post75_flat_pct": 36.0,
+        "pre75_tai": 16.7,
+        "post75_tai": 11.1,
+        "pre75_gsw5_pct": 4.9,
+        "post75_gsw5_pct": 6.1,
+        "regime_pct": [
+          6.07,
+          15.82,
+          12.06,
+          40.2,
+          11.9,
+          13.95,
+          0.0
+        ],
+        "slope_bins": [
+          {
+            "bin": "0\u20131\u00b0",
+            "n": 6796,
+            "share_pct": 29.99,
+            "h_m": 15.75,
+            "bcr_pct": 15.71,
+            "tai": 31.1
+          },
+          {
+            "bin": "1\u20132.5\u00b0",
+            "n": 3427,
+            "share_pct": 15.12,
+            "h_m": 18.96,
+            "bcr_pct": 16.79,
+            "tai": 16.6
+          },
+          {
+            "bin": "2.5\u20135\u00b0",
+            "n": 2951,
+            "share_pct": 13.02,
+            "h_m": 18.7,
+            "bcr_pct": 15.33,
+            "tai": 3.2
+          },
+          {
+            "bin": "5\u201310\u00b0",
+            "n": 3636,
+            "share_pct": 16.04,
+            "h_m": 18.8,
+            "bcr_pct": 13.81,
+            "tai": 0.9
+          },
+          {
+            "bin": "10\u00b0+",
+            "n": 5852,
+            "share_pct": 25.82,
+            "h_m": 14.71,
+            "bcr_pct": 8.41,
+            "tai": 0.5
+          }
+        ]
+      },
+      "Shenzhen / Dongguan (CN)": {
+        "n_total": 696952,
+        "n_built": 449662,
+        "mean_slope": 2.02,
+        "median_slope": 0.6,
+        "mean_step90_m": 2.83,
+        "mean_tai": 17.4,
+        "pct_flat_1deg": 62.7,
+        "pct_reclaimed_gsw5": 5.7,
+        "pct_eng_0_1_2": 64.2,
+        "pct_natural_4": 10.5,
+        "mean_height_m": 9.97,
+        "mean_bcr_pct": 20.38,
+        "pre75_flat_pct": 68.0,
+        "post75_flat_pct": 72.7,
+        "pre75_tai": 19.9,
+        "post75_tai": 17.6,
+        "pre75_gsw5_pct": 2.7,
+        "post75_gsw5_pct": 5.8,
+        "regime_pct": [
+          5.71,
+          30.03,
+          28.46,
+          9.85,
+          10.54,
+          15.41,
+          0.0
+        ],
+        "slope_bins": [
+          {
+            "bin": "0\u20131\u00b0",
+            "n": 281994,
+            "share_pct": 62.71,
+            "h_m": 10.34,
+            "bcr_pct": 22.66,
+            "tai": 23.6
+          },
+          {
+            "bin": "1\u20132.5\u00b0",
+            "n": 79748,
+            "share_pct": 17.74,
+            "h_m": 10.57,
+            "bcr_pct": 21.02,
+            "tai": 13.3
+          },
+          {
+            "bin": "2.5\u20135\u00b0",
+            "n": 39995,
+            "share_pct": 8.89,
+            "h_m": 9.36,
+            "bcr_pct": 16.2,
+            "tai": 2.3
+          },
+          {
+            "bin": "5\u201310\u00b0",
+            "n": 26704,
+            "share_pct": 5.94,
+            "h_m": 7.8,
+            "bcr_pct": 11.16,
+            "tai": 0.7
+          },
+          {
+            "bin": "10\u00b0+",
+            "n": 21221,
+            "share_pct": 4.72,
+            "h_m": 6.59,
+            "bcr_pct": 7.1,
+            "tai": 0.2
+          }
+        ]
+      },
+      "Macau / Zhuhai / PRD": {
+        "n_total": 64780,
+        "n_built": 36709,
+        "mean_slope": 1.99,
+        "median_slope": 0.46,
+        "mean_step90_m": 2.77,
+        "mean_tai": 20.4,
+        "pct_flat_1deg": 67.7,
+        "pct_reclaimed_gsw5": 18.8,
+        "pct_eng_0_1_2": 73.0,
+        "pct_natural_4": 9.6,
+        "mean_height_m": 8.46,
+        "mean_bcr_pct": 15.17,
+        "pre75_flat_pct": 61.6,
+        "post75_flat_pct": 76.9,
+        "pre75_tai": 21.3,
+        "post75_tai": 20.5,
+        "pre75_gsw5_pct": 5.6,
+        "post75_gsw5_pct": 19.0,
+        "regime_pct": [
+          18.83,
+          43.37,
+          10.83,
+          9.64,
+          9.57,
+          7.75,
+          0.0
+        ],
+        "slope_bins": [
+          {
+            "bin": "0\u20131\u00b0",
+            "n": 24846,
+            "share_pct": 67.68,
+            "h_m": 8.73,
+            "bcr_pct": 16.38,
+            "tai": 26.5
+          },
+          {
+            "bin": "1\u20132.5\u00b0",
+            "n": 5219,
+            "share_pct": 14.22,
+            "h_m": 8.5,
+            "bcr_pct": 15.6,
+            "tai": 14.8
+          },
+          {
+            "bin": "2.5\u20135\u00b0",
+            "n": 2722,
+            "share_pct": 7.42,
+            "h_m": 8.05,
+            "bcr_pct": 13.45,
+            "tai": 2.9
+          },
+          {
+            "bin": "5\u201310\u00b0",
+            "n": 1936,
+            "share_pct": 5.27,
+            "h_m": 7.18,
+            "bcr_pct": 9.74,
+            "tai": 0.9
+          },
+          {
+            "bin": "10\u00b0+",
+            "n": 1986,
+            "share_pct": 5.41,
+            "h_m": 6.77,
+            "bcr_pct": 6.62,
+            "tai": 0.5
+          }
+        ]
+      }
+    },
+    "res11": {
+      "Hong Kong SAR": {
+        "n_total": 189260,
+        "n_built": 63787,
+        "mean_slope": 5.09,
+        "median_slope": 2.33,
+        "mean_step90_m": 7.24,
+        "mean_tai": 11.4,
+        "pct_flat_1deg": 33.5,
+        "pct_reclaimed_gsw5": 3.6,
+        "pct_eng_0_1_2": 35.2,
+        "pct_natural_4": 13.6,
+        "mean_height_m": 18.56,
+        "mean_bcr_pct": 25.2,
+        "pre75_flat_pct": 41.2,
+        "post75_flat_pct": 42.1,
+        "pre75_tai": 14.3,
+        "post75_tai": 10.1,
+        "pre75_gsw5_pct": 3.7,
+        "post75_gsw5_pct": 3.5,
+        "regime_pct": [
+          3.62,
+          15.49,
+          16.08,
+          33.54,
+          13.57,
+          17.7,
+          0.0
+        ],
+        "slope_bins": [
+          {
+            "bin": "0\u20131\u00b0",
+            "n": 21387,
+            "share_pct": 33.53,
+            "h_m": 15.69,
+            "bcr_pct": 25.53,
+            "tai": 25.1
+          },
+          {
+            "bin": "1\u20132.5\u00b0",
+            "n": 11377,
+            "share_pct": 17.84,
+            "h_m": 18.35,
+            "bcr_pct": 25.87,
+            "tai": 14.2
+          },
+          {
+            "bin": "2.5\u20135\u00b0",
+            "n": 9147,
+            "share_pct": 14.34,
+            "h_m": 20.77,
+            "bcr_pct": 27.01,
+            "tai": 2.1
+          },
+          {
+            "bin": "5\u201310\u00b0",
+            "n": 10387,
+            "share_pct": 16.28,
+            "h_m": 21.63,
+            "bcr_pct": 25.85,
+            "tai": 0.5
+          },
+          {
+            "bin": "10\u00b0+",
+            "n": 11489,
+            "share_pct": 18.01,
+            "h_m": 19.59,
+            "bcr_pct": 21.86,
+            "tai": 0.3
+          }
+        ]
+      },
+      "Shenzhen / Dongguan (CN)": {
+        "n_total": 147748,
+        "n_built": 75195,
+        "mean_slope": 2.48,
+        "median_slope": 1.28,
+        "mean_step90_m": 3.58,
+        "mean_tai": 16.7,
+        "pct_flat_1deg": 42.3,
+        "pct_reclaimed_gsw5": 3.7,
+        "pct_eng_0_1_2": 43.6,
+        "pct_natural_4": 9.7,
+        "mean_height_m": 19.71,
+        "mean_bcr_pct": 37.81,
+        "pre75_flat_pct": 60.9,
+        "post75_flat_pct": 52.6,
+        "pre75_tai": 18.8,
+        "post75_tai": 16.0,
+        "pre75_gsw5_pct": 1.6,
+        "post75_gsw5_pct": 4.5,
+        "regime_pct": [
+          3.7,
+          13.38,
+          26.5,
+          12.03,
+          9.67,
+          34.72,
+          0.0
+        ],
+        "slope_bins": [
+          {
+            "bin": "0\u20131\u00b0",
+            "n": 31813,
+            "share_pct": 42.31,
+            "h_m": 22.29,
+            "bcr_pct": 38.35,
+            "tai": 28.6
+          },
+          {
+            "bin": "1\u20132.5\u00b0",
+            "n": 21366,
+            "share_pct": 28.41,
+            "h_m": 20.2,
+            "bcr_pct": 39.01,
+            "tai": 14.7
+          },
+          {
+            "bin": "2.5\u20135\u00b0",
+            "n": 12471,
+            "share_pct": 16.58,
+            "h_m": 17.43,
+            "bcr_pct": 38.97,
+            "tai": 2.6
+          },
+          {
+            "bin": "5\u201310\u00b0",
+            "n": 6449,
+            "share_pct": 8.58,
+            "h_m": 14.23,
+            "bcr_pct": 35.06,
+            "tai": 0.4
+          },
+          {
+            "bin": "10\u00b0+",
+            "n": 3096,
+            "share_pct": 4.12,
+            "h_m": 10.39,
+            "bcr_pct": 25.11,
+            "tai": 0.1
+          }
+        ]
+      },
+      "Macau / Zhuhai / PRD": {
+        "n_total": 56797,
+        "n_built": 24983,
+        "mean_slope": 2.15,
+        "median_slope": 0.66,
+        "mean_step90_m": 3.02,
+        "mean_tai": 18.2,
+        "pct_flat_1deg": 60.4,
+        "pct_reclaimed_gsw5": 9.8,
+        "pct_eng_0_1_2": 62.3,
+        "pct_natural_4": 5.7,
+        "mean_height_m": 17.03,
+        "mean_bcr_pct": 40.65,
+        "pre75_flat_pct": 54.5,
+        "post75_flat_pct": 75.1,
+        "pre75_tai": 18.9,
+        "post75_tai": 18.0,
+        "pre75_gsw5_pct": 3.4,
+        "post75_gsw5_pct": 11.6,
+        "regime_pct": [
+          9.76,
+          40.27,
+          12.27,
+          10.97,
+          5.7,
+          21.03,
+          0.0
+        ],
+        "slope_bins": [
+          {
+            "bin": "0\u20131\u00b0",
+            "n": 15086,
+            "share_pct": 60.39,
+            "h_m": 17.24,
+            "bcr_pct": 42.51,
+            "tai": 24.8
+          },
+          {
+            "bin": "1\u20132.5\u00b0",
+            "n": 4538,
+            "share_pct": 18.16,
+            "h_m": 17.66,
+            "bcr_pct": 41.15,
+            "tai": 15.7
+          },
+          {
+            "bin": "2.5\u20135\u00b0",
+            "n": 2430,
+            "share_pct": 9.73,
+            "h_m": 17.43,
+            "bcr_pct": 39.49,
+            "tai": 3.3
+          },
+          {
+            "bin": "5\u201310\u00b0",
+            "n": 1655,
+            "share_pct": 6.62,
+            "h_m": 16.73,
+            "bcr_pct": 35.6,
+            "tai": 1.0
+          },
+          {
+            "bin": "10\u00b0+",
+            "n": 1274,
+            "share_pct": 5.1,
+            "h_m": 11.9,
+            "bcr_pct": 25.6,
+            "tai": 0.6
+          }
+        ]
+      }
+    }
+  }
+}

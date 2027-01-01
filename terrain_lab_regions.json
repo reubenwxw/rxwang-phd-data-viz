@@ -87,6 +87,14 @@
           "hint": "Levelled Cut-&-Fill"
         },
         {
+          "name": "Bedok / Ulu Bedok",
+          "lat": 1.33,
+          "lon": 103.93,
+          "zoom": 14,
+          "tile": "res11_sg_north_east",
+          "hint": "1953 Hills Levelled"
+        },
+        {
           "name": "Punggol / Changi",
           "lat": 1.406,
           "lon": 103.905,
@@ -141,6 +149,782 @@
           "zoom": 13,
           "tile": "res11_karimun_riau_west",
           "hint": "Riau Strait (ID)"
+        }
+      ]
+    },
+    {
+      "id": "Hong_Kong",
+      "name": "Hong Kong \u2013 Shenzhen (PRD)",
+      "tagline": "#1 JRC reclamation & verticality + HK/Shenzhen cross-border contrast",
+      "data_dir": "fine_terrain_data/Hong_Kong",
+      "summary_file": "summary.json",
+      "zone_names": [
+        "Hong Kong SAR",
+        "Shenzhen / Dongguan (CN)",
+        "Macau / Zhuhai / PRD",
+        "Other"
+      ],
+      "default_view": [
+        22.34,
+        114.08,
+        10
+      ],
+      "fit_bounds": [
+        [
+          21.776594619750977,
+          112.83360717773438
+        ],
+        [
+          23.55872299194336,
+          115.50111724853515
+        ]
+      ],
+      "n_buildings": 2047186,
+      "total_mb": 16.66,
+      "landmarks": [
+        {
+          "name": "Victoria Harbour",
+          "lat": 22.286,
+          "lon": 114.165,
+          "zoom": 14,
+          "tile": "res11_hk_island_kowloon",
+          "hint": "Extreme Vertical Reclaimed"
+        },
+        {
+          "name": "Victoria Peak / Mid-Lvls",
+          "lat": 22.275,
+          "lon": 114.15,
+          "zoom": 14,
+          "tile": "res11_hk_island_kowloon",
+          "hint": "Steep Cut-Slope Towers"
+        },
+        {
+          "name": "Kai Tak / Kowloon E",
+          "lat": 22.318,
+          "lon": 114.205,
+          "zoom": 14,
+          "tile": "res11_hk_island_kowloon",
+          "hint": "Reclaimed Runway"
+        },
+        {
+          "name": "HK Airport / Tung Chung",
+          "lat": 22.308,
+          "lon": 113.918,
+          "zoom": 13,
+          "tile": "res11_hk_nt_lantau",
+          "hint": "Post-1990 Island"
+        },
+        {
+          "name": "Shenzhen Qianhai",
+          "lat": 22.522,
+          "lon": 113.89,
+          "zoom": 13,
+          "tile": "res11_shenzhen_core_qianhai",
+          "hint": "Bay Fill (CN)"
+        },
+        {
+          "name": "Futian / Luohu",
+          "lat": 22.543,
+          "lon": 114.075,
+          "zoom": 13,
+          "tile": "res11_shenzhen_core_qianhai",
+          "hint": "Cross-Border Grid"
+        },
+        {
+          "name": "Cotai / Macau",
+          "lat": 22.148,
+          "lon": 113.562,
+          "zoom": 13,
+          "tile": "res11_macau_zhuhai",
+          "hint": "Post-2000 Reclamation"
+        }
+      ]
+    },
+    {
+      "id": "Taipei",
+      "name": "Taipei \u2013 Keelung \u2013 Taoyuan",
+      "tagline": "#1 overall unbiased score (82.65) \u2014 basin grid meets steep terraced rims",
+      "data_dir": "fine_terrain_data/Taipei",
+      "summary_file": "summary.json",
+      "zone_names": [
+        "Taipei\u2013New Taipei Basin",
+        "Keelung\u2013Tamsui\u2013Taoyuan Coast",
+        "Outer Mountains / Yilan",
+        "Other"
+      ],
+      "default_view": [
+        25.05,
+        121.48,
+        10
+      ],
+      "fit_bounds": [
+        [
+          23.79429672241211,
+          120.48711059570313
+        ],
+        [
+          25.6498828125,
+          122.1034732055664
+        ]
+      ],
+      "n_buildings": 668499,
+      "total_mb": 9.46,
+      "landmarks": [
+        {
+          "name": "Xinyi / Taipei 101",
+          "lat": 25.033,
+          "lon": 121.564,
+          "zoom": 14,
+          "tile": "res11_taipei_basin_core",
+          "hint": "Basin Floor Core"
+        },
+        {
+          "name": "Neihu / Dazhi",
+          "lat": 25.078,
+          "lon": 121.568,
+          "zoom": 14,
+          "tile": "res11_taipei_basin_core",
+          "hint": "Hill-Edge Terraces"
+        },
+        {
+          "name": "Linkou Plateau",
+          "lat": 25.072,
+          "lon": 121.37,
+          "zoom": 13,
+          "tile": "res11_tamsui_linkou_port",
+          "hint": "Elevated Flat Pad"
+        },
+        {
+          "name": "Taipei Port (Bali)",
+          "lat": 25.158,
+          "lon": 121.39,
+          "zoom": 13,
+          "tile": "res11_tamsui_linkou_port",
+          "hint": "Post-1995 Reclamation"
+        },
+        {
+          "name": "Keelung Harbour",
+          "lat": 25.134,
+          "lon": 121.741,
+          "zoom": 14,
+          "tile": "res11_keelung_ne_coast",
+          "hint": "Canyon Port Town"
+        },
+        {
+          "name": "Taoyuan Airport",
+          "lat": 25.079,
+          "lon": 121.233,
+          "zoom": 13,
+          "tile": "res11_taoyuan_plain",
+          "hint": "Engineered Tableland"
+        }
+      ]
+    },
+    {
+      "id": "Kuala_Lumpur",
+      "name": "Kuala Lumpur \u2013 Klang Valley",
+      "tagline": "Direct Malaysian twin to Singapore (Port Klang flats vs. Titiwangsa hills)",
+      "data_dir": "fine_terrain_data/Kuala_Lumpur",
+      "summary_file": "summary.json",
+      "zone_names": [
+        "KL Core & Ampang Hills",
+        "Petaling / Shah Alam / Putrajaya",
+        "Port Klang & Outer Selangor",
+        "Other"
+      ],
+      "default_view": [
+        3.1,
+        101.62,
+        10
+      ],
+      "fit_bounds": [
+        [
+          1.7844891357421875,
+          100.53455780029297
+        ],
+        [
+          4.4990554046630855,
+          103.05902435302734
+        ]
+      ],
+      "n_buildings": 3556078,
+      "total_mb": 11.0,
+      "landmarks": [
+        {
+          "name": "KLCC / Golden Triangle",
+          "lat": 3.157,
+          "lon": 101.712,
+          "zoom": 14,
+          "tile": "res11_kl_core_ampang",
+          "hint": "Vertical Basin Core"
+        },
+        {
+          "name": "Ampang / Bukit Antarabangsa",
+          "lat": 3.175,
+          "lon": 101.768,
+          "zoom": 14,
+          "tile": "res11_kl_core_ampang",
+          "hint": "Steep Hillside Towers"
+        },
+        {
+          "name": "Shah Alam / Subang",
+          "lat": 3.073,
+          "lon": 101.52,
+          "zoom": 13,
+          "tile": "res11_pj_subang_shahalam",
+          "hint": "Graded Suburban Pads"
+        },
+        {
+          "name": "Port Klang / Westports",
+          "lat": 2.968,
+          "lon": 101.32,
+          "zoom": 13,
+          "tile": "res11_port_klang_coast",
+          "hint": "Coastal Port Fill"
+        },
+        {
+          "name": "Putrajaya Core",
+          "lat": 2.926,
+          "lon": 101.696,
+          "zoom": 13,
+          "tile": "res11_putrajaya_cyberjaya",
+          "hint": "Post-1995 Planned Pad"
+        }
+      ]
+    },
+    {
+      "id": "Dubai",
+      "name": "Dubai \u2013 Sharjah Coast",
+      "tagline": "Extreme anthropogenic coastal land-making (Palm, World, Marina & Jebel Ali)",
+      "data_dir": "fine_terrain_data/Dubai",
+      "summary_file": "summary.json",
+      "zone_names": [
+        "Dubai Core & Artificial Islands",
+        "Sharjah / Ajman / N. Emirates",
+        "Inland Desert & S. Fringe",
+        "Other"
+      ],
+      "default_view": [
+        25.15,
+        55.22,
+        10
+      ],
+      "fit_bounds": [
+        [
+          23.979109268188477,
+          54.19298599243164
+        ],
+        [
+          26.302054901123046,
+          56.507049102783206
+        ]
+      ],
+      "n_buildings": 1050243,
+      "total_mb": 4.92,
+      "landmarks": [
+        {
+          "name": "Palm Jumeirah",
+          "lat": 25.112,
+          "lon": 55.139,
+          "zoom": 13,
+          "tile": "res11_dubai_palm_marina",
+          "hint": "Post-2001 Artificial"
+        },
+        {
+          "name": "Dubai Marina / JBR",
+          "lat": 25.08,
+          "lon": 55.14,
+          "zoom": 14,
+          "tile": "res11_dubai_palm_marina",
+          "hint": "Vertical Waterfront"
+        },
+        {
+          "name": "Downtown / Burj Khalifa",
+          "lat": 25.197,
+          "lon": 55.274,
+          "zoom": 14,
+          "tile": "res11_dubai_creek_world",
+          "hint": "High-Rise Desert Pad"
+        },
+        {
+          "name": "Deira / World Islands",
+          "lat": 25.255,
+          "lon": 55.215,
+          "zoom": 13,
+          "tile": "res11_dubai_creek_world",
+          "hint": "Offshore Sand Fill"
+        },
+        {
+          "name": "Jebel Ali Port",
+          "lat": 24.996,
+          "lon": 55.061,
+          "zoom": 13,
+          "tile": "res11_jebel_ali_south",
+          "hint": "Industrial Reclamation"
+        },
+        {
+          "name": "Sharjah Waterfront",
+          "lat": 25.328,
+          "lon": 55.378,
+          "zoom": 13,
+          "tile": "res11_sharjah_ajman",
+          "hint": "Cross-Emirate Strip"
+        }
+      ]
+    },
+    {
+      "id": "Xiamen",
+      "name": "Xiamen \u2013 Quanzhou \u2013 Kinmen",
+      "tagline": "#1 JRC-water overall (88.84) \u2014 bay reclamation colliding with granite hills",
+      "data_dir": "fine_terrain_data/Xiamen",
+      "summary_file": "summary.json",
+      "zone_names": [
+        "Xiamen Island & Bay",
+        "Fujian Mainland (CN)",
+        "Kinmen (TW) & Offshore",
+        "Other"
+      ],
+      "default_view": [
+        24.55,
+        118.14,
+        10
+      ],
+      "fit_bounds": [
+        [
+          23.54938362121582,
+          116.72212646484375
+        ],
+        [
+          25.71894027709961,
+          119.20886566162109
+        ]
+      ],
+      "n_buildings": 1380585,
+      "total_mb": 14.51,
+      "landmarks": [
+        {
+          "name": "Wuyuan Bay / Airport",
+          "lat": 24.535,
+          "lon": 118.155,
+          "zoom": 13,
+          "tile": "res11_xiamen_island_bay",
+          "hint": "Post-1990 Bay Fill"
+        },
+        {
+          "name": "Siming / Gulangyu",
+          "lat": 24.455,
+          "lon": 118.078,
+          "zoom": 14,
+          "tile": "res11_xiamen_island_bay",
+          "hint": "Granite Hill Core"
+        },
+        {
+          "name": "Haicang Port",
+          "lat": 24.482,
+          "lon": 118.02,
+          "zoom": 13,
+          "tile": "res11_haicang_jimei_tongan",
+          "hint": "Reclaimed Coast Pad"
+        },
+        {
+          "name": "Jimei / Tong'an Bay",
+          "lat": 24.585,
+          "lon": 118.115,
+          "zoom": 13,
+          "tile": "res11_haicang_jimei_tongan",
+          "hint": "Post-1995 Superblocks"
+        },
+        {
+          "name": "Kinmen (TW)",
+          "lat": 24.442,
+          "lon": 118.33,
+          "zoom": 13,
+          "tile": "res11_kinmen_island",
+          "hint": "Low-Rise Contrast"
+        },
+        {
+          "name": "Quanzhou Bay",
+          "lat": 24.88,
+          "lon": 118.61,
+          "zoom": 13,
+          "tile": "res11_quanzhou_bay",
+          "hint": "Estuary Fill"
+        }
+      ]
+    },
+    {
+      "id": "Seoul",
+      "name": "Seoul \u2013 Incheon \u2013 Songdo",
+      "tagline": "Hillside apartment danji terracing + Yellow Sea Songdo/Incheon reclamation",
+      "data_dir": "fine_terrain_data/Seoul",
+      "summary_file": "summary.json",
+      "zone_names": [
+        "Seoul Inner Metro",
+        "Incheon / Songdo Coast",
+        "Outer Gyeonggi Hills",
+        "Other"
+      ],
+      "default_view": [
+        37.5,
+        126.82,
+        10
+      ],
+      "fit_bounds": [
+        [
+          36.465744476318356,
+          125.65998504638672
+        ],
+        [
+          38.63488723754883,
+          128.35602905273439
+        ]
+      ],
+      "n_buildings": 1795985,
+      "total_mb": 20.38,
+      "landmarks": [
+        {
+          "name": "Songdo IBD",
+          "lat": 37.389,
+          "lon": 126.645,
+          "zoom": 13,
+          "tile": "res11_incheon_songdo_recl",
+          "hint": "Post-2000 Sea Fill"
+        },
+        {
+          "name": "Incheon Airport",
+          "lat": 37.46,
+          "lon": 126.441,
+          "zoom": 13,
+          "tile": "res11_incheon_airport_coast",
+          "hint": "Inter-Island Fill"
+        },
+        {
+          "name": "Gangnam / Jamsil",
+          "lat": 37.508,
+          "lon": 127.06,
+          "zoom": 13,
+          "tile": "res11_seoul_gangnam_south",
+          "hint": "Han River Floodplain"
+        },
+        {
+          "name": "Bukhansan Fringe",
+          "lat": 37.615,
+          "lon": 127.005,
+          "zoom": 14,
+          "tile": "res11_seoul_north_bukhansan",
+          "hint": "Cut-Slope Danji"
+        },
+        {
+          "name": "Namsan / Yongsan",
+          "lat": 37.546,
+          "lon": 126.988,
+          "zoom": 14,
+          "tile": "res11_seoul_north_bukhansan",
+          "hint": "Ridge vs. Core"
+        }
+      ]
+    },
+    {
+      "id": "Istanbul",
+      "name": "Istanbul \u2013 Bosphorus \u2013 Marmara",
+      "tagline": "Two-continent Bosphorus cut-slopes & Marmara coastal landfills",
+      "data_dir": "fine_terrain_data/Istanbul",
+      "summary_file": "summary.json",
+      "zone_names": [
+        "European Side (West)",
+        "Anatolian Side (East)",
+        "Outer Marmara / Kocaeli",
+        "Other"
+      ],
+      "default_view": [
+        41.03,
+        29.01,
+        10
+      ],
+      "fit_bounds": [
+        [
+          39.97337768554687,
+          27.58927391052246
+        ],
+        [
+          41.75966217041016,
+          30.32148124694824
+        ]
+      ],
+      "n_buildings": 2100446,
+      "total_mb": 10.93,
+      "landmarks": [
+        {
+          "name": "Maslak / Levent",
+          "lat": 41.088,
+          "lon": 29.017,
+          "zoom": 14,
+          "tile": "res11_istanbul_bosphorus_eu",
+          "hint": "Ridge-Top Towers"
+        },
+        {
+          "name": "Golden Horn / Fatih",
+          "lat": 41.019,
+          "lon": 28.958,
+          "zoom": 14,
+          "tile": "res11_istanbul_bosphorus_eu",
+          "hint": "Historic Peninsula"
+        },
+        {
+          "name": "\u00dcsk\u00fcdar / Kad\u0131k\u00f6y",
+          "lat": 41.005,
+          "lon": 29.028,
+          "zoom": 14,
+          "tile": "res11_istanbul_bosphorus_an",
+          "hint": "Anatolian Slope"
+        },
+        {
+          "name": "Yenikap\u0131 / Bak\u0131rk\u00f6y",
+          "lat": 40.996,
+          "lon": 28.95,
+          "zoom": 14,
+          "tile": "res11_istanbul_marmara_west",
+          "hint": "Marmara Landfill"
+        },
+        {
+          "name": "Maltepe Fill Park",
+          "lat": 40.916,
+          "lon": 29.126,
+          "zoom": 13,
+          "tile": "res11_istanbul_maltepe_kartal",
+          "hint": "Post-2010 Reclamation"
+        }
+      ]
+    },
+    {
+      "id": "Chongqing",
+      "name": "Chongqing \u2013 Two-Rivers Gorge",
+      "tagline": "Top inland 3D mountain-levelling metropolis (47.8% steep, post-75 flattens \u22121.17\u00b0)",
+      "data_dir": "fine_terrain_data/Chongqing",
+      "summary_file": "summary.json",
+      "zone_names": [
+        "Two-Rivers Core (<=15 km)",
+        "Liangjiang Terraces (15\u201345 km)",
+        "Outer Karst Ridges",
+        "Other"
+      ],
+      "default_view": [
+        29.57,
+        106.54,
+        10
+      ],
+      "fit_bounds": [
+        [
+          28.368429641723633,
+          105.1829037475586
+        ],
+        [
+          30.748168487548828,
+          107.91695739746093
+        ]
+      ],
+      "n_buildings": 3050262,
+      "total_mb": 37.12,
+      "landmarks": [
+        {
+          "name": "Jiefangbei / Yuzhong",
+          "lat": 29.558,
+          "lon": 106.575,
+          "zoom": 14,
+          "tile": "res11_cq_yuzhong_core",
+          "hint": "River Gorge Core"
+        },
+        {
+          "name": "Jiangbeizui",
+          "lat": 29.574,
+          "lon": 106.575,
+          "zoom": 14,
+          "tile": "res11_cq_yuzhong_core",
+          "hint": "Vertical Peninsula"
+        },
+        {
+          "name": "Liangjiang New Area",
+          "lat": 29.708,
+          "lon": 106.54,
+          "zoom": 13,
+          "tile": "res11_cq_liangjiang_north",
+          "hint": "Post-2000 Cut-&-Fill"
+        },
+        {
+          "name": "University Town (West)",
+          "lat": 29.596,
+          "lon": 106.31,
+          "zoom": 13,
+          "tile": "res11_cq_shapingba_west",
+          "hint": "Flattened Valley"
+        },
+        {
+          "name": "Nanshan / Nan'an",
+          "lat": 29.52,
+          "lon": 106.59,
+          "zoom": 14,
+          "tile": "res11_cq_banan_south",
+          "hint": "Extreme Karst Slope"
+        }
+      ]
+    },
+    {
+      "id": "Tijuana",
+      "name": "Tijuana \u2013 San Diego Border",
+      "tagline": "Sharp US\u2013Mexico natural experiment (graded mesas vs. hillside canyons)",
+      "data_dir": "fine_terrain_data/Tijuana",
+      "summary_file": "summary.json",
+      "zone_names": [
+        "San Diego / US Side",
+        "Tijuana\u2013Tecate (MX)",
+        "Rosarito Coast (MX)",
+        "Other"
+      ],
+      "default_view": [
+        32.6,
+        -117.04,
+        10
+      ],
+      "fit_bounds": [
+        [
+          31.44554756164551,
+          -117.75403167724609
+        ],
+        [
+          33.669936676025394,
+          -115.67142150878907
+        ]
+      ],
+      "n_buildings": 3116523,
+      "total_mb": 10.68,
+      "landmarks": [
+        {
+          "name": "San Ysidro Border",
+          "lat": 32.542,
+          "lon": -117.03,
+          "zoom": 14,
+          "tile": "res11_tijuana_border_core",
+          "hint": "Exact Border Line"
+        },
+        {
+          "name": "Tijuana Canyon Hills",
+          "lat": 32.502,
+          "lon": -116.98,
+          "zoom": 14,
+          "tile": "res11_tijuana_border_core",
+          "hint": "Steep Unpaved Slopes"
+        },
+        {
+          "name": "Otay Mesa (US/MX)",
+          "lat": 32.556,
+          "lon": -116.94,
+          "zoom": 13,
+          "tile": "res11_sandiego_bay_mesa",
+          "hint": "Dual Graded Mesa"
+        },
+        {
+          "name": "San Diego Downtown",
+          "lat": 32.715,
+          "lon": -117.161,
+          "zoom": 14,
+          "tile": "res11_sandiego_bay_mesa",
+          "hint": "Bay Fill & Grid"
+        },
+        {
+          "name": "La Jolla / UTC",
+          "lat": 32.868,
+          "lon": -117.213,
+          "zoom": 13,
+          "tile": "res11_sandiego_north_canyons",
+          "hint": "Coastal Mesa Cut"
+        },
+        {
+          "name": "Rosarito Coast",
+          "lat": 32.36,
+          "lon": -117.055,
+          "zoom": 13,
+          "tile": "res11_rosarito_coast",
+          "hint": "Coastal Terrace (MX)"
+        }
+      ]
+    },
+    {
+      "id": "Rio_de_Janeiro",
+      "name": "Rio de Janeiro \u2013 Guanabara",
+      "tagline": "Extreme bimodal formal-flat coastal landfill vs. steep granite-morro favelas",
+      "data_dir": "fine_terrain_data/Rio_de_Janeiro",
+      "summary_file": "summary.json",
+      "zone_names": [
+        "Rio Core & Zona Sul",
+        "Niter\u00f3i / S\u00e3o Gon\u00e7alo (East)",
+        "Baixada / Serra do Mar",
+        "Other"
+      ],
+      "default_view": [
+        -22.92,
+        -43.22,
+        10
+      ],
+      "fit_bounds": [
+        [
+          -23.24471046447754,
+          -44.57102920532227
+        ],
+        [
+          -21.645117263793946,
+          -41.85245178222656
+        ]
+      ],
+      "n_buildings": 7353861,
+      "total_mb": 15.13,
+      "landmarks": [
+        {
+          "name": "Aterro do Flamengo",
+          "lat": -22.928,
+          "lon": -43.172,
+          "zoom": 14,
+          "tile": "res11_rio_zonasul_centro",
+          "hint": "Engineered Bay Fill"
+        },
+        {
+          "name": "Rocinha / Vidigal",
+          "lat": -22.989,
+          "lon": -43.248,
+          "zoom": 14,
+          "tile": "res11_rio_zonasul_centro",
+          "hint": "Steep Granite Favela"
+        },
+        {
+          "name": "Copacabana / Ipanema",
+          "lat": -22.976,
+          "lon": -43.195,
+          "zoom": 14,
+          "tile": "res11_rio_zonasul_centro",
+          "hint": "Flat Coastal Wall"
+        },
+        {
+          "name": "Barra da Tijuca",
+          "lat": -23.0,
+          "lon": -43.365,
+          "zoom": 13,
+          "tile": "res11_rio_barra_jacarepagua",
+          "hint": "Post-1975 Lagoon Pad"
+        },
+        {
+          "name": "Ilha do Fund\u00e3o",
+          "lat": -22.858,
+          "lon": -43.232,
+          "zoom": 13,
+          "tile": "res11_rio_zona_norte_bay",
+          "hint": "Reclaimed Campus"
+        },
+        {
+          "name": "Niter\u00f3i Waterfront",
+          "lat": -22.894,
+          "lon": -43.118,
+          "zoom": 13,
+          "tile": "res11_niteroi_east_bay",
+          "hint": "East Bay Contrast"
         }
       ]
     }
