@@ -116,6 +116,7 @@
     histOpacity: 0.75,
     histAbove: false,
     regimeFilter: null, // Set<number> or null
+    expandedRegimes: new Set(), // Set<number> of legend rows showing full description
     hover: null, // { tile, idx }
     selected: null
   };
@@ -589,14 +590,37 @@
 
     if (STATE.layer === "regime") {
       title.textContent = "7 Regimes (click to isolate)";
-      box.innerHTML = REGIMES.map(r => {
+      const expandable = REGIMES.filter(r => r.desc.length > 62);
+      const allExpanded = expandable.length > 0 && expandable.every(r => STATE.expandedRegimes.has(r.id));
+      const toggleAllHtml = expandable.length > 0
+        ? `<div class="flex justify-end"><button type="button" id="btnToggleAllRegimeDesc" class="text-[9.5px] font-mono text-sky-400 hover:underline cursor-pointer">${allExpanded ? "Collapse all details ▴" : "Expand all details ▾"}</button></div>`
+        : "";
+      box.innerHTML = toggleAllHtml + REGIMES.map(r => {
         const active = STATE.regimeFilter && STATE.regimeFilter.has(r.id);
         const dim = STATE.regimeFilter && STATE.regimeFilter.size > 0 && !active;
-        return `<button type="button" data-reg="${r.id}" title="${r.desc}" class="leg-item w-full text-left flex items-start gap-2 px-2 py-1 rounded border border-[var(--border)] bg-[var(--muted-bg)] cursor-pointer ${active ? "active" : ""} ${dim ? "dim" : ""}">
-          <span class="mt-0.5 shrink-0 w-3 h-3 rounded-sm" style="background:${r.color}"></span>
-          <span class="text-[10.5px] leading-tight"><b class="text-[var(--fg)]">${r.short}</b><br/><span class="text-[9.5px] text-[var(--muted)]">${r.desc.slice(0, 62)}…</span></span>
-        </button>`;
+        const canExpand = r.desc.length > 62;
+        const isExp = STATE.expandedRegimes.has(r.id);
+        const descText = (isExp || !canExpand) ? r.desc : `${r.desc.slice(0, 62)}…`;
+        const descId = `reg-desc-${r.id}`;
+        const expBtn = canExpand
+          ? `<button type="button" data-reg-expand="${r.id}" aria-expanded="${isExp}" aria-controls="${descId}" aria-label="${isExp ? "Collapse" : "Expand"} ${r.short} description" class="shrink-0 px-1 py-0.5 rounded text-[9px] font-mono text-sky-400 hover:bg-sky-500/15 cursor-pointer whitespace-nowrap">${isExp ? "Less ▴" : "More ▾"}</button>`
+          : "";
+        return `<div class="leg-item w-full flex items-start gap-1.5 px-2 py-1 rounded border border-[var(--border)] bg-[var(--muted-bg)] ${active ? "active" : ""} ${dim ? "dim" : ""}">
+          <button type="button" data-reg="${r.id}" aria-pressed="${Boolean(active)}" title="${r.desc}" class="flex-1 min-w-0 text-left flex items-start gap-2 cursor-pointer">
+            <span class="mt-0.5 shrink-0 w-3 h-3 rounded-sm" style="background:${r.color}"></span>
+            <span class="text-[10.5px] leading-tight min-w-0 break-words"><b class="text-[var(--fg)]">${r.short}</b><br/><span id="${descId}" class="text-[9.5px] text-[var(--muted)]">${descText}</span></span>
+          </button>
+          ${expBtn}
+        </div>`;
       }).join("");
+      const btnAll = document.getElementById("btnToggleAllRegimeDesc");
+      if (btnAll) {
+        btnAll.addEventListener("click", () => {
+          if (allExpanded) STATE.expandedRegimes.clear();
+          else expandable.forEach(r => STATE.expandedRegimes.add(r.id));
+          renderLegend();
+        });
+      }
       box.querySelectorAll("button[data-reg]").forEach(b => {
         b.addEventListener("click", () => {
           const id = parseInt(b.dataset.reg, 10);
@@ -609,6 +633,14 @@
           }
           renderLegend();
           hexLayer.redraw();
+        });
+      });
+      box.querySelectorAll("button[data-reg-expand]").forEach(b => {
+        b.addEventListener("click", () => {
+          const id = parseInt(b.dataset.regExpand, 10);
+          if (STATE.expandedRegimes.has(id)) STATE.expandedRegimes.delete(id);
+          else STATE.expandedRegimes.add(id);
+          renderLegend();
         });
       });
     } else if (STATE.layer === "epoch_flat") {
