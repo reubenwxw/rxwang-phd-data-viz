@@ -83,20 +83,20 @@
   const HIST_CATALOG = {
     Singapore: [
       { id: "nus_1945", label: "NUS 1945 Topo (1:63k · SG & South Johor MY)", kind: "xyz", url: "https://libmaps.nus.edu.sg/services/1945/{z}/{y}/{x}", bounds: [[1.153, 103.579], [1.538, 104.084]], minZoom: 9, maxNativeZoom: 18, attr: "Historical 1945 Map &copy; NUS Libraries (1:63,360)" },
-      { id: "nus_1953", label: "NUS 1953 Topo (1:25k · SG & North Batam ID)", kind: "xyz", url: "https://libmaps.nus.edu.sg/services/1953/{z}/{y}/{x}", bounds: [[1.105, 103.616], [1.490, 104.112]], minZoom: 9, maxNativeZoom: 18, attr: "Historical 1953 Map &copy; NUS Libraries (1:25,000)" },
-      { id: "nus_1958", label: "NUS 1958 Topo (1:25k · SG & Johor Strait)", kind: "xyz", url: "https://libmaps.nus.edu.sg/services/1958/{z}/{y}/{x}", bounds: [[1.181, 103.549], [1.532, 104.073]], minZoom: 9, maxNativeZoom: 18, attr: "Historical 1958 Map &copy; NUS Libraries (1:25,000)" },
+      { id: "nus_1953", label: "NUS 1953 Topo (1:25k · SG & Johor Strait)", kind: "xyz", url: "https://libmaps.nus.edu.sg/services/1953/{z}/{y}/{x}", bounds: [[1.105, 103.616], [1.490, 104.112]], minZoom: 9, maxNativeZoom: 18, attr: "Historical 1953 Map &copy; NUS Libraries (1:25,000)" },
+      { id: "nus_1958", label: "NUS 1958 Topo (1:63k · SG & Johor Strait)", kind: "xyz", url: "https://libmaps.nus.edu.sg/services/1958/{z}/{y}/{x}", bounds: [[1.181, 103.549], [1.532, 104.073]], minZoom: 9, maxNativeZoom: 18, attr: "Historical 1958 Map &copy; NUS Libraries (1:63,360 · GSGS 4923)" },
       { id: "nus_1966", label: "NUS 1966 Topo (1:25k · SG & Pasir Gudang / JB)", kind: "xyz", url: "https://libmaps.nus.edu.sg/services/1966/{z}/{y}/{x}", bounds: [[1.211, 103.601], [1.513, 104.186]], minZoom: 9, maxNativeZoom: 18, attr: "Historical 1966 Map &copy; NUS Libraries (1:25,000)" },
-      { id: "nus_1971", label: "NUS 1971 Topo (1:63k · SG / JB / Batam)", kind: "xyz", url: "https://libmaps.nus.edu.sg/services/1971/{z}/{y}/{x}", bounds: [[1.126, 103.587], [1.505, 104.112]], minZoom: 9, maxNativeZoom: 18, attr: "Historical 1971 Map &copy; NUS Libraries (1:63,360)" },
+      { id: "nus_1971", label: "NUS 1971 Topo (1:63k · SG & South Johor)", kind: "xyz", url: "https://libmaps.nus.edu.sg/services/1971/{z}/{y}/{x}", bounds: [[1.126, 103.587], [1.505, 104.112]], minZoom: 9, maxNativeZoom: 18, attr: "Historical 1971 Map &copy; NUS Libraries (1:63,360)" },
       { id: "nus_1983", label: "NUS 1983 Topo (1:25k · Post-Cut/Fill)", kind: "xyz", url: "https://libmaps.nus.edu.sg/services/1983/{z}/{y}/{x}", bounds: [[1.105, 103.616], [1.490, 104.112]], minZoom: 9, maxNativeZoom: 18, attr: "Historical 1983 Map &copy; NUS Libraries (1:25,000)" },
-      { id: "allmaps_sijori_1896", label: "Bodleian 1896 SG, Johor & Batam (I.D.W.O. 1140)", kind: "allmaps", url: "https://annotations.allmaps.org/maps/3c58fe8a585d487e", attr: "Bodleian Library / Allmaps (1896)" },
+      { id: "allmaps_sijori_1896", label: "Bodleian 1896 SG, Johor & Batam (1:253k · I.D.W.O. 1140)", kind: "allmaps", url: "https://annotations.allmaps.org/maps/3c58fe8a585d487e", attr: "Bodleian Library / Allmaps (1896)" },
       { id: "allmaps_johor_1893", label: "Bodleian 1893 Johore Territory (1:190k · Full Johor MY)", kind: "allmaps", url: "https://annotations.allmaps.org/maps/ac97c9b1e971a59b", attr: "Bodleian Library / Allmaps (1893)" },
-      { id: "allmaps_batam_1842", label: "Bodleian 1842 Batam & Bintan Strait (Riau ID)", kind: "allmaps", url: "https://annotations.allmaps.org/maps/4a3fea0ea354c14e", attr: "Bodleian Library / Allmaps (1842)" },
+      { id: "allmaps_batam_1842", label: "Bodleian 1842 Riau Strait / Bintan Inset (Small-Scale, ID)", kind: "allmaps", url: "https://annotations.allmaps.org/maps/4a3fea0ea354c14e", attr: "Bodleian Library / Allmaps (1842)" },
       { id: "arcgis_tjpinang_1880", label: "Dutch 1880 Tanjung Pinang / Bintan (ID)", kind: "xyz", url: "https://tiles.arcgis.com/tiles/ZPKsb1Y6tx8eKsag/arcgis/rest/services/Dutch_possessions_on_Tanjing_Pinang_1880/MapServer/tile/{z}/{y}/{x}", bounds: [[0.861, 104.405], [0.968, 104.542]], minZoom: 8, maxNativeZoom: 18, attr: "Dutch 1880 Tanjung Pinang Map (ArcGIS Public)" },
       WAYBACK_2014
     ],
     Kuala_Lumpur: [
-      { id: "allmaps_malacca_chart", label: "Leiden KITLV — Straits of Malacca Chart (Port Klang)", kind: "allmaps", url: "https://annotations.allmaps.org/maps/cbeb387412e84593", attr: "Leiden University Libraries / Allmaps" },
-      { id: "allmaps_selangor_1889", label: "Bodleian 1889 Selangor & Pahang (KL / Klang MY)", kind: "allmaps", url: "https://annotations.allmaps.org/maps/7f14d3b9f5434fd8", attr: "Bodleian Library / Allmaps (1889)" },
+      { id: "allmaps_malacca_chart", label: "Leiden 1830 Straits of Malacca Chart (Port Klang / Selangor)", kind: "allmaps", url: "https://annotations.allmaps.org/maps/cbeb387412e84593", attr: "Leiden University Libraries / Allmaps (1830)" },
+      { id: "allmaps_selangor_1889", label: "Bodleian 1889 Cameron's Map of Pahang & Selangor (1:315k)", kind: "allmaps", url: "https://annotations.allmaps.org/maps/7f14d3b9f5434fd8", attr: "Bodleian Library / Allmaps (1889)" },
       WAYBACK_2014
     ]
   };
@@ -580,7 +580,7 @@
   const LAYER_PROVENANCE = {
     regime: {
       source: "FABDEM 30 m + JRC GSW 30 m + GBA footprints + GHSL R2023A",
-      transform: "Deterministic 6-tier precedence rule (zero ML); unifies pre- and post-1984 coastal reclamation.",
+      transform: "Deterministic 6-tier precedence rule (zero ML); see Sources & Symbology for mixed-cause caveats.",
       symbology: "Discrete 6-class palette; click legend items to cross-filter."
     },
     tai: {
@@ -605,7 +605,7 @@
     },
     gsw: {
       source: "JRC Global Surface Water v1.4 (30 m, 1984–2021)",
-      transform: "Historical surface-water occurrence%; ≥5% on dry/built = reclamation.",
+      transform: "Historical surface-water occurrence% (1984–2021); ≥5% marks post-1984 reclamation as well as riverbanks, tidal zones, and former ponds.",
       symbology: "Clamped 0%–80%: #1e293b → #0e7490 → #06b6d4 → #38bdf8 → #e0f2fe."
     },
     epoch_flat: {
@@ -635,7 +635,7 @@
     },
     ndist: {
       source: "momepy_building_local.pq (FHM1 sidecar: SIJORI & KL/Port Klang)",
-      transform: "Median distance to nearest neighbouring building centroid (m).",
+      transform: "Median 1st-order neighbour distance between adjacent building footprints (momepy, m).",
       symbology: "0–45 m: tight #7c2d12 → #f97316 → #facc15 → open #38bdf8 → #1e3a8a."
     },
     elong: {
@@ -674,16 +674,17 @@
       ? clamp((0.55 - ent) / 0.35, 0, 1) * clamp((2.5 - slp) / 2.5, 0, 1) * 15.0
       : 0;
 
+    const epname = EPOCH_NAMES[t.epoch[i]] || "N/A";
     const p1Reason = gsw >= 5.0
-      ? `P1: Reclaimed (GSW ${gsw.toFixed(1)}% ≥ 5%, post-1984 satellite-verified)`
-      : `P1: Reclaimed / Coastal Flat (Slope ${slp.toFixed(1)}° < 1.5°, Elev ${elev.toFixed(1)} m ≤ 7.5 m, <2.2 km coast — includes pre-1984 fill)`;
+      ? `P1: JRC Water ${gsw.toFixed(1)}% ≥ 5% (post-1984 reclamation, riverbank, or pond)`
+      : `P1: Low Flat Coast (Slope ${slp.toFixed(1)}° < 1.5°, Elev ${elev.toFixed(1)} m ≤ 7.5 m, <2.2 km sea — pre-1984 fill or natural plain)`;
     const reasons = {
       0: p1Reason,
-      1: `P2: Post-75 flat (${slp.toFixed(1)}°, ΔZ90 ${step.toFixed(1)} m, Δ ${fanom >= 0 ? "+" : ""}${fanom.toFixed(1)}°)`,
-      2: `P3: Steep/terrace (${slp.toFixed(1)}°, ΔZ90 ${step.toFixed(1)} m, H ${h.toFixed(1)} m)`,
-      3: `P4: Built on ${slp.toFixed(1)}° ≥ 1.6° with low H ${h.toFixed(1)} m < 8.5 m`,
-      4: `P5: Pre-75 / fallback lowland (${slp.toFixed(1)}°)`,
-      5: `P6: Sparse/unbuilt steep ridge (${slp.toFixed(1)}°, BCR ${(bcr * 100).toFixed(1)}%)`
+      1: `P2: Post-75 Flat Pad (${slp.toFixed(1)}°, ΔZ90 ${step.toFixed(1)} m, Δ ${fanom >= 0 ? "+" : ""}${fanom.toFixed(1)}°)`,
+      2: `P3: Steep Built / Terrace (${slp.toFixed(1)}°, ΔZ90 ${step.toFixed(1)} m, H ${h.toFixed(1)} m)`,
+      3: `P4: Sloped Low-Rise (${slp.toFixed(1)}° ≥ 1.6°, H ${h.toFixed(1)} m < 8.5 m)`,
+      4: `P5: Lowland / Fallback (${epname}, Slope ${slp.toFixed(1)}°)`,
+      5: `P6: Steep Sparse / Unbuilt (${slp.toFixed(1)}°, BCR ${(bcr * 100).toFixed(1)}%)`
     };
     return {
       reason: reasons[regId] || "Classified by deterministic rule",
@@ -868,17 +869,17 @@
     } else if (STATE.layer === "epoch_flat") {
       title.textContent = "Epoch × Flatness";
       const items = [
-        ["#06b6d4", "Post-1984 Reclaimed (GSW ≥5%)"],
-        ["#a855f7", "Post-1975 Flat (<1.5°) — Engineered"],
-        ["#f97316", "Post-1975 Hilly (≥1.5°) — Organic"],
+        ["#06b6d4", "GSW Water ≥5% (Recl. / Water-Edge)"],
+        ["#a855f7", "Post-1975 Flat (<1.5°) — Graded or Plain"],
+        ["#f97316", "Post-1975 Sloping (≥1.5°)"],
         ["#facc15", "Pre-1975 Flat (<1.5°)"],
-        ["#b45309", "Pre-1975 Hilly (≥1.5°)"],
-        ["#16a34a", "Unbuilt Steep Ridge Context"]
+        ["#b45309", "Pre-1975 Sloping (≥1.5°)"],
+        ["#16a34a", "Unbuilt Steep Sparse Context"]
       ];
       box.innerHTML = items.map(([c, l]) => `<div class="flex items-center gap-2 px-2 py-0.5 text-[10.5px]"><span class="w-3 h-3 rounded-sm shrink-0" style="background:${c}"></span><span>${l}</span></div>`).join("");
     } else {
       const meta = {
-        tai: ["Artificiality Index (0–100)", "linear-gradient(90deg,#1e3a8a,#38bdf8,#facc15,#f97316,#dc2626)", "0 (Natural)", "100 (Engineered)"],
+        tai: ["Topographic Artificiality Proxy (0–100)", "linear-gradient(90deg,#1e3a8a,#38bdf8,#facc15,#f97316,#dc2626)", "0 (Lower Contrast)", "100 (Higher Contrast)"],
         slope: ["Bare-Earth Slope (°)", "linear-gradient(90deg,#0f172a,#38bdf8,#22c55e,#facc15,#f97316,#dc2626)", "0° Flat", "14°+ Steep"],
         step90: ["90 m Elevation Step (ΔZ)", "linear-gradient(90deg,#1e293b,#38bdf8,#facc15,#ef4444,#fff1f2)", "0 m Flat", "22+ m Scarp"],
         elev: ["Bare-Earth Elevation (m)", "linear-gradient(90deg,#06b6d4,#22c55e,#facc15,#d97706,#7c2d12)", "0 m Sea", "65+ m Hill"],
@@ -932,9 +933,9 @@
       const pctEng = d.pct_eng_0_1 ?? d.pct_eng_0_1_2;
       const pctNat = d.pct_natural_3 ?? d.pct_natural_4;
       html += `<div>
-        <div class="flex justify-between text-[10.5px] font-semibold"><span>${zn}</span><span class="font-mono text-cyan-400">TAI ${d.mean_tai} · Eng ${pctEng}%</span></div>
+        <div class="flex justify-between text-[10.5px] font-semibold"><span>${zn}</span><span class="font-mono text-cyan-400" title="TAI mean and combined share of R0 (Water-Edge/Low Coast) + R1 (Post-75 Flat Pad)">TAI ${d.mean_tai} · R0+R1 ${pctEng}%</span></div>
         <svg viewBox="0 0 260 14" class="w-full h-3.5 rounded overflow-hidden mt-0.5">${rects}</svg>
-        <div class="flex justify-between text-[9.5px] font-mono text-[var(--muted)] mt-0.5"><span>GSW≥5%: ${d.pct_reclaimed_gsw5}%</span><span>Nat: ${pctNat}%</span><span>Slp ${d.mean_slope}°</span></div>
+        <div class="flex justify-between text-[9.5px] font-mono text-[var(--muted)] mt-0.5"><span>GSW≥5%: ${d.pct_reclaimed_gsw5}%</span><span>Sloped: ${pctNat}%</span><span>Slp ${d.mean_slope}°</span></div>
       </div>`;
     }
     html += `</div>`;
@@ -995,12 +996,12 @@
     const ma = maAll[rKey] || maAll.res9;
     const zones = Object.keys(ma);
     const sLabels = [
-      ["recl_post84", "Post-84", "text-cyan-400"],
-      ["coastal_flat", "Coast Flat", "text-sky-300"],
+      ["recl_post84", "Water ≥5%", "text-cyan-400"],
+      ["coastal_flat", "Low Coast", "text-sky-300"],
       ["inland", "Inland", "text-amber-300"]
     ];
 
-    let html = `<div class="text-[9.5px] text-[var(--muted)]">Built-environment profile at <b class="text-[var(--fg)]">H3 ${rKey.toUpperCase()}</b>: Post-1984 reclaimed (seaward of 1984 line) vs. flat coastal strip vs. inland.</div>`;
+    let html = `<div class="text-[9.5px] text-[var(--muted)]">Cell-level averages at <b class="text-[var(--fg)]">H3 ${rKey.toUpperCase()}</b>: Water ≥5% (post-1984 reclamation, riverbanks, or former ponds), Low Coast (≤7.5 m, &lt;2.2 km — pre-1984 fill or natural plains), and Inland. Gap = median 1st-order edge distance.</div>`;
 
     // Compact SVG grouped bar chart: Median Inter-Building Spacing (m) across sub-zones
     const maxSp = Math.max(10, ...zones.flatMap(zn => sLabels.map(([k]) => ma[zn]?.[k]?.med_ndist_m || 0))) * 1.15;
@@ -1028,7 +1029,7 @@
     html += `<div class="rounded bg-[var(--card)] border border-[var(--border)] p-1.5">
       <div class="text-[9px] font-semibold text-[var(--fg)] mb-0.5">Median Inter-Building Spacing (m)</div>
       <svg viewBox="0 0 ${W} ${H}" class="w-full h-auto">${axes}${bars}</svg>
-      <div class="flex gap-2.5 text-[8.5px] font-mono mt-0.5"><span style="color:#06b6d4">■ Post-84</span><span style="color:#38bdf8">■ Coast Flat</span><span style="color:#f59e0b">■ Inland</span></div>
+      <div class="flex gap-2.5 text-[8.5px] font-mono mt-0.5"><span style="color:#06b6d4">■ Water ≥5%</span><span style="color:#38bdf8">■ Low Coast</span><span style="color:#f59e0b">■ Inland</span></div>
     </div>`;
 
     for (const zn of zones) {
@@ -1210,7 +1211,7 @@
       const hasSh = Boolean(SUMMARY.shoreline_1984);
       btnSh.classList.toggle("hidden", !hasSh);
       btnSh.setAttribute("aria-pressed", "false");
-      btnSh.textContent = "1984 Shoreline (30 m): OFF";
+      btnSh.textContent = "1984–2021 Max Sea Edge (30 m): OFF";
     }
 
     renderLegend();
@@ -1226,8 +1227,8 @@
     if (regionId === "Singapore") {
       box.innerHTML = `
         <button type="button" data-audit="east_sg" class="w-full px-2 py-1 rounded border border-amber-400/50 bg-amber-500/20 hover:bg-amber-500/30 text-amber-100 text-[9.5px] font-bold cursor-pointer">East SG 1953 Hills (Bedok / Siglap) →</button>
-        <button type="button" data-audit="johor_fc" class="w-full px-2 py-1 rounded border border-cyan-400/50 bg-cyan-500/15 hover:bg-cyan-500/25 text-cyan-100 text-[9.5px] font-bold cursor-pointer">Johor MY: Forest City / JB (1984 + 2014) →</button>
-        <button type="button" data-audit="batam_id" class="w-full px-2 py-1 rounded border border-emerald-400/50 bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-100 text-[9.5px] font-bold cursor-pointer">Batam / Bintan ID (1984 + 1953 + BCR) →</button>`;
+        <button type="button" data-audit="johor_fc" class="w-full px-2 py-1 rounded border border-cyan-400/50 bg-cyan-500/15 hover:bg-cyan-500/25 text-cyan-100 text-[9.5px] font-bold cursor-pointer">Johor MY: Forest City / JB (Sea Edge + 2014) →</button>
+        <button type="button" data-audit="batam_id" class="w-full px-2 py-1 rounded border border-emerald-400/50 bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-100 text-[9.5px] font-bold cursor-pointer">Batam ID (1984–2021 Sea Edge + 2014 Sat) →</button>`;
     } else if (regionId === "Kuala_Lumpur") {
       box.innerHTML = `
         <button type="button" data-audit="port_klang" class="w-full px-2 py-1 rounded border border-cyan-400/50 bg-cyan-500/15 hover:bg-cyan-500/25 text-cyan-100 text-[9.5px] font-bold cursor-pointer">Port Klang / Pulau Indah MY (1984 + 2014) →</button>`;
@@ -1246,7 +1247,7 @@
     STATE.showShoreline = want;
     if (btn) {
       btn.setAttribute("aria-pressed", String(want));
-      btn.textContent = `1984 Shoreline (30 m): ${want ? "ON" : "OFF"}`;
+      btn.textContent = `1984–2021 Max Sea Edge (30 m): ${want ? "ON" : "OFF"}`;
     }
     if (shorelineLayer) { try { map.removeLayer(shorelineLayer); } catch (_) {} shorelineLayer = null; }
     if (!want) return;
@@ -1372,12 +1373,12 @@
       if (ACTIVE_REGION && ACTIVE_REGION.id !== "Singapore") await switchRegion("Singapore");
       STATE.layer = "bcr";
       if (lyrSel) lyrSel.value = "bcr";
-      await setHistControls("nus_1953", false, 0.78, 0.62);
+      await setHistControls("wayback_2014", false, 0.85, 0.58);
       await toggleShoreline(true);
       map.setView([1.145, 104.025], 12);
       await setResolution(11, "res11_batam_core");
       renderLegend();
-      announce("Auditing Batam / Bintan ID against 1984 shoreline and BCR coverage");
+      announce("Auditing Batam ID against 1984–2021 max sea edge and 2014 satellite");
     } else if (presetId === "port_klang") {
       if (ACTIVE_REGION && ACTIVE_REGION.id !== "Kuala_Lumpur") await switchRegion("Kuala_Lumpur");
       STATE.layer = "regime";

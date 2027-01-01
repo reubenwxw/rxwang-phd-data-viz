@@ -36,7 +36,7 @@
           "lon": 103.862,
           "zoom": 14,
           "tile": "res11_sg_central_south",
-          "hint": "Post-1984 Reclaimed"
+          "hint": "1970s\u201390s Reclaimed"
         },
         {
           "name": "Marine Parade",
@@ -68,7 +68,7 @@
           "lon": 103.776,
           "zoom": 14,
           "tile": "res11_sg_west_bukit_tuas",
-          "hint": "20\u201330 m Cut-Slope"
+          "hint": "Steep Ridge / Cut-Slope"
         },
         {
           "name": "Tuas / Jurong Isl.",
@@ -84,7 +84,7 @@
           "lon": 103.944,
           "zoom": 14,
           "tile": "res11_sg_north_east",
-          "hint": "Levelled Cut-&-Fill"
+          "hint": "Post-75 Flat HDB Pad"
         },
         {
           "name": "Bedok / Ulu Bedok",
@@ -108,7 +108,7 @@
           "lon": 103.748,
           "zoom": 13,
           "tile": "res11_johor_jb_iskandar",
-          "hint": "Natural Hills (MY)"
+          "hint": "Cross-Border Slopes (MY)"
         },
         {
           "name": "Batu Pahat (MY)",
@@ -132,7 +132,7 @@
           "lon": 104.03,
           "zoom": 13,
           "tile": "res11_batam_core",
-          "hint": "Natural Hills (ID)"
+          "hint": "Coast & Slopes (ID)"
         },
         {
           "name": "Tanjung Pinang",
@@ -372,7 +372,7 @@
           "lon": 101.52,
           "zoom": 13,
           "tile": "res11_pj_subang_shahalam",
-          "hint": "Graded Suburban Pads"
+          "hint": "Planned Suburban Flats"
         },
         {
           "name": "Port Klang / Westports",
@@ -612,7 +612,7 @@
           "lon": 127.005,
           "zoom": 14,
           "tile": "res11_seoul_north_bukhansan",
-          "hint": "Cut-Slope Danji"
+          "hint": "Steep Hillside Danji"
         },
         {
           "name": "Namsan / Yongsan",
@@ -748,7 +748,7 @@
           "lon": 106.54,
           "zoom": 13,
           "tile": "res11_cq_liangjiang_north",
-          "hint": "Post-2000 Cut-&-Fill"
+          "hint": "Post-2000 Graded Area"
         },
         {
           "name": "University Town (West)",
@@ -756,7 +756,7 @@
           "lon": 106.31,
           "zoom": 13,
           "tile": "res11_cq_shapingba_west",
-          "hint": "Flattened Valley"
+          "hint": "Valley Flat Pad"
         },
         {
           "name": "Nanshan / Nan'an",
@@ -812,7 +812,7 @@
           "lon": -116.98,
           "zoom": 14,
           "tile": "res11_tijuana_border_core",
-          "hint": "Steep Unpaved Slopes"
+          "hint": "Steep Hillside Canyons"
         },
         {
           "name": "Otay Mesa (US/MX)",
@@ -836,7 +836,7 @@
           "lon": -117.213,
           "zoom": 13,
           "tile": "res11_sandiego_north_canyons",
-          "hint": "Coastal Mesa Cut"
+          "hint": "Coastal Mesa & Canyons"
         },
         {
           "name": "Rosarito Coast",
@@ -900,7 +900,7 @@
           "lon": -43.195,
           "zoom": 14,
           "tile": "res11_rio_zonasul_centro",
-          "hint": "Flat Coastal Wall"
+          "hint": "Flat Coastal Strip"
         },
         {
           "name": "Barra da Tijuca",

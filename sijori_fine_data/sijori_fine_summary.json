@@ -12,45 +12,45 @@
   "regimes": [
     {
       "id": 0,
-      "short": "Reclaimed / Coastal Flat",
-      "label": "Reclaimed Land & Flat Coastal Fill",
+      "short": "Water-Edge / Low Coast",
+      "label": "Historical Water-Edge or Low Flat Coast",
       "color": "#06b6d4",
-      "desc": "Satellite-verified reclamation (JRC GSW \u22655%, 1984\u20132021) or low ultra-flat coastal built land (<1.5\u00b0 slope, \u22647.5 m elev, <2.2 km from sea) \u2014 unifies pre- and post-1984 reclamation (Marine Parade, Marina South, Tuas, Changi) with flat coastal strips; toggle NUS 1953 to check historic shore."
+      "desc": "Built or dry cells with \u22655% JRC surface water (1984\u20132021: post-1984 reclamation, riverbanks, floodplains, or former ponds) OR low flat coastal built land (<1.5\u00b0 slope, \u22647.5 m elev, <2.2 km sea \u2014 includes pre-1984 reclamation such as Marine Parade as well as natural coastal plains). Cross-check with historical maps."
     },
     {
       "id": 1,
-      "short": "Levelled Plateau",
-      "label": "Post-1975 Cut-and-Fill / Levelled Plateau",
+      "short": "Post-75 Flat Pad",
+      "label": "Post-1975 Flat Built Pad (Graded or Plain)",
       "color": "#a855f7",
-      "desc": "Post-1975 graded flat pad (<1.6\u00b0 slope, <2.5 m 90 m relief) sitting inside hillier terrain, supporting tall estates, or rigidly gridded."
+      "desc": "Post-1975 flat built land (<1.6\u00b0 slope, <2.5 m 90 m relief) sitting inside hillier surroundings, supporting tall buildings (\u22658.5 m), or densely gridded \u2014 captures cut-and-fill plateaus as well as flat-plain estates."
     },
     {
       "id": 2,
-      "short": "20\u201330 m Cut-Slope",
-      "label": "20\u201330 m Cut-Slope / Terrace Breakline",
+      "short": "Steep Built / Terrace",
+      "label": "Steep Built Slope or Terrace Breakline",
       "color": "#ef4444",
-      "desc": "Steep micro-relief (slope \u22655.5\u00b0 or 90 m \u0394Z \u22658 m) combined with tall buildings, post-1975 construction, or sharp terrace breaklines (Kent Ridge, Bukit Batok)."
+      "desc": "Built cells on steep 30 m relief (slope \u22655.5\u00b0 or 90 m \u0394Z \u22658 m) with tall buildings (\u22657.5 m), post-1975 epoch, or sharp breaklines \u2014 mixes engineered cut-slopes and terraces with post-1975 hillside construction."
     },
     {
       "id": 3,
-      "short": "Natural Undulating",
-      "label": "Naturally Undulating / Terrain-Following Fabric",
+      "short": "Sloped Low-Rise",
+      "label": "Low-Rise Fabric on Sloping Terrain",
       "color": "#f59e0b",
-      "desc": "Low-to-mid-rise fabric (H <8.5 m) draped across \u22651.6\u00b0 natural slopes \u2014 the dominant Johor & Batam urbanisation signature."
+      "desc": "Low-to-mid-rise built fabric (H <8.5 m) on \u22651.6\u00b0 slopes \u2014 typically terrain-following neighbourhoods, though may include lightly graded slopes."
     },
     {
       "id": 4,
-      "short": "Pre-1975 Lowland",
-      "label": "Pre-1975 Historic Lowland Fabric",
+      "short": "Lowland / Other Fabric",
+      "label": "Lowland, Pre-1975 & Other Flat/Gentle Fabric",
       "color": "#d6b98c",
-      "desc": "Pre-1975 built lowland neighbourhoods (<3.5\u00b0 slope) predating modern cut-and-fill superblocks."
+      "desc": "Catch-all for gentle/lowland cells not matching coastal, post-1975 flat-pad, steep, or sloped low-rise criteria \u2014 mixes pre-1975 historic lowlands with post-1975 low-rise flat plains, NA-epoch cells, and non-steep context."
     },
     {
       "id": 5,
-      "short": "Steep Ridge Context",
-      "label": "Steep Natural Ridge / Hillside Enclave",
+      "short": "Steep Sparse / Unbuilt",
+      "label": "Steep Unbuilt or Sparse Hillside Context",
       "color": "#16a34a",
-      "desc": "Unbuilt or sparse steep slopes (\u22655.5\u00b0, BCR <12%) anchoring topographic context (Bukit Timah, Central Catchment, Mount Faber, Johor/Batam hills)."
+      "desc": "Unbuilt or sparse steep slopes (\u22655.5\u00b0 or 90 m \u0394Z \u22659 m, BCR <12%) anchoring topographic relief context."
     }
   ],
   "tiles": {

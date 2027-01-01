@@ -82,12 +82,12 @@
       <div class="space-y-1.5">
         <label for="layerSelect" class="block text-[10px] font-semibold uppercase tracking-wider text-[var(--muted)]">Visual Layer</label>
         <select id="layerSelect" class="w-full px-2.5 py-1.5 rounded-md bg-[var(--muted-bg)] border border-[var(--border)] text-xs font-semibold text-[var(--fg)]">
-          <option value="regime" selected>Anthropogenic Geomorphology (6-Class)</option>
-          <option value="tai">Topographic Artificiality Index (0–100)</option>
-          <option value="slope">20–30 m Bare-Earth Slope (FABDEM °)</option>
-          <option value="step90">20–30 m Elevation Breakline (ΔZ 90 m)</option>
+          <option value="regime" selected>Terrain × Built Regimes (6-Class)</option>
+          <option value="tai">Topographic Artificiality Proxy (TAI 0–100)</option>
+          <option value="slope">30 m Bare-Earth Slope (FABDEM °)</option>
+          <option value="step90">90 m Local Relief Range (ΔZ 3×3 px)</option>
           <option value="elev">Bare-Earth Elevation (m)</option>
-          <option value="gsw">Post-1984 Reclamation Proof (GSW %)</option>
+          <option value="gsw">Historical Water Occurrence (JRC GSW 1984–2021 %)</option>
           <option value="epoch_flat">Epoch (Pre/Post-1975) × Flatness</option>
           <option value="height">Building Height (m)</option>
           <optgroup label="Urban Morphometrics">
@@ -96,7 +96,7 @@
             <option value="area">Median Footprint Area (m²)</option>
             <option value="ndist">Inter-Building Spacing (Neighbour Dist m)</option>
             <option value="elong">Building Elongation (Linearity 0–1)</option>
-            <option value="morph_v45">Dissertation v4.5 Morphotype (12-Class URA)</option>
+            <option value="morph_v45">Dissertation v4.5 Morphotype (Res-8 Parent, 12-Class)</option>
           </optgroup>
         </select>
 
@@ -130,7 +130,7 @@
             <label for="histMapSelect" class="font-semibold uppercase tracking-wider text-amber-300">Historical Maps &amp; Shorelines</label>
             <button id="btnHistAbove" type="button" aria-pressed="false" class="px-1.5 py-0.5 rounded border border-amber-500/40 bg-[var(--card)] text-[9.5px] font-semibold text-amber-200 cursor-pointer" title="Draw historical map overlay above or below hexagons">Above Hex: OFF</button>
           </div>
-          <button id="btnToggleShoreline" type="button" aria-pressed="false" class="w-full px-2 py-1 rounded border border-yellow-400/45 bg-[var(--card)] text-[10px] font-bold text-yellow-200 cursor-pointer" title="Toggle 30 m JRC GSW 1984 sea-connected pre-reclamation shoreline vector">1984 Shoreline (30 m): OFF</button>
+          <button id="btnToggleShoreline" type="button" aria-pressed="false" class="w-full px-2 py-1 rounded border border-yellow-400/45 bg-[var(--card)] text-[10px] font-bold text-yellow-200 cursor-pointer" title="Toggle 30 m JRC GSW sea-connected water ≥5% boundary (approximates pre-reclamation coastline + intertidal flats)">1984–2021 Max Sea Edge (30 m): OFF</button>
           <select id="histMapSelect" aria-label="Historical map overlay" class="w-full px-2 py-1 rounded bg-[var(--card)] border border-amber-500/35 text-[10.5px] font-semibold text-[var(--fg)]">
             <option value="off" selected>Off</option>
           </select>
@@ -193,7 +193,7 @@
           <span id="inspRes" class="text-[10px] font-mono text-[var(--muted)]">Hover or click map</span>
         </div>
         <div id="inspectorBody" class="text-[11px] text-[var(--muted)] leading-relaxed">
-          Move across the map to compare reclaimed / coastal flats, steep 20–30 m cut-slopes, levelled post-1975 plateaus, and terrain-following Johor/Batam neighbourhoods.
+          Move across the map to compare water-edge / low coastal flats, post-1975 flat pads, steep built slopes, and sloped low-rise fabric.
         </div>
       </section>
 
@@ -220,7 +220,7 @@
         <summary class="font-semibold text-[var(--fg)] cursor-pointer select-none">Data Lineage &amp; Symbology Summary</summary>
         <ul class="mt-2 space-y-1 list-disc pl-4">
           <li><b>FABDEM v1-2 (30 m):</b> Forest/building-removed bare-earth DTM → lat-corrected slope°, 90 m relief (ΔZ), 1 km macro-slope.</li>
-          <li><b>JRC GSW v1.4 (30 m):</b> 1984–2021 water occurrence%. Built/dry land with ≥5% water = satellite reclamation proof.</li>
+          <li><b>JRC GSW v1.4 (30 m):</b> 1984–2021 water occurrence%. ≥5% marks post-1984 reclamation as well as riverbanks, floodplains, and former ponds.</li>
           <li><b>GlobalBuildingAtlas LoD1:</b> Footprints + morphometric imputed heights (3.2 m fallback) → count, mean H, BCR, 4-fold orient entropy.</li>
           <li><b>GHSL GHS-BUILT-S R2023A:</b> 1975–2025 built-up epochs joined via H3 Res-8 parent (`Pre-75`, `75–95`, `Post-95`).</li>
           <li><b>Exploratory Zero-ML:</b> Deterministic precedence rules + additive TAI (0–100); independent of frozen Release v4.5 GNN.</li>
@@ -268,7 +268,7 @@
                 <td class="px-3 py-2 text-[var(--muted)]">EC JRC via Planetary Computer STAC</td>
                 <td class="px-3 py-2 font-mono">30 m · 1984–2021</td>
                 <td class="px-3 py-2">Water occurrence frequency (`gsw_occ`, 0–100%)</td>
-                <td class="px-3 py-2">Satellite reclamation proof (`≥5%` on built/dry land) &amp; sea mask (`≥80%`)</td>
+                <td class="px-3 py-2">Marks 1984–2021 water-edge zones (`≥5%`: post-1984 reclamation, riverbanks, tidal flats, ponds) &amp; sea mask (`≥80%`)</td>
               </tr>
               <tr>
                 <th class="px-3 py-2 font-semibold text-[var(--fg)] whitespace-nowrap">GlobalBuildingAtlas</th>
@@ -301,23 +301,23 @@
               <tr>
                 <th class="px-3 py-2 font-semibold text-[var(--fg)] whitespace-nowrap">Malaysia &amp; Indonesia Historical Maps</th>
                 <td class="px-3 py-2 text-[var(--muted)]">NUS Libraries · Bodleian Oxford &amp; Leiden KITLV (via Allmaps WebGL) · Dutch 1880 Tanjung Pinang · Esri Wayback 2014</td>
-                <td class="px-3 py-2 font-mono">1842–2014 · Keyless</td>
-                <td class="px-3 py-2">Johor 1893 (1:190k), SIJORI 1896 (I.D.W.O. 1140), Batam–Bintan 1842, Dutch 1880 Tanjung Pinang, Straits of Malacca chart, Selangor 1889, 2014 pre-Forest City / Port Klang satellite</td>
-                <td class="px-3 py-2">Visual pre-reclamation shoreline &amp; archival baseline across SG, Johor (MY), Batam/Bintan (ID) &amp; Port Klang (MY)</td>
+                <td class="px-3 py-2 font-mono">1830–2014 · Keyless</td>
+                <td class="px-3 py-2">Johor 1893 (1:190k), SIJORI 1896 (1:253k · I.D.W.O. 1140), Batam–Bintan 1842 small-scale inset, Dutch 1880 Tanjung Pinang, Leiden 1830 Straits of Malacca chart, Cameron's 1889 Pahang &amp; Selangor (1:315k), 2014 satellite baseline</td>
+                <td class="px-3 py-2">Visual archival &amp; pre-2014 coastal context across SG, Johor (MY), Batam/Bintan (ID) &amp; Port Klang (MY)</td>
               </tr>
               <tr>
-                <th class="px-3 py-2 font-semibold text-[var(--fg)] whitespace-nowrap">1984 Shoreline Vector</th>
+                <th class="px-3 py-2 font-semibold text-[var(--fg)] whitespace-nowrap">1984–2021 Max Sea Edge</th>
                 <td class="px-3 py-2 text-[var(--muted)]">Derived from JRC GSW v1.4 (30 m, 1984–2021)</td>
                 <td class="px-3 py-2 font-mono">30 m → GeoJSON</td>
                 <td class="px-3 py-2">Sea-connected <code>wtr ≥ 5%</code> contour (<code>contourpy</code> + <code>shapely</code>)</td>
-                <td class="px-3 py-2">Crisp dashed yellow shoreline delineating post-1984 reclamation seaward</td>
+                <td class="px-3 py-2">Dashed yellow boundary approximating max historical sea extent + intertidal flats</td>
               </tr>
               <tr>
                 <th class="px-3 py-2 font-semibold text-[var(--fg)] whitespace-nowrap">FHM1 Morphometrics</th>
                 <td class="px-3 py-2 text-[var(--muted)]"><code>momepy_building_local.pq</code> + read-only v4.5 <code>GUA4</code></td>
                 <td class="px-3 py-2 font-mono">LoD1 → Res 9/10/11</td>
-                <td class="px-3 py-2">Median footprint area, neighbour distance, elongation, circular compactness, mean shared-wall ratio, parent Res-8 v4.5 morphotype (M0–M11)</td>
-                <td class="px-3 py-2">Quantifies built-environment contrast on reclaimed vs. coastal flat vs. inland land (SIJORI &amp; KL/Port Klang)</td>
+                <td class="px-3 py-2">Median footprint area, median 1st-order edge neighbour distance, elongation, circular compactness, mean shared-wall ratio, parent Res-8 v4.5 morphotype (M0–M11)</td>
+                <td class="px-3 py-2">Compares built-environment form across Water ≥5%, Low Coast, and Inland strata (SIJORI &amp; KL/Port Klang)</td>
               </tr>
               <tr>
                 <th class="px-3 py-2 font-semibold text-[var(--fg)] whitespace-nowrap">CORONA &amp; HEXAGON</th>
@@ -368,45 +368,45 @@
             <tbody class="divide-y divide-[var(--border)]/60">
               <tr>
                 <td class="px-3 py-1.5 font-mono">1 (Top)</td>
-                <th class="px-3 py-1.5 whitespace-nowrap"><span class="inline-block w-3 h-3 rounded-sm align-middle mr-1.5" style="background:#06b6d4"></span>Reclaimed / Coastal Flat</th>
+                <th class="px-3 py-1.5 whitespace-nowrap"><span class="inline-block w-3 h-3 rounded-sm align-middle mr-1.5" style="background:#06b6d4"></span>Water-Edge / Low Coast</th>
                 <td class="px-3 py-1.5 font-mono text-[10px]">#06b6d4</td>
                 <td class="px-3 py-1.5 font-mono text-[10px]">(built ∧ gsw ≥ 5%) ∨ (¬built ∧ elev &gt; 0.5 m ∧ 5% ≤ gsw &lt; 85%) ∨ (built ∧ slope &lt; 1.5° ∧ elev ≤ 7.5 m ∧ dist_coast &lt; 2.2 km)</td>
-                <td class="px-3 py-1.5">Unifies post-1984 satellite-verified reclamation (Marina South, Tuas) and pre-1984 coastal fill (Marine Parade, East Coast) with flat coastal strips</td>
+                <td class="px-3 py-1.5">1984–2021 water-edge (reclamation, riverbanks, ponds) or low flat coast (pre-1984 fill or natural plains)</td>
               </tr>
               <tr>
                 <td class="px-3 py-1.5 font-mono">2</td>
-                <th class="px-3 py-1.5 whitespace-nowrap"><span class="inline-block w-3 h-3 rounded-sm align-middle mr-1.5" style="background:#a855f7"></span>Levelled Plateau</th>
+                <th class="px-3 py-1.5 whitespace-nowrap"><span class="inline-block w-3 h-3 rounded-sm align-middle mr-1.5" style="background:#a855f7"></span>Post-75 Flat Pad</th>
                 <td class="px-3 py-1.5 font-mono text-[10px]">#a855f7</td>
                 <td class="px-3 py-1.5 font-mono text-[10px]">built ∧ post75 ∧ slope &lt; 1.6° ∧ ΔZ90 &lt; 2.5 m ∧ (flat_anom ≥ 0.5° ∨ H ≥ 8.5 m ∨ (BCR ≥ 18% ∧ ent ≤ 0.42))</td>
-                <td class="px-3 py-1.5">Post-1975 cut-and-fill flat pad inside hillier terrain or rigid grid</td>
+                <td class="px-3 py-1.5">Post-1975 flat pad in hillier terrain, tall estates, or rigid grid (graded or flat plain)</td>
               </tr>
               <tr>
                 <td class="px-3 py-1.5 font-mono">3</td>
-                <th class="px-3 py-1.5 whitespace-nowrap"><span class="inline-block w-3 h-3 rounded-sm align-middle mr-1.5" style="background:#ef4444"></span>20–30 m Cut-Slope</th>
+                <th class="px-3 py-1.5 whitespace-nowrap"><span class="inline-block w-3 h-3 rounded-sm align-middle mr-1.5" style="background:#ef4444"></span>Steep Built / Terrace</th>
                 <td class="px-3 py-1.5 font-mono text-[10px]">#ef4444</td>
                 <td class="px-3 py-1.5 font-mono text-[10px]">built ∧ (slope ≥ 5.5° ∨ ΔZ90 ≥ 8.0 m) ∧ (H ≥ 7.5 m ∨ post75 ∨ flat_anom &lt; −2.0°)</td>
-                <td class="px-3 py-1.5">Sharp terrace edge, cut-slope tower, or steep engineered scarp</td>
+                <td class="px-3 py-1.5">Mixes engineered cut-slopes and terraces with post-1975 hillside construction</td>
               </tr>
               <tr>
                 <td class="px-3 py-1.5 font-mono">4</td>
-                <th class="px-3 py-1.5 whitespace-nowrap"><span class="inline-block w-3 h-3 rounded-sm align-middle mr-1.5" style="background:#f59e0b"></span>Natural Undulating</th>
+                <th class="px-3 py-1.5 whitespace-nowrap"><span class="inline-block w-3 h-3 rounded-sm align-middle mr-1.5" style="background:#f59e0b"></span>Sloped Low-Rise</th>
                 <td class="px-3 py-1.5 font-mono text-[10px]">#f59e0b</td>
                 <td class="px-3 py-1.5 font-mono text-[10px]">built ∧ slope ≥ 1.6° ∧ H &lt; 8.5 m</td>
-                <td class="px-3 py-1.5">Low-to-mid-rise fabric draped across natural slopes</td>
+                <td class="px-3 py-1.5">Low-to-mid-rise fabric on ≥1.6° slopes (may include lightly graded slopes)</td>
               </tr>
               <tr>
                 <td class="px-3 py-1.5 font-mono">5</td>
-                <th class="px-3 py-1.5 whitespace-nowrap"><span class="inline-block w-3 h-3 rounded-sm align-middle mr-1.5" style="background:#d6b98c"></span>Pre-1975 Lowland</th>
+                <th class="px-3 py-1.5 whitespace-nowrap"><span class="inline-block w-3 h-3 rounded-sm align-middle mr-1.5" style="background:#d6b98c"></span>Lowland / Other Fabric</th>
                 <td class="px-3 py-1.5 font-mono text-[10px]">#d6b98c</td>
-                <td class="px-3 py-1.5 font-mono text-[10px]">built ∧ ¬post75 ∧ slope &lt; 3.5° (also default fallback for built cells)</td>
-                <td class="px-3 py-1.5">Historic pre-1975 lowland fabric predating heavy grading</td>
+                <td class="px-3 py-1.5 font-mono text-[10px]">Catch-all (default fallback for remaining cells)</td>
+                <td class="px-3 py-1.5">Mixes pre-1975 historic lowlands with post-1975 flat low-rise, NA-epoch &amp; non-steep context</td>
               </tr>
               <tr>
                 <td class="px-3 py-1.5 font-mono">6 (Context)</td>
-                <th class="px-3 py-1.5 whitespace-nowrap"><span class="inline-block w-3 h-3 rounded-sm align-middle mr-1.5" style="background:#16a34a"></span>Steep Ridge Context</th>
+                <th class="px-3 py-1.5 whitespace-nowrap"><span class="inline-block w-3 h-3 rounded-sm align-middle mr-1.5" style="background:#16a34a"></span>Steep Sparse / Unbuilt</th>
                 <td class="px-3 py-1.5 font-mono text-[10px]">#16a34a</td>
                 <td class="px-3 py-1.5 font-mono text-[10px]">(¬built ∨ BCR &lt; 12%) ∧ (slope ≥ 5.5° ∨ ΔZ90 ≥ 9.0 m)</td>
-                <td class="px-3 py-1.5">Unbuilt / sparse steep hill enclave anchoring relief context</td>
+                <td class="px-3 py-1.5">Unbuilt / sparse steep hillside context anchoring relief</td>
               </tr>
             </tbody>
           </table>
@@ -439,7 +439,7 @@
             </thead>
             <tbody class="divide-y divide-[var(--border)]/60">
               <tr>
-                <th class="px-3 py-1.5 whitespace-nowrap">Geomorphology (6-Class)</th>
+                <th class="px-3 py-1.5 whitespace-nowrap">Terrain × Built Regimes</th>
                 <td class="px-3 py-1.5"><span class="inline-flex gap-0.5"><span class="w-4 h-3 rounded-xs" style="background:#06b6d4"></span><span class="w-4 h-3 rounded-xs" style="background:#a855f7"></span><span class="w-4 h-3 rounded-xs" style="background:#ef4444"></span><span class="w-4 h-3 rounded-xs" style="background:#f59e0b"></span><span class="w-4 h-3 rounded-xs" style="background:#d6b98c"></span><span class="w-4 h-3 rounded-xs" style="background:#16a34a"></span></span></td>
                 <td class="px-3 py-1.5 font-mono text-[10px]">Categorical 0..5</td>
                 <td class="px-3 py-1.5 font-mono text-[10px]">#06b6d4 · #a855f7 · #ef4444 · #f59e0b · #d6b98c · #16a34a</td>
