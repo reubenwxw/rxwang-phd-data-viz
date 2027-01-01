@@ -115,6 +115,28 @@
             <input id="rngOpacity" type="range" min="0.2" max="1.0" step="0.05" value="0.82" class="w-full accent-sky-500" />
           </label>
         </div>
+
+        <!-- Pre-1970 Historical Contours (Live NUS Libraries 1:25,000 WMTS) -->
+        <div id="histOverlayBox" class="mt-2 p-2 rounded-lg bg-amber-500/10 border border-amber-500/35 space-y-1.5 text-[10px]">
+          <div class="flex items-center justify-between gap-1">
+            <label for="histMapSelect" class="font-semibold uppercase tracking-wider text-amber-300">Pre-1970 Contours (NUS 1:25k)</label>
+            <button id="btnHistAbove" type="button" aria-pressed="false" class="px-1.5 py-0.5 rounded border border-amber-500/40 bg-[var(--card)] text-[9.5px] font-semibold text-amber-200 cursor-pointer" title="Draw historical contour lines above or below hexagons">Above Hex: OFF</button>
+          </div>
+          <select id="histMapSelect" aria-label="Historical contour map year" class="w-full px-2 py-1 rounded bg-[var(--card)] border border-amber-500/35 text-[10.5px] font-semibold text-[var(--fg)]">
+            <option value="off" selected>Off</option>
+            <option value="1953">NUS 1953 Topo (1:25k Contours)</option>
+            <option value="1958">NUS 1958 Topo (1:25k Contours)</option>
+            <option value="1966">NUS 1966 Topo (Series L802 1:25k)</option>
+            <option value="1969">NUS 1969 Topo (1:25k)</option>
+            <option value="1974">NUS 1974 Topo (1:25k)</option>
+            <option value="1983">NUS 1983 Topo (Post-Cut/Fill)</option>
+          </select>
+          <div class="flex items-center gap-1.5">
+            <span class="text-amber-200/80 shrink-0">Map α</span>
+            <input id="rngHistOpacity" type="range" min="0.15" max="1.0" step="0.05" value="0.75" class="w-full accent-amber-400" />
+          </div>
+          <button id="btnAuditEastSg" type="button" class="w-full px-2 py-1 rounded border border-amber-400/50 bg-amber-500/20 hover:bg-amber-500/30 text-amber-100 text-[10px] font-bold cursor-pointer" title="Jump to Bedok / Ulu Bedok / Siglap with 1953 1:25k contours layered against Res-11 flat FABDEM pads">Audit East SG 1953 Hills (Bedok / Siglap) →</button>
+        </div>
       </div>
 
       <!-- Res-11 Zone Tile Selector -->
@@ -260,6 +282,20 @@
                 <td class="px-3 py-2">Dark/Light Gray Canvas, World Imagery, Topo Terrain, OSM streets</td>
                 <td class="px-3 py-2">Visual geographic context only (no analytical inputs; auto OSM fallback)</td>
               </tr>
+              <tr>
+                <th class="px-3 py-2 font-semibold text-[var(--fg)] whitespace-nowrap">NUS Historical Maps</th>
+                <td class="px-3 py-2 text-[var(--muted)]">NUS Libraries (`libmaps.nus.edu.sg` WMTS)</td>
+                <td class="px-3 py-2 font-mono">1:25,000 · z9–z18</td>
+                <td class="px-3 py-2">1953, 1958, 1966 (Series L802), 1969, 1974 &amp; 1983 contour sheets (WebP)</td>
+                <td class="px-3 py-2">Live visual verification of pre-1970 hills (e.g., East SG / Bedok) vs. modern flat FABDEM</td>
+              </tr>
+              <tr>
+                <th class="px-3 py-2 font-semibold text-[var(--fg)] whitespace-nowrap">CORONA &amp; HEXAGON</th>
+                <td class="px-3 py-2 text-[var(--muted)]">USGS EROS (`corona2`, `declassiii`) + NASA ASP</td>
+                <td class="px-3 py-2 font-mono">1.8–9 m stereo · 1962–80</td>
+                <td class="px-3 py-2">Declassified KH-4A/B &amp; KH-9 stereo film → 10 m pre-1970 DEM (`ΔZ = Z_modern − Z_pre1970`)</td>
+                <td class="px-3 py-2">Pipeline ready (`11_corona_hexagon_stereo_dem_pipeline.py`); requires free USGS M2M token</td>
+              </tr>
             </tbody>
           </table>
         </div>
@@ -351,6 +387,10 @@
               </tr>
             </tbody>
           </table>
+        </div>
+        <div class="rounded-lg border border-amber-500/40 bg-amber-500/10 p-3 text-[10.5px] text-amber-100/90 leading-relaxed">
+          <b class="text-amber-300">Historical Verification Warning — East Singapore's Hidden Pre-1970 Cut-and-Fill:</b>
+          Modern 30 m FABDEM sees only today's graded surface. The <b>NUS 1953 &amp; 1966 1:25,000 maps</b> reveal dense contour rings across Bedok, Ulu Bedok, Chai Chee, Siglap, and Tampines (Old Alluvium hills) that were bulldozed into the East Coast / Marine Parade reclamation during 1966–1985. Use the <b>Pre-1970 Contours (NUS 1:25k)</b> overlay — or run <code>11_corona_hexagon_stereo_dem_pipeline.py</code> with CORONA (KH-4) / HEXAGON (KH-9) stereo imagery — to separate <i>naturally flat plains</i> from <i>historically hilly, engineered flats</i>.
         </div>
         <div class="rounded-lg border border-[var(--border)] bg-[var(--muted-bg)] p-3 text-[10.5px] font-mono">
           <b class="font-sans text-cyan-400">Topographic Artificiality Index (TAI, integer 0–100) = round(clamp(S_recl + S_flat + S_vert + S_grid, 0, 100)):</b><br/>

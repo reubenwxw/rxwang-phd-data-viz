@@ -63,6 +63,7 @@
   let map = null;
   let baseTile = null;
   let labelTile = null;
+  let histTile = null;
   let hexLayer = null;
 
   function applyBasemap(mode) {
@@ -111,6 +112,9 @@
     extrudeScale: 1.4,
     opacity: 0.82,
     basemap: "dark",
+    histYear: "off",
+    histOpacity: 0.75,
+    histAbove: false,
     regimeFilter: null, // Set<number> or null
     hover: null, // { tile, idx }
     selected: null
@@ -824,6 +828,14 @@
 
     const sel = document.getElementById("regionSelect");
     if (sel && sel.value !== reg.id) sel.value = reg.id;
+    const histBox = document.getElementById("histOverlayBox");
+    if (histBox) histBox.classList.toggle("hidden", reg.id !== "Singapore");
+    if (reg.id !== "Singapore") {
+      STATE.histYear = "off";
+      const hSel = document.getElementById("histMapSelect");
+      if (hSel) hSel.value = "off";
+      applyHistoricalOverlay("off");
+    }
     const cbTitle = document.getElementById("crossBorderTitle");
     if (cbTitle) cbTitle.textContent = ZONE_NAMES.slice(0, 3).join(" vs. ");
     const ttl = document.getElementById("labTitle");
@@ -847,8 +859,29 @@
     await setResolution(9);
   }
 
+  function applyHistoricalOverlay(year) {
+    if (!map) return;
+    if (histTile) { try { map.removeLayer(histTile); } catch (_) {} histTile = null; }
+    if (!year || year === "off" || (ACTIVE_REGION && ACTIVE_REGION.id !== "Singapore")) return;
+    histTile = L.tileLayer(`https://libmaps.nus.edu.sg/services/${year}/{z}/{y}/{x}`, {
+      minZoom: 9,
+      maxNativeZoom: 18,
+      maxZoom: 19,
+      bounds: [[1.1054, 103.6162], [1.4899, 104.1119]],
+      opacity: STATE.histOpacity,
+      pane: STATE.histAbove ? "histAbovePane" : "histBelowPane",
+      attribution: `Historical ${year} Map &copy; NUS Libraries (1:25,000)`
+    }).addTo(map);
+  }
+
   async function init() {
     map = L.map("sijoriMap", { zoomControl: true, preferCanvas: true }).setView([1.33, 103.82], 10);
+    const pBelow = map.createPane("histBelowPane");
+    pBelow.style.zIndex = "250";
+    pBelow.style.pointerEvents = "none";
+    const pAbove = map.createPane("histAbovePane");
+    pAbove.style.zIndex = "450";
+    pAbove.style.pointerEvents = "none";
     applyBasemap(STATE.basemap);
     hexLayer = new FineH3Layer().addTo(map);
 
@@ -927,6 +960,51 @@
       document.documentElement.classList.toggle("light", STATE.basemap === "light");
       applyBasemap(STATE.basemap);
     });
+    const histSel = document.getElementById("histMapSelect");
+    if (histSel) {
+      histSel.addEventListener("change", e => {
+        STATE.histYear = e.target.value;
+        applyHistoricalOverlay(STATE.histYear);
+      });
+    }
+    const rngHist = document.getElementById("rngHistOpacity");
+    if (rngHist) {
+      rngHist.addEventListener("input", e => {
+        STATE.histOpacity = parseFloat(e.target.value);
+        if (histTile) histTile.setOpacity(STATE.histOpacity);
+      });
+    }
+    const btnHistAbove = document.getElementById("btnHistAbove");
+    if (btnHistAbove) {
+      btnHistAbove.addEventListener("click", e => {
+        STATE.histAbove = !STATE.histAbove;
+        e.currentTarget.setAttribute("aria-pressed", String(STATE.histAbove));
+        e.currentTarget.textContent = `Above Hex: ${STATE.histAbove ? "ON" : "OFF"}`;
+        if (STATE.histYear !== "off") applyHistoricalOverlay(STATE.histYear);
+      });
+    }
+    const btnAuditEast = document.getElementById("btnAuditEastSg");
+    if (btnAuditEast) {
+      btnAuditEast.addEventListener("click", async () => {
+        if (ACTIVE_REGION && ACTIVE_REGION.id !== "Singapore") await switchRegion("Singapore");
+        STATE.histYear = "1953";
+        STATE.histAbove = true;
+        STATE.histOpacity = 0.72;
+        STATE.opacity = 0.42;
+        if (histSel) histSel.value = "1953";
+        if (rngHist) rngHist.value = "0.72";
+        const rngOp = document.getElementById("rngOpacity");
+        if (rngOp) rngOp.value = "0.42";
+        if (btnHistAbove) {
+          btnHistAbove.setAttribute("aria-pressed", "true");
+          btnHistAbove.textContent = "Above Hex: ON";
+        }
+        map.setView([1.326, 103.932], 14);
+        applyHistoricalOverlay("1953");
+        await setResolution(11, "res11_sg_north_east");
+        announce("Auditing East Singapore 1953 contours over Res-11 FABDEM pads");
+      });
+    }
     document.getElementById("btnResetFilter").addEventListener("click", () => {
       STATE.regimeFilter = null;
       renderLegend();
