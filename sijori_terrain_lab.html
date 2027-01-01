@@ -90,6 +90,14 @@
           <option value="gsw">Post-1984 Reclamation Proof (GSW %)</option>
           <option value="epoch_flat">Epoch (Pre/Post-1975) × Flatness</option>
           <option value="height">Building Height (m)</option>
+          <optgroup label="Urban Morphometrics">
+            <option value="bcr">Building Coverage (BCR / Sparseness %)</option>
+            <option value="orient">Grid Alignment (Orientation Rigidity %)</option>
+            <option value="area">Median Footprint Area (m²)</option>
+            <option value="ndist">Inter-Building Spacing (Neighbour Dist m)</option>
+            <option value="elong">Building Elongation (Linearity 0–1)</option>
+            <option value="morph_v45">Dissertation v4.5 Morphotype (12-Class URA)</option>
+          </optgroup>
         </select>
 
         <div class="grid grid-cols-2 gap-1.5 pt-1">
@@ -116,26 +124,21 @@
           </label>
         </div>
 
-        <!-- Pre-1970 Historical Contours (Live NUS Libraries 1:25,000 WMTS) -->
+        <!-- Historical Maps & Pre-Reclamation Shorelines (Keyless WMTS + Allmaps + Wayback + 30 m Vector) -->
         <div id="histOverlayBox" class="mt-2 p-2 rounded-lg bg-amber-500/10 border border-amber-500/35 space-y-1.5 text-[10px]">
           <div class="flex items-center justify-between gap-1">
-            <label for="histMapSelect" class="font-semibold uppercase tracking-wider text-amber-300">Pre-1970 Contours (NUS 1:25k)</label>
-            <button id="btnHistAbove" type="button" aria-pressed="false" class="px-1.5 py-0.5 rounded border border-amber-500/40 bg-[var(--card)] text-[9.5px] font-semibold text-amber-200 cursor-pointer" title="Draw historical contour lines above or below hexagons">Above Hex: OFF</button>
+            <label for="histMapSelect" class="font-semibold uppercase tracking-wider text-amber-300">Historical Maps &amp; Shorelines</label>
+            <button id="btnHistAbove" type="button" aria-pressed="false" class="px-1.5 py-0.5 rounded border border-amber-500/40 bg-[var(--card)] text-[9.5px] font-semibold text-amber-200 cursor-pointer" title="Draw historical map overlay above or below hexagons">Above Hex: OFF</button>
           </div>
-          <select id="histMapSelect" aria-label="Historical contour map year" class="w-full px-2 py-1 rounded bg-[var(--card)] border border-amber-500/35 text-[10.5px] font-semibold text-[var(--fg)]">
+          <button id="btnToggleShoreline" type="button" aria-pressed="false" class="w-full px-2 py-1 rounded border border-yellow-400/45 bg-[var(--card)] text-[10px] font-bold text-yellow-200 cursor-pointer" title="Toggle 30 m JRC GSW 1984 sea-connected pre-reclamation shoreline vector">1984 Shoreline (30 m): OFF</button>
+          <select id="histMapSelect" aria-label="Historical map overlay" class="w-full px-2 py-1 rounded bg-[var(--card)] border border-amber-500/35 text-[10.5px] font-semibold text-[var(--fg)]">
             <option value="off" selected>Off</option>
-            <option value="1953">NUS 1953 Topo (1:25k Contours)</option>
-            <option value="1958">NUS 1958 Topo (1:25k Contours)</option>
-            <option value="1966">NUS 1966 Topo (Series L802 1:25k)</option>
-            <option value="1969">NUS 1969 Topo (1:25k)</option>
-            <option value="1974">NUS 1974 Topo (1:25k)</option>
-            <option value="1983">NUS 1983 Topo (Post-Cut/Fill)</option>
           </select>
           <div class="flex items-center gap-1.5">
             <span class="text-amber-200/80 shrink-0">Map α</span>
             <input id="rngHistOpacity" type="range" min="0.15" max="1.0" step="0.05" value="0.75" class="w-full accent-amber-400" />
           </div>
-          <button id="btnAuditEastSg" type="button" class="w-full px-2 py-1 rounded border border-amber-400/50 bg-amber-500/20 hover:bg-amber-500/30 text-amber-100 text-[10px] font-bold cursor-pointer" title="Jump to Bedok / Ulu Bedok / Siglap with 1953 1:25k contours layered against Res-11 flat FABDEM pads">Audit East SG 1953 Hills (Bedok / Siglap) →</button>
+          <div id="histAuditBtns" class="space-y-1"></div>
         </div>
       </div>
 
@@ -198,6 +201,12 @@
       <details open class="rounded-lg bg-[var(--muted-bg)] border border-[var(--border)] p-2.5">
         <summary id="crossBorderTitle" class="text-[11px] font-semibold text-[var(--fg)] cursor-pointer select-none">Singapore vs. Johor vs. Batam</summary>
         <div id="crossBorderBox" class="mt-2 space-y-2"></div>
+      </details>
+
+      <!-- Shoreline × Urban Morphometrics -->
+      <details open class="rounded-lg bg-[var(--muted-bg)] border border-[var(--border)] p-2.5">
+        <summary class="text-[11px] font-semibold text-[var(--fg)] cursor-pointer select-none">Shoreline × Urban Morphometrics</summary>
+        <div id="morphAnalysisBox" class="mt-2 space-y-2 text-[10px] text-[var(--muted)]"></div>
       </details>
 
       <!-- Slope -> Urban Form Response Chart -->
@@ -288,6 +297,27 @@
                 <td class="px-3 py-2 font-mono">1:25,000 · z9–z18</td>
                 <td class="px-3 py-2">1953, 1958, 1966 (Series L802), 1969, 1974 &amp; 1983 contour sheets (WebP)</td>
                 <td class="px-3 py-2">Live visual verification of pre-1970 hills (e.g., East SG / Bedok) vs. modern flat FABDEM</td>
+              </tr>
+              <tr>
+                <th class="px-3 py-2 font-semibold text-[var(--fg)] whitespace-nowrap">Malaysia &amp; Indonesia Historical Maps</th>
+                <td class="px-3 py-2 text-[var(--muted)]">NUS Libraries · Bodleian Oxford &amp; Leiden KITLV (via Allmaps WebGL) · Dutch 1880 Tanjung Pinang · Esri Wayback 2014</td>
+                <td class="px-3 py-2 font-mono">1842–2014 · Keyless</td>
+                <td class="px-3 py-2">Johor 1893 (1:190k), SIJORI 1896 (I.D.W.O. 1140), Batam–Bintan 1842, Dutch 1880 Tanjung Pinang, Straits of Malacca chart, Selangor 1889, 2014 pre-Forest City / Port Klang satellite</td>
+                <td class="px-3 py-2">Visual pre-reclamation shoreline &amp; archival baseline across SG, Johor (MY), Batam/Bintan (ID) &amp; Port Klang (MY)</td>
+              </tr>
+              <tr>
+                <th class="px-3 py-2 font-semibold text-[var(--fg)] whitespace-nowrap">1984 Shoreline Vector</th>
+                <td class="px-3 py-2 text-[var(--muted)]">Derived from JRC GSW v1.4 (30 m, 1984–2021)</td>
+                <td class="px-3 py-2 font-mono">30 m → GeoJSON</td>
+                <td class="px-3 py-2">Sea-connected <code>wtr ≥ 5%</code> contour (<code>contourpy</code> + <code>shapely</code>)</td>
+                <td class="px-3 py-2">Crisp dashed yellow shoreline delineating post-1984 reclamation seaward</td>
+              </tr>
+              <tr>
+                <th class="px-3 py-2 font-semibold text-[var(--fg)] whitespace-nowrap">FHM1 Morphometrics</th>
+                <td class="px-3 py-2 text-[var(--muted)]"><code>momepy_building_local.pq</code> + read-only v4.5 <code>GUA4</code></td>
+                <td class="px-3 py-2 font-mono">LoD1 → Res 9/10/11</td>
+                <td class="px-3 py-2">Median footprint area, neighbour distance, elongation, circular compactness, mean shared-wall ratio, parent Res-8 v4.5 morphotype (M0–M11)</td>
+                <td class="px-3 py-2">Quantifies built-environment contrast on reclaimed vs. coastal flat vs. inland land (SIJORI &amp; KL/Port Klang)</td>
               </tr>
               <tr>
                 <th class="px-3 py-2 font-semibold text-[var(--fg)] whitespace-nowrap">CORONA &amp; HEXAGON</th>
@@ -455,6 +485,42 @@
                 <td class="px-3 py-1.5"><div class="h-3 w-36 rounded" style="background:linear-gradient(90deg,#334155,#0ea5e9,#facc15,#f97316,#fff7ed)"></div></td>
                 <td class="px-3 py-1.5 font-mono text-[10px]">0 m → 35 m (clamped)</td>
                 <td class="px-3 py-1.5 font-mono text-[10px]">0:#334155 · 5.3:#0ea5e9 · 12.3:#facc15 · 22.8:#f97316 · 35:#fff7ed</td>
+              </tr>
+              <tr>
+                <th class="px-3 py-1.5 whitespace-nowrap">BCR / Sparseness %</th>
+                <td class="px-3 py-1.5"><div class="h-3 w-36 rounded" style="background:linear-gradient(90deg,#1e293b,#0ea5e9,#10b981,#facc15,#dc2626)"></div></td>
+                <td class="px-3 py-1.5 font-mono text-[10px]">0% → 45% (clamped)</td>
+                <td class="px-3 py-1.5 font-mono text-[10px]">0:#1e293b · 11:#0ea5e9 · 22:#10b981 · 34:#facc15 · 45:#dc2626</td>
+              </tr>
+              <tr>
+                <th class="px-3 py-1.5 whitespace-nowrap">Grid Alignment (Rigidity)</th>
+                <td class="px-3 py-1.5"><div class="h-3 w-36 rounded" style="background:linear-gradient(90deg,#1e293b,#6366f1,#06b6d4,#a3e635,#facc15)"></div></td>
+                <td class="px-3 py-1.5 font-mono text-[10px]">0% → 100% (1 − ent)</td>
+                <td class="px-3 py-1.5 font-mono text-[10px]">0:#1e293b · 25:#6366f1 · 50:#06b6d4 · 75:#a3e635 · 100:#facc15</td>
+              </tr>
+              <tr>
+                <th class="px-3 py-1.5 whitespace-nowrap">Median Footprint Area</th>
+                <td class="px-3 py-1.5"><div class="h-3 w-36 rounded" style="background:linear-gradient(90deg,#1e293b,#3b82f6,#14b8a6,#facc15,#ef4444)"></div></td>
+                <td class="px-3 py-1.5 font-mono text-[10px]">20 → 2,500 m² (log)</td>
+                <td class="px-3 py-1.5 font-mono text-[10px]">FHM1 sidecar · log-normalized between 20 and 2,500 m²</td>
+              </tr>
+              <tr>
+                <th class="px-3 py-1.5 whitespace-nowrap">Inter-Building Spacing</th>
+                <td class="px-3 py-1.5"><div class="h-3 w-36 rounded" style="background:linear-gradient(90deg,#7c2d12,#f97316,#facc15,#38bdf8,#1e3a8a)"></div></td>
+                <td class="px-3 py-1.5 font-mono text-[10px]">0 → 45 m (clamped)</td>
+                <td class="px-3 py-1.5 font-mono text-[10px]">FHM1 sidecar · tight orange → open tower-in-park blue</td>
+              </tr>
+              <tr>
+                <th class="px-3 py-1.5 whitespace-nowrap">Building Elongation</th>
+                <td class="px-3 py-1.5"><div class="h-3 w-36 rounded" style="background:linear-gradient(90deg,#1e3a8a,#06b6d4,#a3e635,#f59e0b,#dc2626)"></div></td>
+                <td class="px-3 py-1.5 font-mono text-[10px]">0.20 → 0.90 (linear)</td>
+                <td class="px-3 py-1.5 font-mono text-[10px]">FHM1 sidecar · compact blue → elongated slab red</td>
+              </tr>
+              <tr>
+                <th class="px-3 py-1.5 whitespace-nowrap">v4.5 Morphotype (M0–M11)</th>
+                <td class="px-3 py-1.5"><span class="inline-flex gap-0.5"><span class="w-2.5 h-3 rounded-xs" style="background:#38bdf8"></span><span class="w-2.5 h-3 rounded-xs" style="background:#0284c7"></span><span class="w-2.5 h-3 rounded-xs" style="background:#1e3a8a"></span><span class="w-2.5 h-3 rounded-xs" style="background:#d9480f"></span><span class="w-2.5 h-3 rounded-xs" style="background:#f97316"></span><span class="w-2.5 h-3 rounded-xs" style="background:#fdba74"></span><span class="w-2.5 h-3 rounded-xs" style="background:#d6b98c"></span><span class="w-2.5 h-3 rounded-xs" style="background:#a78bfa"></span><span class="w-2.5 h-3 rounded-xs" style="background:#94a3b8"></span><span class="w-2.5 h-3 rounded-xs" style="background:#facc15"></span><span class="w-2.5 h-3 rounded-xs" style="background:#65a30d"></span><span class="w-2.5 h-3 rounded-xs" style="background:#22c55e"></span></span></td>
+                <td class="px-3 py-1.5 font-mono text-[10px]">Categorical 0..11</td>
+                <td class="px-3 py-1.5 font-mono text-[10px]">Exact Singapore URA-inspired palette from <code>global_atlas_index.json</code></td>
               </tr>
             </tbody>
           </table>

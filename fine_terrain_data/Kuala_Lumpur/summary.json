@@ -71,7 +71,9 @@
         4.4990554046630855,
         103.05902435302734
       ],
-      "label": "Full Kuala Lumpur \u2013 Klang Valley Res-9"
+      "label": "Full Kuala Lumpur \u2013 Klang Valley Res-9",
+      "morph_file": "morph_res9.bin.gz",
+      "morph_mb": 0.49
     },
     "res10": {
       "file": "res10.bin.gz",
@@ -84,7 +86,9 @@
         4.4990554046630855,
         103.05902435302734
       ],
-      "label": "Full Kuala Lumpur \u2013 Klang Valley Res-10"
+      "label": "Full Kuala Lumpur \u2013 Klang Valley Res-10",
+      "morph_file": "morph_res10.bin.gz",
+      "morph_mb": 1.71
     },
     "res11_kl_core_ampang": {
       "file": "res11_kl_core_ampang.bin.gz",
@@ -97,7 +101,9 @@
         3.25,
         101.82
       ],
-      "label": "KL Core, KLCC & Ampang Hills"
+      "label": "KL Core, KLCC & Ampang Hills",
+      "morph_file": "morph_res11_kl_core_ampang.bin.gz",
+      "morph_mb": 0.41
     },
     "res11_pj_subang_shahalam": {
       "file": "res11_pj_subang_shahalam.bin.gz",
@@ -110,7 +116,9 @@
         3.18,
         101.65
       ],
-      "label": "PJ, Subang & Shah Alam"
+      "label": "PJ, Subang & Shah Alam",
+      "morph_file": "morph_res11_pj_subang_shahalam.bin.gz",
+      "morph_mb": 0.41
     },
     "res11_port_klang_coast": {
       "file": "res11_port_klang_coast.bin.gz",
@@ -123,7 +131,9 @@
         3.12,
         101.48
       ],
-      "label": "Port Klang & Pulau Indah Coast"
+      "label": "Port Klang & Pulau Indah Coast",
+      "morph_file": "morph_res11_port_klang_coast.bin.gz",
+      "morph_mb": 0.27
     },
     "res11_putrajaya_cyberjaya": {
       "file": "res11_putrajaya_cyberjaya.bin.gz",
@@ -136,7 +146,9 @@
         3.04,
         101.78
       ],
-      "label": "Putrajaya & Cyberjaya"
+      "label": "Putrajaya & Cyberjaya",
+      "morph_file": "morph_res11_putrajaya_cyberjaya.bin.gz",
+      "morph_mb": 0.29
     }
   },
   "stats": {
@@ -774,6 +786,491 @@
         ],
         "pct_eng_0_1": 70.3,
         "pct_natural_3": 11.4
+      }
+    }
+  },
+  "shoreline_1984": "shoreline_1984.geojson",
+  "morph_analysis": {
+    "res9": {
+      "KL Core & Ampang Hills": {
+        "recl_post84": {
+          "n_cells": 37,
+          "n_bldgs": 1179,
+          "mean_h_m": 8.15,
+          "mean_bcr_pct": 8.17,
+          "med_area_m2": 100.0,
+          "med_ndist_m": 44.2,
+          "mean_rigidity_pct": 81.1,
+          "med_elong": 0.6,
+          "med_comp": 0.54,
+          "mean_swr_pct": 11.2,
+          "top_morphotypes": [
+            {
+              "id": 4,
+              "code": "M4",
+              "pct": 47.2
+            },
+            {
+              "id": 2,
+              "code": "M2",
+              "pct": 19.4
+            },
+            {
+              "id": 5,
+              "code": "M5",
+              "pct": 16.7
+            }
+          ]
+        },
+        "coastal_flat": null,
+        "inland": {
+          "n_cells": 3624,
+          "n_bldgs": 398015,
+          "mean_h_m": 8.48,
+          "mean_bcr_pct": 25.24,
+          "med_area_m2": 143.0,
+          "med_ndist_m": 15.7,
+          "mean_rigidity_pct": 79.6,
+          "med_elong": 0.58,
+          "med_comp": 0.52,
+          "mean_swr_pct": 14.9,
+          "top_morphotypes": [
+            {
+              "id": 4,
+              "code": "M4",
+              "pct": 55.7
+            },
+            {
+              "id": 2,
+              "code": "M2",
+              "pct": 17.6
+            },
+            {
+              "id": 1,
+              "code": "M1",
+              "pct": 9.5
+            }
+          ]
+        }
+      },
+      "Petaling / Shah Alam / Putrajaya": {
+        "recl_post84": {
+          "n_cells": 211,
+          "n_bldgs": 6247,
+          "mean_h_m": 4.14,
+          "mean_bcr_pct": 6.97,
+          "med_area_m2": 66.0,
+          "med_ndist_m": 36.6,
+          "mean_rigidity_pct": 79.5,
+          "med_elong": 0.62,
+          "med_comp": 0.55,
+          "mean_swr_pct": 5.1,
+          "top_morphotypes": [
+            {
+              "id": 4,
+              "code": "M4",
+              "pct": 38.7
+            },
+            {
+              "id": 2,
+              "code": "M2",
+              "pct": 14.2
+            },
+            {
+              "id": 1,
+              "code": "M1",
+              "pct": 11.3
+            }
+          ]
+        },
+        "coastal_flat": {
+          "n_cells": 728,
+          "n_bldgs": 77284,
+          "mean_h_m": 5.1,
+          "mean_bcr_pct": 19.61,
+          "med_area_m2": 95.0,
+          "med_ndist_m": 15.9,
+          "mean_rigidity_pct": 86.0,
+          "med_elong": 0.58,
+          "med_comp": 0.54,
+          "mean_swr_pct": 17.3,
+          "top_morphotypes": [
+            {
+              "id": 4,
+              "code": "M4",
+              "pct": 75.0
+            },
+            {
+              "id": 1,
+              "code": "M1",
+              "pct": 8.4
+            },
+            {
+              "id": 10,
+              "code": "M10",
+              "pct": 3.5
+            }
+          ]
+        },
+        "inland": {
+          "n_cells": 5697,
+          "n_bldgs": 438771,
+          "mean_h_m": 5.45,
+          "mean_bcr_pct": 18.08,
+          "med_area_m2": 100.0,
+          "med_ndist_m": 18.9,
+          "mean_rigidity_pct": 83.6,
+          "med_elong": 0.6,
+          "med_comp": 0.54,
+          "mean_swr_pct": 10.9,
+          "top_morphotypes": [
+            {
+              "id": 4,
+              "code": "M4",
+              "pct": 47.9
+            },
+            {
+              "id": 1,
+              "code": "M1",
+              "pct": 14.4
+            },
+            {
+              "id": 2,
+              "code": "M2",
+              "pct": 11.7
+            }
+          ]
+        }
+      },
+      "Port Klang & Outer Selangor": {
+        "recl_post84": {
+          "n_cells": 1674,
+          "n_bldgs": 23042,
+          "mean_h_m": 3.51,
+          "mean_bcr_pct": 2.41,
+          "med_area_m2": 67.0,
+          "med_ndist_m": 105.1,
+          "mean_rigidity_pct": 78.0,
+          "med_elong": 0.7,
+          "med_comp": 0.58,
+          "mean_swr_pct": 1.8,
+          "top_morphotypes": [
+            {
+              "id": 10,
+              "code": "M10",
+              "pct": 23.3
+            },
+            {
+              "id": 4,
+              "code": "M4",
+              "pct": 19.5
+            },
+            {
+              "id": 2,
+              "code": "M2",
+              "pct": 8.5
+            }
+          ]
+        },
+        "coastal_flat": {
+          "n_cells": 7650,
+          "n_bldgs": 369861,
+          "mean_h_m": 3.77,
+          "mean_bcr_pct": 8.61,
+          "med_area_m2": 81.0,
+          "med_ndist_m": 38.3,
+          "mean_rigidity_pct": 84.8,
+          "med_elong": 0.67,
+          "med_comp": 0.57,
+          "mean_swr_pct": 4.2,
+          "top_morphotypes": [
+            {
+              "id": 4,
+              "code": "M4",
+              "pct": 29.5
+            },
+            {
+              "id": 7,
+              "code": "M7",
+              "pct": 16.7
+            },
+            {
+              "id": 10,
+              "code": "M10",
+              "pct": 14.5
+            }
+          ]
+        },
+        "inland": {
+          "n_cells": 78446,
+          "n_bldgs": 2241679,
+          "mean_h_m": 3.46,
+          "mean_bcr_pct": 5.04,
+          "med_area_m2": 79.0,
+          "med_ndist_m": 84.9,
+          "mean_rigidity_pct": 78.3,
+          "med_elong": 0.69,
+          "med_comp": 0.57,
+          "mean_swr_pct": 2.3,
+          "top_morphotypes": [
+            {
+              "id": 4,
+              "code": "M4",
+              "pct": 22.1
+            },
+            {
+              "id": 10,
+              "code": "M10",
+              "pct": 16.1
+            },
+            {
+              "id": 5,
+              "code": "M5",
+              "pct": 12.6
+            }
+          ]
+        }
+      }
+    },
+    "res10": {
+      "KL Core & Ampang Hills": {
+        "recl_post84": {
+          "n_cells": 91,
+          "n_bldgs": 627,
+          "mean_h_m": 9.83,
+          "mean_bcr_pct": 14.34,
+          "med_area_m2": 121.0,
+          "med_ndist_m": 43.1,
+          "mean_rigidity_pct": 82.9,
+          "med_elong": 0.65,
+          "med_comp": 0.54,
+          "mean_swr_pct": 7.9,
+          "top_morphotypes": [
+            {
+              "id": 4,
+              "code": "M4",
+              "pct": 47.3
+            },
+            {
+              "id": 2,
+              "code": "M2",
+              "pct": 27.5
+            },
+            {
+              "id": 5,
+              "code": "M5",
+              "pct": 9.9
+            }
+          ]
+        },
+        "coastal_flat": null,
+        "inland": {
+          "n_cells": 21774,
+          "n_bldgs": 398415,
+          "mean_h_m": 9.18,
+          "mean_bcr_pct": 29.11,
+          "med_area_m2": 164.0,
+          "med_ndist_m": 18.2,
+          "mean_rigidity_pct": 85.9,
+          "med_elong": 0.58,
+          "med_comp": 0.51,
+          "mean_swr_pct": 12.4,
+          "top_morphotypes": [
+            {
+              "id": 4,
+              "code": "M4",
+              "pct": 57.4
+            },
+            {
+              "id": 2,
+              "code": "M2",
+              "pct": 16.9
+            },
+            {
+              "id": 1,
+              "code": "M1",
+              "pct": 9.6
+            }
+          ]
+        }
+      },
+      "Petaling / Shah Alam / Putrajaya": {
+        "recl_post84": {
+          "n_cells": 548,
+          "n_bldgs": 3994,
+          "mean_h_m": 4.2,
+          "mean_bcr_pct": 11.37,
+          "med_area_m2": 70.0,
+          "med_ndist_m": 51.9,
+          "mean_rigidity_pct": 79.1,
+          "med_elong": 0.63,
+          "med_comp": 0.56,
+          "mean_swr_pct": 4.1,
+          "top_morphotypes": [
+            {
+              "id": 4,
+              "code": "M4",
+              "pct": 44.1
+            },
+            {
+              "id": 2,
+              "code": "M2",
+              "pct": 14.0
+            },
+            {
+              "id": 1,
+              "code": "M1",
+              "pct": 11.8
+            }
+          ]
+        },
+        "coastal_flat": {
+          "n_cells": 3942,
+          "n_bldgs": 77392,
+          "mean_h_m": 5.44,
+          "mean_bcr_pct": 24.68,
+          "med_area_m2": 108.0,
+          "med_ndist_m": 17.5,
+          "mean_rigidity_pct": 90.3,
+          "med_elong": 0.59,
+          "med_comp": 0.53,
+          "mean_swr_pct": 14.9,
+          "top_morphotypes": [
+            {
+              "id": 4,
+              "code": "M4",
+              "pct": 80.1
+            },
+            {
+              "id": 1,
+              "code": "M1",
+              "pct": 8.2
+            },
+            {
+              "id": 3,
+              "code": "M3",
+              "pct": 3.1
+            }
+          ]
+        },
+        "inland": {
+          "n_cells": 29773,
+          "n_bldgs": 440166,
+          "mean_h_m": 5.9,
+          "mean_bcr_pct": 23.79,
+          "med_area_m2": 115.0,
+          "med_ndist_m": 21.4,
+          "mean_rigidity_pct": 87.3,
+          "med_elong": 0.6,
+          "med_comp": 0.54,
+          "mean_swr_pct": 10.1,
+          "top_morphotypes": [
+            {
+              "id": 4,
+              "code": "M4",
+              "pct": 51.8
+            },
+            {
+              "id": 1,
+              "code": "M1",
+              "pct": 14.6
+            },
+            {
+              "id": 2,
+              "code": "M2",
+              "pct": 11.0
+            }
+          ]
+        }
+      },
+      "Port Klang & Outer Selangor": {
+        "recl_post84": {
+          "n_cells": 2710,
+          "n_bldgs": 12422,
+          "mean_h_m": 3.37,
+          "mean_bcr_pct": 5.52,
+          "med_area_m2": 60.5,
+          "med_ndist_m": 93.6,
+          "mean_rigidity_pct": 74.9,
+          "med_elong": 0.7,
+          "med_comp": 0.58,
+          "mean_swr_pct": 1.8,
+          "top_morphotypes": [
+            {
+              "id": 4,
+              "code": "M4",
+              "pct": 24.8
+            },
+            {
+              "id": 10,
+              "code": "M10",
+              "pct": 18.0
+            },
+            {
+              "id": 3,
+              "code": "M3",
+              "pct": 9.6
+            }
+          ]
+        },
+        "coastal_flat": {
+          "n_cells": 30770,
+          "n_bldgs": 378215,
+          "mean_h_m": 4.16,
+          "mean_bcr_pct": 15.03,
+          "med_area_m2": 91.0,
+          "med_ndist_m": 30.4,
+          "mean_rigidity_pct": 86.3,
+          "med_elong": 0.67,
+          "med_comp": 0.56,
+          "mean_swr_pct": 4.6,
+          "top_morphotypes": [
+            {
+              "id": 4,
+              "code": "M4",
+              "pct": 33.4
+            },
+            {
+              "id": 5,
+              "code": "M5",
+              "pct": 15.5
+            },
+            {
+              "id": 7,
+              "code": "M7",
+              "pct": 13.0
+            }
+          ]
+        },
+        "inland": {
+          "n_cells": 249200,
+          "n_bldgs": 2244847,
+          "mean_h_m": 3.78,
+          "mean_bcr_pct": 10.95,
+          "med_area_m2": 89.0,
+          "med_ndist_m": 50.3,
+          "mean_rigidity_pct": 81.2,
+          "med_elong": 0.68,
+          "med_comp": 0.57,
+          "mean_swr_pct": 2.7,
+          "top_morphotypes": [
+            {
+              "id": 4,
+              "code": "M4",
+              "pct": 26.2
+            },
+            {
+              "id": 5,
+              "code": "M5",
+              "pct": 15.4
+            },
+            {
+              "id": 10,
+              "code": "M10",
+              "pct": 13.1
+            }
+          ]
+        }
       }
     }
   }

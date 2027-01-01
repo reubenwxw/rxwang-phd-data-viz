@@ -65,7 +65,9 @@
         2.64,
         104.94
       ],
-      "label": "Full Region Res-9"
+      "label": "Full Region Res-9",
+      "morph_file": "morph_sijori_res9.bin.gz",
+      "morph_mb": 0.33
     },
     "res10": {
       "file": "sijori_res10.bin.gz",
@@ -78,7 +80,9 @@
         2.64,
         104.94
       ],
-      "label": "Full Region Res-10"
+      "label": "Full Region Res-10",
+      "morph_file": "morph_sijori_res10.bin.gz",
+      "morph_mb": 1.07
     },
     "res11_sg_central_south": {
       "file": "res11_sg_central_south.bin.gz",
@@ -91,7 +95,9 @@
         1.365,
         103.94
       ],
-      "label": "SG Central & South (Marina Bay / East Coast / Mt Faber)"
+      "label": "SG Central & South (Marina Bay / East Coast / Mt Faber)",
+      "morph_file": "morph_res11_sg_central_south.bin.gz",
+      "morph_mb": 0.15
     },
     "res11_sg_west_bukit_tuas": {
       "file": "res11_sg_west_bukit_tuas.bin.gz",
@@ -104,7 +110,9 @@
         1.46,
         103.79
       ],
-      "label": "SG West (Bukit Timah / Kent Ridge / Jurong / Tuas)"
+      "label": "SG West (Bukit Timah / Kent Ridge / Jurong / Tuas)",
+      "morph_file": "morph_res11_sg_west_bukit_tuas.bin.gz",
+      "morph_mb": 0.2
     },
     "res11_sg_north_east": {
       "file": "res11_sg_north_east.bin.gz",
@@ -117,7 +125,9 @@
         1.475,
         104.09
       ],
-      "label": "SG North & East (Tampines / Changi / Punggol / Woodlands)"
+      "label": "SG North & East (Tampines / Changi / Punggol / Woodlands)",
+      "morph_file": "morph_res11_sg_north_east.bin.gz",
+      "morph_mb": 0.28
     },
     "res11_johor_jb_iskandar": {
       "file": "res11_johor_jb_iskandar.bin.gz",
@@ -130,7 +140,9 @@
         1.72,
         104.06
       ],
-      "label": "Johor Bahru, Iskandar & Pasir Gudang (MY)"
+      "label": "Johor Bahru, Iskandar & Pasir Gudang (MY)",
+      "morph_file": "morph_res11_johor_jb_iskandar.bin.gz",
+      "morph_mb": 0.73
     },
     "res11_johor_sw_pontian": {
       "file": "res11_johor_sw_pontian.bin.gz",
@@ -143,7 +155,9 @@
         1.72,
         103.52
       ],
-      "label": "Pontian, Kukup & SW Johor (MY)"
+      "label": "Pontian, Kukup & SW Johor (MY)",
+      "morph_file": "morph_res11_johor_sw_pontian.bin.gz",
+      "morph_mb": 0.17
     },
     "res11_johor_west_bp_muar": {
       "file": "res11_johor_west_bp_muar.bin.gz",
@@ -156,7 +170,9 @@
         2.64,
         103.15
       ],
-      "label": "Batu Pahat, Muar & NW Johor (MY)"
+      "label": "Batu Pahat, Muar & NW Johor (MY)",
+      "morph_file": "morph_res11_johor_west_bp_muar.bin.gz",
+      "morph_mb": 0.4
     },
     "res11_johor_north_kluang": {
       "file": "res11_johor_north_kluang.bin.gz",
@@ -169,7 +185,9 @@
         2.64,
         104.06
       ],
-      "label": "Kluang, Yong Peng & Central-N Johor (MY)"
+      "label": "Kluang, Yong Peng & Central-N Johor (MY)",
+      "morph_file": "morph_res11_johor_north_kluang.bin.gz",
+      "morph_mb": 0.4
     },
     "res11_johor_east_pengerang": {
       "file": "res11_johor_east_pengerang.bin.gz",
@@ -182,7 +200,9 @@
         2.64,
         104.94
       ],
-      "label": "Kota Tinggi, Desaru, Pengerang & Mersing (MY)"
+      "label": "Kota Tinggi, Desaru, Pengerang & Mersing (MY)",
+      "morph_file": "morph_res11_johor_east_pengerang.bin.gz",
+      "morph_mb": 0.12
     },
     "res11_batam_core": {
       "file": "res11_batam_core.bin.gz",
@@ -195,7 +215,9 @@
         1.265,
         104.25
       ],
-      "label": "Batam, Rempang & Galang (ID)"
+      "label": "Batam, Rempang & Galang (ID)",
+      "morph_file": "morph_res11_batam_core.bin.gz",
+      "morph_mb": 0.35
     },
     "res11_bintan_tanjungpinang": {
       "file": "res11_bintan_tanjungpinang.bin.gz",
@@ -208,7 +230,9 @@
         1.35,
         104.94
       ],
-      "label": "Bintan, Tanjung Pinang & Lagoi (ID)"
+      "label": "Bintan, Tanjung Pinang & Lagoi (ID)",
+      "morph_file": "morph_res11_bintan_tanjungpinang.bin.gz",
+      "morph_mb": 0.25
     },
     "res11_karimun_riau_west": {
       "file": "res11_karimun_riau_west.bin.gz",
@@ -221,7 +245,9 @@
         1.85,
         103.85
       ],
-      "label": "Karimun, Kundur, Lingga & Riau Coast (ID)"
+      "label": "Karimun, Kundur, Lingga & Riau Coast (ID)",
+      "morph_file": "morph_res11_karimun_riau_west.bin.gz",
+      "morph_mb": 0.39
     }
   },
   "stats": {
@@ -862,5 +888,546 @@
       }
     }
   },
-  "res11_built_coverage_pct": 99.9983
+  "res11_built_coverage_pct": 99.9983,
+  "shoreline_1984": "shoreline_1984.geojson",
+  "morph_analysis": {
+    "res9": {
+      "Singapore": {
+        "recl_post84": {
+          "n_cells": 915,
+          "n_bldgs": 22233,
+          "mean_h_m": 4.57,
+          "mean_bcr_pct": 10.18,
+          "med_area_m2": 79.0,
+          "med_ndist_m": 33.5,
+          "mean_rigidity_pct": 79.8,
+          "med_elong": 0.63,
+          "med_comp": 0.55,
+          "mean_swr_pct": 2.4,
+          "top_morphotypes": [
+            {
+              "id": 2,
+              "code": "M2",
+              "pct": 27.4
+            },
+            {
+              "id": 1,
+              "code": "M1",
+              "pct": 26.8
+            },
+            {
+              "id": 4,
+              "code": "M4",
+              "pct": 13.2
+            }
+          ]
+        },
+        "coastal_flat": {
+          "n_cells": 1015,
+          "n_bldgs": 57633,
+          "mean_h_m": 6.72,
+          "mean_bcr_pct": 24.65,
+          "med_area_m2": 103.0,
+          "med_ndist_m": 20.3,
+          "mean_rigidity_pct": 82.6,
+          "med_elong": 0.57,
+          "med_comp": 0.52,
+          "mean_swr_pct": 7.0,
+          "top_morphotypes": [
+            {
+              "id": 4,
+              "code": "M4",
+              "pct": 30.8
+            },
+            {
+              "id": 1,
+              "code": "M1",
+              "pct": 29.7
+            },
+            {
+              "id": 2,
+              "code": "M2",
+              "pct": 16.3
+            }
+          ]
+        },
+        "inland": {
+          "n_cells": 3142,
+          "n_bldgs": 138648,
+          "mean_h_m": 7.77,
+          "mean_bcr_pct": 19.54,
+          "med_area_m2": 138.0,
+          "med_ndist_m": 24.6,
+          "mean_rigidity_pct": 77.3,
+          "med_elong": 0.58,
+          "med_comp": 0.5,
+          "mean_swr_pct": 6.1,
+          "top_morphotypes": [
+            {
+              "id": 4,
+              "code": "M4",
+              "pct": 30.5
+            },
+            {
+              "id": 2,
+              "code": "M2",
+              "pct": 26.2
+            },
+            {
+              "id": 1,
+              "code": "M1",
+              "pct": 17.5
+            }
+          ]
+        }
+      },
+      "Johor / Malaysia": {
+        "recl_post84": {
+          "n_cells": 779,
+          "n_bldgs": 14224,
+          "mean_h_m": 2.54,
+          "mean_bcr_pct": 4.26,
+          "med_area_m2": 59.0,
+          "med_ndist_m": 57.7,
+          "mean_rigidity_pct": 80.4,
+          "med_elong": 0.67,
+          "med_comp": 0.57,
+          "mean_swr_pct": 2.9,
+          "top_morphotypes": [
+            {
+              "id": 4,
+              "code": "M4",
+              "pct": 30.0
+            },
+            {
+              "id": 10,
+              "code": "M10",
+              "pct": 23.1
+            },
+            {
+              "id": 1,
+              "code": "M1",
+              "pct": 10.9
+            }
+          ]
+        },
+        "coastal_flat": {
+          "n_cells": 3661,
+          "n_bldgs": 152195,
+          "mean_h_m": 3.31,
+          "mean_bcr_pct": 6.76,
+          "med_area_m2": 74.0,
+          "med_ndist_m": 47.3,
+          "mean_rigidity_pct": 83.6,
+          "med_elong": 0.69,
+          "med_comp": 0.57,
+          "mean_swr_pct": 3.8,
+          "top_morphotypes": [
+            {
+              "id": 4,
+              "code": "M4",
+              "pct": 36.9
+            },
+            {
+              "id": 10,
+              "code": "M10",
+              "pct": 28.3
+            },
+            {
+              "id": 7,
+              "code": "M7",
+              "pct": 7.7
+            }
+          ]
+        },
+        "inland": {
+          "n_cells": 32378,
+          "n_bldgs": 1142409,
+          "mean_h_m": 3.0,
+          "mean_bcr_pct": 5.94,
+          "med_area_m2": 72.0,
+          "med_ndist_m": 69.6,
+          "mean_rigidity_pct": 81.1,
+          "med_elong": 0.68,
+          "med_comp": 0.57,
+          "mean_swr_pct": 3.9,
+          "top_morphotypes": [
+            {
+              "id": 4,
+              "code": "M4",
+              "pct": 39.4
+            },
+            {
+              "id": 10,
+              "code": "M10",
+              "pct": 20.5
+            },
+            {
+              "id": 7,
+              "code": "M7",
+              "pct": 7.9
+            }
+          ]
+        }
+      },
+      "Riau / Indonesia": {
+        "recl_post84": {
+          "n_cells": 1695,
+          "n_bldgs": 38621,
+          "mean_h_m": 2.64,
+          "mean_bcr_pct": 3.01,
+          "med_area_m2": 65.0,
+          "med_ndist_m": 36.1,
+          "mean_rigidity_pct": 78.3,
+          "med_elong": 0.7,
+          "med_comp": 0.58,
+          "mean_swr_pct": 2.0,
+          "top_morphotypes": [
+            {
+              "id": 4,
+              "code": "M4",
+              "pct": 20.1
+            },
+            {
+              "id": 10,
+              "code": "M10",
+              "pct": 18.6
+            },
+            {
+              "id": 3,
+              "code": "M3",
+              "pct": 16.2
+            }
+          ]
+        },
+        "coastal_flat": {
+          "n_cells": 6113,
+          "n_bldgs": 227388,
+          "mean_h_m": 1.96,
+          "mean_bcr_pct": 4.22,
+          "med_area_m2": 68.0,
+          "med_ndist_m": 96.7,
+          "mean_rigidity_pct": 80.4,
+          "med_elong": 0.7,
+          "med_comp": 0.58,
+          "mean_swr_pct": 2.0,
+          "top_morphotypes": [
+            {
+              "id": 10,
+              "code": "M10",
+              "pct": 21.3
+            },
+            {
+              "id": 11,
+              "code": "M11",
+              "pct": 12.3
+            },
+            {
+              "id": 5,
+              "code": "M5",
+              "pct": 11.7
+            }
+          ]
+        },
+        "inland": {
+          "n_cells": 16760,
+          "n_bldgs": 502276,
+          "mean_h_m": 2.03,
+          "mean_bcr_pct": 3.44,
+          "med_area_m2": 65.0,
+          "med_ndist_m": 156.8,
+          "mean_rigidity_pct": 77.4,
+          "med_elong": 0.7,
+          "med_comp": 0.58,
+          "mean_swr_pct": 1.7,
+          "top_morphotypes": [
+            {
+              "id": 10,
+              "code": "M10",
+              "pct": 24.8
+            },
+            {
+              "id": 8,
+              "code": "M8",
+              "pct": 15.9
+            },
+            {
+              "id": 11,
+              "code": "M11",
+              "pct": 13.3
+            }
+          ]
+        }
+      }
+    },
+    "res10": {
+      "Singapore": {
+        "recl_post84": {
+          "n_cells": 3314,
+          "n_bldgs": 20898,
+          "mean_h_m": 5.48,
+          "mean_bcr_pct": 17.41,
+          "med_area_m2": 90.0,
+          "med_ndist_m": 34.4,
+          "mean_rigidity_pct": 79.8,
+          "med_elong": 0.63,
+          "med_comp": 0.55,
+          "mean_swr_pct": 2.3,
+          "top_morphotypes": [
+            {
+              "id": 1,
+              "code": "M1",
+              "pct": 31.7
+            },
+            {
+              "id": 2,
+              "code": "M2",
+              "pct": 28.1
+            },
+            {
+              "id": 4,
+              "code": "M4",
+              "pct": 13.8
+            }
+          ]
+        },
+        "coastal_flat": {
+          "n_cells": 5901,
+          "n_bldgs": 58277,
+          "mean_h_m": 7.61,
+          "mean_bcr_pct": 28.19,
+          "med_area_m2": 139.0,
+          "med_ndist_m": 22.7,
+          "mean_rigidity_pct": 85.2,
+          "med_elong": 0.57,
+          "med_comp": 0.51,
+          "mean_swr_pct": 5.8,
+          "top_morphotypes": [
+            {
+              "id": 4,
+              "code": "M4",
+              "pct": 32.6
+            },
+            {
+              "id": 1,
+              "code": "M1",
+              "pct": 27.7
+            },
+            {
+              "id": 2,
+              "code": "M2",
+              "pct": 18.6
+            }
+          ]
+        },
+        "inland": {
+          "n_cells": 16766,
+          "n_bldgs": 138973,
+          "mean_h_m": 8.76,
+          "mean_bcr_pct": 24.91,
+          "med_area_m2": 185.0,
+          "med_ndist_m": 26.2,
+          "mean_rigidity_pct": 82.1,
+          "med_elong": 0.58,
+          "med_comp": 0.49,
+          "mean_swr_pct": 5.2,
+          "top_morphotypes": [
+            {
+              "id": 4,
+              "code": "M4",
+              "pct": 32.7
+            },
+            {
+              "id": 2,
+              "code": "M2",
+              "pct": 27.1
+            },
+            {
+              "id": 1,
+              "code": "M1",
+              "pct": 16.7
+            }
+          ]
+        }
+      },
+      "Johor / Malaysia": {
+        "recl_post84": {
+          "n_cells": 1791,
+          "n_bldgs": 10023,
+          "mean_h_m": 2.64,
+          "mean_bcr_pct": 9.8,
+          "med_area_m2": 69.0,
+          "med_ndist_m": 58.4,
+          "mean_rigidity_pct": 79.3,
+          "med_elong": 0.65,
+          "med_comp": 0.56,
+          "mean_swr_pct": 3.2,
+          "top_morphotypes": [
+            {
+              "id": 4,
+              "code": "M4",
+              "pct": 35.0
+            },
+            {
+              "id": 1,
+              "code": "M1",
+              "pct": 15.8
+            },
+            {
+              "id": 10,
+              "code": "M10",
+              "pct": 14.4
+            }
+          ]
+        },
+        "coastal_flat": {
+          "n_cells": 13904,
+          "n_bldgs": 157952,
+          "mean_h_m": 3.57,
+          "mean_bcr_pct": 12.79,
+          "med_area_m2": 82.0,
+          "med_ndist_m": 35.5,
+          "mean_rigidity_pct": 84.6,
+          "med_elong": 0.68,
+          "med_comp": 0.57,
+          "mean_swr_pct": 4.0,
+          "top_morphotypes": [
+            {
+              "id": 4,
+              "code": "M4",
+              "pct": 42.4
+            },
+            {
+              "id": 10,
+              "code": "M10",
+              "pct": 21.8
+            },
+            {
+              "id": 3,
+              "code": "M3",
+              "pct": 9.5
+            }
+          ]
+        },
+        "inland": {
+          "n_cells": 103691,
+          "n_bldgs": 1141219,
+          "mean_h_m": 3.21,
+          "mean_bcr_pct": 12.8,
+          "med_area_m2": 83.0,
+          "med_ndist_m": 43.1,
+          "mean_rigidity_pct": 83.1,
+          "med_elong": 0.67,
+          "med_comp": 0.56,
+          "mean_swr_pct": 4.7,
+          "top_morphotypes": [
+            {
+              "id": 4,
+              "code": "M4",
+              "pct": 46.4
+            },
+            {
+              "id": 10,
+              "code": "M10",
+              "pct": 15.9
+            },
+            {
+              "id": 5,
+              "code": "M5",
+              "pct": 8.5
+            }
+          ]
+        }
+      },
+      "Riau / Indonesia": {
+        "recl_post84": {
+          "n_cells": 3694,
+          "n_bldgs": 32282,
+          "mean_h_m": 2.53,
+          "mean_bcr_pct": 7.97,
+          "med_area_m2": 62.0,
+          "med_ndist_m": 31.4,
+          "mean_rigidity_pct": 80.3,
+          "med_elong": 0.69,
+          "med_comp": 0.58,
+          "mean_swr_pct": 2.3,
+          "top_morphotypes": [
+            {
+              "id": 4,
+              "code": "M4",
+              "pct": 24.2
+            },
+            {
+              "id": 3,
+              "code": "M3",
+              "pct": 19.2
+            },
+            {
+              "id": 10,
+              "code": "M10",
+              "pct": 15.2
+            }
+          ]
+        },
+        "coastal_flat": {
+          "n_cells": 18655,
+          "n_bldgs": 225666,
+          "mean_h_m": 2.21,
+          "mean_bcr_pct": 9.56,
+          "med_area_m2": 73.0,
+          "med_ndist_m": 53.3,
+          "mean_rigidity_pct": 81.4,
+          "med_elong": 0.69,
+          "med_comp": 0.58,
+          "mean_swr_pct": 2.5,
+          "top_morphotypes": [
+            {
+              "id": 10,
+              "code": "M10",
+              "pct": 17.8
+            },
+            {
+              "id": 3,
+              "code": "M3",
+              "pct": 14.7
+            },
+            {
+              "id": 5,
+              "code": "M5",
+              "pct": 13.8
+            }
+          ]
+        },
+        "inland": {
+          "n_cells": 49042,
+          "n_bldgs": 510337,
+          "mean_h_m": 2.42,
+          "mean_bcr_pct": 8.23,
+          "med_area_m2": 71.0,
+          "med_ndist_m": 81.8,
+          "mean_rigidity_pct": 77.5,
+          "med_elong": 0.7,
+          "med_comp": 0.58,
+          "mean_swr_pct": 2.1,
+          "top_morphotypes": [
+            {
+              "id": 10,
+              "code": "M10",
+              "pct": 22.6
+            },
+            {
+              "id": 3,
+              "code": "M3",
+              "pct": 11.7
+            },
+            {
+              "id": 0,
+              "code": "M0",
+              "pct": 11.5
+            }
+          ]
+        }
+      }
+    }
+  }
 }

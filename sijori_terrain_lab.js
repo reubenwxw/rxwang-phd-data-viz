@@ -56,14 +56,63 @@
     };
   }
 
+  const MORPH_V45_META = [
+    { id: 0, code: "M0", short: "Dense Fine-Grid Core", color: "#38bdf8", desc: "High BCR (13.6%), dense street mesh (9.8 km/km²), FAR 0.27, H ~5.0 m." },
+    { id: 1, code: "M1", short: "Wide-Mesh Superblock", color: "#0284c7", desc: "High FAR (0.26), BCR 9.2%, wide-mesh streets (1.5 km/km²), H ~5.4 m." },
+    { id: 2, code: "M2", short: "Tall Open-Ground Tower", color: "#1e3a8a", desc: "Tallest morphotype (8.1 m mean, P99 26.2 m), low BCR (2.9%) tower-in-park." },
+    { id: 3, code: "M3", short: "Compact Low-Rise", color: "#d9480f", desc: "Tight fine-grain fabric (10.3% BCR, 3.3 m H, minimal streets 0.54 km/km²)." },
+    { id: 4, code: "M4", short: "Inner Street Suburb", color: "#f97316", desc: "Low-rise residential (3.9 m H, FAR 0.08, BCR 4.0%, streets 1.9 km/km²)." },
+    { id: 5, code: "M5", short: "Gridded Suburban Belt", color: "#fdba74", desc: "Well-gridded low-rise suburb (3.6 m H, BCR 3.6%, streets 3.0 km/km²)." },
+    { id: 6, code: "M6", short: "Outer Dense-Street Suburb", color: "#d6b98c", desc: "Low coverage (1.9% BCR), high streets (3.6 km/km²), H 3.9 m." },
+    { id: 7, code: "M7", short: "Aligned Corridor Grid", color: "#a78bfa", desc: "Lowest orientation entropy (0.29), sparse streets (0.33 km/km²), BCR 1.7%." },
+    { id: 8, code: "M8", short: "Ultra-Sparse Exurban", color: "#94a3b8", desc: "Lowest BCR globally (0.6%), FAR 0.009, scattered structures (3.7 m H)." },
+    { id: 9, code: "M9", short: "Single-Storey Village", color: "#facc15", desc: "Compact rural village fringe (2.8 m H, BCR 1.3%, streets 0.09 km/km²)." },
+    { id: 10, code: "M10", short: "Dispersed Exurban", color: "#65a30d", desc: "Low-rise exurban settlement (2.9 m H, BCR 0.9%, streets 0.08 km/km²)." },
+    { id: 11, code: "M11", short: "Sparse Rural / Agri", color: "#22c55e", desc: "Lowest-height periphery (2.6 m H, BCR 0.7%, streets 0.06 km/km²)." }
+  ].map(m => ({ ...m, rgb: hexToRgb(m.color) }));
+
+  const WAYBACK_2014 = {
+    id: "wayback_2014",
+    label: "Esri Wayback 2014 Sat (Pre-Fill Baseline)",
+    kind: "xyz",
+    url: "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/10/{z}/{y}/{x}",
+    maxNativeZoom: 18,
+    attr: "Imagery 2014-02-20 &copy; Esri World Imagery Wayback"
+  };
+
+  const HIST_CATALOG = {
+    Singapore: [
+      { id: "nus_1945", label: "NUS 1945 Topo (1:63k · SG & South Johor MY)", kind: "xyz", url: "https://libmaps.nus.edu.sg/services/1945/{z}/{y}/{x}", bounds: [[1.153, 103.579], [1.538, 104.084]], minZoom: 9, maxNativeZoom: 18, attr: "Historical 1945 Map &copy; NUS Libraries (1:63,360)" },
+      { id: "nus_1953", label: "NUS 1953 Topo (1:25k · SG & North Batam ID)", kind: "xyz", url: "https://libmaps.nus.edu.sg/services/1953/{z}/{y}/{x}", bounds: [[1.105, 103.616], [1.490, 104.112]], minZoom: 9, maxNativeZoom: 18, attr: "Historical 1953 Map &copy; NUS Libraries (1:25,000)" },
+      { id: "nus_1958", label: "NUS 1958 Topo (1:25k · SG & Johor Strait)", kind: "xyz", url: "https://libmaps.nus.edu.sg/services/1958/{z}/{y}/{x}", bounds: [[1.181, 103.549], [1.532, 104.073]], minZoom: 9, maxNativeZoom: 18, attr: "Historical 1958 Map &copy; NUS Libraries (1:25,000)" },
+      { id: "nus_1966", label: "NUS 1966 Topo (1:25k · SG & Pasir Gudang / JB)", kind: "xyz", url: "https://libmaps.nus.edu.sg/services/1966/{z}/{y}/{x}", bounds: [[1.211, 103.601], [1.513, 104.186]], minZoom: 9, maxNativeZoom: 18, attr: "Historical 1966 Map &copy; NUS Libraries (1:25,000)" },
+      { id: "nus_1971", label: "NUS 1971 Topo (1:63k · SG / JB / Batam)", kind: "xyz", url: "https://libmaps.nus.edu.sg/services/1971/{z}/{y}/{x}", bounds: [[1.126, 103.587], [1.505, 104.112]], minZoom: 9, maxNativeZoom: 18, attr: "Historical 1971 Map &copy; NUS Libraries (1:63,360)" },
+      { id: "nus_1983", label: "NUS 1983 Topo (1:25k · Post-Cut/Fill)", kind: "xyz", url: "https://libmaps.nus.edu.sg/services/1983/{z}/{y}/{x}", bounds: [[1.105, 103.616], [1.490, 104.112]], minZoom: 9, maxNativeZoom: 18, attr: "Historical 1983 Map &copy; NUS Libraries (1:25,000)" },
+      { id: "allmaps_sijori_1896", label: "Bodleian 1896 SG, Johor & Batam (I.D.W.O. 1140)", kind: "allmaps", url: "https://annotations.allmaps.org/maps/3c58fe8a585d487e", attr: "Bodleian Library / Allmaps (1896)" },
+      { id: "allmaps_johor_1893", label: "Bodleian 1893 Johore Territory (1:190k · Full Johor MY)", kind: "allmaps", url: "https://annotations.allmaps.org/maps/ac97c9b1e971a59b", attr: "Bodleian Library / Allmaps (1893)" },
+      { id: "allmaps_batam_1842", label: "Bodleian 1842 Batam & Bintan Strait (Riau ID)", kind: "allmaps", url: "https://annotations.allmaps.org/maps/4a3fea0ea354c14e", attr: "Bodleian Library / Allmaps (1842)" },
+      { id: "arcgis_tjpinang_1880", label: "Dutch 1880 Tanjung Pinang / Bintan (ID)", kind: "xyz", url: "https://tiles.arcgis.com/tiles/ZPKsb1Y6tx8eKsag/arcgis/rest/services/Dutch_possessions_on_Tanjing_Pinang_1880/MapServer/tile/{z}/{y}/{x}", bounds: [[0.861, 104.405], [0.968, 104.542]], minZoom: 8, maxNativeZoom: 18, attr: "Dutch 1880 Tanjung Pinang Map (ArcGIS Public)" },
+      WAYBACK_2014
+    ],
+    Kuala_Lumpur: [
+      { id: "allmaps_malacca_chart", label: "Leiden KITLV — Straits of Malacca Chart (Port Klang)", kind: "allmaps", url: "https://annotations.allmaps.org/maps/cbeb387412e84593", attr: "Leiden University Libraries / Allmaps" },
+      { id: "allmaps_selangor_1889", label: "Bodleian 1889 Selangor & Pahang (KL / Klang MY)", kind: "allmaps", url: "https://annotations.allmaps.org/maps/7f14d3b9f5434fd8", attr: "Bodleian Library / Allmaps (1889)" },
+      WAYBACK_2014
+    ]
+  };
+
   let SUMMARY = null;
   let REGIMES = [];
   const TILE_CACHE = new Map(); // tileKey -> decoded object
+  const MORPH_LOADING = new Map(); // tileKey -> Promise
+  const SHORE_CACHE = new Map(); // regionId -> GeoJSON FeatureCollection
+  let allmapsLoadPromise = null;
 
   let map = null;
   let baseTile = null;
   let labelTile = null;
   let histTile = null;
+  let shorelineLayer = null;
   let hexLayer = null;
 
   function applyBasemap(mode) {
@@ -115,7 +164,9 @@
     histYear: "off",
     histOpacity: 0.75,
     histAbove: false,
+    showShoreline: false,
     regimeFilter: null, // Set<number> or null
+    morphFilter: null, // Set<number> (0..11) or null
     expandedRegimes: new Set(), // Set<number> of legend rows showing full description
     hover: null, // { tile, idx }
     selected: null
@@ -156,6 +207,13 @@
   const RAMP_GSW = [[0, [30, 41, 59]], [0.06, [14, 116, 144]], [0.25, [6, 182, 212]], [0.6, [56, 189, 248]], [1, [224, 242, 254]]];
   const RAMP_HEIGHT = [[0, [51, 65, 85]], [0.15, [14, 165, 233]], [0.35, [250, 204, 21]], [0.65, [249, 115, 22]], [1, [255, 247, 237]]];
   const RAMP_STEP = [[0, [30, 41, 59]], [0.2, [56, 189, 248]], [0.45, [250, 204, 21]], [0.75, [239, 68, 68]], [1, [255, 241, 242]]];
+  const RAMP_BCR = [[0, [30, 41, 59]], [0.25, [14, 165, 233]], [0.5, [16, 185, 129]], [0.75, [250, 204, 21]], [1, [220, 38, 38]]];
+  const RAMP_ORIENT = [[0, [30, 41, 59]], [0.25, [99, 102, 241]], [0.5, [6, 182, 212]], [0.75, [163, 230, 53]], [1, [250, 204, 21]]];
+  const RAMP_AREA = [[0, [30, 41, 59]], [0.25, [59, 130, 246]], [0.5, [20, 184, 166]], [0.75, [250, 204, 21]], [1, [239, 68, 68]]];
+  const RAMP_NDIST = [[0, [124, 45, 18]], [0.25, [249, 115, 22]], [0.5, [250, 204, 21]], [0.75, [56, 189, 248]], [1, [30, 58, 138]]];
+  const RAMP_ELONG = [[0, [30, 58, 138]], [0.25, [6, 182, 212]], [0.5, [163, 230, 53]], [0.75, [245, 158, 11]], [1, [220, 38, 38]]];
+
+  const MORPH_LAYERS = new Set(["area", "ndist", "elong", "morph_v45"]);
 
   function getCellRgb(t, i) {
     const lyr = STATE.layer;
@@ -169,6 +227,28 @@
     if (lyr === "elev") return lerpRamp(Math.min(1, Math.max(0, (t.elev10[i] / 10.0) / 65.0)), RAMP_ELEV);
     if (lyr === "gsw") return lerpRamp(Math.min(1, (t.gsw10[i] / 10.0) / 80.0), RAMP_GSW);
     if (lyr === "height") return lerpRamp(Math.min(1, (t.height10[i] / 10.0) / 35.0), RAMP_HEIGHT);
+    if (lyr === "bcr") return lerpRamp(Math.min(1, (t.bcr1000[i] / 10.0) / 45.0), RAMP_BCR);
+    if (lyr === "orient") return lerpRamp(Math.max(0, Math.min(1, (100 - t.orient100[i]) / 100.0)), RAMP_ORIENT);
+    if (lyr === "area") {
+      if (!t.morph || t.bcount[i] === 0) return [30, 41, 59];
+      const a = t.morph.areaMed[i];
+      if (a <= 0) return [51, 65, 85];
+      const u = (Math.log(Math.max(20, Math.min(2500, a))) - Math.log(20)) / (Math.log(2500) - Math.log(20));
+      return lerpRamp(u, RAMP_AREA);
+    }
+    if (lyr === "ndist") {
+      if (!t.morph || t.bcount[i] === 0) return [30, 41, 59];
+      return lerpRamp(Math.min(1, (t.morph.ndist10[i] / 10.0) / 45.0), RAMP_NDIST);
+    }
+    if (lyr === "elong") {
+      if (!t.morph || t.bcount[i] === 0) return [30, 41, 59];
+      return lerpRamp(Math.max(0, Math.min(1, (t.morph.elong100[i] / 100.0 - 0.2) / 0.7)), RAMP_ELONG);
+    }
+    if (lyr === "morph_v45") {
+      if (!t.morph) return [71, 85, 105];
+      const mv = t.morph.morphV45[i];
+      return (mv < 12 && MORPH_V45_META[mv]) ? MORPH_V45_META[mv].rgb : [71, 85, 105];
+    }
     if (lyr === "epoch_flat") {
       const ep = t.epoch[i];
       const slp = t.slope10[i] / 10.0;
@@ -183,10 +263,66 @@
   }
 
   function cellPassesFilter(t, i) {
-    if (STATE.regimeFilter && STATE.regimeFilter.size > 0) {
+    if (STATE.layer === "regime" && STATE.regimeFilter && STATE.regimeFilter.size > 0) {
+      if (!STATE.regimeFilter.has(t.regime[i])) return false;
+    } else if (STATE.layer !== "morph_v45" && STATE.regimeFilter && STATE.regimeFilter.size > 0) {
       if (!STATE.regimeFilter.has(t.regime[i])) return false;
     }
+    if (STATE.layer === "morph_v45" && STATE.morphFilter && STATE.morphFilter.size > 0) {
+      if (!t.morph || !STATE.morphFilter.has(t.morph.morphV45[i])) return false;
+    }
     return true;
+  }
+
+  async function ensureMorphSidecar(tileObj) {
+    if (!tileObj || tileObj.morph) return tileObj?.morph || null;
+    const meta = SUMMARY?.tiles?.[tileObj.key];
+    if (!meta || !meta.morph_file) return null;
+    if (MORPH_LOADING.has(tileObj.key)) return MORPH_LOADING.get(tileObj.key);
+    const p = (async () => {
+      try {
+        const resp = await fetch(`${DATA_DIR}/${meta.morph_file}`);
+        if (!resp.ok) throw new Error(`HTTP ${resp.status} ${meta.morph_file}`);
+        let buf = await resp.arrayBuffer();
+        const head = new Uint8Array(buf, 0, Math.min(4, buf.byteLength));
+        if (head[0] === 0x1f && head[1] === 0x8b) {
+          const ds = new DecompressionStream("gzip");
+          buf = await new Response(new Blob([buf]).stream().pipeThrough(ds)).arrayBuffer();
+        }
+        const dv = new DataView(buf);
+        const magic = String.fromCharCode(dv.getUint8(0), dv.getUint8(1), dv.getUint8(2), dv.getUint8(3));
+        const n = dv.getUint32(8, true);
+        if (magic !== "FHM1" || n !== tileObj.n) throw new Error(`FHM1 mismatch for ${tileObj.key}`);
+        let off = 16;
+        const takeU16 = () => { const a = new Uint16Array(buf.slice(off, off + n * 2)); off += n * 2; return a; };
+        const takeU8 = () => { const a = new Uint8Array(buf.slice(off, off + n)); off += n; return a; };
+        const mObj = {
+          areaMed: takeU16(),
+          ndist10: takeU16(),
+          elong100: takeU8(),
+          comp100: takeU8(),
+          swr100: takeU8(),
+          morphV45: takeU8()
+        };
+        tileObj.morph = mObj;
+        return mObj;
+      } catch (err) {
+        console.warn("FHM1 sidecar load failed:", err);
+        return null;
+      } finally {
+        MORPH_LOADING.delete(tileObj.key);
+      }
+    })();
+    MORPH_LOADING.set(tileObj.key, p);
+    return p;
+  }
+
+  async function ensureActiveMorph() {
+    const need = STATE.activeTiles.filter(t => !t.morph && SUMMARY?.tiles?.[t.key]?.morph_file);
+    if (need.length === 0) return;
+    await Promise.all(need.map(t => ensureMorphSidecar(t)));
+    if (hexLayer) hexLayer.redraw();
+    if (STATE.selected) updateInspector(STATE.selected, true);
   }
 
   async function fetchTile(tileKey) {
@@ -277,9 +413,13 @@
       key: tileKey, res, n, h3Str, regime, tai, epoch, zone,
       elev10, slope10, step90_10, macroSlope10, gsw10, height10, bcr1000, bcount, orient100, post75_100,
       polyMX, polyMY, cenLat, cenLon, drawOrder,
-      grid, GS, minLat, maxLat, minLon, maxLon, laSpan, loSpan
+      grid, GS, minLat, maxLat, minLon, maxLon, laSpan, loSpan,
+      morph: null
     };
     TILE_CACHE.set(tileKey, obj);
+    if (meta.morph_file && (MORPH_LAYERS.has(STATE.layer) || tileKey === "res9")) {
+      ensureMorphSidecar(obj).then(() => { if (hexLayer) hexLayer.redraw(); });
+    }
     return obj;
   }
 
@@ -477,6 +617,36 @@
       source: "GlobalBuildingAtlas LoD1 (imputed; 3.2 m fallback)",
       transform: "Unweighted mean building height per H3 cell quantized to 0.1 m.",
       symbology: "Clamped 0–35 m: #334155 → #0ea5e9 → #facc15 → #f97316 → #fff7ed."
+    },
+    bcr: {
+      source: "GlobalBuildingAtlas LoD1 (all 11 regions, FHA1)",
+      transform: "Sum of footprint areas ÷ average H3 hex area (Sparseness = 100% − BCR).",
+      symbology: "Clamped 0%–45%: #1e293b → #0ea5e9 → #10b981 → #facc15 → #dc2626."
+    },
+    orient: {
+      source: "GlobalBuildingAtlas LoD1 (all 11 regions, FHA1)",
+      transform: "4-fold axial orientation rigidity = (1 − entropy) × 100% (100% = rigid grid).",
+      symbology: "0%–100%: #1e293b → #6366f1 → #06b6d4 → #a3e635 → #facc15."
+    },
+    area: {
+      source: "momepy_building_local.pq (FHM1 sidecar: SIJORI & KL/Port Klang)",
+      transform: "Median building footprint area per H3 cell (m²).",
+      symbology: "Log-scaled 20–2,500 m²: #1e293b → #3b82f6 → #14b8a6 → #facc15 → #ef4444."
+    },
+    ndist: {
+      source: "momepy_building_local.pq (FHM1 sidecar: SIJORI & KL/Port Klang)",
+      transform: "Median distance to nearest neighbouring building centroid (m).",
+      symbology: "0–45 m: tight #7c2d12 → #f97316 → #facc15 → open #38bdf8 → #1e3a8a."
+    },
+    elong: {
+      source: "momepy_building_local.pq (FHM1 sidecar: SIJORI & KL/Port Klang)",
+      transform: "Median building elongation (0 = square/circular, 1 = narrow slab).",
+      symbology: "0.20–0.90: #1e3a8a → #06b6d4 → #a3e635 → #f59e0b → #dc2626."
+    },
+    morph_v45: {
+      source: "Frozen Release v4.5 GNN (read-only GUA4, parent H3 Res-8)",
+      transform: "Global 12-class morphotype assignment joined via parent Res-8 cell.",
+      symbology: "Exact Singapore URA-inspired M0–M11 palette; click legend to cross-filter."
     }
   };
 
@@ -549,6 +719,23 @@
 
     if (isClick || !STATE.selected) {
       const trace = explainCellClassification(t, i);
+      const m = t.morph;
+      let morphHtml = "";
+      if (m) {
+        const mv = m.morphV45[i];
+        const mm = mv < 12 ? MORPH_V45_META[mv] : null;
+        const mBadge = mm
+          ? `<div class="mt-1 flex items-center gap-1.5 text-[9.5px] font-semibold text-[var(--fg)]"><span class="inline-block w-2.5 h-2.5 rounded-xs shrink-0" style="background:${mm.color}"></span>${mm.code}: ${mm.short}</div>`
+          : "";
+        morphHtml = `<div class="mt-1.5 pt-1 border-t border-[var(--border)]/60 grid grid-cols-2 gap-x-2 gap-y-0.5 font-mono text-[9.5px]">
+          <div>Area med: <b class="text-[var(--fg)]">${m.areaMed[i] > 0 ? m.areaMed[i].toLocaleString() + " m²" : "—"}</b></div>
+          <div>Spacing: <b class="text-[var(--fg)]">${m.ndist10[i] > 0 ? (m.ndist10[i] / 10).toFixed(1) + " m" : "—"}</b></div>
+          <div>Elong: <b class="text-[var(--fg)]">${t.bcount[i] > 0 ? (m.elong100[i] / 100).toFixed(2) : "—"}</b></div>
+          <div>Compact: <b class="text-[var(--fg)]">${t.bcount[i] > 0 ? (m.comp100[i] / 100).toFixed(2) : "—"}</b></div>
+          <div>Shared W: <b class="text-[var(--fg)]">${t.bcount[i] > 0 ? m.swr100[i] + "%" : "—"}</b></div>
+          <div>Grid Rig: <b class="text-[var(--fg)]">${(100 - t.orient100[i])}%</b></div>
+        </div>${mBadge}`;
+      }
       rLbl.textContent = `H3 Res-${t.res} · ${t.h3Str[i].slice(0, 10)}…`;
       box.innerHTML = `
         <div class="flex items-center gap-1.5 font-bold text-[var(--fg)]"><span class="inline-block w-2.5 h-2.5 rounded-sm" style="background:${reg.color}"></span>${reg.short}</div>
@@ -568,6 +755,7 @@
           <div>Bldgs: <b class="text-[var(--fg)]">${t.bcount[i]}</b></div>
           <div>Orient Ent: <b class="text-[var(--fg)]">${ent}</b></div>
         </div>
+        ${morphHtml}
         <div class="mt-1.5 pt-1 border-t border-[var(--border)]/60 text-[9px] font-mono text-[var(--muted)]">TAI parts: Recl <b class="text-cyan-300">${trace.parts.recl}</b> + Flat <b class="text-purple-300">${trace.parts.flat}</b> + Vert <b class="text-amber-300">${trace.parts.vert}</b> + Grid <b class="text-emerald-300">${trace.parts.grid}</b></div>`;
     }
   }
@@ -588,7 +776,10 @@
     const box = document.getElementById("legendBox");
     const title = document.getElementById("legendTitle");
     const reset = document.getElementById("btnResetFilter");
-    reset.classList.toggle("hidden", !STATE.regimeFilter || STATE.regimeFilter.size === 0);
+    const hasFilter = (STATE.layer === "morph_v45")
+      ? (STATE.morphFilter && STATE.morphFilter.size > 0)
+      : (STATE.regimeFilter && STATE.regimeFilter.size > 0);
+    reset.classList.toggle("hidden", !hasFilter);
 
     if (STATE.layer === "regime") {
       title.textContent = `${REGIMES.length} Regimes (click to isolate)`;
@@ -645,6 +836,35 @@
           renderLegend();
         });
       });
+    } else if (STATE.layer === "morph_v45") {
+      title.textContent = "v4.5 Morphotypes (click to filter)";
+      const hasMorph = Boolean(SUMMARY?.tiles?.res9?.morph_file);
+      if (!hasMorph) {
+        box.innerHTML = `<div class="p-2 rounded border border-amber-500/40 bg-amber-500/10 text-[9.5px] text-amber-200">Detailed FHM1 morphometrics &amp; v4.5 overlay are currently built for <b>Singapore / SIJORI (SG, Johor MY, Batam–Riau ID)</b> and <b>Kuala Lumpur / Port Klang (MY)</b>.</div>`;
+      } else {
+        box.innerHTML = MORPH_V45_META.map(m => {
+          const active = STATE.morphFilter && STATE.morphFilter.has(m.id);
+          const dim = STATE.morphFilter && STATE.morphFilter.size > 0 && !active;
+          return `<button type="button" data-morph="${m.id}" aria-pressed="${Boolean(active)}" title="${m.desc}" class="leg-item w-full text-left flex items-center gap-2 px-2 py-1 rounded border border-[var(--border)] bg-[var(--muted-bg)] cursor-pointer ${active ? "active" : ""} ${dim ? "dim" : ""}">
+            <span class="shrink-0 w-3 h-3 rounded-xs" style="background:${m.color}"></span>
+            <span class="text-[10px] leading-tight truncate"><b class="text-[var(--fg)]">${m.code}</b> · ${m.short}</span>
+          </button>`;
+        }).join("");
+        box.querySelectorAll("button[data-morph]").forEach(b => {
+          b.addEventListener("click", () => {
+            const id = parseInt(b.dataset.morph, 10);
+            if (!STATE.morphFilter) STATE.morphFilter = new Set([id]);
+            else if (STATE.morphFilter.has(id)) {
+              STATE.morphFilter.delete(id);
+              if (STATE.morphFilter.size === 0) STATE.morphFilter = null;
+            } else {
+              STATE.morphFilter.add(id);
+            }
+            renderLegend();
+            hexLayer.redraw();
+          });
+        });
+      }
     } else if (STATE.layer === "epoch_flat") {
       title.textContent = "Epoch × Flatness";
       const items = [
@@ -663,10 +883,18 @@
         step90: ["90 m Elevation Step (ΔZ)", "linear-gradient(90deg,#1e293b,#38bdf8,#facc15,#ef4444,#fff1f2)", "0 m Flat", "22+ m Scarp"],
         elev: ["Bare-Earth Elevation (m)", "linear-gradient(90deg,#06b6d4,#22c55e,#facc15,#d97706,#7c2d12)", "0 m Sea", "65+ m Hill"],
         gsw: ["JRC GSW 1984–2021 (%)", "linear-gradient(90deg,#1e293b,#0e7490,#06b6d4,#38bdf8,#e0f2fe)", "0% Land", "80%+ Sea"],
-        height: ["Mean Building Height (m)", "linear-gradient(90deg,#334155,#0ea5e9,#facc15,#f97316,#fff7ed)", "0 m", "35+ m"]
+        height: ["Mean Building Height (m)", "linear-gradient(90deg,#334155,#0ea5e9,#facc15,#f97316,#fff7ed)", "0 m", "35+ m"],
+        bcr: ["Building Coverage (BCR %)", "linear-gradient(90deg,#1e293b,#0ea5e9,#10b981,#facc15,#dc2626)", "0% Sparse", "45%+ Dense"],
+        orient: ["Grid Alignment (Rigidity %)", "linear-gradient(90deg,#1e293b,#6366f1,#06b6d4,#a3e635,#facc15)", "0% Organic", "100% Grid"],
+        area: ["Median Footprint Area (m²)", "linear-gradient(90deg,#1e293b,#3b82f6,#14b8a6,#facc15,#ef4444)", "20 m²", "2,500+ m²"],
+        ndist: ["Inter-Building Spacing (m)", "linear-gradient(90deg,#7c2d12,#f97316,#facc15,#38bdf8,#1e3a8a)", "0 m Tight", "45+ m Open"],
+        elong: ["Building Elongation (0–1)", "linear-gradient(90deg,#1e3a8a,#06b6d4,#a3e635,#f59e0b,#dc2626)", "0.2 Compact", "0.9 Slab"]
       }[STATE.layer];
       title.textContent = meta[0];
-      box.innerHTML = `<div class="h-3 rounded" style="background:${meta[1]}"></div><div class="flex justify-between text-[10px] font-mono text-[var(--muted)]"><span>${meta[2]}</span><span>${meta[3]}</span></div>`;
+      const noSidecarNote = (MORPH_LAYERS.has(STATE.layer) && !SUMMARY?.tiles?.res9?.morph_file)
+        ? `<div class="mt-1.5 p-1.5 rounded border border-amber-500/40 bg-amber-500/10 text-[9.5px] text-amber-200">Built for SIJORI (SG/MY/ID) &amp; KL/Port Klang (MY).</div>`
+        : "";
+      box.innerHTML = `<div class="h-3 rounded" style="background:${meta[1]}"></div><div class="flex justify-between text-[10px] font-mono text-[var(--muted)]"><span>${meta[2]}</span><span>${meta[3]}</span></div>${noSidecarNote}`;
     }
 
     const provBox = document.getElementById("layerProvenance");
@@ -751,6 +979,81 @@
     sBox.innerHTML = `<div class="text-[9.5px] text-[var(--muted)] mb-1">Mean building height (m) by 30 m slope band across sub-zones — compares verticality on flat vs. steep terrain.</div>
       <svg viewBox="0 0 ${W} ${H}" class="w-full h-auto">${axes}${lines}</svg>
       <div class="flex flex-wrap gap-x-3 gap-y-1 text-[9.5px] mt-1">${zones.map(zn => `<span><span class="inline-block w-2 h-2 rounded-full mr-1" style="background:${zCols[zn]}"></span>${zn}</span>`).join("")}</div>`;
+
+    renderMorphAnalysis();
+  }
+
+  function renderMorphAnalysis() {
+    const box = document.getElementById("morphAnalysisBox");
+    if (!box || !SUMMARY) return;
+    const maAll = SUMMARY.morph_analysis;
+    if (!maAll) {
+      box.innerHTML = `<div class="leading-snug">Full <code>momepy</code> morphometrics + 1984 pre-reclamation shorelines are built for <b>Singapore / SIJORI (SG, Johor MY, Batam–Riau ID)</b> and <b>Kuala Lumpur / Port Klang (MY)</b>. <i>BCR</i> &amp; <i>Grid Alignment</i> layers work across all 11 regions.</div>`;
+      return;
+    }
+    const rKey = STATE.res === 10 ? "res10" : "res9";
+    const ma = maAll[rKey] || maAll.res9;
+    const zones = Object.keys(ma);
+    const sLabels = [
+      ["recl_post84", "Post-84", "text-cyan-400"],
+      ["coastal_flat", "Coast Flat", "text-sky-300"],
+      ["inland", "Inland", "text-amber-300"]
+    ];
+
+    let html = `<div class="text-[9.5px] text-[var(--muted)]">Built-environment profile at <b class="text-[var(--fg)]">H3 ${rKey.toUpperCase()}</b>: Post-1984 reclaimed (seaward of 1984 line) vs. flat coastal strip vs. inland.</div>`;
+
+    // Compact SVG grouped bar chart: Median Inter-Building Spacing (m) across sub-zones
+    const maxSp = Math.max(10, ...zones.flatMap(zn => sLabels.map(([k]) => ma[zn]?.[k]?.med_ndist_m || 0))) * 1.15;
+    const W = 264, H = 92, pL = 24, pB = 18, pT = 8, pR = 6, iw = W - pL - pR, ih = H - pT - pB;
+    const sCols = { recl_post84: "#06b6d4", coastal_flat: "#38bdf8", inland: "#f59e0b" };
+    let bars = "", axes = "";
+    for (let g = 0; g <= 2; g++) {
+      const y = pT + ih - (g / 2) * ih;
+      axes += `<line x1="${pL}" y1="${y.toFixed(1)}" x2="${W - pR}" y2="${y.toFixed(1)}" stroke="#334155" stroke-dasharray="2,2" stroke-width="0.6"/>`;
+      axes += `<text x="${pL - 3}" y="${(y + 3).toFixed(1)}" text-anchor="end" fill="#94a3b8" font-size="7.5">${Math.round((g / 2) * maxSp)}m</text>`;
+    }
+    const gw = iw / Math.max(1, zones.length);
+    const bw = Math.min(18, (gw - 12) / 3);
+    zones.forEach((zn, zi) => {
+      const cx = pL + zi * gw + gw / 2;
+      axes += `<text x="${cx.toFixed(1)}" y="${H - 4}" text-anchor="middle" fill="#cbd5e1" font-size="7.5">${zn.split(" ")[0].slice(0, 10)}</text>`;
+      sLabels.forEach(([sk, sl], si) => {
+        const val = ma[zn]?.[sk]?.med_ndist_m;
+        if (val == null) return;
+        const bh = (val / maxSp) * ih;
+        const bx = cx - (1.5 * bw) + si * bw + 1;
+        bars += `<rect x="${bx.toFixed(1)}" y="${(pT + ih - bh).toFixed(1)}" width="${(bw - 2).toFixed(1)}" height="${bh.toFixed(1)}" rx="1" fill="${sCols[sk]}"><title>${zn} · ${sl}: ${val} m spacing</title></rect>`;
+      });
+    });
+    html += `<div class="rounded bg-[var(--card)] border border-[var(--border)] p-1.5">
+      <div class="text-[9px] font-semibold text-[var(--fg)] mb-0.5">Median Inter-Building Spacing (m)</div>
+      <svg viewBox="0 0 ${W} ${H}" class="w-full h-auto">${axes}${bars}</svg>
+      <div class="flex gap-2.5 text-[8.5px] font-mono mt-0.5"><span style="color:#06b6d4">■ Post-84</span><span style="color:#38bdf8">■ Coast Flat</span><span style="color:#f59e0b">■ Inland</span></div>
+    </div>`;
+
+    for (const zn of zones) {
+      html += `<div class="space-y-0.5">
+        <div class="text-[10px] font-bold text-[var(--fg)]">${zn}</div>
+        <div class="table-wrapper rounded border border-[var(--border)]">
+          <table class="text-[8.8px] font-mono text-right">
+            <thead class="bg-[var(--card)] text-[var(--muted)]">
+              <tr><th class="text-left px-1.5 py-0.5">Stratum</th><th class="px-1">H(m)</th><th class="px-1">BCR</th><th class="px-1">Area</th><th class="px-1">Gap</th><th class="px-1">Grid</th><th class="px-1 text-left">Top v4.5</th></tr>
+            </thead>
+            <tbody class="divide-y divide-[var(--border)]/50">
+              ${sLabels.map(([sk, sl, cls]) => {
+                const d = ma[zn]?.[sk];
+                if (!d) return `<tr><td class="text-left px-1.5 py-0.5 ${cls}">${sl}</td><td colspan="6" class="text-center text-[var(--muted)]">—</td></tr>`;
+                const tm = d.top_morphotypes?.[0];
+                const mCol = tm && MORPH_V45_META[tm.id] ? MORPH_V45_META[tm.id].color : "#94a3b8";
+                const mTxt = tm ? `<span style="color:${mCol}">●</span>${tm.code}` : "—";
+                return `<tr><td class="text-left px-1.5 py-0.5 font-sans font-semibold ${cls}" title="${d.n_cells} hexes, ${d.n_bldgs.toLocaleString()} bldgs">${sl}</td><td class="px-1">${d.mean_h_m.toFixed(1)}</td><td class="px-1">${d.mean_bcr_pct.toFixed(1)}%</td><td class="px-1">${Math.round(d.med_area_m2)}</td><td class="px-1">${d.med_ndist_m.toFixed(1)}</td><td class="px-1">${Math.round(d.mean_rigidity_pct)}%</td><td class="px-1 text-left whitespace-nowrap">${mTxt}</td></tr>`;
+              }).join("")}
+            </tbody>
+          </table>
+        </div>
+      </div>`;
+    }
+    box.innerHTML = html;
   }
 
   function renderRes11TileList() {
@@ -781,6 +1084,7 @@
       await fetchTile(tileKey);
     }
     STATE.activeTiles = Array.from(STATE.loadedR11Keys).map(k => TILE_CACHE.get(k)).filter(Boolean);
+    if (MORPH_LAYERS.has(STATE.layer)) await ensureActiveMorph();
     renderRes11TileList();
     updateHud();
     hexLayer.redraw();
@@ -797,10 +1101,14 @@
       STATE.activeTiles = [t];
     } else {
       if (preferredR11Tile) STATE.loadedR11Keys = new Set([preferredR11Tile]);
-      else if (STATE.loadedR11Keys.size === 0) STATE.loadedR11Keys = new Set(["res11_sg_central_south"]);
+      else if (STATE.loadedR11Keys.size === 0) {
+        const firstR11 = Object.keys(SUMMARY.tiles).find(k => k.startsWith("res11_")) || "res11_sg_central_south";
+        STATE.loadedR11Keys = new Set([firstR11]);
+      }
       const loaded = await Promise.all(Array.from(STATE.loadedR11Keys).map(k => fetchTile(k)));
       STATE.activeTiles = loaded;
     }
+    if (MORPH_LAYERS.has(STATE.layer)) await ensureActiveMorph();
     renderRes11TileList();
     renderCrossBorderStats();
     updateHud();
@@ -859,19 +1167,27 @@
     STATE.activeTiles = [];
     STATE.loadedR11Keys = new Set();
     STATE.regimeFilter = null;
+    STATE.morphFilter = null;
     STATE.hover = null;
     STATE.selected = null;
 
     const sel = document.getElementById("regionSelect");
     if (sel && sel.value !== reg.id) sel.value = reg.id;
-    const histBox = document.getElementById("histOverlayBox");
-    if (histBox) histBox.classList.toggle("hidden", reg.id !== "Singapore");
-    if (reg.id !== "Singapore") {
-      STATE.histYear = "off";
-      const hSel = document.getElementById("histMapSelect");
-      if (hSel) hSel.value = "off";
-      applyHistoricalOverlay("off");
+
+    // Reset historical overlay & populate per-region Malaysia/Indonesia archival catalog
+    STATE.histYear = "off";
+    applyHistoricalOverlay("off");
+    if (shorelineLayer) { try { map.removeLayer(shorelineLayer); } catch (_) {} shorelineLayer = null; }
+    STATE.showShoreline = false;
+
+    const hOpts = HIST_CATALOG[reg.id] || [WAYBACK_2014];
+    const hSel = document.getElementById("histMapSelect");
+    if (hSel) {
+      hSel.innerHTML = `<option value="off" selected>Off</option>` +
+        hOpts.map(o => `<option value="${o.id}">${o.label}</option>`).join("");
     }
+    renderAuditButtons(reg.id);
+
     const cbTitle = document.getElementById("crossBorderTitle");
     if (cbTitle) cbTitle.textContent = ZONE_NAMES.slice(0, 3).join(" vs. ");
     const ttl = document.getElementById("labTitle");
@@ -888,6 +1204,15 @@
     const resp = await fetch(`${DATA_DIR}/${reg.summary_file}`);
     SUMMARY = await resp.json();
     REGIMES = SUMMARY.regimes.map(r => ({ ...r, rgb: hexToRgb(r.color) }));
+
+    const btnSh = document.getElementById("btnToggleShoreline");
+    if (btnSh) {
+      const hasSh = Boolean(SUMMARY.shoreline_1984);
+      btnSh.classList.toggle("hidden", !hasSh);
+      btnSh.setAttribute("aria-pressed", "false");
+      btnSh.textContent = "1984 Shoreline (30 m): OFF";
+    }
+
     renderLegend();
     renderLandmarks();
     const [la, lo, zm] = reg.default_view || [1.33, 103.82, 10];
@@ -895,19 +1220,175 @@
     await setResolution(9);
   }
 
-  function applyHistoricalOverlay(year) {
+  function renderAuditButtons(regionId) {
+    const box = document.getElementById("histAuditBtns");
+    if (!box) return;
+    if (regionId === "Singapore") {
+      box.innerHTML = `
+        <button type="button" data-audit="east_sg" class="w-full px-2 py-1 rounded border border-amber-400/50 bg-amber-500/20 hover:bg-amber-500/30 text-amber-100 text-[9.5px] font-bold cursor-pointer">East SG 1953 Hills (Bedok / Siglap) →</button>
+        <button type="button" data-audit="johor_fc" class="w-full px-2 py-1 rounded border border-cyan-400/50 bg-cyan-500/15 hover:bg-cyan-500/25 text-cyan-100 text-[9.5px] font-bold cursor-pointer">Johor MY: Forest City / JB (1984 + 2014) →</button>
+        <button type="button" data-audit="batam_id" class="w-full px-2 py-1 rounded border border-emerald-400/50 bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-100 text-[9.5px] font-bold cursor-pointer">Batam / Bintan ID (1984 + 1953 + BCR) →</button>`;
+    } else if (regionId === "Kuala_Lumpur") {
+      box.innerHTML = `
+        <button type="button" data-audit="port_klang" class="w-full px-2 py-1 rounded border border-cyan-400/50 bg-cyan-500/15 hover:bg-cyan-500/25 text-cyan-100 text-[9.5px] font-bold cursor-pointer">Port Klang / Pulau Indah MY (1984 + 2014) →</button>`;
+    } else {
+      box.innerHTML = "";
+    }
+    box.querySelectorAll("button[data-audit]").forEach(btn => {
+      btn.addEventListener("click", () => runAuditPreset(btn.dataset.audit));
+    });
+  }
+
+  async function toggleShoreline(forceOn) {
+    const btn = document.getElementById("btnToggleShoreline");
+    const want = typeof forceOn === "boolean" ? forceOn : !STATE.showShoreline;
+    if (!SUMMARY?.shoreline_1984) return;
+    STATE.showShoreline = want;
+    if (btn) {
+      btn.setAttribute("aria-pressed", String(want));
+      btn.textContent = `1984 Shoreline (30 m): ${want ? "ON" : "OFF"}`;
+    }
+    if (shorelineLayer) { try { map.removeLayer(shorelineLayer); } catch (_) {} shorelineLayer = null; }
+    if (!want) return;
+    const regId = ACTIVE_REGION?.id || "Singapore";
+    let fc = SHORE_CACHE.get(regId);
+    if (!fc) {
+      const r = await fetch(`${DATA_DIR}/${SUMMARY.shoreline_1984}`);
+      if (!r.ok) { announce("Failed to load 1984 shoreline"); return; }
+      fc = await r.json();
+      SHORE_CACHE.set(regId, fc);
+    }
+    shorelineLayer = L.geoJSON(fc, {
+      pane: "shorelinePane",
+      interactive: false,
+      style: { color: "#facc15", weight: 2.2, opacity: 0.92, dashArray: "6 4" }
+    }).addTo(map);
+  }
+
+  function ensureAllmapsLoaded() {
+    if (window.Allmaps && window.Allmaps.WarpedMapLayer) return Promise.resolve(window.Allmaps);
+    if (allmapsLoadPromise) return allmapsLoadPromise;
+    allmapsLoadPromise = new Promise((resolve, reject) => {
+      const s = document.createElement("script");
+      s.src = "https://cdn.jsdelivr.net/npm/@allmaps/leaflet/dist/bundled/allmaps-leaflet-1.9.umd.js";
+      s.async = true;
+      s.onload = () => {
+        if (window.Allmaps && window.Allmaps.WarpedMapLayer) resolve(window.Allmaps);
+        else reject(new Error("Allmaps UMD loaded without WarpedMapLayer"));
+      };
+      s.onerror = () => reject(new Error("Failed to load @allmaps/leaflet"));
+      document.head.appendChild(s);
+    }).catch(err => { allmapsLoadPromise = null; throw err; });
+    return allmapsLoadPromise;
+  }
+
+  function syncHistPaneStyle() {
+    if (!histTile) return;
+    if (typeof histTile.setOpacity === "function") histTile.setOpacity(STATE.histOpacity);
+    const el = (typeof histTile.getContainer === "function" && histTile.getContainer()) || histTile._canvas || null;
+    if (el) {
+      el.style.pointerEvents = "none";
+      el.style.zIndex = STATE.histAbove ? "450" : "250";
+    }
+  }
+
+  async function applyHistoricalOverlay(overlayId) {
     if (!map) return;
     if (histTile) { try { map.removeLayer(histTile); } catch (_) {} histTile = null; }
-    if (!year || year === "off" || (ACTIVE_REGION && ACTIVE_REGION.id !== "Singapore")) return;
-    histTile = L.tileLayer(`https://libmaps.nus.edu.sg/services/${year}/{z}/{y}/{x}`, {
-      minZoom: 9,
-      maxNativeZoom: 18,
+    if (!overlayId || overlayId === "off") return;
+    const regId = ACTIVE_REGION?.id || "Singapore";
+    const opts = HIST_CATALOG[regId] || [WAYBACK_2014];
+    const spec = opts.find(o => o.id === overlayId);
+    if (!spec) return;
+
+    if (spec.kind === "allmaps") {
+      try {
+        announce(`Loading georeferenced archival map: ${spec.label}…`);
+        const AllmapsLib = await ensureAllmapsLoaded();
+        if (STATE.histYear !== overlayId) return; // user changed selection while loading
+        const layer = new AllmapsLib.WarpedMapLayer(spec.url, {
+          pane: STATE.histAbove ? "histAbovePane" : "histBelowPane",
+          attribution: spec.attr
+        }).addTo(map);
+        histTile = layer;
+        syncHistPaneStyle();
+      } catch (err) {
+        console.warn("Allmaps overlay error:", err);
+        announce("Could not load Allmaps archival overlay.");
+      }
+      return;
+    }
+
+    const tileOpts = {
+      minZoom: spec.minZoom || 2,
+      maxNativeZoom: spec.maxNativeZoom || 18,
       maxZoom: 19,
-      bounds: [[1.1054, 103.6162], [1.4899, 104.1119]],
       opacity: STATE.histOpacity,
       pane: STATE.histAbove ? "histAbovePane" : "histBelowPane",
-      attribution: `Historical ${year} Map &copy; NUS Libraries (1:25,000)`
-    }).addTo(map);
+      attribution: spec.attr
+    };
+    if (spec.bounds) tileOpts.bounds = spec.bounds;
+    histTile = L.tileLayer(spec.url, tileOpts).addTo(map);
+  }
+
+  async function setHistControls(year, above, histOp, hexOp) {
+    STATE.histYear = year;
+    STATE.histAbove = above;
+    STATE.histOpacity = histOp;
+    STATE.opacity = hexOp;
+    const hSel = document.getElementById("histMapSelect");
+    if (hSel) hSel.value = year;
+    const rH = document.getElementById("rngHistOpacity");
+    if (rH) rH.value = String(histOp);
+    const rO = document.getElementById("rngOpacity");
+    if (rO) rO.value = String(hexOp);
+    const bAb = document.getElementById("btnHistAbove");
+    if (bAb) {
+      bAb.setAttribute("aria-pressed", String(above));
+      bAb.textContent = `Above Hex: ${above ? "ON" : "OFF"}`;
+    }
+    await applyHistoricalOverlay(year);
+  }
+
+  async function runAuditPreset(presetId) {
+    const lyrSel = document.getElementById("layerSelect");
+    if (presetId === "east_sg") {
+      if (ACTIVE_REGION && ACTIVE_REGION.id !== "Singapore") await switchRegion("Singapore");
+      await setHistControls("nus_1953", true, 0.72, 0.42);
+      map.setView([1.326, 103.932], 14);
+      await setResolution(11, "res11_sg_north_east");
+      announce("Auditing East Singapore 1953 contours over Res-11 FABDEM pads");
+    } else if (presetId === "johor_fc") {
+      if (ACTIVE_REGION && ACTIVE_REGION.id !== "Singapore") await switchRegion("Singapore");
+      STATE.layer = "ndist";
+      if (lyrSel) lyrSel.value = "ndist";
+      await setHistControls("wayback_2014", false, 0.85, 0.58);
+      await toggleShoreline(true);
+      map.setView([1.365, 103.650], 12);
+      await setResolution(11, "res11_johor_jb_iskandar");
+      renderLegend();
+      announce("Auditing Johor MY Forest City / JB against 1984 shoreline and 2014 satellite");
+    } else if (presetId === "batam_id") {
+      if (ACTIVE_REGION && ACTIVE_REGION.id !== "Singapore") await switchRegion("Singapore");
+      STATE.layer = "bcr";
+      if (lyrSel) lyrSel.value = "bcr";
+      await setHistControls("nus_1953", false, 0.78, 0.62);
+      await toggleShoreline(true);
+      map.setView([1.145, 104.025], 12);
+      await setResolution(11, "res11_batam_core");
+      renderLegend();
+      announce("Auditing Batam / Bintan ID against 1984 shoreline and BCR coverage");
+    } else if (presetId === "port_klang") {
+      if (ACTIVE_REGION && ACTIVE_REGION.id !== "Kuala_Lumpur") await switchRegion("Kuala_Lumpur");
+      STATE.layer = "regime";
+      if (lyrSel) lyrSel.value = "regime";
+      await setHistControls("wayback_2014", false, 0.85, 0.58);
+      await toggleShoreline(true);
+      map.setView([2.968, 101.320], 12);
+      await setResolution(11, "res11_port_klang_coast");
+      renderLegend();
+      announce("Auditing Port Klang / Pulau Indah MY against 1984 shoreline and 2014 satellite");
+    }
   }
 
   async function init() {
@@ -918,6 +1399,9 @@
     const pAbove = map.createPane("histAbovePane");
     pAbove.style.zIndex = "450";
     pAbove.style.pointerEvents = "none";
+    const pShore = map.createPane("shorelinePane");
+    pShore.style.zIndex = "470";
+    pShore.style.pointerEvents = "none";
     applyBasemap(STATE.basemap);
     hexLayer = new FineH3Layer().addTo(map);
 
@@ -964,8 +1448,9 @@
     document.querySelectorAll("#resToolbar button[data-res]").forEach(b => {
       b.addEventListener("click", () => setResolution(parseInt(b.dataset.res, 10)));
     });
-    document.getElementById("layerSelect").addEventListener("change", e => {
+    document.getElementById("layerSelect").addEventListener("change", async e => {
       STATE.layer = e.target.value;
+      if (MORPH_LAYERS.has(STATE.layer)) await ensureActiveMorph();
       renderLegend();
       hexLayer.redraw();
     });
@@ -1007,7 +1492,7 @@
     if (rngHist) {
       rngHist.addEventListener("input", e => {
         STATE.histOpacity = parseFloat(e.target.value);
-        if (histTile) histTile.setOpacity(STATE.histOpacity);
+        syncHistPaneStyle();
       });
     }
     const btnHistAbove = document.getElementById("btnHistAbove");
@@ -1019,30 +1504,13 @@
         if (STATE.histYear !== "off") applyHistoricalOverlay(STATE.histYear);
       });
     }
-    const btnAuditEast = document.getElementById("btnAuditEastSg");
-    if (btnAuditEast) {
-      btnAuditEast.addEventListener("click", async () => {
-        if (ACTIVE_REGION && ACTIVE_REGION.id !== "Singapore") await switchRegion("Singapore");
-        STATE.histYear = "1953";
-        STATE.histAbove = true;
-        STATE.histOpacity = 0.72;
-        STATE.opacity = 0.42;
-        if (histSel) histSel.value = "1953";
-        if (rngHist) rngHist.value = "0.72";
-        const rngOp = document.getElementById("rngOpacity");
-        if (rngOp) rngOp.value = "0.42";
-        if (btnHistAbove) {
-          btnHistAbove.setAttribute("aria-pressed", "true");
-          btnHistAbove.textContent = "Above Hex: ON";
-        }
-        map.setView([1.326, 103.932], 14);
-        applyHistoricalOverlay("1953");
-        await setResolution(11, "res11_sg_north_east");
-        announce("Auditing East Singapore 1953 contours over Res-11 FABDEM pads");
-      });
+    const btnShore = document.getElementById("btnToggleShoreline");
+    if (btnShore) {
+      btnShore.addEventListener("click", () => toggleShoreline());
     }
     document.getElementById("btnResetFilter").addEventListener("click", () => {
-      STATE.regimeFilter = null;
+      if (STATE.layer === "morph_v45") STATE.morphFilter = null;
+      else STATE.regimeFilter = null;
       renderLegend();
       hexLayer.redraw();
     });
