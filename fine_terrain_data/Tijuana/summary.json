@@ -18,48 +18,41 @@
   "regimes": [
     {
       "id": 0,
-      "short": "Post-1984 Reclaimed",
-      "label": "Post-1984 Satellite-Verified Reclamation",
+      "short": "Reclaimed / Coastal Flat",
+      "label": "Reclaimed Land & Flat Coastal Fill",
       "color": "#06b6d4",
-      "desc": "Built or dry ground where JRC GSW (1984\u20132021) still records >=5% historical water occurrence (reclaimed bays, artificial islands, ports)."
+      "desc": "Satellite-verified reclamation (JRC GSW >=5%, 1984\u20132021) or low ultra-flat coastal built land (<1.5 deg slope, <=7.5 m elev, <2.2 km from sea) \u2014 unifies pre- and post-1984 reclamation with flat coastal strips, ports, and deltas."
     },
     {
       "id": 1,
-      "short": "Coastal Platform",
-      "label": "1970s\u201380s Engineered Coastal Platform",
-      "color": "#2563eb",
-      "desc": "Low, ultra-flat built land (<1.5 deg slope, <=7.5 m elev, <2.2 km from sea) \u2014 engineered coastal strips and port pads."
-    },
-    {
-      "id": 2,
       "short": "Levelled Plateau",
       "label": "Post-1975 Cut-and-Fill / Levelled Plateau",
       "color": "#a855f7",
       "desc": "Post-1975 graded flat pad (<1.6 deg slope, <2.5 m 90 m relief) sitting inside hillier terrain, supporting tall estates, or rigidly gridded."
     },
     {
-      "id": 3,
+      "id": 2,
       "short": "20\u201330 m Cut-Slope",
       "label": "20\u201330 m Cut-Slope / Terrace Breakline",
       "color": "#ef4444",
       "desc": "Steep micro-relief (slope >=5.5 deg or 90 m dZ >=8 m) combined with tall buildings, post-1975 construction, or sharp terrace breaklines."
     },
     {
-      "id": 4,
+      "id": 3,
       "short": "Natural Undulating",
       "label": "Naturally Undulating / Terrain-Following Fabric",
       "color": "#f59e0b",
       "desc": "Low-to-mid-rise fabric (H <8.5 m) draped across >=1.6 deg natural slopes \u2014 terrain-following urban morphology."
     },
     {
-      "id": 5,
+      "id": 4,
       "short": "Pre-1975 Lowland",
       "label": "Pre-1975 Historic Lowland Fabric",
       "color": "#d6b98c",
       "desc": "Pre-1975 built lowland neighbourhoods (<3.5 deg slope) predating modern cut-and-fill superblocks."
     },
     {
-      "id": 6,
+      "id": 5,
       "short": "Steep Ridge Context",
       "label": "Steep Natural Ridge / Hillside Enclave",
       "color": "#16a34a",
@@ -157,8 +150,6 @@
         "mean_tai": 5.5,
         "pct_flat_1deg": 15.9,
         "pct_reclaimed_gsw5": 0.8,
-        "pct_eng_0_1_2": 11.2,
-        "pct_natural_4": 39.0,
         "mean_height_m": 4.25,
         "mean_bcr_pct": 8.29,
         "pre75_flat_pct": 28.6,
@@ -168,8 +159,7 @@
         "pre75_gsw5_pct": 1.1,
         "post75_gsw5_pct": 0.4,
         "regime_pct": [
-          0.78,
-          1.5,
+          2.28,
           8.9,
           36.5,
           39.03,
@@ -217,7 +207,9 @@
             "bcr_pct": 2.71,
             "tai": 0.1
           }
-        ]
+        ],
+        "pct_eng_0_1": 11.2,
+        "pct_natural_3": 39.0
       },
       "Tijuana\u2013Tecate (MX)": {
         "n_total": 7592,
@@ -228,8 +220,6 @@
         "mean_tai": 4.1,
         "pct_flat_1deg": 10.4,
         "pct_reclaimed_gsw5": 0.2,
-        "pct_eng_0_1_2": 11.3,
-        "pct_natural_4": 42.6,
         "mean_height_m": 2.58,
         "mean_bcr_pct": 11.25,
         "pre75_flat_pct": 22.5,
@@ -240,7 +230,6 @@
         "post75_gsw5_pct": 0.3,
         "regime_pct": [
           0.25,
-          0.0,
           11.06,
           38.84,
           42.64,
@@ -288,7 +277,9 @@
             "bcr_pct": 6.97,
             "tai": 0.1
           }
-        ]
+        ],
+        "pct_eng_0_1": 11.3,
+        "pct_natural_3": 42.6
       },
       "Rosarito Coast (MX)": {
         "n_total": 11448,
@@ -299,8 +290,6 @@
         "mean_tai": 5.5,
         "pct_flat_1deg": 19.8,
         "pct_reclaimed_gsw5": 1.8,
-        "pct_eng_0_1_2": 14.3,
-        "pct_natural_4": 35.7,
         "mean_height_m": 1.99,
         "mean_bcr_pct": 4.63,
         "pre75_flat_pct": 31.2,
@@ -310,8 +299,7 @@
         "pre75_gsw5_pct": 1.4,
         "post75_gsw5_pct": 2.6,
         "regime_pct": [
-          1.79,
-          1.98,
+          3.77,
           10.54,
           37.01,
           35.67,
@@ -359,7 +347,9 @@
             "bcr_pct": 1.54,
             "tai": 0.1
           }
-        ]
+        ],
+        "pct_eng_0_1": 14.3,
+        "pct_natural_3": 35.7
       }
     },
     "res10": {
@@ -372,8 +362,6 @@
         "mean_tai": 6.1,
         "pct_flat_1deg": 18.2,
         "pct_reclaimed_gsw5": 0.2,
-        "pct_eng_0_1_2": 12.8,
-        "pct_natural_4": 40.3,
         "mean_height_m": 4.62,
         "mean_bcr_pct": 13.59,
         "pre75_flat_pct": 33.8,
@@ -383,8 +371,7 @@
         "pre75_gsw5_pct": 0.3,
         "post75_gsw5_pct": 0.1,
         "regime_pct": [
-          0.21,
-          1.69,
+          1.9,
           10.86,
           30.75,
           40.29,
@@ -432,7 +419,9 @@
             "bcr_pct": 5.25,
             "tai": 0.0
           }
-        ]
+        ],
+        "pct_eng_0_1": 12.8,
+        "pct_natural_3": 40.3
       },
       "Tijuana\u2013Tecate (MX)": {
         "n_total": 42193,
@@ -443,8 +432,6 @@
         "mean_tai": 4.3,
         "pct_flat_1deg": 10.8,
         "pct_reclaimed_gsw5": 0.1,
-        "pct_eng_0_1_2": 12.4,
-        "pct_natural_4": 42.2,
         "mean_height_m": 2.93,
         "mean_bcr_pct": 17.16,
         "pre75_flat_pct": 25.1,
@@ -455,7 +442,6 @@
         "post75_gsw5_pct": 0.1,
         "regime_pct": [
           0.09,
-          0.0,
           12.29,
           38.06,
           42.24,
@@ -503,7 +489,9 @@
             "bcr_pct": 11.54,
             "tai": 0.0
           }
-        ]
+        ],
+        "pct_eng_0_1": 12.4,
+        "pct_natural_3": 42.2
       },
       "Rosarito Coast (MX)": {
         "n_total": 54709,
@@ -514,8 +502,6 @@
         "mean_tai": 5.3,
         "pct_flat_1deg": 21.2,
         "pct_reclaimed_gsw5": 0.7,
-        "pct_eng_0_1_2": 17.3,
-        "pct_natural_4": 33.9,
         "mean_height_m": 2.21,
         "mean_bcr_pct": 10.09,
         "pre75_flat_pct": 32.6,
@@ -525,8 +511,7 @@
         "pre75_gsw5_pct": 0.5,
         "post75_gsw5_pct": 0.8,
         "regime_pct": [
-          0.68,
-          3.26,
+          3.94,
           13.38,
           36.32,
           33.92,
@@ -574,7 +559,9 @@
             "bcr_pct": 4.27,
             "tai": 0.2
           }
-        ]
+        ],
+        "pct_eng_0_1": 17.3,
+        "pct_natural_3": 33.9
       }
     },
     "res11": {
@@ -587,8 +574,6 @@
         "mean_tai": 7.3,
         "pct_flat_1deg": 24.6,
         "pct_reclaimed_gsw5": 0.1,
-        "pct_eng_0_1_2": 12.0,
-        "pct_natural_4": 43.0,
         "mean_height_m": 5.2,
         "mean_bcr_pct": 29.57,
         "pre75_flat_pct": 40.8,
@@ -598,8 +583,7 @@
         "pre75_gsw5_pct": 0.1,
         "post75_gsw5_pct": 0.1,
         "regime_pct": [
-          0.07,
-          4.0,
+          4.06,
           7.97,
           18.73,
           43.01,
@@ -647,7 +631,9 @@
             "bcr_pct": 22.63,
             "tai": 0.0
           }
-        ]
+        ],
+        "pct_eng_0_1": 12.0,
+        "pct_natural_3": 43.0
       },
       "Tijuana\u2013Tecate (MX)": {
         "n_total": 132553,
@@ -658,8 +644,6 @@
         "mean_tai": 4.3,
         "pct_flat_1deg": 10.6,
         "pct_reclaimed_gsw5": 0.0,
-        "pct_eng_0_1_2": 10.2,
-        "pct_natural_4": 40.4,
         "mean_height_m": 3.66,
         "mean_bcr_pct": 28.7,
         "pre75_flat_pct": 26.1,
@@ -670,7 +654,6 @@
         "post75_gsw5_pct": 0.0,
         "regime_pct": [
           0.03,
-          0.0,
           10.14,
           40.74,
           40.4,
@@ -718,7 +701,9 @@
             "bcr_pct": 20.58,
             "tai": 0.0
           }
-        ]
+        ],
+        "pct_eng_0_1": 10.2,
+        "pct_natural_3": 40.4
       },
       "Rosarito Coast (MX)": {
         "n_total": 54092,
@@ -729,8 +714,6 @@
         "mean_tai": 3.4,
         "pct_flat_1deg": 8.9,
         "pct_reclaimed_gsw5": 0.2,
-        "pct_eng_0_1_2": 11.7,
-        "pct_natural_4": 43.8,
         "mean_height_m": 2.43,
         "mean_bcr_pct": 18.46,
         "pre75_flat_pct": 23.0,
@@ -740,8 +723,7 @@
         "pre75_gsw5_pct": 0.2,
         "post75_gsw5_pct": 0.2,
         "regime_pct": [
-          0.2,
-          1.33,
+          1.52,
           10.19,
           38.29,
           43.76,
@@ -789,7 +771,9 @@
             "bcr_pct": 8.85,
             "tai": 0.1
           }
-        ]
+        ],
+        "pct_eng_0_1": 11.7,
+        "pct_natural_3": 43.8
       }
     }
   }

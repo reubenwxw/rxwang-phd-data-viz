@@ -18,48 +18,41 @@
   "regimes": [
     {
       "id": 0,
-      "short": "Post-1984 Reclaimed",
-      "label": "Post-1984 Satellite-Verified Reclamation",
+      "short": "Reclaimed / Coastal Flat",
+      "label": "Reclaimed Land & Flat Coastal Fill",
       "color": "#06b6d4",
-      "desc": "Built or dry ground where JRC GSW (1984\u20132021) still records >=5% historical water occurrence (reclaimed bays, artificial islands, ports)."
+      "desc": "Satellite-verified reclamation (JRC GSW >=5%, 1984\u20132021) or low ultra-flat coastal built land (<1.5 deg slope, <=7.5 m elev, <2.2 km from sea) \u2014 unifies pre- and post-1984 reclamation with flat coastal strips, ports, and deltas."
     },
     {
       "id": 1,
-      "short": "Coastal Platform",
-      "label": "1970s\u201380s Engineered Coastal Platform",
-      "color": "#2563eb",
-      "desc": "Low, ultra-flat built land (<1.5 deg slope, <=7.5 m elev, <2.2 km from sea) \u2014 engineered coastal strips and port pads."
-    },
-    {
-      "id": 2,
       "short": "Levelled Plateau",
       "label": "Post-1975 Cut-and-Fill / Levelled Plateau",
       "color": "#a855f7",
       "desc": "Post-1975 graded flat pad (<1.6 deg slope, <2.5 m 90 m relief) sitting inside hillier terrain, supporting tall estates, or rigidly gridded."
     },
     {
-      "id": 3,
+      "id": 2,
       "short": "20\u201330 m Cut-Slope",
       "label": "20\u201330 m Cut-Slope / Terrace Breakline",
       "color": "#ef4444",
       "desc": "Steep micro-relief (slope >=5.5 deg or 90 m dZ >=8 m) combined with tall buildings, post-1975 construction, or sharp terrace breaklines."
     },
     {
-      "id": 4,
+      "id": 3,
       "short": "Natural Undulating",
       "label": "Naturally Undulating / Terrain-Following Fabric",
       "color": "#f59e0b",
       "desc": "Low-to-mid-rise fabric (H <8.5 m) draped across >=1.6 deg natural slopes \u2014 terrain-following urban morphology."
     },
     {
-      "id": 5,
+      "id": 4,
       "short": "Pre-1975 Lowland",
       "label": "Pre-1975 Historic Lowland Fabric",
       "color": "#d6b98c",
       "desc": "Pre-1975 built lowland neighbourhoods (<3.5 deg slope) predating modern cut-and-fill superblocks."
     },
     {
-      "id": 6,
+      "id": 5,
       "short": "Steep Ridge Context",
       "label": "Steep Natural Ridge / Hillside Enclave",
       "color": "#16a34a",
@@ -157,8 +150,6 @@
         "mean_tai": 13.3,
         "pct_flat_1deg": 40.8,
         "pct_reclaimed_gsw5": 4.4,
-        "pct_eng_0_1_2": 26.7,
-        "pct_natural_4": 22.1,
         "mean_height_m": 6.26,
         "mean_bcr_pct": 25.02,
         "pre75_flat_pct": 51.0,
@@ -168,8 +159,7 @@
         "pre75_gsw5_pct": 3.8,
         "post75_gsw5_pct": 4.5,
         "regime_pct": [
-          4.36,
-          18.67,
+          23.03,
           3.68,
           25.97,
           22.12,
@@ -217,7 +207,9 @@
             "bcr_pct": 11.94,
             "tai": 0.1
           }
-        ]
+        ],
+        "pct_eng_0_1": 26.7,
+        "pct_natural_3": 22.1
       },
       "Niter\u00f3i / S\u00e3o Gon\u00e7alo (East)": {
         "n_total": 4215,
@@ -228,8 +220,6 @@
         "mean_tai": 10.6,
         "pct_flat_1deg": 30.3,
         "pct_reclaimed_gsw5": 3.7,
-        "pct_eng_0_1_2": 29.8,
-        "pct_natural_4": 24.1,
         "mean_height_m": 4.94,
         "mean_bcr_pct": 16.16,
         "pre75_flat_pct": 39.3,
@@ -239,8 +229,7 @@
         "pre75_gsw5_pct": 5.6,
         "post75_gsw5_pct": 1.9,
         "regime_pct": [
-          3.65,
-          9.32,
+          12.97,
           16.83,
           37.16,
           24.06,
@@ -288,7 +277,9 @@
             "bcr_pct": 8.08,
             "tai": 0.1
           }
-        ]
+        ],
+        "pct_eng_0_1": 29.8,
+        "pct_natural_3": 24.1
       },
       "Baixada / Serra do Mar": {
         "n_total": 149494,
@@ -299,8 +290,6 @@
         "mean_tai": 5.1,
         "pct_flat_1deg": 16.6,
         "pct_reclaimed_gsw5": 1.7,
-        "pct_eng_0_1_2": 14.2,
-        "pct_natural_4": 22.8,
         "mean_height_m": 3.56,
         "mean_bcr_pct": 4.04,
         "pre75_flat_pct": 17.0,
@@ -310,8 +299,7 @@
         "pre75_gsw5_pct": 1.3,
         "post75_gsw5_pct": 2.0,
         "regime_pct": [
-          1.67,
-          3.27,
+          4.93,
           9.26,
           56.41,
           22.83,
@@ -359,7 +347,9 @@
             "bcr_pct": 1.5,
             "tai": 0.1
           }
-        ]
+        ],
+        "pct_eng_0_1": 14.2,
+        "pct_natural_3": 22.8
       }
     },
     "res10": {
@@ -372,8 +362,6 @@
         "mean_tai": 12.9,
         "pct_flat_1deg": 41.3,
         "pct_reclaimed_gsw5": 1.2,
-        "pct_eng_0_1_2": 23.7,
-        "pct_natural_4": 22.9,
         "mean_height_m": 6.51,
         "mean_bcr_pct": 30.06,
         "pre75_flat_pct": 51.3,
@@ -383,8 +371,7 @@
         "pre75_gsw5_pct": 1.1,
         "post75_gsw5_pct": 1.3,
         "regime_pct": [
-          1.21,
-          18.25,
+          19.46,
           4.24,
           23.23,
           22.88,
@@ -432,7 +419,9 @@
             "bcr_pct": 17.47,
             "tai": 0.1
           }
-        ]
+        ],
+        "pct_eng_0_1": 23.7,
+        "pct_natural_3": 22.9
       },
       "Niter\u00f3i / S\u00e3o Gon\u00e7alo (East)": {
         "n_total": 26628,
@@ -443,8 +432,6 @@
         "mean_tai": 10.3,
         "pct_flat_1deg": 31.4,
         "pct_reclaimed_gsw5": 1.0,
-        "pct_eng_0_1_2": 30.8,
-        "pct_natural_4": 26.4,
         "mean_height_m": 5.1,
         "mean_bcr_pct": 20.86,
         "pre75_flat_pct": 40.5,
@@ -454,8 +441,7 @@
         "pre75_gsw5_pct": 1.6,
         "post75_gsw5_pct": 0.5,
         "regime_pct": [
-          1.0,
-          10.63,
+          11.63,
           19.22,
           32.32,
           26.37,
@@ -503,7 +489,9 @@
             "bcr_pct": 11.74,
             "tai": 0.1
           }
-        ]
+        ],
+        "pct_eng_0_1": 30.8,
+        "pct_natural_3": 26.4
       },
       "Baixada / Serra do Mar": {
         "n_total": 841367,
@@ -514,8 +502,6 @@
         "mean_tai": 6.8,
         "pct_flat_1deg": 23.6,
         "pct_reclaimed_gsw5": 1.0,
-        "pct_eng_0_1_2": 21.2,
-        "pct_natural_4": 23.0,
         "mean_height_m": 3.78,
         "mean_bcr_pct": 9.58,
         "pre75_flat_pct": 24.0,
@@ -525,8 +511,7 @@
         "pre75_gsw5_pct": 0.9,
         "post75_gsw5_pct": 0.9,
         "regime_pct": [
-          0.96,
-          5.38,
+          6.34,
           14.84,
           47.36,
           23.05,
@@ -574,7 +559,9 @@
             "bcr_pct": 4.23,
             "tai": 0.1
           }
-        ]
+        ],
+        "pct_eng_0_1": 21.2,
+        "pct_natural_3": 23.0
       }
     },
     "res11": {
@@ -587,8 +574,6 @@
         "mean_tai": 12.6,
         "pct_flat_1deg": 40.8,
         "pct_reclaimed_gsw5": 0.3,
-        "pct_eng_0_1_2": 22.0,
-        "pct_natural_4": 23.5,
         "mean_height_m": 6.9,
         "mean_bcr_pct": 36.03,
         "pre75_flat_pct": 51.1,
@@ -598,8 +583,7 @@
         "pre75_gsw5_pct": 0.3,
         "post75_gsw5_pct": 0.4,
         "regime_pct": [
-          0.34,
-          17.51,
+          17.85,
           4.17,
           21.57,
           23.47,
@@ -647,7 +631,9 @@
             "bcr_pct": 26.21,
             "tai": 0.0
           }
-        ]
+        ],
+        "pct_eng_0_1": 22.0,
+        "pct_natural_3": 23.5
       },
       "Niter\u00f3i / S\u00e3o Gon\u00e7alo (East)": {
         "n_total": 115047,
@@ -658,8 +644,6 @@
         "mean_tai": 10.5,
         "pct_flat_1deg": 30.0,
         "pct_reclaimed_gsw5": 0.3,
-        "pct_eng_0_1_2": 27.3,
-        "pct_natural_4": 27.1,
         "mean_height_m": 5.8,
         "mean_bcr_pct": 29.85,
         "pre75_flat_pct": 40.0,
@@ -669,8 +653,7 @@
         "pre75_gsw5_pct": 0.4,
         "post75_gsw5_pct": 0.2,
         "regime_pct": [
-          0.31,
-          11.18,
+          11.49,
           15.78,
           32.35,
           27.11,
@@ -718,7 +701,9 @@
             "bcr_pct": 20.59,
             "tai": 0.0
           }
-        ]
+        ],
+        "pct_eng_0_1": 27.3,
+        "pct_natural_3": 27.1
       },
       "Baixada / Serra do Mar": {
         "n_total": 40039,
@@ -729,8 +714,6 @@
         "mean_tai": 13.5,
         "pct_flat_1deg": 52.8,
         "pct_reclaimed_gsw5": 0.1,
-        "pct_eng_0_1_2": 31.2,
-        "pct_natural_4": 16.3,
         "mean_height_m": 5.01,
         "mean_bcr_pct": 33.81,
         "pre75_flat_pct": 60.9,
@@ -740,8 +723,7 @@
         "pre75_gsw5_pct": 0.0,
         "post75_gsw5_pct": 0.0,
         "regime_pct": [
-          0.08,
-          13.64,
+          13.71,
           17.47,
           22.62,
           16.27,
@@ -789,7 +771,9 @@
             "bcr_pct": 19.96,
             "tai": 0.0
           }
-        ]
+        ],
+        "pct_eng_0_1": 31.2,
+        "pct_natural_3": 16.3
       }
     }
   }

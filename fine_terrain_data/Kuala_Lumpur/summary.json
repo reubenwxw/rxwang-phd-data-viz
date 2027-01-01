@@ -18,48 +18,41 @@
   "regimes": [
     {
       "id": 0,
-      "short": "Post-1984 Reclaimed",
-      "label": "Post-1984 Satellite-Verified Reclamation",
+      "short": "Reclaimed / Coastal Flat",
+      "label": "Reclaimed Land & Flat Coastal Fill",
       "color": "#06b6d4",
-      "desc": "Built or dry ground where JRC GSW (1984\u20132021) still records >=5% historical water occurrence (reclaimed bays, artificial islands, ports)."
+      "desc": "Satellite-verified reclamation (JRC GSW >=5%, 1984\u20132021) or low ultra-flat coastal built land (<1.5 deg slope, <=7.5 m elev, <2.2 km from sea) \u2014 unifies pre- and post-1984 reclamation with flat coastal strips, ports, and deltas."
     },
     {
       "id": 1,
-      "short": "Coastal Platform",
-      "label": "1970s\u201380s Engineered Coastal Platform",
-      "color": "#2563eb",
-      "desc": "Low, ultra-flat built land (<1.5 deg slope, <=7.5 m elev, <2.2 km from sea) \u2014 engineered coastal strips and port pads."
-    },
-    {
-      "id": 2,
       "short": "Levelled Plateau",
       "label": "Post-1975 Cut-and-Fill / Levelled Plateau",
       "color": "#a855f7",
       "desc": "Post-1975 graded flat pad (<1.6 deg slope, <2.5 m 90 m relief) sitting inside hillier terrain, supporting tall estates, or rigidly gridded."
     },
     {
-      "id": 3,
+      "id": 2,
       "short": "20\u201330 m Cut-Slope",
       "label": "20\u201330 m Cut-Slope / Terrace Breakline",
       "color": "#ef4444",
       "desc": "Steep micro-relief (slope >=5.5 deg or 90 m dZ >=8 m) combined with tall buildings, post-1975 construction, or sharp terrace breaklines."
     },
     {
-      "id": 4,
+      "id": 3,
       "short": "Natural Undulating",
       "label": "Naturally Undulating / Terrain-Following Fabric",
       "color": "#f59e0b",
       "desc": "Low-to-mid-rise fabric (H <8.5 m) draped across >=1.6 deg natural slopes \u2014 terrain-following urban morphology."
     },
     {
-      "id": 5,
+      "id": 4,
       "short": "Pre-1975 Lowland",
       "label": "Pre-1975 Historic Lowland Fabric",
       "color": "#d6b98c",
       "desc": "Pre-1975 built lowland neighbourhoods (<3.5 deg slope) predating modern cut-and-fill superblocks."
     },
     {
-      "id": 6,
+      "id": 5,
       "short": "Steep Ridge Context",
       "label": "Steep Natural Ridge / Hillside Enclave",
       "color": "#16a34a",
@@ -157,8 +150,6 @@
         "mean_tai": 12.9,
         "pct_flat_1deg": 36.5,
         "pct_reclaimed_gsw5": 1.0,
-        "pct_eng_0_1_2": 21.0,
-        "pct_natural_4": 15.8,
         "mean_height_m": 8.48,
         "mean_bcr_pct": 25.07,
         "pre75_flat_pct": 56.6,
@@ -169,7 +160,6 @@
         "post75_gsw5_pct": 1.1,
         "regime_pct": [
           1.01,
-          0.0,
           19.99,
           25.54,
           15.84,
@@ -217,7 +207,9 @@
             "bcr_pct": 8.77,
             "tai": 0.0
           }
-        ]
+        ],
+        "pct_eng_0_1": 21.0,
+        "pct_natural_3": 15.8
       },
       "Petaling / Shah Alam / Putrajaya": {
         "n_total": 7077,
@@ -228,8 +220,6 @@
         "mean_tai": 14.3,
         "pct_flat_1deg": 55.8,
         "pct_reclaimed_gsw5": 3.2,
-        "pct_eng_0_1_2": 45.9,
-        "pct_natural_4": 19.5,
         "mean_height_m": 5.37,
         "mean_bcr_pct": 17.9,
         "pre75_flat_pct": 74.8,
@@ -239,8 +229,7 @@
         "pre75_gsw5_pct": 2.6,
         "post75_gsw5_pct": 3.2,
         "regime_pct": [
-          3.18,
-          10.97,
+          14.15,
           31.71,
           11.35,
           19.53,
@@ -288,7 +277,9 @@
             "bcr_pct": 7.24,
             "tai": 0.1
           }
-        ]
+        ],
+        "pct_eng_0_1": 45.9,
+        "pct_natural_3": 19.5
       },
       "Port Klang & Outer Selangor": {
         "n_total": 108777,
@@ -299,8 +290,6 @@
         "mean_tai": 10.6,
         "pct_flat_1deg": 44.5,
         "pct_reclaimed_gsw5": 1.9,
-        "pct_eng_0_1_2": 30.4,
-        "pct_natural_4": 25.5,
         "mean_height_m": 3.49,
         "mean_bcr_pct": 5.3,
         "pre75_flat_pct": 53.8,
@@ -310,8 +299,7 @@
         "pre75_gsw5_pct": 2.8,
         "post75_gsw5_pct": 1.8,
         "regime_pct": [
-          1.91,
-          8.72,
+          10.62,
           19.77,
           21.37,
           25.5,
@@ -359,7 +347,9 @@
             "bcr_pct": 1.82,
             "tai": 0.1
           }
-        ]
+        ],
+        "pct_eng_0_1": 30.4,
+        "pct_natural_3": 25.5
       }
     },
     "res10": {
@@ -372,8 +362,6 @@
         "mean_tai": 13.9,
         "pct_flat_1deg": 40.1,
         "pct_reclaimed_gsw5": 0.4,
-        "pct_eng_0_1_2": 21.9,
-        "pct_natural_4": 17.3,
         "mean_height_m": 9.18,
         "mean_bcr_pct": 29.05,
         "pre75_flat_pct": 58.0,
@@ -384,7 +372,6 @@
         "post75_gsw5_pct": 0.3,
         "regime_pct": [
           0.42,
-          0.0,
           21.52,
           19.48,
           17.31,
@@ -432,7 +419,9 @@
             "bcr_pct": 12.29,
             "tai": 0.0
           }
-        ]
+        ],
+        "pct_eng_0_1": 21.9,
+        "pct_natural_3": 17.3
       },
       "Petaling / Shah Alam / Putrajaya": {
         "n_total": 40672,
@@ -443,8 +432,6 @@
         "mean_tai": 14.7,
         "pct_flat_1deg": 57.8,
         "pct_reclaimed_gsw5": 1.6,
-        "pct_eng_0_1_2": 48.8,
-        "pct_natural_4": 18.6,
         "mean_height_m": 5.82,
         "mean_bcr_pct": 23.69,
         "pre75_flat_pct": 73.2,
@@ -454,8 +441,7 @@
         "pre75_gsw5_pct": 0.8,
         "post75_gsw5_pct": 1.7,
         "regime_pct": [
-          1.6,
-          11.51,
+          13.1,
           35.68,
           8.88,
           18.61,
@@ -503,7 +489,9 @@
             "bcr_pct": 10.71,
             "tai": 0.1
           }
-        ]
+        ],
+        "pct_eng_0_1": 48.8,
+        "pct_natural_3": 18.6
       },
       "Port Klang & Outer Selangor": {
         "n_total": 479389,
@@ -514,8 +502,6 @@
         "mean_tai": 11.4,
         "pct_flat_1deg": 48.7,
         "pct_reclaimed_gsw5": 1.0,
-        "pct_eng_0_1_2": 38.5,
-        "pct_natural_4": 24.9,
         "mean_height_m": 3.82,
         "mean_bcr_pct": 11.34,
         "pre75_flat_pct": 60.2,
@@ -525,8 +511,7 @@
         "pre75_gsw5_pct": 1.5,
         "post75_gsw5_pct": 0.9,
         "regime_pct": [
-          0.96,
-          10.89,
+          11.84,
           26.62,
           16.34,
           24.91,
@@ -574,7 +559,9 @@
             "bcr_pct": 4.67,
             "tai": 0.1
           }
-        ]
+        ],
+        "pct_eng_0_1": 38.5,
+        "pct_natural_3": 24.9
       }
     },
     "res11": {
@@ -587,8 +574,6 @@
         "mean_tai": 13.1,
         "pct_flat_1deg": 43.9,
         "pct_reclaimed_gsw5": 0.2,
-        "pct_eng_0_1_2": 21.5,
-        "pct_natural_4": 17.9,
         "mean_height_m": 9.12,
         "mean_bcr_pct": 41.02,
         "pre75_flat_pct": 60.2,
@@ -599,7 +584,6 @@
         "post75_gsw5_pct": 0.2,
         "regime_pct": [
           0.24,
-          0.0,
           21.28,
           14.47,
           17.88,
@@ -647,7 +631,9 @@
             "bcr_pct": 26.41,
             "tai": 0.0
           }
-        ]
+        ],
+        "pct_eng_0_1": 21.5,
+        "pct_natural_3": 17.9
       },
       "Petaling / Shah Alam / Putrajaya": {
         "n_total": 146831,
@@ -658,8 +644,6 @@
         "mean_tai": 14.0,
         "pct_flat_1deg": 57.7,
         "pct_reclaimed_gsw5": 1.0,
-        "pct_eng_0_1_2": 50.5,
-        "pct_natural_4": 18.3,
         "mean_height_m": 6.59,
         "mean_bcr_pct": 36.56,
         "pre75_flat_pct": 73.7,
@@ -669,8 +653,7 @@
         "pre75_gsw5_pct": 0.5,
         "post75_gsw5_pct": 1.2,
         "regime_pct": [
-          1.03,
-          11.87,
+          12.91,
           37.63,
           6.17,
           18.32,
@@ -718,7 +701,9 @@
             "bcr_pct": 25.46,
             "tai": 0.2
           }
-        ]
+        ],
+        "pct_eng_0_1": 50.5,
+        "pct_natural_3": 18.3
       },
       "Port Klang & Outer Selangor": {
         "n_total": 77959,
@@ -729,8 +714,6 @@
         "mean_tai": 14.9,
         "pct_flat_1deg": 75.6,
         "pct_reclaimed_gsw5": 0.7,
-        "pct_eng_0_1_2": 70.3,
-        "pct_natural_4": 11.4,
         "mean_height_m": 5.78,
         "mean_bcr_pct": 33.31,
         "pre75_flat_pct": 84.8,
@@ -740,8 +723,7 @@
         "pre75_gsw5_pct": 1.3,
         "post75_gsw5_pct": 0.6,
         "regime_pct": [
-          0.74,
-          45.02,
+          45.76,
           24.56,
           4.74,
           11.44,
@@ -789,7 +771,9 @@
             "bcr_pct": 18.86,
             "tai": 0.0
           }
-        ]
+        ],
+        "pct_eng_0_1": 70.3,
+        "pct_natural_3": 11.4
       }
     }
   }

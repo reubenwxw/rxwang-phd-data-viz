@@ -18,48 +18,41 @@
   "regimes": [
     {
       "id": 0,
-      "short": "Post-1984 Reclaimed",
-      "label": "Post-1984 Satellite-Verified Reclamation",
+      "short": "Reclaimed / Coastal Flat",
+      "label": "Reclaimed Land & Flat Coastal Fill",
       "color": "#06b6d4",
-      "desc": "Built or dry ground where JRC GSW (1984\u20132021) still records >=5% historical water occurrence (reclaimed bays, artificial islands, ports)."
+      "desc": "Satellite-verified reclamation (JRC GSW >=5%, 1984\u20132021) or low ultra-flat coastal built land (<1.5 deg slope, <=7.5 m elev, <2.2 km from sea) \u2014 unifies pre- and post-1984 reclamation with flat coastal strips, ports, and deltas."
     },
     {
       "id": 1,
-      "short": "Coastal Platform",
-      "label": "1970s\u201380s Engineered Coastal Platform",
-      "color": "#2563eb",
-      "desc": "Low, ultra-flat built land (<1.5 deg slope, <=7.5 m elev, <2.2 km from sea) \u2014 engineered coastal strips and port pads."
-    },
-    {
-      "id": 2,
       "short": "Levelled Plateau",
       "label": "Post-1975 Cut-and-Fill / Levelled Plateau",
       "color": "#a855f7",
       "desc": "Post-1975 graded flat pad (<1.6 deg slope, <2.5 m 90 m relief) sitting inside hillier terrain, supporting tall estates, or rigidly gridded."
     },
     {
-      "id": 3,
+      "id": 2,
       "short": "20\u201330 m Cut-Slope",
       "label": "20\u201330 m Cut-Slope / Terrace Breakline",
       "color": "#ef4444",
       "desc": "Steep micro-relief (slope >=5.5 deg or 90 m dZ >=8 m) combined with tall buildings, post-1975 construction, or sharp terrace breaklines."
     },
     {
-      "id": 4,
+      "id": 3,
       "short": "Natural Undulating",
       "label": "Naturally Undulating / Terrain-Following Fabric",
       "color": "#f59e0b",
       "desc": "Low-to-mid-rise fabric (H <8.5 m) draped across >=1.6 deg natural slopes \u2014 terrain-following urban morphology."
     },
     {
-      "id": 5,
+      "id": 4,
       "short": "Pre-1975 Lowland",
       "label": "Pre-1975 Historic Lowland Fabric",
       "color": "#d6b98c",
       "desc": "Pre-1975 built lowland neighbourhoods (<3.5 deg slope) predating modern cut-and-fill superblocks."
     },
     {
-      "id": 6,
+      "id": 5,
       "short": "Steep Ridge Context",
       "label": "Steep Natural Ridge / Hillside Enclave",
       "color": "#16a34a",
@@ -71,7 +64,7 @@
       "file": "res9.bin.gz",
       "res": 9,
       "n_cells": 148326,
-      "mb": 1.96,
+      "mb": 1.95,
       "bounds": [
         23.54938362121582,
         116.72212646484375,
@@ -84,7 +77,7 @@
       "file": "res10.bin.gz",
       "res": 10,
       "n_cells": 806009,
-      "mb": 9.87,
+      "mb": 9.86,
       "bounds": [
         23.54938362121582,
         116.72212646484375,
@@ -157,8 +150,6 @@
         "mean_tai": 18.5,
         "pct_flat_1deg": 46.7,
         "pct_reclaimed_gsw5": 8.8,
-        "pct_eng_0_1_2": 51.5,
-        "pct_natural_4": 13.6,
         "mean_height_m": 11.2,
         "mean_bcr_pct": 14.01,
         "pre75_flat_pct": 53.9,
@@ -168,8 +159,7 @@
         "pre75_gsw5_pct": 7.6,
         "post75_gsw5_pct": 7.9,
         "regime_pct": [
-          8.83,
-          12.76,
+          21.59,
           29.89,
           13.09,
           13.62,
@@ -217,7 +207,9 @@
             "bcr_pct": 4.02,
             "tai": 0.2
           }
-        ]
+        ],
+        "pct_eng_0_1": 51.5,
+        "pct_natural_3": 13.6
       },
       "Fujian Mainland (CN)": {
         "n_total": 141445,
@@ -228,8 +220,6 @@
         "mean_tai": 9.0,
         "pct_flat_1deg": 26.3,
         "pct_reclaimed_gsw5": 2.5,
-        "pct_eng_0_1_2": 26.8,
-        "pct_natural_4": 24.6,
         "mean_height_m": 6.21,
         "mean_bcr_pct": 7.42,
         "pre75_flat_pct": 44.3,
@@ -239,8 +229,7 @@
         "pre75_gsw5_pct": 4.1,
         "post75_gsw5_pct": 2.2,
         "regime_pct": [
-          2.52,
-          6.43,
+          8.94,
           17.88,
           36.61,
           24.62,
@@ -288,7 +277,9 @@
             "bcr_pct": 2.42,
             "tai": 0.1
           }
-        ]
+        ],
+        "pct_eng_0_1": 26.8,
+        "pct_natural_3": 24.6
       },
       "Kinmen (TW) & Offshore": {
         "n_total": 1116,
@@ -299,8 +290,6 @@
         "mean_tai": 9.4,
         "pct_flat_1deg": 34.5,
         "pct_reclaimed_gsw5": 3.8,
-        "pct_eng_0_1_2": 35.7,
-        "pct_natural_4": 37.4,
         "mean_height_m": 4.82,
         "mean_bcr_pct": 2.91,
         "pre75_flat_pct": 77.8,
@@ -310,8 +299,7 @@
         "pre75_gsw5_pct": 0.0,
         "post75_gsw5_pct": 1.9,
         "regime_pct": [
-          3.84,
-          8.21,
+          12.05,
           23.67,
           10.02,
           37.42,
@@ -359,7 +347,9 @@
             "bcr_pct": 1.12,
             "tai": 0.4
           }
-        ]
+        ],
+        "pct_eng_0_1": 35.7,
+        "pct_natural_3": 37.4
       }
     },
     "res10": {
@@ -372,8 +362,6 @@
         "mean_tai": 16.4,
         "pct_flat_1deg": 46.7,
         "pct_reclaimed_gsw5": 4.6,
-        "pct_eng_0_1_2": 51.0,
-        "pct_natural_4": 13.9,
         "mean_height_m": 12.38,
         "mean_bcr_pct": 20.44,
         "pre75_flat_pct": 56.0,
@@ -383,8 +371,7 @@
         "pre75_gsw5_pct": 2.6,
         "post75_gsw5_pct": 4.6,
         "regime_pct": [
-          4.62,
-          13.23,
+          17.85,
           33.11,
           9.31,
           13.95,
@@ -432,7 +419,9 @@
             "bcr_pct": 7.83,
             "tai": 0.4
           }
-        ]
+        ],
+        "pct_eng_0_1": 51.0,
+        "pct_natural_3": 13.9
       },
       "Fujian Mainland (CN)": {
         "n_total": 772491,
@@ -443,8 +432,6 @@
         "mean_tai": 9.8,
         "pct_flat_1deg": 30.5,
         "pct_reclaimed_gsw5": 1.1,
-        "pct_eng_0_1_2": 31.5,
-        "pct_natural_4": 25.1,
         "mean_height_m": 6.91,
         "mean_bcr_pct": 13.2,
         "pre75_flat_pct": 49.5,
@@ -454,8 +441,7 @@
         "pre75_gsw5_pct": 1.8,
         "post75_gsw5_pct": 1.0,
         "regime_pct": [
-          1.15,
-          7.63,
+          8.78,
           22.74,
           27.67,
           25.09,
@@ -503,7 +489,9 @@
             "bcr_pct": 5.73,
             "tai": 0.1
           }
-        ]
+        ],
+        "pct_eng_0_1": 31.5,
+        "pct_natural_3": 25.1
       },
       "Kinmen (TW) & Offshore": {
         "n_total": 4165,
@@ -514,8 +502,6 @@
         "mean_tai": 7.9,
         "pct_flat_1deg": 33.0,
         "pct_reclaimed_gsw5": 0.9,
-        "pct_eng_0_1_2": 37.4,
-        "pct_natural_4": 38.0,
         "mean_height_m": 5.03,
         "mean_bcr_pct": 6.48,
         "pre75_flat_pct": 50.0,
@@ -525,8 +511,7 @@
         "pre75_gsw5_pct": 0.0,
         "post75_gsw5_pct": 0.3,
         "regime_pct": [
-          0.89,
-          7.67,
+          8.56,
           28.84,
           7.64,
           38.02,
@@ -574,7 +559,9 @@
             "bcr_pct": 3.54,
             "tai": 0.4
           }
-        ]
+        ],
+        "pct_eng_0_1": 37.4,
+        "pct_natural_3": 38.0
       }
     },
     "res11": {
@@ -587,8 +574,6 @@
         "mean_tai": 12.6,
         "pct_flat_1deg": 44.9,
         "pct_reclaimed_gsw5": 3.2,
-        "pct_eng_0_1_2": 47.9,
-        "pct_natural_4": 15.8,
         "mean_height_m": 11.84,
         "mean_bcr_pct": 38.76,
         "pre75_flat_pct": 55.1,
@@ -598,8 +583,7 @@
         "pre75_gsw5_pct": 1.6,
         "post75_gsw5_pct": 3.4,
         "regime_pct": [
-          3.22,
-          12.34,
+          15.56,
           32.36,
           8.01,
           15.78,
@@ -647,7 +631,9 @@
             "bcr_pct": 24.51,
             "tai": 0.2
           }
-        ]
+        ],
+        "pct_eng_0_1": 47.9,
+        "pct_natural_3": 15.8
       },
       "Fujian Mainland (CN)": {
         "n_total": 103909,
@@ -658,8 +644,6 @@
         "mean_tai": 11.8,
         "pct_flat_1deg": 44.2,
         "pct_reclaimed_gsw5": 1.4,
-        "pct_eng_0_1_2": 49.1,
-        "pct_natural_4": 19.7,
         "mean_height_m": 11.85,
         "mean_bcr_pct": 37.84,
         "pre75_flat_pct": 64.3,
@@ -669,8 +653,7 @@
         "pre75_gsw5_pct": 0.9,
         "post75_gsw5_pct": 1.4,
         "regime_pct": [
-          1.44,
-          20.69,
+          22.13,
           26.99,
           8.0,
           19.73,
@@ -718,7 +701,9 @@
             "bcr_pct": 21.09,
             "tai": 0.0
           }
-        ]
+        ],
+        "pct_eng_0_1": 49.1,
+        "pct_natural_3": 19.7
       },
       "Kinmen (TW) & Offshore": {
         "n_total": 11400,
@@ -729,8 +714,6 @@
         "mean_tai": 6.6,
         "pct_flat_1deg": 32.1,
         "pct_reclaimed_gsw5": 0.5,
-        "pct_eng_0_1_2": 38.5,
-        "pct_natural_4": 38.1,
         "mean_height_m": 5.19,
         "mean_bcr_pct": 19.23,
         "pre75_flat_pct": 50.0,
@@ -740,8 +723,7 @@
         "pre75_gsw5_pct": 0.0,
         "post75_gsw5_pct": 0.1,
         "regime_pct": [
-          0.47,
-          7.03,
+          7.5,
           31.04,
           5.53,
           38.08,
@@ -789,7 +771,9 @@
             "bcr_pct": 12.35,
             "tai": 0.8
           }
-        ]
+        ],
+        "pct_eng_0_1": 38.5,
+        "pct_natural_3": 38.1
       }
     }
   }

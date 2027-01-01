@@ -82,7 +82,7 @@
       <div class="space-y-1.5">
         <label for="layerSelect" class="block text-[10px] font-semibold uppercase tracking-wider text-[var(--muted)]">Visual Layer</label>
         <select id="layerSelect" class="w-full px-2.5 py-1.5 rounded-md bg-[var(--muted-bg)] border border-[var(--border)] text-xs font-semibold text-[var(--fg)]">
-          <option value="regime" selected>Anthropogenic Geomorphology (7-Class)</option>
+          <option value="regime" selected>Anthropogenic Geomorphology (6-Class)</option>
           <option value="tai">Topographic Artificiality Index (0–100)</option>
           <option value="slope">20–30 m Bare-Earth Slope (FABDEM °)</option>
           <option value="step90">20–30 m Elevation Breakline (ΔZ 90 m)</option>
@@ -190,7 +190,7 @@
           <span id="inspRes" class="text-[10px] font-mono text-[var(--muted)]">Hover or click map</span>
         </div>
         <div id="inspectorBody" class="text-[11px] text-[var(--muted)] leading-relaxed">
-          Move across the map to compare reclaimed coastal platforms, steep 20–30 m cut-slopes, levelled post-1975 plateaus, and terrain-following Johor/Batam neighbourhoods.
+          Move across the map to compare reclaimed / coastal flats, steep 20–30 m cut-slopes, levelled post-1975 plateaus, and terrain-following Johor/Batam neighbourhoods.
         </div>
       </section>
 
@@ -338,48 +338,41 @@
             <tbody class="divide-y divide-[var(--border)]/60">
               <tr>
                 <td class="px-3 py-1.5 font-mono">1 (Top)</td>
-                <th class="px-3 py-1.5 whitespace-nowrap"><span class="inline-block w-3 h-3 rounded-sm align-middle mr-1.5" style="background:#06b6d4"></span>Post-1984 Reclaimed</th>
+                <th class="px-3 py-1.5 whitespace-nowrap"><span class="inline-block w-3 h-3 rounded-sm align-middle mr-1.5" style="background:#06b6d4"></span>Reclaimed / Coastal Flat</th>
                 <td class="px-3 py-1.5 font-mono text-[10px]">#06b6d4</td>
-                <td class="px-3 py-1.5 font-mono text-[10px]">(built ∧ gsw ≥ 5%) ∨ (¬built ∧ elev &gt; 0.5 m ∧ 5% ≤ gsw &lt; 85%)</td>
-                <td class="px-3 py-1.5">Land still seen as water in 1984–2021 satellite record</td>
+                <td class="px-3 py-1.5 font-mono text-[10px]">(built ∧ gsw ≥ 5%) ∨ (¬built ∧ elev &gt; 0.5 m ∧ 5% ≤ gsw &lt; 85%) ∨ (built ∧ slope &lt; 1.5° ∧ elev ≤ 7.5 m ∧ dist_coast &lt; 2.2 km)</td>
+                <td class="px-3 py-1.5">Unifies post-1984 satellite-verified reclamation (Marina South, Tuas) and pre-1984 coastal fill (Marine Parade, East Coast) with flat coastal strips</td>
               </tr>
               <tr>
                 <td class="px-3 py-1.5 font-mono">2</td>
-                <th class="px-3 py-1.5 whitespace-nowrap"><span class="inline-block w-3 h-3 rounded-sm align-middle mr-1.5" style="background:#2563eb"></span>Coastal Platform</th>
-                <td class="px-3 py-1.5 font-mono text-[10px]">#2563eb</td>
-                <td class="px-3 py-1.5 font-mono text-[10px]">built ∧ slope &lt; 1.5° ∧ elev ≤ 7.5 m ∧ dist_coast &lt; 2.2 km</td>
-                <td class="px-3 py-1.5">1970s–80s flat engineered coastal strips &amp; port pads</td>
-              </tr>
-              <tr>
-                <td class="px-3 py-1.5 font-mono">3</td>
                 <th class="px-3 py-1.5 whitespace-nowrap"><span class="inline-block w-3 h-3 rounded-sm align-middle mr-1.5" style="background:#a855f7"></span>Levelled Plateau</th>
                 <td class="px-3 py-1.5 font-mono text-[10px]">#a855f7</td>
                 <td class="px-3 py-1.5 font-mono text-[10px]">built ∧ post75 ∧ slope &lt; 1.6° ∧ ΔZ90 &lt; 2.5 m ∧ (flat_anom ≥ 0.5° ∨ H ≥ 8.5 m ∨ (BCR ≥ 18% ∧ ent ≤ 0.42))</td>
                 <td class="px-3 py-1.5">Post-1975 cut-and-fill flat pad inside hillier terrain or rigid grid</td>
               </tr>
               <tr>
-                <td class="px-3 py-1.5 font-mono">4</td>
+                <td class="px-3 py-1.5 font-mono">3</td>
                 <th class="px-3 py-1.5 whitespace-nowrap"><span class="inline-block w-3 h-3 rounded-sm align-middle mr-1.5" style="background:#ef4444"></span>20–30 m Cut-Slope</th>
                 <td class="px-3 py-1.5 font-mono text-[10px]">#ef4444</td>
                 <td class="px-3 py-1.5 font-mono text-[10px]">built ∧ (slope ≥ 5.5° ∨ ΔZ90 ≥ 8.0 m) ∧ (H ≥ 7.5 m ∨ post75 ∨ flat_anom &lt; −2.0°)</td>
                 <td class="px-3 py-1.5">Sharp terrace edge, cut-slope tower, or steep engineered scarp</td>
               </tr>
               <tr>
-                <td class="px-3 py-1.5 font-mono">5</td>
+                <td class="px-3 py-1.5 font-mono">4</td>
                 <th class="px-3 py-1.5 whitespace-nowrap"><span class="inline-block w-3 h-3 rounded-sm align-middle mr-1.5" style="background:#f59e0b"></span>Natural Undulating</th>
                 <td class="px-3 py-1.5 font-mono text-[10px]">#f59e0b</td>
                 <td class="px-3 py-1.5 font-mono text-[10px]">built ∧ slope ≥ 1.6° ∧ H &lt; 8.5 m</td>
                 <td class="px-3 py-1.5">Low-to-mid-rise fabric draped across natural slopes</td>
               </tr>
               <tr>
-                <td class="px-3 py-1.5 font-mono">6</td>
+                <td class="px-3 py-1.5 font-mono">5</td>
                 <th class="px-3 py-1.5 whitespace-nowrap"><span class="inline-block w-3 h-3 rounded-sm align-middle mr-1.5" style="background:#d6b98c"></span>Pre-1975 Lowland</th>
                 <td class="px-3 py-1.5 font-mono text-[10px]">#d6b98c</td>
                 <td class="px-3 py-1.5 font-mono text-[10px]">built ∧ ¬post75 ∧ slope &lt; 3.5° (also default fallback for built cells)</td>
                 <td class="px-3 py-1.5">Historic pre-1975 lowland fabric predating heavy grading</td>
               </tr>
               <tr>
-                <td class="px-3 py-1.5 font-mono">7 (Context)</td>
+                <td class="px-3 py-1.5 font-mono">6 (Context)</td>
                 <th class="px-3 py-1.5 whitespace-nowrap"><span class="inline-block w-3 h-3 rounded-sm align-middle mr-1.5" style="background:#16a34a"></span>Steep Ridge Context</th>
                 <td class="px-3 py-1.5 font-mono text-[10px]">#16a34a</td>
                 <td class="px-3 py-1.5 font-mono text-[10px]">(¬built ∨ BCR &lt; 12%) ∧ (slope ≥ 5.5° ∨ ΔZ90 ≥ 9.0 m)</td>
@@ -416,10 +409,10 @@
             </thead>
             <tbody class="divide-y divide-[var(--border)]/60">
               <tr>
-                <th class="px-3 py-1.5 whitespace-nowrap">Geomorphology (7-Class)</th>
-                <td class="px-3 py-1.5"><span class="inline-flex gap-0.5"><span class="w-4 h-3 rounded-xs" style="background:#06b6d4"></span><span class="w-4 h-3 rounded-xs" style="background:#2563eb"></span><span class="w-4 h-3 rounded-xs" style="background:#a855f7"></span><span class="w-4 h-3 rounded-xs" style="background:#ef4444"></span><span class="w-4 h-3 rounded-xs" style="background:#f59e0b"></span><span class="w-4 h-3 rounded-xs" style="background:#d6b98c"></span><span class="w-4 h-3 rounded-xs" style="background:#16a34a"></span></span></td>
-                <td class="px-3 py-1.5 font-mono text-[10px]">Categorical 0..6</td>
-                <td class="px-3 py-1.5 font-mono text-[10px]">#06b6d4 · #2563eb · #a855f7 · #ef4444 · #f59e0b · #d6b98c · #16a34a</td>
+                <th class="px-3 py-1.5 whitespace-nowrap">Geomorphology (6-Class)</th>
+                <td class="px-3 py-1.5"><span class="inline-flex gap-0.5"><span class="w-4 h-3 rounded-xs" style="background:#06b6d4"></span><span class="w-4 h-3 rounded-xs" style="background:#a855f7"></span><span class="w-4 h-3 rounded-xs" style="background:#ef4444"></span><span class="w-4 h-3 rounded-xs" style="background:#f59e0b"></span><span class="w-4 h-3 rounded-xs" style="background:#d6b98c"></span><span class="w-4 h-3 rounded-xs" style="background:#16a34a"></span></span></td>
+                <td class="px-3 py-1.5 font-mono text-[10px]">Categorical 0..5</td>
+                <td class="px-3 py-1.5 font-mono text-[10px]">#06b6d4 · #a855f7 · #ef4444 · #f59e0b · #d6b98c · #16a34a</td>
               </tr>
               <tr>
                 <th class="px-3 py-1.5 whitespace-nowrap">Artificiality Index (TAI)</th>

@@ -440,8 +440,8 @@
   const LAYER_PROVENANCE = {
     regime: {
       source: "FABDEM 30 m + JRC GSW 30 m + GBA footprints + GHSL R2023A",
-      transform: "Deterministic 7-tier precedence rule (zero ML); see Sources & Symbology.",
-      symbology: "Discrete 7-class palette; click legend items to cross-filter."
+      transform: "Deterministic 6-tier precedence rule (zero ML); unifies pre- and post-1984 coastal reclamation.",
+      symbology: "Discrete 6-class palette; click legend items to cross-filter."
     },
     tai: {
       source: "All 4 open datasets (composite index, 0–100 integer)",
@@ -504,14 +504,16 @@
       ? clamp((0.55 - ent) / 0.35, 0, 1) * clamp((2.5 - slp) / 2.5, 0, 1) * 15.0
       : 0;
 
+    const p1Reason = gsw >= 5.0
+      ? `P1: Reclaimed (GSW ${gsw.toFixed(1)}% ≥ 5%, post-1984 satellite-verified)`
+      : `P1: Reclaimed / Coastal Flat (Slope ${slp.toFixed(1)}° < 1.5°, Elev ${elev.toFixed(1)} m ≤ 7.5 m, <2.2 km coast — includes pre-1984 fill)`;
     const reasons = {
-      0: `P1: GSW ${gsw.toFixed(1)}% ≥ 5% on ${isBuilt ? "built" : `dry (${elev.toFixed(1)} m)`} cell`,
-      1: `P2: Slope ${slp.toFixed(1)}° < 1.5°, Elev ${elev.toFixed(1)} m ≤ 7.5 m (<2.2 km coast)`,
-      2: `P3: Post-75 flat (${slp.toFixed(1)}°, ΔZ90 ${step.toFixed(1)} m, Δ ${fanom >= 0 ? "+" : ""}${fanom.toFixed(1)}°)`,
-      3: `P4: Steep/terrace (${slp.toFixed(1)}°, ΔZ90 ${step.toFixed(1)} m, H ${h.toFixed(1)} m)`,
-      4: `P5: Built on ${slp.toFixed(1)}° ≥ 1.6° with low H ${h.toFixed(1)} m < 8.5 m`,
-      5: `P6: Pre-75 / fallback lowland (${slp.toFixed(1)}°)`,
-      6: `P7: Sparse/unbuilt steep ridge (${slp.toFixed(1)}°, BCR ${(bcr * 100).toFixed(1)}%)`
+      0: p1Reason,
+      1: `P2: Post-75 flat (${slp.toFixed(1)}°, ΔZ90 ${step.toFixed(1)} m, Δ ${fanom >= 0 ? "+" : ""}${fanom.toFixed(1)}°)`,
+      2: `P3: Steep/terrace (${slp.toFixed(1)}°, ΔZ90 ${step.toFixed(1)} m, H ${h.toFixed(1)} m)`,
+      3: `P4: Built on ${slp.toFixed(1)}° ≥ 1.6° with low H ${h.toFixed(1)} m < 8.5 m`,
+      4: `P5: Pre-75 / fallback lowland (${slp.toFixed(1)}°)`,
+      5: `P6: Sparse/unbuilt steep ridge (${slp.toFixed(1)}°, BCR ${(bcr * 100).toFixed(1)}%)`
     };
     return {
       reason: reasons[regId] || "Classified by deterministic rule",
@@ -589,7 +591,7 @@
     reset.classList.toggle("hidden", !STATE.regimeFilter || STATE.regimeFilter.size === 0);
 
     if (STATE.layer === "regime") {
-      title.textContent = "7 Regimes (click to isolate)";
+      title.textContent = `${REGIMES.length} Regimes (click to isolate)`;
       const expandable = REGIMES.filter(r => r.desc.length > 62);
       const allExpanded = expandable.length > 0 && expandable.every(r => STATE.expandedRegimes.has(r.id));
       const toggleAllHtml = expandable.length > 0
@@ -699,10 +701,12 @@
         rects += `<rect x="${x.toFixed(1)}" y="0" width="${w.toFixed(1)}" height="14" fill="${REGIMES[idx].color}"><title>${REGIMES[idx].short}: ${p.toFixed(1)}%</title></rect>`;
         x += w;
       });
+      const pctEng = d.pct_eng_0_1 ?? d.pct_eng_0_1_2;
+      const pctNat = d.pct_natural_3 ?? d.pct_natural_4;
       html += `<div>
-        <div class="flex justify-between text-[10.5px] font-semibold"><span>${zn}</span><span class="font-mono text-cyan-400">TAI ${d.mean_tai} · Eng ${d.pct_eng_0_1_2}%</span></div>
+        <div class="flex justify-between text-[10.5px] font-semibold"><span>${zn}</span><span class="font-mono text-cyan-400">TAI ${d.mean_tai} · Eng ${pctEng}%</span></div>
         <svg viewBox="0 0 260 14" class="w-full h-3.5 rounded overflow-hidden mt-0.5">${rects}</svg>
-        <div class="flex justify-between text-[9.5px] font-mono text-[var(--muted)] mt-0.5"><span>GSW≥5%: ${d.pct_reclaimed_gsw5}%</span><span>Nat: ${d.pct_natural_4}%</span><span>Slp ${d.mean_slope}°</span></div>
+        <div class="flex justify-between text-[9.5px] font-mono text-[var(--muted)] mt-0.5"><span>GSW≥5%: ${d.pct_reclaimed_gsw5}%</span><span>Nat: ${pctNat}%</span><span>Slp ${d.mean_slope}°</span></div>
       </div>`;
     }
     html += `</div>`;
@@ -873,7 +877,7 @@
     const ttl = document.getElementById("labTitle");
     if (ttl) ttl.textContent = `${reg.tagline} (${(reg.n_buildings / 1e6).toFixed(2)}M bldgs)`;
     const insp = document.getElementById("inspectorBody");
-    if (insp) insp.textContent = `Move across ${reg.name} to inspect reclaimed coastal platforms, steep 20–30 m cut-slopes, levelled post-1975 plateaus, and terrain-following fabric.`;
+    if (insp) insp.textContent = `Move across ${reg.name} to inspect reclaimed / coastal flats, steep 20–30 m cut-slopes, levelled post-1975 plateaus, and terrain-following fabric.`;
     document.getElementById("inspRes").textContent = "Hover or click map";
     document.getElementById("hudStats").textContent = `Loading ${reg.name}…`;
 

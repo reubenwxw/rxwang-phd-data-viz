@@ -18,48 +18,41 @@
   "regimes": [
     {
       "id": 0,
-      "short": "Post-1984 Reclaimed",
-      "label": "Post-1984 Satellite-Verified Reclamation",
+      "short": "Reclaimed / Coastal Flat",
+      "label": "Reclaimed Land & Flat Coastal Fill",
       "color": "#06b6d4",
-      "desc": "Built or dry ground where JRC GSW (1984\u20132021) still records >=5% historical water occurrence (reclaimed bays, artificial islands, ports)."
+      "desc": "Satellite-verified reclamation (JRC GSW >=5%, 1984\u20132021) or low ultra-flat coastal built land (<1.5 deg slope, <=7.5 m elev, <2.2 km from sea) \u2014 unifies pre- and post-1984 reclamation with flat coastal strips, ports, and deltas."
     },
     {
       "id": 1,
-      "short": "Coastal Platform",
-      "label": "1970s\u201380s Engineered Coastal Platform",
-      "color": "#2563eb",
-      "desc": "Low, ultra-flat built land (<1.5 deg slope, <=7.5 m elev, <2.2 km from sea) \u2014 engineered coastal strips and port pads."
-    },
-    {
-      "id": 2,
       "short": "Levelled Plateau",
       "label": "Post-1975 Cut-and-Fill / Levelled Plateau",
       "color": "#a855f7",
       "desc": "Post-1975 graded flat pad (<1.6 deg slope, <2.5 m 90 m relief) sitting inside hillier terrain, supporting tall estates, or rigidly gridded."
     },
     {
-      "id": 3,
+      "id": 2,
       "short": "20\u201330 m Cut-Slope",
       "label": "20\u201330 m Cut-Slope / Terrace Breakline",
       "color": "#ef4444",
       "desc": "Steep micro-relief (slope >=5.5 deg or 90 m dZ >=8 m) combined with tall buildings, post-1975 construction, or sharp terrace breaklines."
     },
     {
-      "id": 4,
+      "id": 3,
       "short": "Natural Undulating",
       "label": "Naturally Undulating / Terrain-Following Fabric",
       "color": "#f59e0b",
       "desc": "Low-to-mid-rise fabric (H <8.5 m) draped across >=1.6 deg natural slopes \u2014 terrain-following urban morphology."
     },
     {
-      "id": 5,
+      "id": 4,
       "short": "Pre-1975 Lowland",
       "label": "Pre-1975 Historic Lowland Fabric",
       "color": "#d6b98c",
       "desc": "Pre-1975 built lowland neighbourhoods (<3.5 deg slope) predating modern cut-and-fill superblocks."
     },
     {
-      "id": 6,
+      "id": 5,
       "short": "Steep Ridge Context",
       "label": "Steep Natural Ridge / Hillside Enclave",
       "color": "#16a34a",
@@ -157,8 +150,6 @@
         "mean_tai": 6.7,
         "pct_flat_1deg": 16.6,
         "pct_reclaimed_gsw5": 2.5,
-        "pct_eng_0_1_2": 17.0,
-        "pct_natural_4": 41.6,
         "mean_height_m": 4.02,
         "mean_bcr_pct": 8.78,
         "pre75_flat_pct": 25.6,
@@ -168,8 +159,7 @@
         "pre75_gsw5_pct": 2.8,
         "post75_gsw5_pct": 2.1,
         "regime_pct": [
-          2.46,
-          1.98,
+          4.43,
           12.53,
           25.59,
           41.55,
@@ -217,7 +207,9 @@
             "bcr_pct": 6.15,
             "tai": 0.3
           }
-        ]
+        ],
+        "pct_eng_0_1": 17.0,
+        "pct_natural_3": 41.6
       },
       "Anatolian Side (East)": {
         "n_total": 20354,
@@ -228,8 +220,6 @@
         "mean_tai": 4.4,
         "pct_flat_1deg": 9.5,
         "pct_reclaimed_gsw5": 1.5,
-        "pct_eng_0_1_2": 10.2,
-        "pct_natural_4": 37.9,
         "mean_height_m": 3.69,
         "mean_bcr_pct": 7.22,
         "pre75_flat_pct": 13.5,
@@ -239,8 +229,7 @@
         "pre75_gsw5_pct": 1.4,
         "post75_gsw5_pct": 1.4,
         "regime_pct": [
-          1.5,
-          1.62,
+          3.12,
           7.05,
           43.68,
           37.95,
@@ -288,7 +277,9 @@
             "bcr_pct": 2.77,
             "tai": 0.1
           }
-        ]
+        ],
+        "pct_eng_0_1": 10.2,
+        "pct_natural_3": 37.9
       },
       "Outer Marmara / Kocaeli": {
         "n_total": 43894,
@@ -299,8 +290,6 @@
         "mean_tai": 5.0,
         "pct_flat_1deg": 20.3,
         "pct_reclaimed_gsw5": 1.9,
-        "pct_eng_0_1_2": 12.9,
-        "pct_natural_4": 28.8,
         "mean_height_m": 2.87,
         "mean_bcr_pct": 4.87,
         "pre75_flat_pct": 21.3,
@@ -310,8 +299,7 @@
         "pre75_gsw5_pct": 1.7,
         "post75_gsw5_pct": 1.8,
         "regime_pct": [
-          1.86,
-          2.35,
+          4.21,
           8.65,
           44.7,
           28.76,
@@ -359,7 +347,9 @@
             "bcr_pct": 1.34,
             "tai": 0.1
           }
-        ]
+        ],
+        "pct_eng_0_1": 12.9,
+        "pct_natural_3": 28.8
       }
     },
     "res10": {
@@ -372,8 +362,6 @@
         "mean_tai": 6.3,
         "pct_flat_1deg": 15.4,
         "pct_reclaimed_gsw5": 0.9,
-        "pct_eng_0_1_2": 17.3,
-        "pct_natural_4": 39.9,
         "mean_height_m": 5.01,
         "mean_bcr_pct": 15.42,
         "pre75_flat_pct": 23.3,
@@ -383,8 +371,7 @@
         "pre75_gsw5_pct": 0.9,
         "post75_gsw5_pct": 0.8,
         "regime_pct": [
-          0.93,
-          2.49,
+          3.42,
           13.87,
           24.82,
           39.86,
@@ -432,7 +419,9 @@
             "bcr_pct": 12.82,
             "tai": 0.2
           }
-        ]
+        ],
+        "pct_eng_0_1": 17.3,
+        "pct_natural_3": 39.9
       },
       "Anatolian Side (East)": {
         "n_total": 118310,
@@ -443,8 +432,6 @@
         "mean_tai": 5.0,
         "pct_flat_1deg": 10.7,
         "pct_reclaimed_gsw5": 0.6,
-        "pct_eng_0_1_2": 11.8,
-        "pct_natural_4": 38.0,
         "mean_height_m": 4.61,
         "mean_bcr_pct": 13.53,
         "pre75_flat_pct": 15.8,
@@ -454,8 +441,7 @@
         "pre75_gsw5_pct": 0.6,
         "post75_gsw5_pct": 0.6,
         "regime_pct": [
-          0.6,
-          2.35,
+          2.95,
           8.87,
           37.64,
           38.0,
@@ -503,7 +489,9 @@
             "bcr_pct": 6.77,
             "tai": 0.1
           }
-        ]
+        ],
+        "pct_eng_0_1": 11.8,
+        "pct_natural_3": 38.0
       },
       "Outer Marmara / Kocaeli": {
         "n_total": 227236,
@@ -514,8 +502,6 @@
         "mean_tai": 5.4,
         "pct_flat_1deg": 23.0,
         "pct_reclaimed_gsw5": 0.8,
-        "pct_eng_0_1_2": 17.5,
-        "pct_natural_4": 28.2,
         "mean_height_m": 3.41,
         "mean_bcr_pct": 10.5,
         "pre75_flat_pct": 24.3,
@@ -525,8 +511,7 @@
         "pre75_gsw5_pct": 0.7,
         "post75_gsw5_pct": 0.7,
         "regime_pct": [
-          0.76,
-          3.63,
+          4.4,
           13.14,
           39.97,
           28.16,
@@ -574,7 +559,9 @@
             "bcr_pct": 3.65,
             "tai": 0.1
           }
-        ]
+        ],
+        "pct_eng_0_1": 17.5,
+        "pct_natural_3": 28.2
       }
     },
     "res11": {
@@ -587,8 +574,6 @@
         "mean_tai": 6.2,
         "pct_flat_1deg": 10.4,
         "pct_reclaimed_gsw5": 0.4,
-        "pct_eng_0_1_2": 6.5,
-        "pct_natural_4": 23.6,
         "mean_height_m": 8.99,
         "mean_bcr_pct": 39.2,
         "pre75_flat_pct": 18.0,
@@ -598,8 +583,7 @@
         "pre75_gsw5_pct": 0.3,
         "post75_gsw5_pct": 0.5,
         "regime_pct": [
-          0.36,
-          2.23,
+          2.59,
           3.92,
           33.45,
           23.62,
@@ -647,7 +631,9 @@
             "bcr_pct": 31.98,
             "tai": 0.0
           }
-        ]
+        ],
+        "pct_eng_0_1": 6.5,
+        "pct_natural_3": 23.6
       },
       "Anatolian Side (East)": {
         "n_total": 158310,
@@ -658,8 +644,6 @@
         "mean_tai": 5.7,
         "pct_flat_1deg": 10.3,
         "pct_reclaimed_gsw5": 0.3,
-        "pct_eng_0_1_2": 7.6,
-        "pct_natural_4": 32.9,
         "mean_height_m": 7.51,
         "mean_bcr_pct": 30.88,
         "pre75_flat_pct": 20.3,
@@ -669,8 +653,7 @@
         "pre75_gsw5_pct": 0.3,
         "post75_gsw5_pct": 0.3,
         "regime_pct": [
-          0.27,
-          2.18,
+          2.45,
           5.18,
           30.7,
           32.89,
@@ -718,7 +701,9 @@
             "bcr_pct": 22.87,
             "tai": 0.0
           }
-        ]
+        ],
+        "pct_eng_0_1": 7.6,
+        "pct_natural_3": 32.9
       }
     }
   }

@@ -12,48 +12,41 @@
   "regimes": [
     {
       "id": 0,
-      "short": "Post-1984 Reclaimed",
-      "label": "Post-1984 Satellite-Verified Reclamation",
+      "short": "Reclaimed / Coastal Flat",
+      "label": "Reclaimed Land & Flat Coastal Fill",
       "color": "#06b6d4",
-      "desc": "Built or dry ground where JRC GSW (1984\u20132021) still records \u22655% historical water occurrence (Marina South, Tuas, Jurong Island, Changi East, Forest City)."
+      "desc": "Satellite-verified reclamation (JRC GSW \u22655%, 1984\u20132021) or low ultra-flat coastal built land (<1.5\u00b0 slope, \u22647.5 m elev, <2.2 km from sea) \u2014 unifies pre- and post-1984 reclamation (Marine Parade, Marina South, Tuas, Changi) with flat coastal strips; toggle NUS 1953 to check historic shore."
     },
     {
       "id": 1,
-      "short": "Coastal Platform",
-      "label": "1970s\u201380s Engineered Coastal Platform",
-      "color": "#2563eb",
-      "desc": "Low, ultra-flat built land (<1.5\u00b0 slope, \u22647.5 m elev, <2.2 km from sea) \u2014 captures East Coast / Marine Parade & coastal industrial strips."
-    },
-    {
-      "id": 2,
       "short": "Levelled Plateau",
       "label": "Post-1975 Cut-and-Fill / Levelled Plateau",
       "color": "#a855f7",
       "desc": "Post-1975 graded flat pad (<1.6\u00b0 slope, <2.5 m 90 m relief) sitting inside hillier terrain, supporting tall estates, or rigidly gridded."
     },
     {
-      "id": 3,
+      "id": 2,
       "short": "20\u201330 m Cut-Slope",
       "label": "20\u201330 m Cut-Slope / Terrace Breakline",
       "color": "#ef4444",
       "desc": "Steep micro-relief (slope \u22655.5\u00b0 or 90 m \u0394Z \u22658 m) combined with tall buildings, post-1975 construction, or sharp terrace breaklines (Kent Ridge, Bukit Batok)."
     },
     {
-      "id": 4,
+      "id": 3,
       "short": "Natural Undulating",
       "label": "Naturally Undulating / Terrain-Following Fabric",
       "color": "#f59e0b",
       "desc": "Low-to-mid-rise fabric (H <8.5 m) draped across \u22651.6\u00b0 natural slopes \u2014 the dominant Johor & Batam urbanisation signature."
     },
     {
-      "id": 5,
+      "id": 4,
       "short": "Pre-1975 Lowland",
       "label": "Pre-1975 Historic Lowland Fabric",
       "color": "#d6b98c",
       "desc": "Pre-1975 built lowland neighbourhoods (<3.5\u00b0 slope) predating modern cut-and-fill superblocks."
     },
     {
-      "id": 6,
+      "id": 5,
       "short": "Steep Ridge Context",
       "label": "Steep Natural Ridge / Hillside Enclave",
       "color": "#16a34a",
@@ -78,7 +71,7 @@
       "file": "sijori_res10.bin.gz",
       "res": 10,
       "n_cells": 307718,
-      "mb": 3.22,
+      "mb": 3.21,
       "bounds": [
         -0.04,
         102.47,
@@ -242,8 +235,6 @@
         "mean_tai": 20.1,
         "pct_flat_1deg": 52.7,
         "pct_reclaimed_gsw5": 18.0,
-        "pct_eng_0_1_2": 49.9,
-        "pct_natural_4": 14.6,
         "mean_height_m": 6.98,
         "mean_bcr_pct": 18.87,
         "pre75_flat_pct": 67.2,
@@ -253,8 +244,7 @@
         "pre75_gsw5_pct": 12.3,
         "post75_gsw5_pct": 23.7,
         "regime_pct": [
-          18.04,
-          20.01,
+          38.05,
           11.85,
           9.82,
           14.57,
@@ -302,7 +292,9 @@
             "bcr_pct": 9.66,
             "tai": 1.4
           }
-        ]
+        ],
+        "pct_eng_0_1": 49.9,
+        "pct_natural_3": 14.6
       },
       "Johor / Malaysia": {
         "n_total": 43698,
@@ -313,8 +305,6 @@
         "mean_tai": 11.4,
         "pct_flat_1deg": 51.6,
         "pct_reclaimed_gsw5": 2.1,
-        "pct_eng_0_1_2": 30.2,
-        "pct_natural_4": 26.9,
         "mean_height_m": 3.02,
         "mean_bcr_pct": 5.98,
         "pre75_flat_pct": 56.9,
@@ -324,8 +314,7 @@
         "pre75_gsw5_pct": 2.6,
         "post75_gsw5_pct": 2.0,
         "regime_pct": [
-          2.12,
-          9.94,
+          12.06,
           18.15,
           11.4,
           26.94,
@@ -373,7 +362,9 @@
             "bcr_pct": 2.2,
             "tai": 0.2
           }
-        ]
+        ],
+        "pct_eng_0_1": 30.2,
+        "pct_natural_3": 26.9
       },
       "Riau / Indonesia": {
         "n_total": 28126,
@@ -384,8 +375,6 @@
         "mean_tai": 12.2,
         "pct_flat_1deg": 60.6,
         "pct_reclaimed_gsw5": 6.9,
-        "pct_eng_0_1_2": 39.9,
-        "pct_natural_4": 19.8,
         "mean_height_m": 2.06,
         "mean_bcr_pct": 3.61,
         "pre75_flat_pct": 74.4,
@@ -395,8 +384,7 @@
         "pre75_gsw5_pct": 3.8,
         "post75_gsw5_pct": 7.7,
         "regime_pct": [
-          6.9,
-          24.88,
+          31.78,
           8.12,
           10.02,
           19.79,
@@ -444,7 +432,9 @@
             "bcr_pct": 2.69,
             "tai": 0.5
           }
-        ]
+        ],
+        "pct_eng_0_1": 39.9,
+        "pct_natural_3": 19.8
       }
     },
     "res10": {
@@ -457,8 +447,6 @@
         "mean_tai": 19.0,
         "pct_flat_1deg": 54.4,
         "pct_reclaimed_gsw5": 12.8,
-        "pct_eng_0_1_2": 47.3,
-        "pct_natural_4": 14.0,
         "mean_height_m": 8.08,
         "mean_bcr_pct": 24.7,
         "pre75_flat_pct": 68.3,
@@ -468,8 +456,7 @@
         "pre75_gsw5_pct": 9.3,
         "post75_gsw5_pct": 18.6,
         "regime_pct": [
-          12.76,
-          22.71,
+          35.47,
           11.82,
           7.67,
           14.03,
@@ -517,7 +504,9 @@
             "bcr_pct": 13.68,
             "tai": 1.3
           }
-        ]
+        ],
+        "pct_eng_0_1": 47.3,
+        "pct_natural_3": 14.0
       },
       "Johor / Malaysia": {
         "n_total": 174695,
@@ -528,8 +517,6 @@
         "mean_tai": 11.4,
         "pct_flat_1deg": 52.5,
         "pct_reclaimed_gsw5": 1.5,
-        "pct_eng_0_1_2": 36.6,
-        "pct_natural_4": 26.5,
         "mean_height_m": 3.25,
         "mean_bcr_pct": 12.75,
         "pre75_flat_pct": 56.6,
@@ -539,8 +526,7 @@
         "pre75_gsw5_pct": 1.7,
         "post75_gsw5_pct": 1.4,
         "regime_pct": [
-          1.5,
-          11.65,
+          13.15,
           23.46,
           9.26,
           26.51,
@@ -588,7 +574,9 @@
             "bcr_pct": 5.52,
             "tai": 0.2
           }
-        ]
+        ],
+        "pct_eng_0_1": 36.6,
+        "pct_natural_3": 26.5
       },
       "Riau / Indonesia": {
         "n_total": 100785,
@@ -599,8 +587,6 @@
         "mean_tai": 10.4,
         "pct_flat_1deg": 53.6,
         "pct_reclaimed_gsw5": 5.2,
-        "pct_eng_0_1_2": 42.2,
-        "pct_natural_4": 24.1,
         "mean_height_m": 2.37,
         "mean_bcr_pct": 8.57,
         "pre75_flat_pct": 69.0,
@@ -610,8 +596,7 @@
         "pre75_gsw5_pct": 3.7,
         "post75_gsw5_pct": 5.4,
         "regime_pct": [
-          5.17,
-          26.13,
+          31.31,
           10.86,
           10.79,
           24.15,
@@ -659,7 +644,9 @@
             "bcr_pct": 5.22,
             "tai": 0.6
           }
-        ]
+        ],
+        "pct_eng_0_1": 42.2,
+        "pct_natural_3": 24.1
       }
     },
     "res11": {
@@ -672,8 +659,6 @@
         "mean_tai": 16.3,
         "pct_flat_1deg": 57.6,
         "pct_reclaimed_gsw5": 10.1,
-        "pct_eng_0_1_2": 46.0,
-        "pct_natural_4": 13.6,
         "mean_height_m": 8.56,
         "mean_bcr_pct": 36.52,
         "pre75_flat_pct": 71.0,
@@ -683,8 +668,7 @@
         "pre75_gsw5_pct": 7.3,
         "post75_gsw5_pct": 16.6,
         "regime_pct": [
-          10.05,
-          24.91,
+          34.96,
           11.06,
           5.62,
           13.59,
@@ -732,7 +716,9 @@
             "bcr_pct": 29.3,
             "tai": 1.3
           }
-        ]
+        ],
+        "pct_eng_0_1": 46.0,
+        "pct_natural_3": 13.6
       },
       "Johor / Malaysia": {
         "n_total": 604924,
@@ -743,8 +729,6 @@
         "mean_tai": 10.7,
         "pct_flat_1deg": 52.2,
         "pct_reclaimed_gsw5": 1.1,
-        "pct_eng_0_1_2": 44.4,
-        "pct_natural_4": 27.2,
         "mean_height_m": 3.47,
         "mean_bcr_pct": 26.19,
         "pre75_flat_pct": 58.0,
@@ -754,8 +738,7 @@
         "pre75_gsw5_pct": 1.2,
         "post75_gsw5_pct": 1.0,
         "regime_pct": [
-          1.06,
-          12.51,
+          13.58,
           30.85,
           6.92,
           27.16,
@@ -803,7 +786,9 @@
             "bcr_pct": 16.68,
             "tai": 0.3
           }
-        ]
+        ],
+        "pct_eng_0_1": 44.4,
+        "pct_natural_3": 27.2
       },
       "Riau / Indonesia": {
         "n_total": 348207,
@@ -814,8 +799,6 @@
         "mean_tai": 9.7,
         "pct_flat_1deg": 50.3,
         "pct_reclaimed_gsw5": 4.4,
-        "pct_eng_0_1_2": 47.3,
-        "pct_natural_4": 26.9,
         "mean_height_m": 2.86,
         "mean_bcr_pct": 19.96,
         "pre75_flat_pct": 61.7,
@@ -825,8 +808,7 @@
         "pre75_gsw5_pct": 3.1,
         "post75_gsw5_pct": 4.6,
         "regime_pct": [
-          4.4,
-          28.59,
+          32.99,
           14.33,
           9.88,
           26.93,
@@ -874,7 +856,9 @@
             "bcr_pct": 14.47,
             "tai": 0.7
           }
-        ]
+        ],
+        "pct_eng_0_1": 47.3,
+        "pct_natural_3": 26.9
       }
     }
   },

@@ -18,48 +18,41 @@
   "regimes": [
     {
       "id": 0,
-      "short": "Post-1984 Reclaimed",
-      "label": "Post-1984 Satellite-Verified Reclamation",
+      "short": "Reclaimed / Coastal Flat",
+      "label": "Reclaimed Land & Flat Coastal Fill",
       "color": "#06b6d4",
-      "desc": "Built or dry ground where JRC GSW (1984\u20132021) still records >=5% historical water occurrence (reclaimed bays, artificial islands, ports)."
+      "desc": "Satellite-verified reclamation (JRC GSW >=5%, 1984\u20132021) or low ultra-flat coastal built land (<1.5 deg slope, <=7.5 m elev, <2.2 km from sea) \u2014 unifies pre- and post-1984 reclamation with flat coastal strips, ports, and deltas."
     },
     {
       "id": 1,
-      "short": "Coastal Platform",
-      "label": "1970s\u201380s Engineered Coastal Platform",
-      "color": "#2563eb",
-      "desc": "Low, ultra-flat built land (<1.5 deg slope, <=7.5 m elev, <2.2 km from sea) \u2014 engineered coastal strips and port pads."
-    },
-    {
-      "id": 2,
       "short": "Levelled Plateau",
       "label": "Post-1975 Cut-and-Fill / Levelled Plateau",
       "color": "#a855f7",
       "desc": "Post-1975 graded flat pad (<1.6 deg slope, <2.5 m 90 m relief) sitting inside hillier terrain, supporting tall estates, or rigidly gridded."
     },
     {
-      "id": 3,
+      "id": 2,
       "short": "20\u201330 m Cut-Slope",
       "label": "20\u201330 m Cut-Slope / Terrace Breakline",
       "color": "#ef4444",
       "desc": "Steep micro-relief (slope >=5.5 deg or 90 m dZ >=8 m) combined with tall buildings, post-1975 construction, or sharp terrace breaklines."
     },
     {
-      "id": 4,
+      "id": 3,
       "short": "Natural Undulating",
       "label": "Naturally Undulating / Terrain-Following Fabric",
       "color": "#f59e0b",
       "desc": "Low-to-mid-rise fabric (H <8.5 m) draped across >=1.6 deg natural slopes \u2014 terrain-following urban morphology."
     },
     {
-      "id": 5,
+      "id": 4,
       "short": "Pre-1975 Lowland",
       "label": "Pre-1975 Historic Lowland Fabric",
       "color": "#d6b98c",
       "desc": "Pre-1975 built lowland neighbourhoods (<3.5 deg slope) predating modern cut-and-fill superblocks."
     },
     {
-      "id": 6,
+      "id": 5,
       "short": "Steep Ridge Context",
       "label": "Steep Natural Ridge / Hillside Enclave",
       "color": "#16a34a",
@@ -84,7 +77,7 @@
       "file": "res10.bin.gz",
       "res": 10,
       "n_cells": 803006,
-      "mb": 9.62,
+      "mb": 9.6,
       "bounds": [
         21.776594619750977,
         112.83360717773438,
@@ -157,8 +150,6 @@
         "mean_tai": 13.6,
         "pct_flat_1deg": 27.4,
         "pct_reclaimed_gsw5": 12.2,
-        "pct_eng_0_1_2": 31.9,
-        "pct_natural_4": 11.0,
         "mean_height_m": 13.5,
         "mean_bcr_pct": 8.53,
         "pre75_flat_pct": 40.6,
@@ -168,8 +159,7 @@
         "pre75_gsw5_pct": 9.5,
         "post75_gsw5_pct": 11.5,
         "regime_pct": [
-          12.21,
-          11.99,
+          24.19,
           7.68,
           47.03,
           11.03,
@@ -217,7 +207,9 @@
             "bcr_pct": 4.28,
             "tai": 0.6
           }
-        ]
+        ],
+        "pct_eng_0_1": 31.9,
+        "pct_natural_3": 11.0
       },
       "Shenzhen / Dongguan (CN)": {
         "n_total": 133072,
@@ -228,8 +220,6 @@
         "mean_tai": 17.8,
         "pct_flat_1deg": 57.5,
         "pct_reclaimed_gsw5": 9.6,
-        "pct_eng_0_1_2": 59.3,
-        "pct_natural_4": 11.7,
         "mean_height_m": 8.41,
         "mean_bcr_pct": 12.9,
         "pre75_flat_pct": 63.2,
@@ -239,8 +229,7 @@
         "pre75_gsw5_pct": 6.3,
         "post75_gsw5_pct": 9.4,
         "regime_pct": [
-          9.59,
-          25.57,
+          35.16,
           24.15,
           15.71,
           11.7,
@@ -288,7 +277,9 @@
             "bcr_pct": 3.44,
             "tai": 0.3
           }
-        ]
+        ],
+        "pct_eng_0_1": 59.3,
+        "pct_natural_3": 11.7
       },
       "Macau / Zhuhai / PRD": {
         "n_total": 13117,
@@ -299,8 +290,6 @@
         "mean_tai": 21.7,
         "pct_flat_1deg": 65.0,
         "pct_reclaimed_gsw5": 25.9,
-        "pct_eng_0_1_2": 69.8,
-        "pct_natural_4": 9.9,
         "mean_height_m": 6.74,
         "mean_bcr_pct": 7.94,
         "pre75_flat_pct": 60.2,
@@ -310,8 +299,7 @@
         "pre75_gsw5_pct": 11.3,
         "post75_gsw5_pct": 24.7,
         "regime_pct": [
-          25.87,
-          35.66,
+          61.53,
           8.31,
           14.18,
           9.89,
@@ -359,7 +347,9 @@
             "bcr_pct": 2.95,
             "tai": 0.2
           }
-        ]
+        ],
+        "pct_eng_0_1": 69.8,
+        "pct_natural_3": 9.9
       }
     },
     "res10": {
@@ -372,8 +362,6 @@
         "mean_tai": 12.5,
         "pct_flat_1deg": 30.0,
         "pct_reclaimed_gsw5": 6.1,
-        "pct_eng_0_1_2": 34.0,
-        "pct_natural_4": 11.9,
         "mean_height_m": 16.84,
         "mean_bcr_pct": 13.64,
         "pre75_flat_pct": 40.9,
@@ -383,8 +371,7 @@
         "pre75_gsw5_pct": 4.9,
         "post75_gsw5_pct": 6.1,
         "regime_pct": [
-          6.07,
-          15.82,
+          21.9,
           12.06,
           40.2,
           11.9,
@@ -432,7 +419,9 @@
             "bcr_pct": 8.41,
             "tai": 0.5
           }
-        ]
+        ],
+        "pct_eng_0_1": 34.0,
+        "pct_natural_3": 11.9
       },
       "Shenzhen / Dongguan (CN)": {
         "n_total": 696952,
@@ -443,8 +432,6 @@
         "mean_tai": 17.4,
         "pct_flat_1deg": 62.7,
         "pct_reclaimed_gsw5": 5.7,
-        "pct_eng_0_1_2": 64.2,
-        "pct_natural_4": 10.5,
         "mean_height_m": 9.97,
         "mean_bcr_pct": 20.38,
         "pre75_flat_pct": 68.0,
@@ -454,8 +441,7 @@
         "pre75_gsw5_pct": 2.7,
         "post75_gsw5_pct": 5.8,
         "regime_pct": [
-          5.71,
-          30.03,
+          35.74,
           28.46,
           9.85,
           10.54,
@@ -503,7 +489,9 @@
             "bcr_pct": 7.1,
             "tai": 0.2
           }
-        ]
+        ],
+        "pct_eng_0_1": 64.2,
+        "pct_natural_3": 10.5
       },
       "Macau / Zhuhai / PRD": {
         "n_total": 64780,
@@ -514,8 +502,6 @@
         "mean_tai": 20.4,
         "pct_flat_1deg": 67.7,
         "pct_reclaimed_gsw5": 18.8,
-        "pct_eng_0_1_2": 73.0,
-        "pct_natural_4": 9.6,
         "mean_height_m": 8.46,
         "mean_bcr_pct": 15.17,
         "pre75_flat_pct": 61.6,
@@ -525,8 +511,7 @@
         "pre75_gsw5_pct": 5.6,
         "post75_gsw5_pct": 19.0,
         "regime_pct": [
-          18.83,
-          43.37,
+          62.21,
           10.83,
           9.64,
           9.57,
@@ -574,7 +559,9 @@
             "bcr_pct": 6.62,
             "tai": 0.5
           }
-        ]
+        ],
+        "pct_eng_0_1": 73.0,
+        "pct_natural_3": 9.6
       }
     },
     "res11": {
@@ -587,8 +574,6 @@
         "mean_tai": 11.4,
         "pct_flat_1deg": 33.5,
         "pct_reclaimed_gsw5": 3.6,
-        "pct_eng_0_1_2": 35.2,
-        "pct_natural_4": 13.6,
         "mean_height_m": 18.56,
         "mean_bcr_pct": 25.2,
         "pre75_flat_pct": 41.2,
@@ -598,8 +583,7 @@
         "pre75_gsw5_pct": 3.7,
         "post75_gsw5_pct": 3.5,
         "regime_pct": [
-          3.62,
-          15.49,
+          19.11,
           16.08,
           33.54,
           13.57,
@@ -647,7 +631,9 @@
             "bcr_pct": 21.86,
             "tai": 0.3
           }
-        ]
+        ],
+        "pct_eng_0_1": 35.2,
+        "pct_natural_3": 13.6
       },
       "Shenzhen / Dongguan (CN)": {
         "n_total": 147748,
@@ -658,8 +644,6 @@
         "mean_tai": 16.7,
         "pct_flat_1deg": 42.3,
         "pct_reclaimed_gsw5": 3.7,
-        "pct_eng_0_1_2": 43.6,
-        "pct_natural_4": 9.7,
         "mean_height_m": 19.71,
         "mean_bcr_pct": 37.81,
         "pre75_flat_pct": 60.9,
@@ -669,8 +653,7 @@
         "pre75_gsw5_pct": 1.6,
         "post75_gsw5_pct": 4.5,
         "regime_pct": [
-          3.7,
-          13.38,
+          17.08,
           26.5,
           12.03,
           9.67,
@@ -718,7 +701,9 @@
             "bcr_pct": 25.11,
             "tai": 0.1
           }
-        ]
+        ],
+        "pct_eng_0_1": 43.6,
+        "pct_natural_3": 9.7
       },
       "Macau / Zhuhai / PRD": {
         "n_total": 56797,
@@ -729,8 +714,6 @@
         "mean_tai": 18.2,
         "pct_flat_1deg": 60.4,
         "pct_reclaimed_gsw5": 9.8,
-        "pct_eng_0_1_2": 62.3,
-        "pct_natural_4": 5.7,
         "mean_height_m": 17.03,
         "mean_bcr_pct": 40.65,
         "pre75_flat_pct": 54.5,
@@ -740,8 +723,7 @@
         "pre75_gsw5_pct": 3.4,
         "post75_gsw5_pct": 11.6,
         "regime_pct": [
-          9.76,
-          40.27,
+          50.03,
           12.27,
           10.97,
           5.7,
@@ -789,7 +771,9 @@
             "bcr_pct": 25.6,
             "tai": 0.6
           }
-        ]
+        ],
+        "pct_eng_0_1": 62.3,
+        "pct_natural_3": 5.7
       }
     }
   }

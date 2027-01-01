@@ -28,7 +28,7 @@
         ]
       ],
       "n_buildings": 2295627,
-      "total_mb": 15.14,
+      "total_mb": 15.13,
       "landmarks": [
         {
           "name": "Marina Bay",
@@ -44,7 +44,7 @@
           "lon": 103.908,
           "zoom": 14,
           "tile": "res11_sg_central_south",
-          "hint": "1966\u201380 Coastal Pad"
+          "hint": "1966\u201375 Reclaimed"
         },
         {
           "name": "Mount Faber",
@@ -180,7 +180,7 @@
         ]
       ],
       "n_buildings": 2047186,
-      "total_mb": 16.66,
+      "total_mb": 16.64,
       "landmarks": [
         {
           "name": "Victoria Harbour",
@@ -420,7 +420,7 @@
         ]
       ],
       "n_buildings": 1050243,
-      "total_mb": 4.92,
+      "total_mb": 4.91,
       "landmarks": [
         {
           "name": "Palm Jumeirah",
@@ -500,7 +500,7 @@
         ]
       ],
       "n_buildings": 1380585,
-      "total_mb": 14.51,
+      "total_mb": 14.49,
       "landmarks": [
         {
           "name": "Wuyuan Bay / Airport",
